@@ -1,0 +1,41 @@
+run /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2A: 50 rounds, analysing rounds 1-49
+
+== 1. equally good
+A  acceptance gap (points): mean 1.11, median 0.86, max 7.25 (round 38)
+   rounds with all 5 within 1 pts of best: 61%
+   rounds with all 5 within 2 pts of best: 90%
+   rounds with all 5 within 5 pts of best: 98%
+B  5-round windowed pre-train KL, relative gap best->worst: mean 1.1%, max 4.4%
+   rounds with all 5 within 1% of best: 65%
+   rounds with all 5 within 2% of best: 90%
+   rounds with all 5 within 5% of best: 100%
+C  per-student mean acceptance over all rounds: [0.514, 0.514, 0.514, 0.515, 0.514]
+   per-student mean pre-train KL: [2.348, 2.342, 2.342, 2.337, 2.345]
+   times each student was best: [9, 11, 6, 16, 7]  (no fixed leader = no hidden ranking)
+
+== 2. different from the floors
+same-seed control: max ambiguity 0.0000, max |JSD| 5.0e-09
+pairwise JSD / noise-floor JSD: first round 2494x, last round 77x, min 76x
+pairwise ambiguity vs noise-floor ambiguity: set mean 0.1474, noise mean 0.01030
+
+== 3. lasting (last 20 rounds)
+pairwise ambiguity rounds 30-49: mean 0.1374, min 0.1196
+trend: -0.0127 per 10 rounds (SE 0.0036); at this rate it reaches 0 in ~98 more rounds
+   rounds  1- 9: pairwise ambiguity 0.1688, pairwise JSD 1.57e-02, mean acceptance 0.407
+   rounds 10-19: pairwise ambiguity 0.1505, pairwise JSD 1.82e-02, mean acceptance 0.497
+   rounds 20-29: pairwise ambiguity 0.1452, pairwise JSD 1.89e-02, mean acceptance 0.536
+   rounds 30-39: pairwise ambiguity 0.1443, pairwise JSD 2.04e-02, mean acceptance 0.554
+   rounds 40-49: pairwise ambiguity 0.1304, pairwise JSD 1.72e-02, mean acceptance 0.567
+
+== 4. is the decline just rising accuracy?
+rounds  share(all right)  share(all wrong)  amb | not all right  amb | all wrong  amb | mixed
+ 1- 9    0.354             0.538             0.2620               0.2082          0.5299
+10-19    0.435             0.445             0.2661               0.1964          0.5251
+20-29    0.470             0.401             0.2756               0.1963          0.5218
+30-39    0.485             0.382             0.2793               0.1932          0.5264
+40-49    0.506             0.375             0.2636               0.1810          0.5243
+
+decomposition, rounds 10-19 -> 40-49: overall = (1 - share all right) x ambiguity on the rest
+  observed:                   0.1504 -> 0.1301
+  if only accuracy changed:   0.1504 -> 0.1314
+  if only disagreement changed: 0.1504 -> 0.1490

@@ -1,0 +1,56 @@
+run /scratch/ndg53/onlinespec-rashomon/results/run_switch_v2A_fix: 100 rounds, switch at round 50
+
+=============== GSM8K: rounds 1-49
+-- equally good
+A  acceptance gap: mean 0.90 pts, median 0.83, max 2.88 (round 20)
+   rounds with all within 1/2/5 pts: 69% / 96% / 100%
+B  5-round windowed KL gap best->worst: mean 1.4%, max 2.9%; within 1/2/5%: 31% / 86% / 100%
+C  mean acceptance per student: [0.63, 0.63, 0.63, 0.63, 0.629]; times best: [8, 11, 12, 5, 13]
+-- different from the floors
+same-seed control over whole phase: max ambiguity 0.0000, max |JSD| 6.9e-09
+pairwise JSD / noise JSD: median 59x, min 25x (round 46)
+pairwise ambiguity / noise ambiguity: median 7.6x, min 4.7x
+-- lasting (last 20 rounds of the phase, positions where >=1 student is wrong)
+ambiguity on not-all-right positions: mean 0.2752, trend -0.0059 per 10 rounds (SE 0.0055)
+
+=============== Spider: rounds 55-99 (rounds 50-54 = switch transient, excluded)
+-- equally good
+A  acceptance gap: mean 2.79 pts, median 2.19, max 10.44 (round 82)
+   rounds with all within 1/2/5 pts: 2% / 47% / 89%
+B  5-round windowed KL gap best->worst: mean 3.4%, max 5.8%; within 1/2/5%: 0% / 9% / 87%
+C  mean acceptance per student: [0.583, 0.583, 0.585, 0.581, 0.584]; times best: [12, 9, 10, 7, 7]
+-- different from the floors
+same-seed control over whole phase: max ambiguity 0.0000, max |JSD| 8.5e-09
+pairwise JSD / noise JSD: median 42x, min 18x (round 73)
+pairwise ambiguity / noise ambiguity: median 6.8x, min 4.1x
+-- lasting (last 20 rounds of the phase, positions where >=1 student is wrong)
+ambiguity on not-all-right positions: mean 0.3719, trend +0.0126 per 10 rounds (SE 0.0103)
+
+=============== accuracy split, 10-round blocks
+rounds   acc    all-right  amb(all)  amb|not-all-right  amb|all-wrong  amb|mixed  JSD|not-all-right
+ 1- 9   0.551  0.489      0.1465    0.2867             0.2130         0.5272     3.50e-02
+10-19   0.613  0.547      0.1279    0.2825             0.1922         0.5230     3.63e-02
+20-29   0.645  0.579      0.1221    0.2902             0.1899         0.5247     4.05e-02
+30-39   0.662  0.601      0.1101    0.2761             0.1781         0.5196     3.58e-02
+40-49   0.670  0.608      0.1080    0.2753             0.1712         0.5181     3.41e-02
+50-54   0.408  0.359      0.2471    0.3855             0.3095         0.5669     7.70e-02
+55-64   0.536  0.436      0.2265    0.4019             0.3287         0.5560     8.66e-02
+65-74   0.591  0.480      0.2084    0.4005             0.3322         0.5378     8.37e-02
+75-84   0.591  0.483      0.1867    0.3613             0.2794         0.5390     6.77e-02
+85-94   0.613  0.512      0.1794    0.3673             0.2776         0.5327     7.49e-02
+95-99   0.589  0.475      0.1935    0.3686             0.2701         0.5512     7.73e-02
+
+=============== switch: before (rounds 40-49) vs after (rounds 90-99), matched on k
+mean acceptance: before 0.670, after 0.596
+k students right   share before  share after   ambiguity before  ambiguity after   JSD before  JSD after
+k=0                0.275         0.331        0.1712            0.2738           2.70e-02    5.90e-02
+k=1                0.029         0.044        0.4895            0.5506           4.68e-02    9.75e-02
+k=2                0.024         0.032        0.6460            0.6667           5.16e-02    1.16e-01
+k=3                0.026         0.046        0.6138            0.6253           5.41e-02    1.12e-01
+k=4                0.040         0.059        0.4000            0.4000           5.03e-02    9.13e-02
+k=5                0.608         0.488        0.0000            0.0000           7.37e-03    1.29e-02
+
+overall ambiguity: before 0.1080, after 0.1889, after reweighted to before's k-mix 0.1387
+overall pairwise JSD: before 1.79e-02, after 4.45e-02, after reweighted 3.61e-02
+
+served accept length (head 1): round 0 2.03, rounds 40-49 2.83, round 50 1.14, rounds 90-99 2.89

@@ -1,0 +1,807 @@
+NVIDIA A100-PCIE-40GB
+LlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:23<00:23, 23.39s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:27<00:00, 11.88s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:27<00:00, 13.60s/it]
+LlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+LlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama_fast.LlamaTokenizerFast'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message.
+Entering run_eval
+Loaded 40 questions from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_000.jsonl
+  0%|          | 0/40 [00:00<?, ?it/s]  2%|▎         | 1/40 [00:06<04:06,  6.33s/it]  5%|▌         | 2/40 [00:11<03:35,  5.68s/it]  8%|▊         | 3/40 [00:14<02:41,  4.37s/it] 10%|█         | 4/40 [00:18<02:37,  4.38s/it] 12%|█▎        | 5/40 [00:22<02:27,  4.23s/it] 15%|█▌        | 6/40 [00:23<01:44,  3.06s/it] 18%|█▊        | 7/40 [00:25<01:32,  2.79s/it] 20%|██        | 8/40 [00:29<01:42,  3.20s/it] 22%|██▎       | 9/40 [00:36<02:11,  4.23s/it] 25%|██▌       | 10/40 [00:37<01:42,  3.42s/it] 28%|██▊       | 11/40 [00:38<01:14,  2.58s/it] 30%|███       | 12/40 [00:42<01:22,  2.94s/it] 32%|███▎      | 13/40 [00:46<01:30,  3.35s/it] 35%|███▌      | 14/40 [00:51<01:37,  3.76s/it] 38%|███▊      | 15/40 [00:54<01:32,  3.70s/it] 40%|████      | 16/40 [00:57<01:22,  3.42s/it] 42%|████▎     | 17/40 [01:01<01:24,  3.66s/it] 45%|████▌     | 18/40 [01:13<02:11,  5.99s/it] 48%|████▊     | 19/40 [01:20<02:15,  6.45s/it] 50%|█████     | 20/40 [01:27<02:07,  6.39s/it] 52%|█████▎    | 21/40 [01:27<01:29,  4.69s/it] 55%|█████▌    | 22/40 [01:30<01:16,  4.22s/it] 57%|█████▊    | 23/40 [01:34<01:10,  4.13s/it] 60%|██████    | 24/40 [01:38<01:05,  4.11s/it] 62%|██████▎   | 25/40 [01:42<00:58,  3.87s/it] 65%|██████▌   | 26/40 [01:42<00:39,  2.86s/it] 68%|██████▊   | 27/40 [01:43<00:28,  2.19s/it] 70%|███████   | 28/40 [01:47<00:34,  2.86s/it] 72%|███████▎  | 29/40 [01:50<00:29,  2.69s/it] 75%|███████▌  | 30/40 [01:52<00:24,  2.47s/it] 78%|███████▊  | 31/40 [02:03<00:47,  5.29s/it] 80%|████████  | 32/40 [02:07<00:38,  4.80s/it] 82%|████████▎ | 33/40 [02:09<00:28,  4.01s/it] 85%|████████▌ | 34/40 [02:12<00:21,  3.57s/it] 88%|████████▊ | 35/40 [02:12<00:12,  2.58s/it] 90%|█████████ | 36/40 [02:22<00:18,  4.74s/it] 92%|█████████▎| 37/40 [02:25<00:12,  4.17s/it] 95%|█████████▌| 38/40 [02:25<00:06,  3.01s/it] 98%|█████████▊| 39/40 [02:32<00:04,  4.30s/it]100%|██████████| 40/40 [02:41<00:00,  5.75s/it]100%|██████████| 40/40 [02:41<00:00,  4.05s/it]
+# Total accept steps: 4899
+# Accept lengths stats: min=1, max=4
+# Mean accepted tokens:  1.352112676056338
+# Results saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_000_with_assist.jsonl
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.50s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.79s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.05s/it]
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
+load from checkpoint: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1/pytorch_model.bin
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 40 examples [00:00, 2888.19 examples/s]
+Epoch 1:   0%|          | 0/40 [00:00<?, ?it/s]/home/ndg53/miniconda3/envs/eagle/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:1263: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+Epoch 1:  10%|█         | 4/40 [00:01<00:13,  2.76it/s]Epoch 1:  20%|██        | 8/40 [00:01<00:05,  5.33it/s]Epoch 1:  30%|███       | 12/40 [00:01<00:03,  7.87it/s]Epoch 1:  40%|████      | 16/40 [00:02<00:02,  9.84it/s]Epoch 1:  50%|█████     | 20/40 [00:02<00:01, 12.34it/s]Epoch 1:  60%|██████    | 24/40 [00:02<00:01, 13.51it/s]Epoch 1:  70%|███████   | 28/40 [00:02<00:00, 15.04it/s]Epoch 1:  80%|████████  | 32/40 [00:03<00:00, 15.11it/s]Epoch 1:  90%|█████████ | 36/40 [00:03<00:00, 15.27it/s]Epoch 1: 100%|██████████| 40/40 [00:03<00:00, 17.02it/s]Epoch 1: 100%|██████████| 40/40 [00:03<00:00, 11.44it/s]
+Epoch 1 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [1/5], Loss: 14.1550
+Training accuracy: 20.96%
+correct: 1397, total: 6664
+Epoch 2:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 2:  10%|█         | 4/40 [00:00<00:01, 21.42it/s]Epoch 2:  20%|██        | 8/40 [00:00<00:01, 19.30it/s]Epoch 2:  30%|███       | 12/40 [00:00<00:01, 18.96it/s]Epoch 2:  40%|████      | 16/40 [00:00<00:01, 17.39it/s]Epoch 2:  50%|█████     | 20/40 [00:01<00:01, 16.22it/s]Epoch 2:  60%|██████    | 24/40 [00:01<00:00, 16.81it/s]Epoch 2:  70%|███████   | 28/40 [00:01<00:00, 18.14it/s]Epoch 2:  80%|████████  | 32/40 [00:01<00:00, 19.71it/s]Epoch 2:  90%|█████████ | 36/40 [00:01<00:00, 18.12it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 17.79it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 17.98it/s]
+Epoch 2 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [2/5], Loss: 14.0937
+Training accuracy: 21.55%
+correct: 1436, total: 6664
+Epoch 3:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 3:  10%|█         | 4/40 [00:00<00:02, 16.37it/s]Epoch 3:  20%|██        | 8/40 [00:00<00:01, 18.37it/s]Epoch 3:  30%|███       | 12/40 [00:00<00:01, 16.06it/s]Epoch 3:  40%|████      | 16/40 [00:00<00:01, 17.50it/s]Epoch 3:  50%|█████     | 20/40 [00:01<00:01, 17.87it/s]Epoch 3:  60%|██████    | 24/40 [00:01<00:00, 18.17it/s]Epoch 3:  70%|███████   | 28/40 [00:01<00:00, 18.34it/s]Epoch 3:  80%|████████  | 32/40 [00:01<00:00, 18.34it/s]Epoch 3:  90%|█████████ | 36/40 [00:02<00:00, 17.30it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 17.90it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 17.75it/s]
+Epoch 3 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [3/5], Loss: 13.9093
+Training accuracy: 22.88%
+correct: 1525, total: 6664
+Epoch 4:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 4:  10%|█         | 4/40 [00:00<00:01, 20.39it/s]Epoch 4:  20%|██        | 8/40 [00:00<00:01, 17.84it/s]Epoch 4:  30%|███       | 12/40 [00:00<00:01, 17.49it/s]Epoch 4:  40%|████      | 16/40 [00:00<00:01, 17.38it/s]Epoch 4:  50%|█████     | 20/40 [00:01<00:01, 17.02it/s]Epoch 4:  60%|██████    | 24/40 [00:01<00:00, 17.56it/s]Epoch 4:  70%|███████   | 28/40 [00:01<00:00, 16.35it/s]Epoch 4:  80%|████████  | 32/40 [00:01<00:00, 17.50it/s]Epoch 4:  90%|█████████ | 36/40 [00:02<00:00, 17.38it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 17.78it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 17.51it/s]
+Epoch 4 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [4/5], Loss: 13.7207
+Training accuracy: 24.20%
+correct: 1613, total: 6664
+Epoch 5:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 5:  10%|█         | 4/40 [00:00<00:01, 20.53it/s]Epoch 5:  20%|██        | 8/40 [00:00<00:01, 18.79it/s]Epoch 5:  30%|███       | 12/40 [00:00<00:01, 17.43it/s]Epoch 5:  40%|████      | 16/40 [00:00<00:01, 19.02it/s]Epoch 5:  50%|█████     | 20/40 [00:01<00:01, 18.28it/s]Epoch 5:  60%|██████    | 24/40 [00:01<00:00, 17.23it/s]Epoch 5:  70%|███████   | 28/40 [00:01<00:00, 17.92it/s]Epoch 5:  80%|████████  | 32/40 [00:01<00:00, 18.55it/s]Epoch 5:  90%|█████████ | 36/40 [00:01<00:00, 18.94it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 17.16it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 17.93it/s]
+Epoch 5 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [5/5], Loss: 13.4717
+Training accuracy: 25.65%
+correct: 1709, total: 6664
+Model saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1
+Training loss saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1/training_loss.json
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.63s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.85s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.12s/it]
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
+load from checkpoint: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2/pytorch_model.bin
+Epoch 1:   0%|          | 0/40 [00:00<?, ?it/s]/home/ndg53/miniconda3/envs/eagle/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:1263: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+Epoch 1:  10%|█         | 4/40 [00:00<00:07,  4.66it/s]Epoch 1:  20%|██        | 8/40 [00:01<00:03,  8.01it/s]Epoch 1:  30%|███       | 12/40 [00:01<00:02, 10.81it/s]Epoch 1:  40%|████      | 16/40 [00:01<00:01, 12.19it/s]Epoch 1:  50%|█████     | 20/40 [00:01<00:01, 14.32it/s]Epoch 1:  60%|██████    | 24/40 [00:01<00:00, 16.10it/s]Epoch 1:  70%|███████   | 28/40 [00:02<00:00, 17.07it/s]Epoch 1:  80%|████████  | 32/40 [00:02<00:00, 17.53it/s]Epoch 1:  90%|█████████ | 36/40 [00:02<00:00, 17.18it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 17.11it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 13.95it/s]
+Epoch 1 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [1/5], Loss: 14.1492
+Training accuracy: 20.92%
+correct: 1394, total: 6664
+Epoch 2:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 2:  10%|█         | 4/40 [00:00<00:02, 14.28it/s]Epoch 2:  20%|██        | 8/40 [00:00<00:02, 15.73it/s]Epoch 2:  30%|███       | 12/40 [00:00<00:01, 15.90it/s]Epoch 2:  40%|████      | 16/40 [00:00<00:01, 17.40it/s]Epoch 2:  50%|█████     | 20/40 [00:01<00:01, 17.97it/s]Epoch 2:  60%|██████    | 24/40 [00:01<00:00, 18.04it/s]Epoch 2:  70%|███████   | 28/40 [00:01<00:00, 17.70it/s]Epoch 2:  80%|████████  | 32/40 [00:01<00:00, 17.13it/s]Epoch 2:  90%|█████████ | 36/40 [00:02<00:00, 17.20it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 18.15it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 17.40it/s]
+Epoch 2 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [2/5], Loss: 14.0848
+Training accuracy: 21.61%
+correct: 1440, total: 6664
+Epoch 3:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 3:  10%|█         | 4/40 [00:00<00:01, 19.91it/s]Epoch 3:  20%|██        | 8/40 [00:00<00:01, 17.40it/s]Epoch 3:  30%|███       | 12/40 [00:00<00:01, 15.96it/s]Epoch 3:  40%|████      | 16/40 [00:00<00:01, 15.76it/s]Epoch 3:  50%|█████     | 20/40 [00:01<00:01, 17.00it/s]Epoch 3:  60%|██████    | 24/40 [00:01<00:00, 16.45it/s]Epoch 3:  70%|███████   | 28/40 [00:01<00:00, 16.82it/s]Epoch 3:  80%|████████  | 32/40 [00:01<00:00, 18.05it/s]Epoch 3:  90%|█████████ | 36/40 [00:02<00:00, 19.80it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 19.72it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 17.99it/s]
+Epoch 3 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [3/5], Loss: 13.9819
+Training accuracy: 23.02%
+correct: 1534, total: 6664
+Epoch 4:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 4:  10%|█         | 4/40 [00:00<00:02, 16.81it/s]Epoch 4:  20%|██        | 8/40 [00:00<00:01, 18.62it/s]Epoch 4:  30%|███       | 12/40 [00:00<00:01, 18.87it/s]Epoch 4:  40%|████      | 16/40 [00:00<00:01, 17.35it/s]Epoch 4:  50%|█████     | 20/40 [00:01<00:01, 18.35it/s]Epoch 4:  60%|██████    | 24/40 [00:01<00:00, 18.47it/s]Epoch 4:  70%|███████   | 28/40 [00:01<00:00, 18.15it/s]Epoch 4:  80%|████████  | 32/40 [00:01<00:00, 17.74it/s]Epoch 4:  90%|█████████ | 36/40 [00:02<00:00, 17.16it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 17.78it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 17.90it/s]
+Epoch 4 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [4/5], Loss: 13.7472
+Training accuracy: 24.40%
+correct: 1626, total: 6664
+Epoch 5:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 5:  10%|█         | 4/40 [00:00<00:01, 18.60it/s]Epoch 5:  20%|██        | 8/40 [00:00<00:01, 16.78it/s]Epoch 5:  30%|███       | 12/40 [00:00<00:01, 18.44it/s]Epoch 5:  40%|████      | 16/40 [00:00<00:01, 19.43it/s]Epoch 5:  50%|█████     | 20/40 [00:01<00:01, 18.87it/s]Epoch 5:  60%|██████    | 24/40 [00:01<00:00, 17.28it/s]Epoch 5:  70%|███████   | 28/40 [00:01<00:00, 17.44it/s]Epoch 5:  80%|████████  | 32/40 [00:01<00:00, 18.29it/s]Epoch 5:  90%|█████████ | 36/40 [00:02<00:00, 17.10it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 16.25it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 17.36it/s]
+Epoch 5 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [5/5], Loss: 13.5566
+Training accuracy: 25.95%
+correct: 1729, total: 6664
+Model saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2
+Training loss saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2/training_loss.json
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.62s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.85s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.12s/it]
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
+load from checkpoint: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3/pytorch_model.bin
+Epoch 1:   0%|          | 0/40 [00:00<?, ?it/s]/home/ndg53/miniconda3/envs/eagle/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:1263: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+Epoch 1:  10%|█         | 4/40 [00:00<00:06,  5.45it/s]Epoch 1:  20%|██        | 8/40 [00:00<00:03,  9.50it/s]Epoch 1:  30%|███       | 12/40 [00:01<00:02, 11.69it/s]Epoch 1:  40%|████      | 16/40 [00:01<00:01, 13.91it/s]Epoch 1:  50%|█████     | 20/40 [00:01<00:01, 14.50it/s]Epoch 1:  60%|██████    | 24/40 [00:01<00:01, 15.17it/s]Epoch 1:  70%|███████   | 28/40 [00:02<00:00, 15.54it/s]Epoch 1:  80%|████████  | 32/40 [00:02<00:00, 17.06it/s]Epoch 1:  90%|█████████ | 36/40 [00:02<00:00, 16.49it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 17.37it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 14.41it/s]
+Epoch 1 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [1/5], Loss: 14.1545
+Training accuracy: 21.01%
+correct: 1400, total: 6664
+Epoch 2:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 2:  10%|█         | 4/40 [00:00<00:01, 20.33it/s]Epoch 2:  20%|██        | 8/40 [00:00<00:01, 18.93it/s]Epoch 2:  30%|███       | 12/40 [00:00<00:01, 17.49it/s]Epoch 2:  40%|████      | 16/40 [00:00<00:01, 18.43it/s]Epoch 2:  50%|█████     | 20/40 [00:01<00:01, 17.47it/s]Epoch 2:  60%|██████    | 24/40 [00:01<00:00, 19.36it/s]Epoch 2:  70%|███████   | 28/40 [00:01<00:00, 17.88it/s]Epoch 2:  80%|████████  | 32/40 [00:01<00:00, 18.17it/s]Epoch 2:  90%|█████████ | 36/40 [00:02<00:00, 17.31it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 16.88it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 17.72it/s]
+Epoch 2 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [2/5], Loss: 14.0794
+Training accuracy: 21.71%
+correct: 1447, total: 6664
+Epoch 3:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 3:  10%|█         | 4/40 [00:00<00:01, 21.82it/s]Epoch 3:  20%|██        | 8/40 [00:00<00:01, 21.13it/s]Epoch 3:  30%|███       | 12/40 [00:00<00:01, 20.58it/s]Epoch 3:  40%|████      | 16/40 [00:00<00:01, 20.45it/s]Epoch 3:  50%|█████     | 20/40 [00:01<00:01, 18.30it/s]Epoch 3:  60%|██████    | 24/40 [00:01<00:00, 18.41it/s]Epoch 3:  70%|███████   | 28/40 [00:01<00:00, 17.21it/s]Epoch 3:  80%|████████  | 32/40 [00:01<00:00, 16.25it/s]Epoch 3:  90%|█████████ | 36/40 [00:02<00:00, 16.61it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 17.17it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 17.92it/s]
+Epoch 3 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [3/5], Loss: 13.9247
+Training accuracy: 23.15%
+correct: 1543, total: 6664
+Epoch 4:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 4:  10%|█         | 4/40 [00:00<00:01, 20.00it/s]Epoch 4:  20%|██        | 8/40 [00:00<00:01, 17.80it/s]Epoch 4:  30%|███       | 12/40 [00:00<00:01, 17.99it/s]Epoch 4:  40%|████      | 16/40 [00:00<00:01, 17.71it/s]Epoch 4:  50%|█████     | 20/40 [00:01<00:01, 18.91it/s]Epoch 4:  60%|██████    | 24/40 [00:01<00:00, 17.42it/s]Epoch 4:  70%|███████   | 28/40 [00:01<00:00, 17.18it/s]Epoch 4:  80%|████████  | 32/40 [00:01<00:00, 16.77it/s]Epoch 4:  90%|█████████ | 36/40 [00:02<00:00, 16.96it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 17.63it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 17.61it/s]
+Epoch 4 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [4/5], Loss: 13.7846
+Training accuracy: 24.28%
+correct: 1618, total: 6664
+Epoch 5:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 5:  10%|█         | 4/40 [00:00<00:01, 21.81it/s]Epoch 5:  20%|██        | 8/40 [00:00<00:01, 20.17it/s]Epoch 5:  30%|███       | 12/40 [00:00<00:01, 18.35it/s]Epoch 5:  40%|████      | 16/40 [00:00<00:01, 16.98it/s]Epoch 5:  50%|█████     | 20/40 [00:01<00:01, 16.65it/s]Epoch 5:  60%|██████    | 24/40 [00:01<00:00, 16.29it/s]Epoch 5:  70%|███████   | 28/40 [00:01<00:00, 17.26it/s]Epoch 5:  80%|████████  | 32/40 [00:01<00:00, 17.35it/s]Epoch 5:  90%|█████████ | 36/40 [00:02<00:00, 18.45it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 18.24it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 17.83it/s]
+Epoch 5 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [5/5], Loss: 13.4750
+Training accuracy: 25.86%
+correct: 1723, total: 6664
+Model saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3
+Training loss saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3/training_loss.json
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.62s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.85s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.12s/it]
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
+load from checkpoint: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4/pytorch_model.bin
+Epoch 1:   0%|          | 0/40 [00:00<?, ?it/s]/home/ndg53/miniconda3/envs/eagle/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:1263: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+Epoch 1:  10%|█         | 4/40 [00:00<00:05,  6.03it/s]Epoch 1:  20%|██        | 8/40 [00:00<00:03, 10.52it/s]Epoch 1:  30%|███       | 12/40 [00:01<00:02, 13.20it/s]Epoch 1:  40%|████      | 16/40 [00:01<00:01, 15.17it/s]Epoch 1:  50%|█████     | 20/40 [00:01<00:01, 15.44it/s]Epoch 1:  60%|██████    | 24/40 [00:01<00:00, 16.17it/s]Epoch 1:  70%|███████   | 28/40 [00:01<00:00, 16.80it/s]Epoch 1:  80%|████████  | 32/40 [00:02<00:00, 17.53it/s]Epoch 1:  90%|█████████ | 36/40 [00:02<00:00, 16.87it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 15.61it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 14.72it/s]
+Epoch 1 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [1/5], Loss: 14.1655
+Training accuracy: 21.04%
+correct: 1402, total: 6664
+Epoch 2:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 2:  10%|█         | 4/40 [00:00<00:01, 20.53it/s]Epoch 2:  20%|██        | 8/40 [00:00<00:01, 19.90it/s]Epoch 2:  30%|███       | 12/40 [00:00<00:01, 18.83it/s]Epoch 2:  40%|████      | 16/40 [00:00<00:01, 19.75it/s]Epoch 2:  50%|█████     | 20/40 [00:01<00:01, 18.38it/s]Epoch 2:  60%|██████    | 24/40 [00:01<00:00, 18.90it/s]Epoch 2:  70%|███████   | 28/40 [00:01<00:00, 17.55it/s]Epoch 2:  80%|████████  | 32/40 [00:01<00:00, 16.60it/s]Epoch 2:  90%|█████████ | 36/40 [00:02<00:00, 16.30it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 17.02it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 17.74it/s]
+Epoch 2 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [2/5], Loss: 14.0781
+Training accuracy: 21.53%
+correct: 1435, total: 6664
+Epoch 3:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 3:  10%|█         | 4/40 [00:00<00:01, 18.42it/s]Epoch 3:  20%|██        | 8/40 [00:00<00:01, 17.26it/s]Epoch 3:  30%|███       | 12/40 [00:00<00:01, 15.63it/s]Epoch 3:  40%|████      | 16/40 [00:00<00:01, 17.41it/s]Epoch 3:  50%|█████     | 20/40 [00:01<00:01, 16.93it/s]Epoch 3:  60%|██████    | 24/40 [00:01<00:00, 18.12it/s]Epoch 3:  70%|███████   | 28/40 [00:01<00:00, 19.56it/s]Epoch 3:  80%|████████  | 32/40 [00:01<00:00, 18.44it/s]Epoch 3:  90%|█████████ | 36/40 [00:02<00:00, 18.26it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 19.33it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 18.26it/s]
+Epoch 3 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [3/5], Loss: 13.8887
+Training accuracy: 22.85%
+correct: 1523, total: 6664
+Epoch 4:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 4:  10%|█         | 4/40 [00:00<00:01, 19.13it/s]Epoch 4:  20%|██        | 8/40 [00:00<00:01, 20.97it/s]Epoch 4:  30%|███       | 12/40 [00:00<00:01, 18.78it/s]Epoch 4:  40%|████      | 16/40 [00:00<00:01, 17.14it/s]Epoch 4:  50%|█████     | 20/40 [00:01<00:01, 16.61it/s]Epoch 4:  60%|██████    | 24/40 [00:01<00:00, 16.48it/s]Epoch 4:  70%|███████   | 28/40 [00:01<00:00, 17.56it/s]Epoch 4:  80%|████████  | 32/40 [00:01<00:00, 16.99it/s]Epoch 4:  90%|█████████ | 36/40 [00:02<00:00, 16.97it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 17.40it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 17.44it/s]
+Epoch 4 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [4/5], Loss: 13.8126
+Training accuracy: 24.16%
+correct: 1610, total: 6664
+Epoch 5:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 5:  10%|█         | 4/40 [00:00<00:01, 21.12it/s]Epoch 5:  20%|██        | 8/40 [00:00<00:01, 17.43it/s]Epoch 5:  30%|███       | 12/40 [00:00<00:01, 18.03it/s]Epoch 5:  40%|████      | 16/40 [00:00<00:01, 17.53it/s]Epoch 5:  50%|█████     | 20/40 [00:01<00:01, 17.64it/s]Epoch 5:  60%|██████    | 24/40 [00:01<00:00, 16.90it/s]Epoch 5:  70%|███████   | 28/40 [00:01<00:00, 18.24it/s]Epoch 5:  80%|████████  | 32/40 [00:01<00:00, 16.28it/s]Epoch 5:  90%|█████████ | 36/40 [00:02<00:00, 17.73it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 18.87it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 17.96it/s]
+Epoch 5 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [5/5], Loss: 13.5629
+Training accuracy: 25.87%
+correct: 1724, total: 6664
+Model saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4
+Training loss saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4/training_loss.json
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.60s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.84s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.11s/it]
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
+load from checkpoint: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5/pytorch_model.bin
+Epoch 1:   0%|          | 0/40 [00:00<?, ?it/s]/home/ndg53/miniconda3/envs/eagle/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:1263: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+Epoch 1:  10%|█         | 4/40 [00:00<00:06,  5.68it/s]Epoch 1:  20%|██        | 8/40 [00:00<00:03,  9.23it/s]Epoch 1:  30%|███       | 12/40 [00:01<00:02, 10.92it/s]Epoch 1:  40%|████      | 16/40 [00:01<00:01, 13.33it/s]Epoch 1:  50%|█████     | 20/40 [00:01<00:01, 15.54it/s]Epoch 1:  60%|██████    | 24/40 [00:01<00:00, 16.35it/s]Epoch 1:  70%|███████   | 28/40 [00:02<00:00, 16.52it/s]Epoch 1:  80%|████████  | 32/40 [00:02<00:00, 16.40it/s]Epoch 1:  90%|█████████ | 36/40 [00:02<00:00, 17.08it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 17.56it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 14.57it/s]
+Epoch 1 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [1/5], Loss: 14.1081
+Training accuracy: 20.96%
+correct: 1397, total: 6664
+Epoch 2:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 2:  10%|█         | 4/40 [00:00<00:02, 16.02it/s]Epoch 2:  20%|██        | 8/40 [00:00<00:01, 18.23it/s]Epoch 2:  30%|███       | 12/40 [00:00<00:01, 19.64it/s]Epoch 2:  40%|████      | 16/40 [00:00<00:01, 17.61it/s]Epoch 2:  50%|█████     | 20/40 [00:01<00:01, 16.67it/s]Epoch 2:  60%|██████    | 24/40 [00:01<00:00, 16.82it/s]Epoch 2:  70%|███████   | 28/40 [00:01<00:00, 17.80it/s]Epoch 2:  80%|████████  | 32/40 [00:01<00:00, 18.13it/s]Epoch 2:  90%|█████████ | 36/40 [00:01<00:00, 19.00it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 18.04it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 17.88it/s]
+Epoch 2 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [2/5], Loss: 14.0302
+Training accuracy: 21.62%
+correct: 1441, total: 6664
+Epoch 3:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 3:  10%|█         | 4/40 [00:00<00:02, 12.94it/s]Epoch 3:  20%|██        | 8/40 [00:00<00:02, 14.74it/s]Epoch 3:  30%|███       | 12/40 [00:00<00:01, 17.32it/s]Epoch 3:  40%|████      | 16/40 [00:00<00:01, 16.92it/s]Epoch 3:  50%|█████     | 20/40 [00:01<00:01, 17.26it/s]Epoch 3:  60%|██████    | 24/40 [00:01<00:00, 18.13it/s]Epoch 3:  70%|███████   | 28/40 [00:01<00:00, 18.75it/s]Epoch 3:  80%|████████  | 32/40 [00:01<00:00, 19.30it/s]Epoch 3:  90%|█████████ | 36/40 [00:01<00:00, 19.72it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 19.36it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 18.14it/s]
+Epoch 3 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [3/5], Loss: 13.9580
+Training accuracy: 22.84%
+correct: 1522, total: 6664
+Epoch 4:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 4:  10%|█         | 4/40 [00:00<00:02, 16.35it/s]Epoch 4:  20%|██        | 8/40 [00:00<00:01, 19.61it/s]Epoch 4:  30%|███       | 12/40 [00:00<00:01, 17.19it/s]Epoch 4:  40%|████      | 16/40 [00:00<00:01, 17.20it/s]Epoch 4:  50%|█████     | 20/40 [00:01<00:01, 18.04it/s]Epoch 4:  60%|██████    | 24/40 [00:01<00:00, 19.08it/s]Epoch 4:  70%|███████   | 28/40 [00:01<00:00, 17.57it/s]Epoch 4:  80%|████████  | 32/40 [00:01<00:00, 18.58it/s]Epoch 4:  90%|█████████ | 36/40 [00:02<00:00, 17.76it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 18.21it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 18.05it/s]
+Epoch 4 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [4/5], Loss: 13.7293
+Training accuracy: 24.26%
+correct: 1617, total: 6664
+Epoch 5:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 5:  10%|█         | 4/40 [00:00<00:01, 22.94it/s]Epoch 5:  20%|██        | 8/40 [00:00<00:01, 18.02it/s]Epoch 5:  30%|███       | 12/40 [00:00<00:01, 17.98it/s]Epoch 5:  40%|████      | 16/40 [00:00<00:01, 18.02it/s]Epoch 5:  50%|█████     | 20/40 [00:01<00:01, 19.26it/s]Epoch 5:  60%|██████    | 24/40 [00:01<00:00, 16.80it/s]Epoch 5:  70%|███████   | 28/40 [00:01<00:00, 17.08it/s]Epoch 5:  80%|████████  | 32/40 [00:01<00:00, 18.61it/s]Epoch 5:  90%|█████████ | 36/40 [00:01<00:00, 18.76it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 18.67it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 18.35it/s]
+Epoch 5 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [5/5], Loss: 13.4710
+Training accuracy: 25.98%
+correct: 1731, total: 6664
+Model saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5
+Training loss saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5/training_loss.json
+round 0: wrote 5 noise copies, mean per-tensor sigma 0.000e+00
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.61s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.85s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.11s/it]
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
+loaded set1 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_1
+loaded set2 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_2
+loaded set3 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_3
+loaded set4 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_4
+loaded set5 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_5
+loaded post1 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1
+loaded post2 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2
+loaded post3 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3
+loaded post4 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4
+loaded post5 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5
+loaded noise1 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_1
+loaded noise2 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_2
+loaded noise3 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_3
+loaded noise4 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_4
+loaded noise5 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_5
+round 0: 6624 verified positions, ambiguity=0.0000, discrepancy=-0.0000, noise floor=-0.0000
+LlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.61s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.88s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.14s/it]
+LlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+LlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama_fast.LlamaTokenizerFast'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message.
+Entering run_eval
+Loaded 40 questions from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_001.jsonl
+  0%|          | 0/40 [00:00<?, ?it/s]  2%|▎         | 1/40 [00:08<05:43,  8.81s/it]  5%|▌         | 2/40 [00:10<03:02,  4.79s/it]  8%|▊         | 3/40 [00:15<02:47,  4.53s/it] 10%|█         | 4/40 [00:18<02:24,  4.01s/it] 12%|█▎        | 5/40 [00:21<02:12,  3.78s/it] 15%|█▌        | 6/40 [00:23<01:47,  3.16s/it] 18%|█▊        | 7/40 [00:29<02:11,  3.98s/it] 20%|██        | 8/40 [00:34<02:16,  4.28s/it] 22%|██▎       | 9/40 [00:38<02:15,  4.36s/it] 25%|██▌       | 10/40 [00:44<02:21,  4.71s/it] 28%|██▊       | 11/40 [00:55<03:16,  6.79s/it] 30%|███       | 12/40 [00:59<02:41,  5.77s/it] 32%|███▎      | 13/40 [01:00<01:56,  4.31s/it] 35%|███▌      | 14/40 [01:03<01:45,  4.06s/it] 38%|███▊      | 15/40 [01:06<01:32,  3.72s/it] 40%|████      | 16/40 [01:09<01:26,  3.60s/it] 42%|████▎     | 17/40 [01:12<01:19,  3.46s/it] 45%|████▌     | 18/40 [01:29<02:43,  7.41s/it] 48%|████▊     | 19/40 [01:37<02:40,  7.65s/it] 50%|█████     | 20/40 [01:42<02:16,  6.82s/it] 52%|█████▎    | 21/40 [01:46<01:51,  5.88s/it] 55%|█████▌    | 22/40 [01:50<01:36,  5.36s/it] 57%|█████▊    | 23/40 [01:54<01:23,  4.94s/it] 60%|██████    | 24/40 [02:00<01:25,  5.32s/it] 62%|██████▎   | 25/40 [02:07<01:25,  5.72s/it] 65%|██████▌   | 26/40 [02:09<01:07,  4.80s/it] 68%|██████▊   | 27/40 [02:13<00:56,  4.35s/it] 70%|███████   | 28/40 [02:15<00:45,  3.79s/it] 72%|███████▎  | 29/40 [02:16<00:30,  2.78s/it] 75%|███████▌  | 30/40 [02:17<00:24,  2.45s/it] 78%|███████▊  | 31/40 [02:20<00:21,  2.44s/it] 80%|████████  | 32/40 [02:22<00:18,  2.26s/it] 82%|████████▎ | 33/40 [02:22<00:11,  1.65s/it] 85%|████████▌ | 34/40 [02:26<00:14,  2.45s/it] 88%|████████▊ | 35/40 [02:28<00:11,  2.32s/it] 90%|█████████ | 36/40 [02:30<00:09,  2.29s/it] 92%|█████████▎| 37/40 [02:33<00:06,  2.30s/it] 95%|█████████▌| 38/40 [02:48<00:12,  6.09s/it] 98%|█████████▊| 39/40 [02:49<00:04,  4.53s/it]100%|██████████| 40/40 [02:51<00:00,  4.00s/it]100%|██████████| 40/40 [02:51<00:00,  4.29s/it]
+# Total accept steps: 5257
+# Accept lengths stats: min=1, max=5
+# Mean accepted tokens:  1.33288948069241
+# Results saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_001_with_assist.jsonl
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.58s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.82s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.09s/it]
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
+load from checkpoint: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1/pytorch_model.bin
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 40 examples [00:00, 9410.07 examples/s]
+Epoch 1:   0%|          | 0/40 [00:00<?, ?it/s]/home/ndg53/miniconda3/envs/eagle/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:1263: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+Epoch 1:  10%|█         | 4/40 [00:00<00:06,  5.54it/s]Epoch 1:  20%|██        | 8/40 [00:00<00:03,  9.35it/s]Epoch 1:  30%|███       | 12/40 [00:01<00:02, 12.61it/s]Epoch 1:  40%|████      | 16/40 [00:01<00:01, 14.43it/s]Epoch 1:  50%|█████     | 20/40 [00:01<00:01, 16.08it/s]Epoch 1:  60%|██████    | 24/40 [00:01<00:00, 17.26it/s]Epoch 1:  70%|███████   | 28/40 [00:01<00:00, 17.33it/s]Epoch 1:  80%|████████  | 32/40 [00:02<00:00, 15.86it/s]Epoch 1:  90%|█████████ | 36/40 [00:02<00:00, 15.18it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 15.62it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 14.30it/s]
+Epoch 1 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [1/5], Loss: 13.8943
+Training accuracy: 21.48%
+correct: 1514, total: 7048
+Epoch 2:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 2:  10%|█         | 4/40 [00:00<00:01, 22.85it/s]Epoch 2:  20%|██        | 8/40 [00:00<00:01, 20.49it/s]Epoch 2:  30%|███       | 12/40 [00:00<00:01, 20.48it/s]Epoch 2:  40%|████      | 16/40 [00:00<00:01, 20.40it/s]Epoch 2:  50%|█████     | 20/40 [00:00<00:00, 20.53it/s]Epoch 2:  60%|██████    | 24/40 [00:01<00:00, 20.54it/s]Epoch 2:  70%|███████   | 28/40 [00:01<00:00, 18.80it/s]Epoch 2:  80%|████████  | 32/40 [00:01<00:00, 16.80it/s]Epoch 2:  90%|█████████ | 36/40 [00:02<00:00, 15.64it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 16.44it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 18.05it/s]
+Epoch 2 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [2/5], Loss: 13.8227
+Training accuracy: 21.79%
+correct: 1536, total: 7048
+Epoch 3:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 3:  10%|█         | 4/40 [00:00<00:02, 15.86it/s]Epoch 3:  20%|██        | 8/40 [00:00<00:01, 18.03it/s]Epoch 3:  30%|███       | 12/40 [00:00<00:01, 18.00it/s]Epoch 3:  40%|████      | 16/40 [00:00<00:01, 17.41it/s]Epoch 3:  50%|█████     | 20/40 [00:01<00:01, 18.16it/s]Epoch 3:  60%|██████    | 24/40 [00:01<00:00, 19.15it/s]Epoch 3:  70%|███████   | 28/40 [00:01<00:00, 17.48it/s]Epoch 3:  80%|████████  | 32/40 [00:01<00:00, 18.07it/s]Epoch 3:  90%|█████████ | 36/40 [00:01<00:00, 19.29it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 17.32it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 17.84it/s]
+Epoch 3 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [3/5], Loss: 13.7965
+Training accuracy: 22.25%
+correct: 1568, total: 7048
+Epoch 4:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 4:  10%|█         | 4/40 [00:00<00:02, 16.41it/s]Epoch 4:  20%|██        | 8/40 [00:00<00:02, 15.19it/s]Epoch 4:  30%|███       | 12/40 [00:00<00:01, 17.67it/s]Epoch 4:  40%|████      | 16/40 [00:00<00:01, 18.80it/s]Epoch 4:  50%|█████     | 20/40 [00:01<00:01, 18.35it/s]Epoch 4:  60%|██████    | 24/40 [00:01<00:00, 17.92it/s]Epoch 4:  70%|███████   | 28/40 [00:01<00:00, 16.75it/s]Epoch 4:  80%|████████  | 32/40 [00:01<00:00, 16.88it/s]Epoch 4:  90%|█████████ | 36/40 [00:02<00:00, 17.52it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 18.52it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 17.72it/s]
+Epoch 4 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [4/5], Loss: 13.6575
+Training accuracy: 22.97%
+correct: 1619, total: 7048
+Epoch 5:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 5:  10%|█         | 4/40 [00:00<00:02, 13.34it/s]Epoch 5:  20%|██        | 8/40 [00:00<00:02, 15.92it/s]Epoch 5:  30%|███       | 12/40 [00:00<00:01, 17.11it/s]Epoch 5:  40%|████      | 16/40 [00:01<00:01, 15.40it/s]Epoch 5:  50%|█████     | 20/40 [00:01<00:01, 16.63it/s]Epoch 5:  60%|██████    | 24/40 [00:01<00:00, 17.85it/s]Epoch 5:  70%|███████   | 28/40 [00:01<00:00, 17.68it/s]Epoch 5:  80%|████████  | 32/40 [00:01<00:00, 18.65it/s]Epoch 5:  90%|█████████ | 36/40 [00:02<00:00, 18.19it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 19.65it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 17.80it/s]
+Epoch 5 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [5/5], Loss: 13.4576
+Training accuracy: 23.99%
+correct: 1691, total: 7048
+Model saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1
+Training loss saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1/training_loss.json
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.58s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.83s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.09s/it]
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
+load from checkpoint: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2/pytorch_model.bin
+Epoch 1:   0%|          | 0/40 [00:00<?, ?it/s]/home/ndg53/miniconda3/envs/eagle/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:1263: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+Epoch 1:  10%|█         | 4/40 [00:00<00:06,  5.64it/s]Epoch 1:  20%|██        | 8/40 [00:00<00:03,  9.18it/s]Epoch 1:  30%|███       | 12/40 [00:01<00:02, 11.23it/s]Epoch 1:  40%|████      | 16/40 [00:01<00:01, 13.88it/s]Epoch 1:  50%|█████     | 20/40 [00:01<00:01, 15.83it/s]Epoch 1:  60%|██████    | 24/40 [00:01<00:00, 16.73it/s]Epoch 1:  70%|███████   | 28/40 [00:02<00:00, 15.21it/s]Epoch 1:  80%|████████  | 32/40 [00:02<00:00, 16.55it/s]Epoch 1:  90%|█████████ | 36/40 [00:02<00:00, 17.82it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 18.52it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 14.85it/s]
+Epoch 1 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [1/5], Loss: 13.9135
+Training accuracy: 21.54%
+correct: 1518, total: 7048
+Epoch 2:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 2:  10%|█         | 4/40 [00:00<00:01, 20.58it/s]Epoch 2:  20%|██        | 8/40 [00:00<00:01, 16.32it/s]Epoch 2:  30%|███       | 12/40 [00:00<00:01, 17.52it/s]Epoch 2:  40%|████      | 16/40 [00:00<00:01, 18.49it/s]Epoch 2:  50%|█████     | 20/40 [00:01<00:01, 19.24it/s]Epoch 2:  60%|██████    | 24/40 [00:01<00:00, 19.36it/s]Epoch 2:  70%|███████   | 28/40 [00:01<00:00, 19.10it/s]Epoch 2:  80%|████████  | 32/40 [00:01<00:00, 18.20it/s]Epoch 2:  90%|█████████ | 36/40 [00:01<00:00, 18.39it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 16.80it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 17.92it/s]
+Epoch 2 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [2/5], Loss: 13.9163
+Training accuracy: 21.78%
+correct: 1535, total: 7048
+Epoch 3:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 3:  10%|█         | 4/40 [00:00<00:01, 20.50it/s]Epoch 3:  20%|██        | 8/40 [00:00<00:01, 19.79it/s]Epoch 3:  30%|███       | 12/40 [00:00<00:01, 17.93it/s]Epoch 3:  40%|████      | 16/40 [00:00<00:01, 19.26it/s]Epoch 3:  50%|█████     | 20/40 [00:01<00:01, 17.26it/s]Epoch 3:  60%|██████    | 24/40 [00:01<00:00, 18.39it/s]Epoch 3:  70%|███████   | 28/40 [00:01<00:00, 16.42it/s]Epoch 3:  80%|████████  | 32/40 [00:01<00:00, 17.83it/s]Epoch 3:  90%|█████████ | 36/40 [00:01<00:00, 18.24it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 18.32it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 18.15it/s]
+Epoch 3 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [3/5], Loss: 13.6945
+Training accuracy: 22.38%
+correct: 1577, total: 7048
+Epoch 4:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 4:  10%|█         | 4/40 [00:00<00:02, 16.27it/s]Epoch 4:  20%|██        | 8/40 [00:00<00:01, 18.45it/s]Epoch 4:  30%|███       | 12/40 [00:00<00:01, 18.86it/s]Epoch 4:  40%|████      | 16/40 [00:00<00:01, 19.14it/s]Epoch 4:  50%|█████     | 20/40 [00:01<00:01, 19.94it/s]Epoch 4:  60%|██████    | 24/40 [00:01<00:00, 18.62it/s]Epoch 4:  70%|███████   | 28/40 [00:01<00:00, 19.03it/s]Epoch 4:  80%|████████  | 32/40 [00:01<00:00, 17.56it/s]Epoch 4:  90%|█████████ | 36/40 [00:02<00:00, 16.54it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 16.89it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 17.81it/s]
+Epoch 4 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [4/5], Loss: 13.6559
+Training accuracy: 22.89%
+correct: 1613, total: 7048
+Epoch 5:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 5:  10%|█         | 4/40 [00:00<00:01, 19.88it/s]Epoch 5:  20%|██        | 8/40 [00:00<00:01, 19.39it/s]Epoch 5:  30%|███       | 12/40 [00:00<00:01, 19.67it/s]Epoch 5:  40%|████      | 16/40 [00:00<00:01, 17.96it/s]Epoch 5:  50%|█████     | 20/40 [00:01<00:01, 17.85it/s]Epoch 5:  60%|██████    | 24/40 [00:01<00:00, 17.88it/s]Epoch 5:  70%|███████   | 28/40 [00:01<00:00, 18.90it/s]Epoch 5:  80%|████████  | 32/40 [00:01<00:00, 19.23it/s]Epoch 5:  90%|█████████ | 36/40 [00:01<00:00, 20.20it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 16.84it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 18.17it/s]
+Epoch 5 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [5/5], Loss: 13.4031
+Training accuracy: 23.99%
+correct: 1691, total: 7048
+Model saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2
+Training loss saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2/training_loss.json
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.60s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.84s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.11s/it]
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
+load from checkpoint: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3/pytorch_model.bin
+Epoch 1:   0%|          | 0/40 [00:00<?, ?it/s]/home/ndg53/miniconda3/envs/eagle/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:1263: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+Epoch 1:  10%|█         | 4/40 [00:00<00:05,  6.36it/s]Epoch 1:  20%|██        | 8/40 [00:00<00:02, 10.68it/s]Epoch 1:  30%|███       | 12/40 [00:01<00:02, 12.81it/s]Epoch 1:  40%|████      | 16/40 [00:01<00:01, 13.43it/s]Epoch 1:  50%|█████     | 20/40 [00:01<00:01, 13.69it/s]Epoch 1:  60%|██████    | 24/40 [00:01<00:01, 14.63it/s]Epoch 1:  70%|███████   | 28/40 [00:02<00:00, 15.88it/s]Epoch 1:  80%|████████  | 32/40 [00:02<00:00, 16.50it/s]Epoch 1:  90%|█████████ | 36/40 [00:02<00:00, 17.60it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 18.51it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 14.96it/s]
+Epoch 1 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [1/5], Loss: 13.8850
+Training accuracy: 21.42%
+correct: 1510, total: 7048
+Epoch 2:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 2:  10%|█         | 4/40 [00:00<00:01, 19.53it/s]Epoch 2:  20%|██        | 8/40 [00:00<00:01, 21.33it/s]Epoch 2:  30%|███       | 12/40 [00:00<00:01, 20.76it/s]Epoch 2:  40%|████      | 16/40 [00:00<00:01, 19.93it/s]Epoch 2:  50%|█████     | 20/40 [00:01<00:01, 17.51it/s]Epoch 2:  60%|██████    | 24/40 [00:01<00:00, 17.52it/s]Epoch 2:  70%|███████   | 28/40 [00:01<00:00, 18.10it/s]Epoch 2:  80%|████████  | 32/40 [00:01<00:00, 17.67it/s]Epoch 2:  90%|█████████ | 36/40 [00:02<00:00, 16.04it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 16.62it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 17.68it/s]
+Epoch 2 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [2/5], Loss: 13.8591
+Training accuracy: 21.71%
+correct: 1530, total: 7048
+Epoch 3:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 3:  10%|█         | 4/40 [00:00<00:01, 22.46it/s]Epoch 3:  20%|██        | 8/40 [00:00<00:01, 21.25it/s]Epoch 3:  30%|███       | 12/40 [00:00<00:01, 20.59it/s]Epoch 3:  40%|████      | 16/40 [00:00<00:01, 20.96it/s]Epoch 3:  50%|█████     | 20/40 [00:01<00:01, 18.76it/s]Epoch 3:  60%|██████    | 24/40 [00:01<00:00, 18.55it/s]Epoch 3:  70%|███████   | 28/40 [00:01<00:00, 18.83it/s]Epoch 3:  80%|████████  | 32/40 [00:01<00:00, 19.39it/s]Epoch 3:  90%|█████████ | 36/40 [00:01<00:00, 17.08it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 16.34it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 18.21it/s]
+Epoch 3 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [3/5], Loss: 13.7340
+Training accuracy: 22.28%
+correct: 1570, total: 7048
+Epoch 4:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 4:  10%|█         | 4/40 [00:00<00:01, 20.52it/s]Epoch 4:  20%|██        | 8/40 [00:00<00:01, 20.83it/s]Epoch 4:  30%|███       | 12/40 [00:00<00:01, 20.43it/s]Epoch 4:  40%|████      | 16/40 [00:00<00:01, 17.13it/s]Epoch 4:  50%|█████     | 20/40 [00:01<00:01, 16.07it/s]Epoch 4:  60%|██████    | 24/40 [00:01<00:00, 16.82it/s]Epoch 4:  70%|███████   | 28/40 [00:01<00:00, 17.77it/s]Epoch 4:  80%|████████  | 32/40 [00:01<00:00, 17.43it/s]Epoch 4:  90%|█████████ | 36/40 [00:01<00:00, 18.50it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 18.20it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 18.00it/s]
+Epoch 4 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [4/5], Loss: 13.6186
+Training accuracy: 22.93%
+correct: 1616, total: 7048
+Epoch 5:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 5:  10%|█         | 4/40 [00:00<00:01, 20.61it/s]Epoch 5:  20%|██        | 8/40 [00:00<00:01, 19.16it/s]Epoch 5:  30%|███       | 12/40 [00:00<00:01, 19.40it/s]Epoch 5:  40%|████      | 16/40 [00:00<00:01, 18.63it/s]Epoch 5:  50%|█████     | 20/40 [00:01<00:01, 19.12it/s]Epoch 5:  60%|██████    | 24/40 [00:01<00:00, 19.53it/s]Epoch 5:  70%|███████   | 28/40 [00:01<00:00, 17.52it/s]Epoch 5:  80%|████████  | 32/40 [00:01<00:00, 17.30it/s]Epoch 5:  90%|█████████ | 36/40 [00:01<00:00, 17.87it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 16.87it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 17.95it/s]
+Epoch 5 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [5/5], Loss: 13.4329
+Training accuracy: 24.13%
+correct: 1701, total: 7048
+Model saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3
+Training loss saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3/training_loss.json
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.56s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.82s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.08s/it]
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
+load from checkpoint: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4/pytorch_model.bin
+Epoch 1:   0%|          | 0/40 [00:00<?, ?it/s]/home/ndg53/miniconda3/envs/eagle/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:1263: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+Epoch 1:  10%|█         | 4/40 [00:00<00:07,  4.94it/s]Epoch 1:  20%|██        | 8/40 [00:01<00:03,  8.04it/s]Epoch 1:  30%|███       | 12/40 [00:01<00:02, 11.12it/s]Epoch 1:  40%|████      | 16/40 [00:01<00:01, 13.92it/s]Epoch 1:  50%|█████     | 20/40 [00:01<00:01, 14.31it/s]Epoch 1:  60%|██████    | 24/40 [00:01<00:01, 15.65it/s]Epoch 1:  70%|███████   | 28/40 [00:02<00:00, 17.23it/s]Epoch 1:  80%|████████  | 32/40 [00:02<00:00, 18.14it/s]Epoch 1:  90%|█████████ | 36/40 [00:02<00:00, 18.34it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 18.33it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 14.57it/s]
+Epoch 1 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [1/5], Loss: 13.9828
+Training accuracy: 21.45%
+correct: 1512, total: 7048
+Epoch 2:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 2:  10%|█         | 4/40 [00:00<00:02, 14.78it/s]Epoch 2:  20%|██        | 8/40 [00:00<00:01, 16.90it/s]Epoch 2:  30%|███       | 12/40 [00:00<00:01, 16.98it/s]Epoch 2:  40%|████      | 16/40 [00:00<00:01, 16.99it/s]Epoch 2:  50%|█████     | 20/40 [00:01<00:01, 17.13it/s]Epoch 2:  60%|██████    | 24/40 [00:01<00:00, 17.73it/s]Epoch 2:  70%|███████   | 28/40 [00:01<00:00, 18.71it/s]Epoch 2:  80%|████████  | 32/40 [00:01<00:00, 19.86it/s]Epoch 2:  90%|█████████ | 36/40 [00:02<00:00, 18.29it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 19.15it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 18.17it/s]
+Epoch 2 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [2/5], Loss: 13.8581
+Training accuracy: 21.74%
+correct: 1532, total: 7048
+Epoch 3:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 3:  10%|█         | 4/40 [00:00<00:02, 13.27it/s]Epoch 3:  20%|██        | 8/40 [00:00<00:01, 16.52it/s]Epoch 3:  30%|███       | 12/40 [00:00<00:01, 18.41it/s]Epoch 3:  40%|████      | 16/40 [00:00<00:01, 18.82it/s]Epoch 3:  50%|█████     | 20/40 [00:01<00:01, 19.09it/s]Epoch 3:  60%|██████    | 24/40 [00:01<00:00, 18.30it/s]Epoch 3:  70%|███████   | 28/40 [00:01<00:00, 16.56it/s]Epoch 3:  80%|████████  | 32/40 [00:01<00:00, 17.43it/s]Epoch 3:  90%|█████████ | 36/40 [00:02<00:00, 18.05it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 19.50it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 18.18it/s]
+Epoch 3 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [3/5], Loss: 13.7531
+Training accuracy: 22.22%
+correct: 1566, total: 7048
+Epoch 4:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 4:  10%|█         | 4/40 [00:00<00:01, 20.51it/s]Epoch 4:  20%|██        | 8/40 [00:00<00:01, 18.07it/s]Epoch 4:  30%|███       | 12/40 [00:00<00:01, 19.40it/s]Epoch 4:  40%|████      | 16/40 [00:00<00:01, 18.00it/s]Epoch 4:  50%|█████     | 20/40 [00:01<00:01, 19.43it/s]Epoch 4:  60%|██████    | 24/40 [00:01<00:00, 18.41it/s]Epoch 4:  70%|███████   | 28/40 [00:01<00:00, 19.13it/s]Epoch 4:  80%|████████  | 32/40 [00:01<00:00, 19.09it/s]Epoch 4:  90%|█████████ | 36/40 [00:01<00:00, 19.81it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 17.03it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 18.32it/s]
+Epoch 4 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [4/5], Loss: 13.6529
+Training accuracy: 22.96%
+correct: 1618, total: 7048
+Epoch 5:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 5:  10%|█         | 4/40 [00:00<00:02, 15.91it/s]Epoch 5:  20%|██        | 8/40 [00:00<00:01, 17.35it/s]Epoch 5:  30%|███       | 12/40 [00:00<00:01, 18.28it/s]Epoch 5:  40%|████      | 16/40 [00:00<00:01, 19.37it/s]Epoch 5:  50%|█████     | 20/40 [00:01<00:01, 16.63it/s]Epoch 5:  60%|██████    | 24/40 [00:01<00:01, 15.60it/s]Epoch 5:  70%|███████   | 28/40 [00:01<00:00, 16.58it/s]Epoch 5:  80%|████████  | 32/40 [00:01<00:00, 17.70it/s]Epoch 5:  90%|█████████ | 36/40 [00:02<00:00, 18.87it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 19.07it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 17.88it/s]
+Epoch 5 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [5/5], Loss: 13.4567
+Training accuracy: 23.91%
+correct: 1685, total: 7048
+Model saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4
+Training loss saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4/training_loss.json
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.62s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.85s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.12s/it]
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
+load from checkpoint: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5/pytorch_model.bin
+Epoch 1:   0%|          | 0/40 [00:00<?, ?it/s]/home/ndg53/miniconda3/envs/eagle/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:1263: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+Epoch 1:  10%|█         | 4/40 [00:00<00:07,  5.10it/s]Epoch 1:  20%|██        | 8/40 [00:01<00:03,  8.57it/s]Epoch 1:  30%|███       | 12/40 [00:01<00:02, 11.06it/s]Epoch 1:  40%|████      | 16/40 [00:01<00:01, 13.17it/s]Epoch 1:  50%|█████     | 20/40 [00:01<00:01, 15.50it/s]Epoch 1:  60%|██████    | 24/40 [00:01<00:01, 14.61it/s]Epoch 1:  70%|███████   | 28/40 [00:02<00:00, 16.17it/s]Epoch 1:  80%|████████  | 32/40 [00:02<00:00, 17.21it/s]Epoch 1:  90%|█████████ | 36/40 [00:02<00:00, 15.91it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 16.21it/s]Epoch 1: 100%|██████████| 40/40 [00:02<00:00, 13.87it/s]
+Epoch 1 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [1/5], Loss: 13.9459
+Training accuracy: 21.47%
+correct: 1513, total: 7048
+Epoch 2:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 2:  10%|█         | 4/40 [00:00<00:02, 17.07it/s]Epoch 2:  20%|██        | 8/40 [00:00<00:01, 18.51it/s]Epoch 2:  30%|███       | 12/40 [00:00<00:01, 18.98it/s]Epoch 2:  40%|████      | 16/40 [00:00<00:01, 19.15it/s]Epoch 2:  50%|█████     | 20/40 [00:01<00:01, 18.98it/s]Epoch 2:  60%|██████    | 24/40 [00:01<00:01, 15.74it/s]Epoch 2:  70%|███████   | 28/40 [00:01<00:00, 17.18it/s]Epoch 2:  80%|████████  | 32/40 [00:01<00:00, 18.15it/s]Epoch 2:  90%|█████████ | 36/40 [00:02<00:00, 18.09it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 18.67it/s]Epoch 2: 100%|██████████| 40/40 [00:02<00:00, 18.14it/s]
+Epoch 2 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [2/5], Loss: 13.9214
+Training accuracy: 21.77%
+correct: 1534, total: 7048
+Epoch 3:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 3:  10%|█         | 4/40 [00:00<00:01, 19.74it/s]Epoch 3:  20%|██        | 8/40 [00:00<00:01, 16.39it/s]Epoch 3:  30%|███       | 12/40 [00:00<00:01, 18.40it/s]Epoch 3:  40%|████      | 16/40 [00:00<00:01, 18.11it/s]Epoch 3:  50%|█████     | 20/40 [00:01<00:01, 18.91it/s]Epoch 3:  60%|██████    | 24/40 [00:01<00:00, 19.35it/s]Epoch 3:  70%|███████   | 28/40 [00:01<00:00, 18.63it/s]Epoch 3:  80%|████████  | 32/40 [00:01<00:00, 18.04it/s]Epoch 3:  90%|█████████ | 36/40 [00:01<00:00, 18.53it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 17.09it/s]Epoch 3: 100%|██████████| 40/40 [00:02<00:00, 17.97it/s]
+Epoch 3 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [3/5], Loss: 13.7558
+Training accuracy: 22.22%
+correct: 1566, total: 7048
+Epoch 4:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 4:  10%|█         | 4/40 [00:00<00:02, 15.28it/s]Epoch 4:  20%|██        | 8/40 [00:00<00:01, 17.98it/s]Epoch 4:  30%|███       | 12/40 [00:00<00:01, 16.23it/s]Epoch 4:  40%|████      | 16/40 [00:00<00:01, 18.13it/s]Epoch 4:  50%|█████     | 20/40 [00:01<00:01, 16.75it/s]Epoch 4:  60%|██████    | 24/40 [00:01<00:00, 17.56it/s]Epoch 4:  70%|███████   | 28/40 [00:01<00:00, 18.41it/s]Epoch 4:  80%|████████  | 32/40 [00:01<00:00, 18.17it/s]Epoch 4:  90%|█████████ | 36/40 [00:02<00:00, 16.94it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 18.44it/s]Epoch 4: 100%|██████████| 40/40 [00:02<00:00, 17.72it/s]
+Epoch 4 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [4/5], Loss: 13.6739
+Training accuracy: 22.90%
+correct: 1614, total: 7048
+Epoch 5:   0%|          | 0/40 [00:00<?, ?it/s]Epoch 5:  10%|█         | 4/40 [00:00<00:02, 15.36it/s]Epoch 5:  20%|██        | 8/40 [00:00<00:01, 16.57it/s]Epoch 5:  30%|███       | 12/40 [00:00<00:01, 17.14it/s]Epoch 5:  40%|████      | 16/40 [00:00<00:01, 17.18it/s]Epoch 5:  50%|█████     | 20/40 [00:01<00:01, 16.28it/s]Epoch 5:  60%|██████    | 24/40 [00:01<00:00, 17.69it/s]Epoch 5:  70%|███████   | 28/40 [00:01<00:00, 18.29it/s]Epoch 5:  80%|████████  | 32/40 [00:01<00:00, 17.92it/s]Epoch 5:  90%|█████████ | 36/40 [00:02<00:00, 18.85it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 19.20it/s]Epoch 5: 100%|██████████| 40/40 [00:02<00:00, 17.98it/s]
+Epoch 5 statistics:
+# Processed samples: 40
+# Skipped samples: 0
+# Total samples: 40
+# Processing rate: 100.0%
+Epoch [5/5], Loss: 13.4359
+Training accuracy: 23.85%
+correct: 1681, total: 7048
+Model saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5
+Training loss saved to: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5/training_loss.json
+round 1: wrote 5 noise copies, mean per-tensor sigma 4.162e-06
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.61s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  2.85s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.11s/it]
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message
+loaded set1 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_1
+loaded set2 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_2
+loaded set3 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_3
+loaded set4 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_4
+loaded set5 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_5
+loaded post1 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1
+loaded post2 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2
+loaded post3 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3
+loaded post4 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4
+loaded post5 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5
+loaded noise1 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_1
+loaded noise2 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_2
+loaded noise3 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_3
+loaded noise4 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_4
+loaded noise5 from /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_5
+round 1: 7008 verified positions, ambiguity=0.0702, discrepancy=0.0008, noise floor=0.0000
+Loaded 4000 questions, splitting into chunks of size 40
+Saved chunk 0: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_000.jsonl
+Saved chunk 1: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_001.jsonl
+Saved chunk 2: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_002.jsonl
+Saved chunk 3: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_003.jsonl
+Saved chunk 4: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_004.jsonl
+Saved chunk 5: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_005.jsonl
+Saved chunk 6: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_006.jsonl
+Saved chunk 7: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_007.jsonl
+Saved chunk 8: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_008.jsonl
+Saved chunk 9: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_009.jsonl
+Saved chunk 10: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_010.jsonl
+Saved chunk 11: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_011.jsonl
+Saved chunk 12: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_012.jsonl
+Saved chunk 13: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_013.jsonl
+Saved chunk 14: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_014.jsonl
+Saved chunk 15: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_015.jsonl
+Saved chunk 16: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_016.jsonl
+Saved chunk 17: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_017.jsonl
+Saved chunk 18: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_018.jsonl
+Saved chunk 19: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_019.jsonl
+Saved chunk 20: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_020.jsonl
+Saved chunk 21: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_021.jsonl
+Saved chunk 22: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_022.jsonl
+Saved chunk 23: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_023.jsonl
+Saved chunk 24: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_024.jsonl
+Saved chunk 25: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_025.jsonl
+Saved chunk 26: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_026.jsonl
+Saved chunk 27: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_027.jsonl
+Saved chunk 28: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_028.jsonl
+Saved chunk 29: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_029.jsonl
+Saved chunk 30: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_030.jsonl
+Saved chunk 31: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_031.jsonl
+Saved chunk 32: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_032.jsonl
+Saved chunk 33: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_033.jsonl
+Saved chunk 34: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_034.jsonl
+Saved chunk 35: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_035.jsonl
+Saved chunk 36: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_036.jsonl
+Saved chunk 37: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_037.jsonl
+Saved chunk 38: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_038.jsonl
+Saved chunk 39: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_039.jsonl
+Saved chunk 40: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_040.jsonl
+Saved chunk 41: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_041.jsonl
+Saved chunk 42: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_042.jsonl
+Saved chunk 43: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_043.jsonl
+Saved chunk 44: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_044.jsonl
+Saved chunk 45: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_045.jsonl
+Saved chunk 46: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_046.jsonl
+Saved chunk 47: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_047.jsonl
+Saved chunk 48: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_048.jsonl
+Saved chunk 49: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_049.jsonl
+Saved chunk 50: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_050.jsonl
+Saved chunk 51: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_051.jsonl
+Saved chunk 52: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_052.jsonl
+Saved chunk 53: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_053.jsonl
+Saved chunk 54: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_054.jsonl
+Saved chunk 55: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_055.jsonl
+Saved chunk 56: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_056.jsonl
+Saved chunk 57: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_057.jsonl
+Saved chunk 58: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_058.jsonl
+Saved chunk 59: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_059.jsonl
+Saved chunk 60: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_060.jsonl
+Saved chunk 61: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_061.jsonl
+Saved chunk 62: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_062.jsonl
+Saved chunk 63: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_063.jsonl
+Saved chunk 64: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_064.jsonl
+Saved chunk 65: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_065.jsonl
+Saved chunk 66: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_066.jsonl
+Saved chunk 67: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_067.jsonl
+Saved chunk 68: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_068.jsonl
+Saved chunk 69: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_069.jsonl
+Saved chunk 70: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_070.jsonl
+Saved chunk 71: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_071.jsonl
+Saved chunk 72: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_072.jsonl
+Saved chunk 73: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_073.jsonl
+Saved chunk 74: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_074.jsonl
+Saved chunk 75: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_075.jsonl
+Saved chunk 76: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_076.jsonl
+Saved chunk 77: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_077.jsonl
+Saved chunk 78: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_078.jsonl
+Saved chunk 79: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_079.jsonl
+Saved chunk 80: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_080.jsonl
+Saved chunk 81: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_081.jsonl
+Saved chunk 82: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_082.jsonl
+Saved chunk 83: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_083.jsonl
+Saved chunk 84: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_084.jsonl
+Saved chunk 85: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_085.jsonl
+Saved chunk 86: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_086.jsonl
+Saved chunk 87: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_087.jsonl
+Saved chunk 88: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_088.jsonl
+Saved chunk 89: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_089.jsonl
+Saved chunk 90: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_090.jsonl
+Saved chunk 91: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_091.jsonl
+Saved chunk 92: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_092.jsonl
+Saved chunk 93: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_093.jsonl
+Saved chunk 94: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_094.jsonl
+Saved chunk 95: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_095.jsonl
+Saved chunk 96: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_096.jsonl
+Saved chunk 97: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_097.jsonl
+Saved chunk 98: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_098.jsonl
+Saved chunk 99: 40 questions to /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_099.jsonl
+100 chunks of 40; 5 students, seeds [0, 1, 2, 3, 4], lr 0.00012
+
+================================================================================
+round 1/2: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_000.jsonl
+================================================================================
+$ python evaluation.py --base-model-path /scratch/ndg53/onlinespec-rashomon/PTM/vicuna-7b-v1.3 --ea-model-path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_1 --question-file /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_000.jsonl  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+eval (head 1): accept_len=1.390, 41.6 tok/s
+$ accelerate launch --mixed_precision=bf16 -m train --basepath /scratch/ndg53/onlinespec-rashomon/PTM/vicuna-7b-v1.3 --ea-model-path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1 --data_path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_000_with_assist.jsonl --cpdir /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1 --lr 0.00012 --num_epochs 5  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+converted /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1/model.safetensors -> pytorch_model.bin
+student 1 (seed 0): loss 13.4717
+$ accelerate launch --mixed_precision=bf16 -m train --basepath /scratch/ndg53/onlinespec-rashomon/PTM/vicuna-7b-v1.3 --ea-model-path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2 --data_path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_000_with_assist.jsonl --cpdir /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2 --lr 0.00012 --num_epochs 5  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+converted /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2/model.safetensors -> pytorch_model.bin
+student 2 (seed 1): loss 13.5566
+$ accelerate launch --mixed_precision=bf16 -m train --basepath /scratch/ndg53/onlinespec-rashomon/PTM/vicuna-7b-v1.3 --ea-model-path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3 --data_path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_000_with_assist.jsonl --cpdir /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3 --lr 0.00012 --num_epochs 5  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+converted /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3/model.safetensors -> pytorch_model.bin
+student 3 (seed 2): loss 13.4750
+$ accelerate launch --mixed_precision=bf16 -m train --basepath /scratch/ndg53/onlinespec-rashomon/PTM/vicuna-7b-v1.3 --ea-model-path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4 --data_path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_000_with_assist.jsonl --cpdir /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4 --lr 0.00012 --num_epochs 5  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+converted /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4/model.safetensors -> pytorch_model.bin
+student 4 (seed 3): loss 13.5629
+$ accelerate launch --mixed_precision=bf16 -m train --basepath /scratch/ndg53/onlinespec-rashomon/PTM/vicuna-7b-v1.3 --ea-model-path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5 --data_path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_000_with_assist.jsonl --cpdir /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5 --lr 0.00012 --num_epochs 5  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+converted /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5/model.safetensors -> pytorch_model.bin
+student 5 (seed 4): loss 13.4710
+$ python /home/ndg53/onlinespec-rashomon-experiment/implementation/rashomon/noise_copies.py --reference-head /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_1 --calibration-heads /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_1 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_2 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_3 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_4 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_5 --out-dirs /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_1 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_2 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_3 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_4 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_5 --round 0  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+$ python /home/ndg53/onlinespec-rashomon-experiment/implementation/rashomon/measure_round.py --base-model-path /scratch/ndg53/onlinespec-rashomon/PTM/vicuna-7b-v1.3 --data-file /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_000_with_assist.jsonl --set-heads /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_1 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_2 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_3 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_4 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_5 --post-heads /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5 --noise-heads /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_1 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_2 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_3 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_4 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_5 --round 0 --out-dir /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure --topk 10  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+round 0 done in 458s
+
+================================================================================
+round 2/2: /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_001.jsonl
+================================================================================
+$ python evaluation.py --base-model-path /scratch/ndg53/onlinespec-rashomon/PTM/vicuna-7b-v1.3 --ea-model-path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_1 --question-file /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_001.jsonl  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+eval (head 1): accept_len=1.382, 41.9 tok/s
+$ accelerate launch --mixed_precision=bf16 -m train --basepath /scratch/ndg53/onlinespec-rashomon/PTM/vicuna-7b-v1.3 --ea-model-path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1 --data_path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_001_with_assist.jsonl --cpdir /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1 --lr 0.00012 --num_epochs 5  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+converted /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1/model.safetensors -> pytorch_model.bin
+student 1 (seed 0): loss 13.4576
+$ accelerate launch --mixed_precision=bf16 -m train --basepath /scratch/ndg53/onlinespec-rashomon/PTM/vicuna-7b-v1.3 --ea-model-path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2 --data_path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_001_with_assist.jsonl --cpdir /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2 --lr 0.00012 --num_epochs 5  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+converted /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2/model.safetensors -> pytorch_model.bin
+student 2 (seed 1): loss 13.4031
+$ accelerate launch --mixed_precision=bf16 -m train --basepath /scratch/ndg53/onlinespec-rashomon/PTM/vicuna-7b-v1.3 --ea-model-path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3 --data_path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_001_with_assist.jsonl --cpdir /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3 --lr 0.00012 --num_epochs 5  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+converted /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3/model.safetensors -> pytorch_model.bin
+student 3 (seed 2): loss 13.4329
+$ accelerate launch --mixed_precision=bf16 -m train --basepath /scratch/ndg53/onlinespec-rashomon/PTM/vicuna-7b-v1.3 --ea-model-path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4 --data_path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_001_with_assist.jsonl --cpdir /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4 --lr 0.00012 --num_epochs 5  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+converted /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4/model.safetensors -> pytorch_model.bin
+student 4 (seed 3): loss 13.4567
+$ accelerate launch --mixed_precision=bf16 -m train --basepath /scratch/ndg53/onlinespec-rashomon/PTM/vicuna-7b-v1.3 --ea-model-path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5 --data_path /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_001_with_assist.jsonl --cpdir /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5 --lr 0.00012 --num_epochs 5  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+converted /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5/model.safetensors -> pytorch_model.bin
+student 5 (seed 4): loss 13.4359
+$ python /home/ndg53/onlinespec-rashomon-experiment/implementation/rashomon/noise_copies.py --reference-head /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_1 --calibration-heads /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_1 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_2 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_3 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_4 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_5 --out-dirs /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_1 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_2 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_3 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_4 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_5 --round 1  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+$ python /home/ndg53/onlinespec-rashomon-experiment/implementation/rashomon/measure_round.py --base-model-path /scratch/ndg53/onlinespec-rashomon/PTM/vicuna-7b-v1.3 --data-file /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/chunks/chunk_001_with_assist.jsonl --set-heads /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_1 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_2 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_3 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_4 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/pre_5 --post-heads /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h1 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h2 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h3 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h4 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/heads/h5 --noise-heads /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_1 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_2 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_3 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_4 /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure_tmp/noise_5 --round 1 --out-dir /scratch/ndg53/onlinespec-rashomon/results/run_gsm_v2smoke/measure --topk 10  (cwd=/home/ndg53/onlinespec-rashomon-experiment/upstream/EAGLE)
+round 1 done in 446s
+
+pipeline complete
