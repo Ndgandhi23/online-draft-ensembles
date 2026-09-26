@@ -2,7 +2,7 @@
 
 ## In one sentence
 
-Nobody trains several draft models together, for the shared draft tree. Every method with more than one draft trains them separately and only combines them afterward.
+No paper we found trains several drafts together so that at least one of them covers the target's token in a shared draft tree. Most methods with more than one draft train them separately and only combine them afterward; the one joint loss we found (a mixture likelihood, arXiv 2410.17765) rewards the heads' average probability, not coverage.
 
 ## What exists
 
@@ -13,8 +13,9 @@ Nobody trains several draft models together, for the shared draft tree. Every me
 | SpecInfer (2023) | One after another, each on the prompts the earlier ones missed |
 | Ens-EAGLE | At the same time, but each on its own loss, with nothing linking them |
 | Medusa, Hydra, Jakiro | Several heads in one draft, each on its own loss |
+| Tensor-decomposition MTP (2410.17765) | Jointly, with a mixture likelihood over all heads; collapsed onto one head and needed a load-balancing loss |
 
-No training loss in speculative decoding looks at all the drafts at once.
+Apart from that mixture loss, no training loss we found in speculative decoding looks at all the drafts at once, and none targets coverage.
 
 ## Our version: Rashomon drafts
 
@@ -24,6 +25,7 @@ Every draft trains on every token with two goals: stay close to the target, and,
 
 | Work | Why it isn't this |
 |---|---|
+| Tensor-decomposition MTP (2410.17765) | Joint loss across heads, but a mixture likelihood (average probability), not coverage; one head took over |
 | HASS | Tried a coverage-style loss, but on one draft's own top candidates, as an ablation |
 | GTO | Rewards the best branch of one draft's tree |
 | SpecInfer | Builds a set on purpose, but by prompts, one draft at a time, making specialists |
