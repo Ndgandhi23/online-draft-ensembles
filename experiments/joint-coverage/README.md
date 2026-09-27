@@ -33,5 +33,6 @@ Outputs go to `/scratch/ndg53/onlinespec-rashomon/joint/lam<λ>_lr<lr>/` (`log.j
 
 ## Status
 
-- 2026-09-26: first smoke test ran out of memory (full-vocab log-probs over padding); fixed. Smoke test passed (48 samples, λ = 1: coverage 0.45 → 0.56 on 16 val samples).
+- 2026-09-26: first smoke test ran out of memory (full-vocab log-probs over padding); fixed. Smoke test ran end to end.
 - 2026-09-26: grid launched, λ ∈ {0, 0.1, 1} × lr ∈ {5e-5, 1.5e-4}; job IDs in `results/jobs.txt`.
+- 2026-09-26: bug: the coverage term was always NaN with zero gradient (`-x.clamp()` clamped before negating), so λ > 0 trained like λ = 0. Fixed, checked against a direct computation, and a non-finite loss now stops training. The λ > 0 jobs were cancelled and resubmitted; the λ = 0 jobs were unaffected and kept running.

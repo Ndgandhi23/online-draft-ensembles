@@ -1,6 +1,10 @@
 61875292 lam=0 lr=5e-5
-61875293 lam=0.1 lr=5e-5
-61875294 lam=1 lr=5e-5
+61875293 lam=0.1 lr=5e-5 CANCELLED: coverage term was NaN, zero gradient
+61875294 lam=1 lr=5e-5 CANCELLED: coverage term was NaN, zero gradient
 61875295 lam=0 lr=1.5e-4
-61875296 lam=0.1 lr=1.5e-4
-61875297 lam=1 lr=1.5e-4
+61875296 lam=0.1 lr=1.5e-4 CANCELLED: coverage term was NaN, zero gradient
+61875297 lam=1 lr=1.5e-4 CANCELLED: coverage term was NaN, zero gradient
+61875471 lam=0.1 lr=5e-5 (coverage-loss fix)
+61875472 lam=1 lr=5e-5 (coverage-loss fix)
+61875473 lam=0.1 lr=1.5e-4 (coverage-loss fix)
+61875474 lam=1 lr=1.5e-4 (coverage-loss fix)
