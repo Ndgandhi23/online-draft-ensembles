@@ -119,7 +119,7 @@ def coverage_nll(logps, y):
     for lp in logps:
         q = lp.gather(-1, y[..., None]).squeeze(-1).exp().clamp(max=1 - 1e-6)
         log_miss = log_miss + torch.log1p(-q)
-    nll = -torch.log(-torch.expm1(log_miss).clamp(min=1e-12))  # -log(1 - exp(log_miss))
+    nll = -torch.log((-torch.expm1(log_miss)).clamp(min=1e-12))  # -log(1 - exp(log_miss))
     return nll.mean()
 
 
@@ -283,6 +283,8 @@ def main():
                 loss = loss + own_loss
                 run["own"][k] += own_loss.item()
             cov = coverage_nll(logps, tb["y"])
+            if not (torch.isfinite(cov) and torch.isfinite(loss)):
+                raise FloatingPointError(f"non-finite loss at step {step}: own {loss.item()}, cov {cov.item()}")
             run["cov"] += cov.item()
             if args.lam > 0:
                 loss = loss + args.lam * cov
