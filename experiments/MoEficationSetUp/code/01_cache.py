@@ -1,0 +1,182 @@
+"""Generate teacher responses and cache the frozen head's FFN inputs (no training).
+
+Teacher: Vicuna-7B-v1.3 in 4-bit (12 GB GPU), greedy decoding. The public EAGLE-1 head has
+attention, fc and embeddings frozen in every run, so for each position j we only need:
+
+    ffn_in[j]  = residual stream entering the head's FFN (after fc + frozen attention)
+    tgt[j]     = teacher's last hidden state h_{j+1}   (EAGLE regression target)
+    label[j]   = argmax lm_head(h_{j+1})               (teacher greedy token)
+    pid[j]     = prompt id (for bootstrap over prompts)
+    ent[j]     = teacher entropy at h_{j+1}
+
+Everything downstream trains/evaluates the FFN on these tensors alone.
+
+    python code/01_cache.py --n-train 1200 --n-gsm-test 300 --n-spider 300
+"""
+
+import argparse
+import json
+import math
+import os
+import time
+
+import torch
+import torch.nn.functional as F
+from datasets import load_dataset
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CACHE = os.path.join(HERE, "cache")
+SYS = ("A chat between a curious user and an artificial intelligence assistant. "
+       "The assistant gives helpful, detailed, and polite answers to the user's questions.")
+H, NH, HD = 4096, 32, 128
+
+
+def prompt_gsm(q):
+    return f"{SYS} USER: {q.strip()} ASSISTANT:"
+
+
+def prompt_spider(q, db):
+    return f"{SYS} USER: Write a SQL query for the database '{db}' that answers: {q.strip()} ASSISTANT:"
+
+
+def get_prompts(args):
+    gsm = load_dataset("openai/gsm8k", "main")
+    spider = load_dataset("xlangai/spider", split="validation")
+    return {
+        "train": [prompt_gsm(r["question"]) for r in gsm["train"].select(range(args.n_train))],
+        "gsm_test": [prompt_gsm(r["question"]) for r in gsm["test"].select(range(args.n_gsm_test))],
+        "spider": [prompt_spider(r["question"], r["db_id"])
+                   for r in spider.shuffle(seed=0).select(range(args.n_spider))],
+    }
+
+
+# ---------------------------------------------------------------- frozen head front-end
+
+def rope(x, pos):
+    # x: [1, NH, L, HD]; HF Llama half-split convention, base 10000
+    inv = 1.0 / (10000 ** (torch.arange(0, HD, 2, device=x.device).float() / HD))
+    f = torch.outer(pos.float(), inv)
+    emb = torch.cat([f, f], -1)
+    cos, sin = emb.cos()[None, None].to(x.dtype), emb.sin()[None, None].to(x.dtype)
+    x1, x2 = x[..., : HD // 2], x[..., HD // 2:]
+    return x * cos + torch.cat([-x2, x1], -1) * sin
+
+
+class Frontend(torch.nn.Module):
+    """fc + frozen attention of the EAGLE-1 head; returns the residual entering the FFN."""
+
+    def __init__(self, sd, emb_first=True):
+        super().__init__()
+        self.emb_first = emb_first
+        g = lambda k: sd[k].half().cuda()
+        self.embed = g("embed_tokens.weight")
+        self.fc_w, self.fc_b = g("fc.weight"), g("fc.bias")
+        self.q, self.k, self.v, self.o = (g(f"layers.0.self_attn.{n}_proj.weight") for n in "qkvo")
+
+    @torch.no_grad()
+    def forward(self, ids, h):
+        """ids, h: [L] / [L, H] for one sequence. Returns ffn_in [L-1, H] for positions j=0..L-2."""
+        e = self.embed[ids[1:]]
+        inp = torch.cat([e, h[:-1]], -1) if self.emb_first else torch.cat([h[:-1], e], -1)
+        x = F.linear(inp, self.fc_w, self.fc_b)
+        L = x.shape[0]
+        sp = lambda t: t.view(1, L, NH, HD).transpose(1, 2)
+        pos = torch.arange(L, device=x.device)
+        q, k, v = rope(sp(F.linear(x, self.q)), pos), rope(sp(F.linear(x, self.k)), pos), sp(F.linear(x, self.v))
+        a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        return x + F.linear(a.transpose(1, 2).reshape(L, H), self.o)
+
+
+# ---------------------------------------------------------------- generation
+
+@torch.no_grad()
+def generate(model, tok, prompts, max_new, bs):
+    order = sorted(range(len(prompts)), key=lambda i: len(prompts[i]))
+    out = [None] * len(prompts)
+    for s in range(0, len(order), bs):
+        idx = order[s:s + bs]
+        enc = tok([prompts[i] for i in idx], return_tensors="pt", padding=True).to("cuda")
+        gen = model.generate(**enc, do_sample=False, max_new_tokens=max_new, pad_token_id=tok.pad_token_id)
+        gen = gen[:, enc.input_ids.shape[1]:]
+        for r, i in enumerate(idx):
+            p = enc.input_ids[r][enc.attention_mask[r].bool()].tolist()
+            g = gen[r].tolist()
+            if tok.eos_token_id in g:
+                g = g[: g.index(tok.eos_token_id) + 1]
+            else:
+                while g and g[-1] == tok.pad_token_id:
+                    g.pop()
+            out[i] = (p, g)
+        print(f"  generated {min(s + bs, len(order))}/{len(order)}", flush=True)
+        del enc, gen
+    return out
+
+
+@torch.no_grad()
+def featurize(model, front, lm_head, seqs, fb=8):
+    # Teacher prefill is dominated by 4-bit dequantization (~1 s per call), so batch it.
+    # Right padding is exact for a causal model at the valid positions.
+    torch.cuda.empty_cache()   # generate() leaves a big reserved cache; near 12 GB the allocator thrashes
+    ffn_in, tgt, label, pid, ent = [], [], [], [], []
+    for s0 in range(0, len(seqs), fb):
+        chunk = seqs[s0:s0 + fb]
+        Lm = max(len(p) + len(g) for p, g in chunk)
+        ids_b = torch.zeros(len(chunk), Lm, dtype=torch.long, device="cuda")
+        am = torch.zeros_like(ids_b)
+        for r, (p, g) in enumerate(chunk):
+            ids_b[r, :len(p) + len(g)] = torch.tensor(p + g); am[r, :len(p) + len(g)] = 1
+        hb = model.model(input_ids=ids_b, attention_mask=am, use_cache=False).last_hidden_state   # post-norm, what lm_head sees
+        for r, (p, g) in enumerate(chunk):
+            L, P = len(p) + len(g), len(p)
+            ids, h = ids_b[r, :L], hb[r, :L]
+            x = front(ids, h)                                        # [L-1, H], position j
+            lo, hi = max(P - 2, 0), L - 2                            # j+2 >= P (label in response), j+1 <= L-2
+            if hi <= lo:
+                continue
+            sl = slice(lo, hi)
+            t = h[1:][sl]
+            lg = F.linear(t, lm_head).float()
+            lp = lg.log_softmax(-1)
+            ffn_in.append(x[sl].cpu()); tgt.append(t.cpu())
+            label.append(lg.argmax(-1).cpu()); ent.append(-(lp.exp() * lp).sum(-1).half().cpu())
+            pid.append(torch.full((hi - lo,), s0 + r, dtype=torch.int32))
+    return dict(ffn_in=torch.cat(ffn_in), tgt=torch.cat(tgt), label=torch.cat(label).int(),
+                pid=torch.cat(pid), ent=torch.cat(ent))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n-train", type=int, default=1200)
+    ap.add_argument("--n-gsm-test", type=int, default=300)
+    ap.add_argument("--n-spider", type=int, default=300)
+    ap.add_argument("--max-new", type=int, default=256)
+    ap.add_argument("--bs", type=int, default=32)
+    ap.add_argument("--tag", default="")
+    args = ap.parse_args()
+
+    tok = AutoTokenizer.from_pretrained(os.path.join(CACHE, "vicuna"), use_fast=False, padding_side="left")
+    tok.pad_token = tok.unk_token
+    model = AutoModelForCausalLM.from_pretrained(
+        os.path.join(CACHE, "vicuna"), dtype=torch.float16, device_map={"": 0},
+        quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                                               bnb_4bit_compute_dtype=torch.float16)).eval()
+    lm_head = model.lm_head.weight.detach().half()
+    torch.save(lm_head.cpu(), os.path.join(CACHE, "lm_head.pt"))
+    front = Frontend(torch.load(os.path.join(CACHE, "eagle_head", "pytorch_model.bin"), map_location="cpu"))
+    print("GPU mem after load (GB):", torch.cuda.memory_allocated() / 2**30, flush=True)
+
+    for name, prompts in get_prompts(args).items():
+        t0 = time.time()
+        print(f"[{name}] {len(prompts)} prompts", flush=True)
+        seqs = generate(model, tok, prompts, args.max_new, args.bs)
+        with open(os.path.join(CACHE, f"responses_{name}{args.tag}.jsonl"), "w") as f:
+            for p, g in seqs:
+                f.write(json.dumps({"prompt": tok.decode(p), "response": tok.decode(g)}) + "\n")
+        d = featurize(model, front, lm_head, seqs)
+        torch.save(d, os.path.join(CACHE, f"{name}{args.tag}.pt"))
+        print(f"[{name}] positions={len(d['label'])}  {time.time() - t0:.0f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()
