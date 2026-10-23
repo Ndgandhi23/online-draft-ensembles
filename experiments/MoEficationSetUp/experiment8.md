@@ -73,3 +73,17 @@ As in E7:
 - Training on `sharegpt_train` views.
 - Validation on the fixed 100-prompt `sharegpt_val` subset.
 - Evaluation with the E6 exact simulator on the 8 sets.
+
+## Result (2026-10-24): all four hypotheses fail
+
+Full tables: `results/e8_report.txt`. Figure: `results/fig_e8.png`.
+
+- **H8.1 FAIL.** Depth-gated mixing with separate heads adds at most +0.007 τ (T1 + MCL-A, g=2: 3.856, vs T1 at 3.848), at 2× draft cost (estimated speedup 2.84 vs 3.26).
+- **H8.2 FAIL.** The one-trunk LoRA experts did not specialize.
+  - Top-1 disagreement at d=3 is 8.8%, below the seed pair's 9.8%; E7's separate MCL heads reached 24.9%.
+  - Expert losses are identical.
+  - The LoRA weights barely move at lr 1e-5, and a 100× higher LoRA lr degrades quality.
+- **H8.3 FAIL.** The K2 gated tree reaches τ 3.839, 0.010 below T1. The K1 control matches T1, and the frozen-trunk variant also matches T1.
+- **H8.4 FAIL.** No larger gain at high entropy or on out-of-domain sets.
+
+**Upper bound from E8a.** About 1 point of extra coverage at depth (E7's MCL complementarity) converts to at most about 0.01–0.02 τ in a 26-node tree, because the partner's token displaces the primary's own lower-ranked sibling. So complementarity between drafts cannot pay for extra draft compute in this regime. Single-draft quality at depth (TTT: +0.055 τ) is the dominant lever.

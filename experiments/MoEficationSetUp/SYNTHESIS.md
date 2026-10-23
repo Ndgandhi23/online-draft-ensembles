@@ -1,0 +1,49 @@
+# Synthesis: draft diversity and self-specialization for EAGLE speculative decoding (experiments 1–8)
+
+Last updated 2026-10-24. Each experiment's pre-registered design and results are in `experiment*.md` and `roadmap.md`, and the numbers are in `results/`. Setup throughout:
+
+- Vicuna-7B-v1.3 teacher in 4-bit; EAGLE-1 head; greedy decoding.
+- 8 held-out eval sets: MT-Bench, HumanEval, Alpaca, CNN/DM, NQ, GSM8K, Spider, MBPP.
+- Two metrics:
+  - **coverage@N**: one-step top-N contains the teacher token;
+  - **τ**: tokens accepted per cycle, from an exact tree simulator validated against the EAGLE-1 paper (MT-Bench 3.71 vs 3.94, HumanEval 4.28 vs 4.29, GSM8K 3.88 vs 4.00).
+
+## The question
+
+The user's intuition: drafts that **self-specialize** (MoE experts, an ensemble, routed adapters) should together cover more of the target's tokens than one draft's top-N, especially across many tasks and at uncertain positions.
+
+## What we found
+
+| # | Test | Result |
+|---|---|---|
+| 1 | MoEfied EAGLE FFN, K=3 forced-diverse routes vs dense top-N | Fail. Splitting the FFN costs per-pass quality; learned routes collapse to clones. |
+| E0 | Do differently trained drafts miss different tokens (one step)? | No. Union gain ≤ 0.4 points; a perfect selector gains only 1–2. |
+| E1 | More FFN capacity? | No gain (2× wide = B1). |
+| E2 | Upcycled MoE and BTX on multi-domain data | Pooled routes = deep ensemble. Upcycled experts don't specialize (MI 0.01 bits). BTX specializes by domain, but specialists hurt unseen domains. |
+| E3 | Drafts reading different teacher layers | They do decorrelate errors, but each is much weaker, so pooling loses. |
+| E4 | Online self-specializing LoRA adapters (narrow streams) | Online helps +1.2 points of coverage; there is no forgetting at this scale, so multi-adapter = single adapter. |
+| E4a | Confidence-aware combiner | Recovers ≤ 17% of oracle headroom; that headroom is selection noise. |
+| E5/E5r | Broad data (ShareGPT): fine-tuning, label-free specialists, loss routing | Overfits at first. With early stopping it only ties EAGLE B0. Specialization emerges (code requests → code specialist) but brings ≈ 0. A split-half check shows per-request routing headroom is selection bias. |
+| E6 | Exact τ simulator; complementarity by depth for near-clone drafts | Simulator validated. Near-clones show no complementarity at any depth. Acceptance decays 0.77 → 0.65 with depth. |
+| **E7** | **Training-time test (TTT); winner-take-all (MCL) head pairs** | **TTT beats EAGLE B0: +0.055 τ (est. speedup 3.26 vs 3.22). MCL heads show the first real complementarity, growing with depth: +0.5 points at d=1 → +1.1 at d≥3, vs 0 for seeds.** A mixed tree still loses (weaker heads, 2× cost). |
+| E8 | Depth-gated mixing; one-trunk LoRA-MoE MCL head | Gating adds ≤ +0.007 τ. One-trunk LoRA experts don't specialize. Complementarity of about 1 point is worth ≲ 0.02 τ. |
+
+## Mechanism (why diversity mostly fails here)
+
+1. **At depth 1, errors are fixed by the input.** Every draft reads the same teacher feature, so drafts miss the same tokens whatever their parameters, data or architecture (E0, E3, E5r, E6).
+2. **At depth ≥ 2, errors become model-specific**, because each draft reads its own predicted features. Winner-take-all training then produces genuinely complementary heads (E7).
+3. **But a single draft's own top-k already covers most of what a second draft adds.** In a fixed-size tree, about 1 point of extra coverage at depth is worth only about 0.01–0.02 τ. A second draft costs about 4 extra draft forwards (needing about +0.45 τ to break even), so multi-draft schemes cannot pay in this regime (E8).
+4. **Gains from narrow fine-tuning were in-domain effects.** On broad data at 3000 prompts, nothing beats the authors' head except training-time test (E5r, E7).
+
+## What does work
+
+- **Training-time test on broad data:** +0.055 τ over EAGLE-1 B0, with no extra inference cost.
+- The validated exact simulator, plus the broad cache, make every future idea cheap to test against EAGLE's published numbers.
+
+## Open variable and next step
+
+All specialization tests used ≤ 3000 broad prompts. Specialization could matter more with richer, more heterogeneous data. **E9** scales the ShareGPT training set about 4× and re-tests:
+- T1 (TTT) scaling;
+- MCL complementarity and depth-gated τ.
+
+If complementarity does not at least double, the diversity line closes as a negative result with the mechanism above.

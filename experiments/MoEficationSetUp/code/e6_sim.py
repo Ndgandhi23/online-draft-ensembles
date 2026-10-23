@@ -24,6 +24,8 @@ E7_NAMES = {"T1": "e7_T1.pt", "T1s": "e7_T1s.pt", "MCLA": "e7_MCLA.pt", "MCLB": 
 
 
 def build_head(name):
+    if "." in name:                                   # E8: expert view of a one-trunk LoRA head, e.g. "K2.1"
+        import e8_train; return e8_train.build_expert(name)
     m = e3.Head(e3.load_sd(), 1).to(dev).eval()
     if name in E7_NAMES:
         r = m.load_state_dict(torch.load(os.path.join(CACHE, "ckpt", E7_NAMES[name])), strict=False)
@@ -110,7 +112,7 @@ TREE = Tree(CHOICES)
 
 
 @torch.no_grad()
-def run_seq(models, lm, pref, js, teach, tree=TREE, want_chain=None):
+def run_seq(models, lm, pref, js, teach, tree=TREE, want_chain=None, g=1):
     """models: list of heads (1 = plain tree, 2 = mixed). pref: per-model (Kp,Vp,out_all). js [S] start positions.
     teach [S,D] teacher tokens at depths 1..D. Returns tau_tree [S] (and chain info for models[0] if want_chain)."""
     S = len(js); n = len(models)
@@ -122,7 +124,8 @@ def run_seq(models, lm, pref, js, teach, tree=TREE, want_chain=None):
     def expand(path):
         node = st[path]; cs = tree.children[path]
         if not cs: return
-        merged = merge(node["top"], len(cs))
+        # E8 depth gate: children at depth < g come from models[0] only (g=1: E7 naive MIX, unchanged)
+        merged = merge(node["top"] if len(path) + 1 >= g else node["top"][:1], len(cs))
         for c in cs:
             tok = merged[:, c[-1]]; d = len(c)
             ok = node["ok"] & (tok == teach[:, d - 1])
@@ -139,6 +142,24 @@ def run_seq(models, lm, pref, js, teach, tree=TREE, want_chain=None):
     st[()]["k"] = [[] for _ in range(n)]; st[()]["v"] = [[] for _ in range(n)]
     expand(())
     return tau - 0
+
+
+def partner_levels(g, tree=TREE):
+    """E8: exact count of sequential forward levels the partner (models[1]) needs in a depth-gated tree.
+    Partner forward at internal node c is needed iff its children's partner tops are used (len(c)+1 >= g) or some child
+    needs a partner state (its own feature chain). Root forward (prefix pass on the new tokens) counts as one level.
+    Returns (levels, node_forwards_per_cycle, {depth: n_nodes})."""
+    need = {}
+    def f(p):
+        r = False
+        for c in tree.children[p]:
+            if f(c): r = True
+        need[p] = bool(tree.children[p]) and (len(p) + 1 >= g or r)
+        return need[p]
+    f(())
+    depths = sorted({len(p) for p, v in need.items() if v and len(p) >= 1})
+    root = need[()]
+    return int(root) + len(depths), sum(1 for p, v in need.items() if v and len(p) >= 1) + int(root), {d: sum(1 for p, v in need.items() if v and len(p) == d) for d in depths}
 
 
 @torch.no_grad()
@@ -235,10 +256,11 @@ def main():
     ap.add_argument("--draft"); ap.add_argument("--sets", default="mtbench,humaneval,alpaca,cnndm,nq,gsm_test,spider,mbpp,sharegpt_val")
     ap.add_argument("--stride", type=int, default=1); ap.add_argument("--exact-check", action="store_true")
     ap.add_argument("--max-seqs", type=int, default=None); ap.add_argument("--prefix", default="e6")
+    ap.add_argument("--gate", type=int, default=1, help="E8: depth gate g for MIX trees (children at depth<g from first model only)")
     a = ap.parse_args(); torch.backends.cuda.matmul.allow_tf32 = False
     if a.exact_check: return exact_check()
     lm = torch.load(os.path.join(CACHE, "lm_head.pt")).to(dev).float()
-    mixed = a.draft.startswith("MIX_")
+    mixed = a.draft.startswith("MIX_"); stem = a.draft + (f"_g{a.gate}" if a.gate > 1 else "")
     names = a.draft[4:].split("_") if mixed else [a.draft]
     models = [build_head(n) for n in names]
     for s in a.sets.split(","):
@@ -253,7 +275,7 @@ def main():
             for c0 in range(0, len(js), 256):
                 jc, tc = js[c0:c0 + 256], teach[c0:c0 + 256]
                 pref = [prefix(m, f[:L - 1], tk[1:L]) for m in models]
-                tau = run_seq(models, lm, pref, jc, tc)
+                tau = run_seq(models, lm, pref, jc, tc, g=a.gate)
                 out["tau_tree"].append(tau.cpu().numpy().astype(np.int8)); out["pid"].append(np.full(len(jc), i, np.int32)); out["j"].append(jc.cpu().numpy().astype(np.int32))
                 out["teach"].append(tc.cpu().numpy().astype(np.int32))
                 if not mixed: out["chain_ids"].append(run_chain(models[0], lm, pref[0], jc, tc).cpu().numpy().astype(np.int16))
@@ -261,8 +283,8 @@ def main():
         if not mixed:
             hit = out["chain_ids"][:, :, 0] == out["teach"]                         # [S,D]
             out["tau_chain"] = (1 + np.cumprod(hit, 1).sum(1)).astype(np.int8)
-        np.savez(os.path.join(RES, f"{a.prefix}_{a.draft}_{s}.npz"), **out)
-        msg = f"[{a.draft}/{s}] n={len(out['pid'])} seqs={len(seqs)} tau_tree={out['tau_tree'].mean():.3f}"
+        np.savez(os.path.join(RES, f"{a.prefix}_{stem}_{s}.npz"), **out)
+        msg = f"[{stem}/{s}] n={len(out['pid'])} seqs={len(seqs)} tau_tree={out['tau_tree'].mean():.3f}"
         if not mixed: msg += f" tau_chain={out['tau_chain'].mean():.3f}"
         print(msg + f" wall={time.time()-t0:.0f}s", flush=True)
 
