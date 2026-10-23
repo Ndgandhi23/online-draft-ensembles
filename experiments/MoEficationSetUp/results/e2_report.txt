@@ -1,0 +1,195 @@
+## Main table: coverage@N (%), teacher greedy token in the candidate set
+readout                    comp  par |        gsm_test         |         spider          |          mbpp          
+                                     |    @1    @2    @4    @8 |    @1    @2    @4    @8 |    @1    @2    @4    @8
+B0 (EAGLE public)            1x   1x |  79.3  89.3  94.8  97.7 |  81.9  91.1  95.5  97.5 |  82.6  91.6  96.1  98.5
+B1 (EAGLE GSM-ft)            1x   1x |  82.2  91.5  96.2  98.4 |  79.4  89.9  94.8  97.6 |  80.5  90.2  95.6  98.1
+D1                           1x   1x |  82.3  91.5  96.2  98.4 |  86.8  94.3  97.4  98.6 |  79.5  90.2  95.5  97.9
+D1set                        1x   1x |  82.4  91.6  96.3  98.5 |  86.8  94.5  97.4  98.7 |  79.4  90.3  95.5  98.0
+D1w                          3x   3x |  82.2  91.3  96.1  98.3 |  86.6  94.1  97.2  98.5 |  77.7  89.1  94.8  97.6
+DE pooled                    3x   3x |  82.3  91.5  96.2  98.4 |  86.8  94.3  97.4  98.6 |  79.5  90.1  95.4  97.9
+DE b3                        3x   3x |  82.4  91.4  96.2  98.4 |  87.0  94.3  97.4  98.6 |  79.6  90.1  95.5  98.0
+SP_gsm                       1x   1x |  82.0  91.2  96.1  98.3 |  77.5  88.8  94.3  97.3 |  79.2  89.4  95.1  97.8
+SP_spider                    1x   1x |  76.4  86.7  92.8  96.6 |  86.6  94.2  97.2  98.5 |  78.1  89.5  95.2  97.8
+BTX(a) top1-expert           1x   3x |  81.8  91.2  96.1  98.3 |  86.3  94.0  97.2  98.5 |  77.5  89.2  95.0  97.7
+BTX(b) pooled                3x   3x |  81.8  90.9  95.9  98.3 |  86.3  93.6  97.1  98.5 |  77.5  89.9  95.8  98.2
+BTX(c) b3                    3x   3x |  81.0  90.7  95.8  98.2 |  83.9  93.5  97.1  98.5 |  81.8  91.1  96.2  98.3
+BTXo oracle (post-ft)        1x   3x |  81.8  91.2  96.1  98.3 |  86.3  94.0  97.2  98.5 |  82.6  91.6  96.1  98.5
+BTXo oracle (pre-ft)         1x   3x |  82.0  91.2  96.1  98.3 |  86.6  94.2  97.2  98.5 |  82.6  91.6  96.1  98.5
+UP(a) top1-expert            1x   4x |  81.7  91.1  96.0  98.3 |  86.5  94.2  97.4  98.6 |  80.2  90.3  95.5  98.0
+UP(b) pooled                 3x   4x |  81.7  91.1  96.1  98.3 |  86.5  94.1  97.3  98.6 |  80.2  90.3  95.6  98.0
+UP(c) b3                     3x   4x |  82.0  91.2  96.1  98.3 |  86.6  94.4  97.3  98.6 |  80.2  90.6  95.7  98.1
+UPset(a) top1-expert         1x   4x |  82.3  91.4  96.3  98.4 |  86.7  94.3  97.4  98.6 |  79.8  90.3  95.6  98.0
+UPset(b) pooled              3x   4x |  82.3  91.5  96.3  98.4 |  86.7  94.3  97.5  98.6 |  79.8  90.3  95.6  98.0
+UPset(c) b3                  3x   4x |  82.6  91.6  96.3  98.5 |  87.2  94.5  97.5  98.6 |  79.9  90.5  95.6  98.0
+
+## Training cost
+D1         steps= 3624 wall=  148s compute={'single': 1} params={'single': 1}
+D1set      steps= 3624 wall=  157s compute={'single': 1} params={'single': 1}
+D1w        steps= 3624 wall=  399s compute={'single': 3} params={'single': 3}
+DE         steps= 3624 wall=  288s compute={'pooled': 3, 'b3': 3} params={'pooled': 3, 'b3': 3}
+SP_gsm     steps= 3624 wall=  187s compute={'single': 1} params={'single': 1}
+SP_spider  steps= 3624 wall=  149s compute={'single': 1} params={'single': 1}
+BTX        steps= 1208 wall=  221s compute={'single': 1, 'pooled': 3, 'b3': 3} params={'single': 3, 'pooled': 3, 'b3': 3}
+BTXo       steps=    0 wall=   25s compute={'single': 1} params={'single': 3}
+UP         steps= 3624 wall=  576s compute={'single': 1, 'pooled': 3, 'b3': 3} params={'single': 4, 'pooled': 4, 'b3': 4}
+UPset      steps= 3624 wall=  680s compute={'single': 1, 'pooled': 3, 'b3': 3} params={'single': 4, 'pooled': 4, 'b3': 4}
+
+## Primary 1 (1x compute): top-1-expert vs D1, D1set  (diff in points, paired bootstrap over prompts, 2000 resamples, 95% CI)
+N=2 BTX(a) top1-expert     vs D1         gsm_test: -0.32 [-0.48,-0.16]  spider: -0.25 [-0.37,-0.13]  mbpp: -0.92 [-1.06,-0.77]
+N=2 BTX(a) top1-expert     vs D1set      gsm_test: -0.45 [-0.61,-0.28]  spider: -0.43 [-0.56,-0.30]  mbpp: -1.02 [-1.17,-0.88]
+N=2 UP(a) top1-expert      vs D1         gsm_test: -0.40 [-0.57,-0.24]  spider: -0.09 [-0.21,+0.02]  mbpp: +0.13 [-0.00,+0.27]
+N=2 UP(a) top1-expert      vs D1set      gsm_test: -0.53 [-0.70,-0.37]  spider: -0.27 [-0.39,-0.16]  mbpp: +0.03 [-0.11,+0.17]
+N=2 UPset(a) top1-expert   vs D1         gsm_test: -0.11 [-0.26,+0.05]  spider: +0.05 [-0.06,+0.16]  mbpp: +0.11 [-0.01,+0.22]
+N=2 UPset(a) top1-expert   vs D1set      gsm_test: -0.23 [-0.37,-0.10]  spider: -0.13 [-0.25,-0.03]  mbpp: +0.00 [-0.10,+0.11]
+N=4 BTX(a) top1-expert     vs D1         gsm_test: -0.16 [-0.27,-0.04]  spider: -0.23 [-0.32,-0.15]  mbpp: -0.46 [-0.56,-0.36]
+N=4 BTX(a) top1-expert     vs D1set      gsm_test: -0.24 [-0.35,-0.12]  spider: -0.28 [-0.37,-0.19]  mbpp: -0.50 [-0.60,-0.40]
+N=4 UP(a) top1-expert      vs D1         gsm_test: -0.26 [-0.37,-0.15]  spider: -0.02 [-0.10,+0.06]  mbpp: +0.06 [-0.03,+0.14]
+N=4 UP(a) top1-expert      vs D1set      gsm_test: -0.34 [-0.46,-0.22]  spider: -0.07 [-0.15,+0.01]  mbpp: +0.02 [-0.06,+0.10]
+N=4 UPset(a) top1-expert   vs D1         gsm_test: +0.03 [-0.07,+0.13]  spider: +0.05 [-0.02,+0.11]  mbpp: +0.12 [+0.04,+0.20]
+N=4 UPset(a) top1-expert   vs D1set      gsm_test: -0.05 [-0.15,+0.05]  spider: +0.00 [-0.05,+0.06]  mbpp: +0.08 [+0.02,+0.15]
+
+## Primary 2 (3x compute): pooled vs DE pooled, D1w  (diff in points, paired bootstrap over prompts, 2000 resamples, 95% CI)
+N=2 BTX(b) pooled          vs DE pooled  gsm_test: -0.59 [-0.78,-0.41]  spider: -0.73 [-0.89,-0.57]  mbpp: -0.28 [-0.41,-0.15]
+N=2 BTX(b) pooled          vs D1w        gsm_test: -0.40 [-0.57,-0.22]  spider: -0.56 [-0.73,-0.39]  mbpp: +0.78 [+0.64,+0.93]
+N=2 UP(b) pooled           vs DE pooled  gsm_test: -0.43 [-0.59,-0.26]  spider: -0.20 [-0.32,-0.08]  mbpp: +0.17 [+0.04,+0.30]
+N=2 UP(b) pooled           vs D1w        gsm_test: -0.23 [-0.40,-0.06]  spider: -0.04 [-0.18,+0.10]  mbpp: +1.24 [+1.09,+1.39]
+N=2 UPset(b) pooled        vs DE pooled  gsm_test: -0.02 [-0.18,+0.14]  spider: +0.00 [-0.11,+0.11]  mbpp: +0.13 [+0.02,+0.23]
+N=2 UPset(b) pooled        vs D1w        gsm_test: +0.18 [+0.02,+0.34]  spider: +0.17 [+0.04,+0.29]  mbpp: +1.19 [+1.05,+1.33]
+N=4 BTX(b) pooled          vs DE pooled  gsm_test: -0.33 [-0.46,-0.20]  spider: -0.25 [-0.34,-0.17]  mbpp: +0.39 [+0.30,+0.48]
+N=4 BTX(b) pooled          vs D1w        gsm_test: -0.17 [-0.32,-0.03]  spider: -0.09 [-0.18,+0.00]  mbpp: +1.03 [+0.94,+1.14]
+N=4 UP(b) pooled           vs DE pooled  gsm_test: -0.17 [-0.29,-0.05]  spider: -0.10 [-0.17,-0.02]  mbpp: +0.20 [+0.11,+0.28]
+N=4 UP(b) pooled           vs D1w        gsm_test: -0.01 [-0.14,+0.11]  spider: +0.07 [-0.02,+0.15]  mbpp: +0.84 [+0.74,+0.94]
+N=4 UPset(b) pooled        vs DE pooled  gsm_test: +0.06 [-0.04,+0.16]  spider: +0.07 [+0.01,+0.14]  mbpp: +0.14 [+0.07,+0.21]
+N=4 UPset(b) pooled        vs D1w        gsm_test: +0.22 [+0.11,+0.32]  spider: +0.24 [+0.16,+0.31]  mbpp: +0.78 [+0.70,+0.87]
+
+## Pre-registered rule (comparison 2): >= +1 point with CI excluding 0 on >=2 of 3 test sets, or on MBPP
+N=2 BTX(b) pooled        vs DE pooled  pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.False_} -> not supported
+N=2 BTX(b) pooled        vs D1w        pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.False_} -> not supported
+N=2 BTX(b) pooled        vs both       pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.False_} -> not supported
+N=2 UP(b) pooled         vs DE pooled  pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.False_} -> not supported
+N=2 UP(b) pooled         vs D1w        pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.True_} -> SUPPORTED
+N=2 UP(b) pooled         vs both       pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.False_} -> not supported
+N=2 UPset(b) pooled      vs DE pooled  pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.False_} -> not supported
+N=2 UPset(b) pooled      vs D1w        pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.True_} -> SUPPORTED
+N=2 UPset(b) pooled      vs both       pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.False_} -> not supported
+N=4 BTX(b) pooled        vs DE pooled  pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.False_} -> not supported
+N=4 BTX(b) pooled        vs D1w        pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.True_} -> SUPPORTED
+N=4 BTX(b) pooled        vs both       pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.False_} -> not supported
+N=4 UP(b) pooled         vs DE pooled  pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.False_} -> not supported
+N=4 UP(b) pooled         vs D1w        pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.False_} -> not supported
+N=4 UP(b) pooled         vs both       pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.False_} -> not supported
+N=4 UPset(b) pooled      vs DE pooled  pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.False_} -> not supported
+N=4 UPset(b) pooled      vs D1w        pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.False_} -> not supported
+N=4 UPset(b) pooled      vs both       pass per set {'gsm_test': np.False_, 'spider': np.False_, 'mbpp': np.False_} -> not supported
+
+## Secondary: entropy-Q4 versions (highest teacher-entropy quartile)
+## Q4, 1x compute  (diff in points, paired bootstrap over prompts, 2000 resamples, 95% CI)
+N=2 BTX(a) top1-expert     vs D1         gsm_test: -0.62 [-1.13,-0.13]  spider: +0.04 [-0.35,+0.44]  mbpp: -2.09 [-2.56,-1.67]
+N=2 BTX(a) top1-expert     vs D1set      gsm_test: -0.95 [-1.45,-0.42]  spider: -0.32 [-0.76,+0.08]  mbpp: -2.27 [-2.71,-1.80]
+N=2 UP(a) top1-expert      vs D1         gsm_test: -1.07 [-1.57,-0.56]  spider: -0.43 [-0.82,-0.03]  mbpp: -0.16 [-0.56,+0.21]
+N=2 UP(a) top1-expert      vs D1set      gsm_test: -1.40 [-1.93,-0.90]  spider: -0.80 [-1.17,-0.42]  mbpp: -0.34 [-0.74,+0.06]
+N=2 UPset(a) top1-expert   vs D1         gsm_test: -0.29 [-0.79,+0.21]  spider: -0.32 [-0.69,+0.08]  mbpp: +0.16 [-0.19,+0.52]
+N=2 UPset(a) top1-expert   vs D1set      gsm_test: -0.61 [-1.03,-0.21]  spider: -0.68 [-1.05,-0.31]  mbpp: -0.02 [-0.35,+0.31]
+N=4 BTX(a) top1-expert     vs D1         gsm_test: -0.25 [-0.63,+0.09]  spider: -0.29 [-0.57,-0.03]  mbpp: -1.02 [-1.32,-0.70]
+N=4 BTX(a) top1-expert     vs D1set      gsm_test: -0.49 [-0.88,-0.09]  spider: -0.31 [-0.56,-0.07]  mbpp: -1.09 [-1.41,-0.78]
+N=4 UP(a) top1-expert      vs D1         gsm_test: -0.85 [-1.19,-0.50]  spider: -0.20 [-0.44,+0.05]  mbpp: +0.05 [-0.23,+0.36]
+N=4 UP(a) top1-expert      vs D1set      gsm_test: -1.08 [-1.43,-0.73]  spider: -0.22 [-0.49,+0.06]  mbpp: -0.03 [-0.32,+0.25]
+N=4 UPset(a) top1-expert   vs D1         gsm_test: -0.01 [-0.33,+0.29]  spider: -0.05 [-0.25,+0.16]  mbpp: +0.31 [+0.08,+0.54]
+N=4 UPset(a) top1-expert   vs D1set      gsm_test: -0.24 [-0.56,+0.08]  spider: -0.07 [-0.25,+0.11]  mbpp: +0.23 [+0.00,+0.45]
+
+## Q4, 3x compute  (diff in points, paired bootstrap over prompts, 2000 resamples, 95% CI)
+N=2 BTX(b) pooled          vs DE pooled  gsm_test: -1.77 [-2.34,-1.19]  spider: -2.65 [-3.17,-2.13]  mbpp: -1.78 [-2.21,-1.34]
+N=2 BTX(b) pooled          vs D1w        gsm_test: -1.36 [-1.93,-0.77]  spider: -2.59 [-3.07,-2.09]  mbpp: +0.20 [-0.28,+0.68]
+N=2 UP(b) pooled           vs DE pooled  gsm_test: -1.30 [-1.87,-0.73]  spider: -0.90 [-1.31,-0.51]  mbpp: +0.11 [-0.30,+0.51]
+N=2 UP(b) pooled           vs D1w        gsm_test: -0.89 [-1.43,-0.33]  spider: -0.84 [-1.27,-0.42]  mbpp: +2.10 [+1.63,+2.55]
+N=2 UPset(b) pooled        vs DE pooled  gsm_test: -0.02 [-0.53,+0.50]  spider: -0.45 [-0.81,-0.11]  mbpp: +0.20 [-0.15,+0.53]
+N=2 UPset(b) pooled        vs D1w        gsm_test: +0.40 [-0.10,+0.92]  spider: -0.39 [-0.78,+0.01]  mbpp: +2.19 [+1.74,+2.62]
+N=4 BTX(b) pooled          vs DE pooled  gsm_test: -1.08 [-1.49,-0.67]  spider: -0.86 [-1.14,-0.57]  mbpp: +0.91 [+0.62,+1.19]
+N=4 BTX(b) pooled          vs D1w        gsm_test: -0.76 [-1.16,-0.34]  spider: -0.69 [-1.02,-0.39]  mbpp: +2.25 [+1.94,+2.57]
+N=4 UP(b) pooled           vs DE pooled  gsm_test: -0.73 [-1.11,-0.35]  spider: -0.37 [-0.60,-0.12]  mbpp: +0.36 [+0.08,+0.65]
+N=4 UP(b) pooled           vs D1w        gsm_test: -0.42 [-0.77,-0.05]  spider: -0.20 [-0.46,+0.05]  mbpp: +1.69 [+1.38,+2.00]
+N=4 UPset(b) pooled        vs DE pooled  gsm_test: +0.05 [-0.26,+0.36]  spider: +0.04 [-0.17,+0.25]  mbpp: +0.41 [+0.17,+0.64]
+N=4 UPset(b) pooled        vs D1w        gsm_test: +0.37 [+0.03,+0.72]  spider: +0.21 [-0.02,+0.44]  mbpp: +1.75 [+1.48,+2.02]
+
+## Secondary: reference rows (vs B0 and B1) at N=2, all positions and Q4
+N=2 D1                     vs B0 (EAGLE public)    gsm_test: +2.17 [+1.91,+2.44]  spider: +3.20 [+2.96,+3.45]  mbpp: -1.44 [-1.59,-1.28]  | Q4: gsm_test: +6.16 [+5.37,+6.98]  spider: +10.84 [+10.12,+11.63]  mbpp: -1.43 [-1.97,-0.93]
+N=2 D1                     vs B1 (EAGLE GSM-ft)    gsm_test: +0.01 [-0.12,+0.14]  spider: +4.34 [+4.08,+4.59]  mbpp: -0.08 [-0.22,+0.07]  | Q4: gsm_test: -0.09 [-0.53,+0.37]  spider: +12.91 [+12.09,+13.78]  mbpp: +1.61 [+1.13,+2.05]
+N=2 D1set                  vs B0 (EAGLE public)    gsm_test: +2.30 [+2.04,+2.56]  spider: +3.39 [+3.14,+3.60]  mbpp: -1.34 [-1.50,-1.19]  | Q4: gsm_test: +6.49 [+5.65,+7.32]  spider: +11.21 [+10.49,+11.98]  mbpp: -1.25 [-1.78,-0.73]
+N=2 D1set                  vs B1 (EAGLE GSM-ft)    gsm_test: +0.14 [+0.01,+0.27]  spider: +4.52 [+4.26,+4.78]  mbpp: +0.02 [-0.12,+0.17]  | Q4: gsm_test: +0.23 [-0.21,+0.66]  spider: +13.27 [+12.44,+14.08]  mbpp: +1.80 [+1.34,+2.25]
+N=2 D1w                    vs B0 (EAGLE public)    gsm_test: +1.95 [+1.68,+2.23]  spider: +3.05 [+2.79,+3.31]  mbpp: -2.53 [-2.71,-2.33]  | Q4: gsm_test: +5.68 [+4.82,+6.56]  spider: +10.84 [+10.15,+11.59]  mbpp: -3.46 [-4.08,-2.87]
+N=2 D1w                    vs B1 (EAGLE GSM-ft)    gsm_test: -0.21 [-0.35,-0.07]  spider: +4.19 [+3.90,+4.47]  mbpp: -1.16 [-1.32,-1.00]  | Q4: gsm_test: -0.58 [-1.02,-0.13]  spider: +12.91 [+12.06,+13.74]  mbpp: -0.41 [-0.91,+0.09]
+N=2 DE pooled              vs B0 (EAGLE public)    gsm_test: +2.15 [+1.89,+2.41]  spider: +3.21 [+3.00,+3.44]  mbpp: -1.46 [-1.62,-1.30]  | Q4: gsm_test: +6.09 [+5.27,+6.89]  spider: +10.90 [+10.16,+11.69]  mbpp: -1.47 [-2.02,-0.92]
+N=2 DE pooled              vs B1 (EAGLE GSM-ft)    gsm_test: -0.01 [-0.14,+0.12]  spider: +4.35 [+4.09,+4.63]  mbpp: -0.10 [-0.23,+0.03]  | Q4: gsm_test: -0.16 [-0.62,+0.28]  spider: +12.97 [+12.13,+13.81]  mbpp: +1.57 [+1.16,+2.02]
+N=2 BTX(a) top1-expert     vs B0 (EAGLE public)    gsm_test: +1.85 [+1.56,+2.15]  spider: +2.95 [+2.69,+3.23]  mbpp: -2.36 [-2.55,-2.17]  | Q4: gsm_test: +5.54 [+4.66,+6.47]  spider: +10.88 [+10.08,+11.69]  mbpp: -3.52 [-4.09,-2.93]
+N=2 BTX(a) top1-expert     vs B1 (EAGLE GSM-ft)    gsm_test: -0.31 [-0.47,-0.15]  spider: +4.09 [+3.80,+4.39]  mbpp: -0.99 [-1.17,-0.82]  | Q4: gsm_test: -0.71 [-1.18,-0.24]  spider: +12.95 [+12.06,+13.89]  mbpp: -0.48 [-0.99,+0.05]
+N=2 BTX(b) pooled          vs B0 (EAGLE public)    gsm_test: +1.56 [+1.31,+1.82]  spider: +2.49 [+2.27,+2.71]  mbpp: -1.74 [-1.92,-1.57]  | Q4: gsm_test: +4.32 [+3.57,+5.09]  spider: +8.25 [+7.57,+8.94]  mbpp: -3.25 [-3.79,-2.73]
+N=2 BTX(b) pooled          vs B1 (EAGLE GSM-ft)    gsm_test: -0.61 [-0.76,-0.44]  spider: +3.62 [+3.38,+3.87]  mbpp: -0.38 [-0.53,-0.22]  | Q4: gsm_test: -1.94 [-2.53,-1.36]  spider: +10.32 [+9.58,+11.15]  mbpp: -0.21 [-0.68,+0.28]
+N=2 UP(a) top1-expert      vs B0 (EAGLE public)    gsm_test: +1.77 [+1.50,+2.03]  spider: +3.11 [+2.88,+3.34]  mbpp: -1.31 [-1.47,-1.14]  | Q4: gsm_test: +5.09 [+4.23,+5.92]  spider: +10.41 [+9.66,+11.16]  mbpp: -1.59 [-2.11,-1.04]
+N=2 UP(a) top1-expert      vs B1 (EAGLE GSM-ft)    gsm_test: -0.39 [-0.57,-0.20]  spider: +4.25 [+3.98,+4.50]  mbpp: +0.05 [-0.10,+0.22]  | Q4: gsm_test: -1.16 [-1.72,-0.63]  spider: +12.48 [+11.68,+13.32]  mbpp: +1.45 [+0.97,+1.94]
+N=2 UP(b) pooled           vs B0 (EAGLE public)    gsm_test: +1.72 [+1.45,+1.98]  spider: +3.02 [+2.77,+3.25]  mbpp: -1.29 [-1.46,-1.12]  | Q4: gsm_test: +4.79 [+4.01,+5.63]  spider: +10.00 [+9.24,+10.74]  mbpp: -1.36 [-1.89,-0.83]
+N=2 UP(b) pooled           vs B1 (EAGLE GSM-ft)    gsm_test: -0.44 [-0.61,-0.27]  spider: +4.15 [+3.88,+4.43]  mbpp: +0.07 [-0.07,+0.24]  | Q4: gsm_test: -1.47 [-2.00,-0.93]  spider: +12.06 [+11.22,+12.95]  mbpp: +1.69 [+1.22,+2.18]
+N=2 UPset(a) top1-expert   vs B0 (EAGLE public)    gsm_test: +2.07 [+1.80,+2.33]  spider: +3.25 [+3.00,+3.51]  mbpp: -1.34 [-1.49,-1.19]  | Q4: gsm_test: +5.88 [+5.04,+6.71]  spider: +10.52 [+9.71,+11.36]  mbpp: -1.27 [-1.77,-0.76]
+N=2 UPset(a) top1-expert   vs B1 (EAGLE GSM-ft)    gsm_test: -0.09 [-0.26,+0.07]  spider: +4.39 [+4.12,+4.66]  mbpp: +0.03 [-0.12,+0.18]  | Q4: gsm_test: -0.38 [-0.88,+0.16]  spider: +12.59 [+11.74,+13.46]  mbpp: +1.78 [+1.30,+2.25]
+N=2 UPset(b) pooled        vs B0 (EAGLE public)    gsm_test: +2.13 [+1.87,+2.40]  spider: +3.22 [+2.97,+3.45]  mbpp: -1.33 [-1.48,-1.17]  | Q4: gsm_test: +6.07 [+5.21,+6.94]  spider: +10.45 [+9.67,+11.26]  mbpp: -1.27 [-1.77,-0.76]
+N=2 UPset(b) pooled        vs B1 (EAGLE GSM-ft)    gsm_test: -0.03 [-0.19,+0.13]  spider: +4.35 [+4.10,+4.63]  mbpp: +0.03 [-0.12,+0.18]  | Q4: gsm_test: -0.18 [-0.70,+0.36]  spider: +12.52 [+11.59,+13.44]  mbpp: +1.78 [+1.33,+2.26]
+
+## Secondary: rescue rate (positions covered by passes 2..K but not by pass-1 top-N), %
+DE pooled              gsm_test: N=2 0.73 N=4 0.39  spider: N=2 0.66 N=4 0.21  mbpp: N=2 0.75 N=4 0.33
+BTX(b) pooled          gsm_test: N=2 2.95 N=4 1.39  spider: N=2 2.13 N=4 0.95  mbpp: N=2 5.26 N=4 2.45
+UP(b) pooled           gsm_test: N=2 2.50 N=4 1.17  spider: N=2 1.70 N=4 0.53  mbpp: N=2 2.49 N=4 1.12
+UPset(b) pooled        gsm_test: N=2 1.82 N=4 0.82  spider: N=2 1.20 N=4 0.35  mbpp: N=2 1.83 N=4 0.73
+
+## Secondary: per-pass top-1 (%) on test sets (pass order: DE = D1,DE1,DE2; routed = by router logit)
+DE pooled              gsm_test: 82.3/82.3/82.2  spider: 86.8/86.8/86.9  mbpp: 79.5/79.7/79.5
+BTX(b) pooled          gsm_test: 81.8/78.8/76.5  spider: 86.3/81.4/77.4  mbpp: 77.5/79.1/81.8
+UP(b) pooled           gsm_test: 81.7/80.9/81.1  spider: 86.5/85.2/84.8  mbpp: 80.2/79.3/79.7
+UPset(b) pooled        gsm_test: 82.3/82.1/82.0  spider: 86.7/86.4/86.7  mbpp: 79.8/79.3/79.5
+
+## Secondary: router-domain mutual information (test sets pooled, bits) and domain -> top-1 expert contingency
+BTX: MI = 0.5951 bits (H(domain)=1.531, max useful ~ 1.531)
+  rows = domain (gsm_test, spider, mbpp), cols = expert; row-normalised %
+  gsm_test     0.0  100.0    0.0   (n=39275)
+  spider       0.0    0.1   99.9   (n=45637)
+  mbpp         0.0   18.6   81.4   (n=73167)
+UP: MI = 0.0142 bits (H(domain)=1.531, max useful ~ 1.531)
+  rows = domain (gsm_test, spider, mbpp), cols = expert; row-normalised %
+  gsm_test    27.6   27.7   18.1   26.5   (n=39275)
+  spider      26.3   24.4   23.0   26.3   (n=45637)
+  mbpp        22.9   37.2   20.7   19.2   (n=73167)
+UPset: MI = 0.0392 bits (H(domain)=1.531, max useful ~ 1.531)
+  rows = domain (gsm_test, spider, mbpp), cols = expert; row-normalised %
+  gsm_test    21.1   23.9   24.4   30.5   (n=39275)
+  spider      16.7   24.8   27.4   31.1   (n=45637)
+  mbpp        19.1   16.5   13.5   50.9   (n=73167)
+
+## Secondary: BTX vs BTXo (oracle domain routing); N=2 and N=4
+N=2 BTX(a) top1-expert       vs BTXo oracle (post-ft)    gsm_test: +0.00 [+0.00,+0.00]  spider: +0.00 [+0.00,+0.01]  mbpp: -2.36 [-2.56,-2.19]
+N=2 BTXo oracle (post-ft)    vs BTXo oracle (pre-ft)     gsm_test: -0.02 [-0.14,+0.12]  spider: -0.12 [-0.21,-0.03]  mbpp: +0.00 [+0.00,+0.00]
+N=2 BTXo oracle (post-ft)    vs D1                       gsm_test: -0.32 [-0.47,-0.16]  spider: -0.25 [-0.37,-0.13]  mbpp: +1.44 [+1.28,+1.61]
+N=2 BTXo oracle (pre-ft)     vs D1                       gsm_test: -0.31 [-0.45,-0.16]  spider: -0.13 [-0.24,-0.02]  mbpp: +1.44 [+1.28,+1.61]
+N=4 BTX(a) top1-expert       vs BTXo oracle (post-ft)    gsm_test: +0.00 [+0.00,+0.00]  spider: +0.00 [+0.00,+0.01]  mbpp: -1.07 [-1.19,-0.95]
+N=4 BTXo oracle (post-ft)    vs BTXo oracle (pre-ft)     gsm_test: -0.03 [-0.11,+0.05]  spider: -0.06 [-0.12,-0.00]  mbpp: +0.00 [+0.00,+0.00]
+N=4 BTXo oracle (post-ft)    vs D1                       gsm_test: -0.16 [-0.27,-0.05]  spider: -0.24 [-0.32,-0.15]  mbpp: +0.62 [+0.51,+0.73]
+N=4 BTXo oracle (pre-ft)     vs D1                       gsm_test: -0.12 [-0.23,-0.02]  spider: -0.18 [-0.26,-0.10]  mbpp: +0.62 [+0.51,+0.73]
+
+## Val coverage (%) @1/@2 (combined val, gsm val, spider val)
+B0 (EAGLE public)          val: 80.8/90.2  val_gsm: 79.0/88.8  val_spider: 82.4/91.5
+B1 (EAGLE GSM-ft)          val: 81.2/90.8  val_gsm: 81.9/91.1  val_spider: 80.5/90.5
+D1                         val: 85.6/93.4  val_gsm: 82.1/91.2  val_spider: 88.9/95.6
+D1set                      val: 85.6/93.5  val_gsm: 82.2/91.3  val_spider: 88.8/95.6
+D1w                        val: 85.4/93.3  val_gsm: 81.8/91.0  val_spider: 88.9/95.5
+DE pooled                  val: 85.6/93.4  val_gsm: 82.1/91.2  val_spider: 88.9/95.5
+DE b3                      val: 85.7/93.4  val_gsm: 82.1/91.1  val_spider: 89.1/95.6
+SP_gsm                     val: 80.2/90.2  val_gsm: 82.0/91.0  val_spider: 78.4/89.5
+SP_spider                  val: 82.7/91.3  val_gsm: 76.2/86.7  val_spider: 88.8/95.6
+BTX(a) top1-expert         val: 85.3/93.2  val_gsm: 81.8/90.9  val_spider: 88.5/95.3
+BTX(b) pooled              val: 85.3/92.7  val_gsm: 81.8/90.6  val_spider: 88.5/94.7
+BTX(c) b3                  val: 83.2/92.4  val_gsm: 80.9/90.5  val_spider: 85.2/94.3
+BTXo oracle (post-ft)      val: -  val_gsm: 81.8/90.9  val_spider: 88.5/95.3
+BTXo oracle (pre-ft)       val: -  val_gsm: 82.0/91.0  val_spider: 88.8/95.6
+UP(a) top1-expert          val: 85.0/93.3  val_gsm: 81.5/91.0  val_spider: 88.3/95.4
+UP(b) pooled               val: 85.0/93.2  val_gsm: 81.5/91.1  val_spider: 88.3/95.3
+UP(c) b3                   val: 85.1/93.2  val_gsm: 81.9/90.9  val_spider: 88.2/95.4
+UPset(a) top1-expert       val: 85.3/93.4  val_gsm: 81.9/91.1  val_spider: 88.4/95.6
+UPset(b) pooled            val: 85.3/93.4  val_gsm: 81.9/91.3  val_spider: 88.4/95.5
+UPset(c) b3                val: 85.9/93.5  val_gsm: 82.3/91.3  val_spider: 89.2/95.7

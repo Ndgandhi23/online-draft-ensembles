@@ -114,3 +114,24 @@ Drafts would read different teacher layers (low, mid and high, as EAGLE-3 does),
 - **Cost:**
   - caching hidden states at 3 layers;
   - training fc + attention + FFN per view, not just the FFN, about 10–20 minutes each.
+
+### E2 result (2026-10-23): not supported
+
+Full tables are in `results/e2_report.txt`; the figure is `results/fig_e2.png`.
+
+- **Pooled MoE routes vs the deep ensemble, at 3× compute:** UPset(b) − DE at N=2 is −0.02 / +0.00 / +0.13 (GSM / Spider / MBPP). Nothing reaches +1.
+  - The UP and UPset wins over D1w on MBPP are an artefact: D1w is itself 1.1 points worse than D1 there.
+- **At 1× compute:** every MoE readout is at most D1. D1set is about equal to D1.
+- **Specialization does not emerge in sparse upcycling.** Router–domain MI is 0.014 bits for UP and 0.039 for UPset.
+  - The BTX router does specialize on seen domains (MI 0.6 bits), but it never routes to the generalist B0.
+- **Key finding:** every arm fine-tuned on GSM + Spider loses 2–3 points of top-1 on unseen MBPP (B0 82.6 → D1 79.5).
+  - BTX with oracle routing gets the best of both: specialists on seen domains, the untouched generalist on unseen ones.
+
+| | GSM @2 | Spider @2 | MBPP @2 |
+|---|---|---|---|
+| BTX, oracle routing | 91.2 | 94.0 | 91.6 |
+| D1 | 91.5 | 94.3 | 90.2 |
+| B0 | 89.3 | 91.1 | 91.6 |
+
+  - So specialization pays when experts are trained on different data. What's missing is knowing when *not* to use a specialist.
+- **Next (E5):** a generalist plus specialists found without labels from broad data, routed per request by the loss on the first verified tokens, so that unseen tasks fall back to the generalist. Tested on the held-out EAGLE suite.
