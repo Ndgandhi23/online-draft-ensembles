@@ -12,6 +12,18 @@ attention, fc and embeddings frozen in every run, so for each position j we only
 Everything downstream trains/evaluates the FFN on these tensors alone.
 
     python code/01_cache.py --n-train 1200 --n-gsm-test 300 --n-spider 300
+
+Broad-domain splits (added 2026-10-23; all single-turn USER prompts in the Vicuna template):
+    sharegpt_train / sharegpt_val : first human turn of ShareGPT conversations, from
+        anon8231489123/ShareGPT_Vicuna_unfiltered (ShareGPT_V3_unfiltered_cleaned_split.json).
+        Filter: non-empty first human turn, 10..1500 chars, "English-ish" = >=90% ASCII characters.
+        Shuffle with seed 0; val = the n_val prompts right after the n_train train prompts (disjoint).
+    mtbench   : 80 first-turn questions (HuggingFaceH4/mt_bench_prompts)
+    humaneval : 164 problems (openai_humaneval), "Complete the following Python function:\n" + prompt
+    alpaca    : tatsu-lab/alpaca, 200 (seed 0), instruction (+ "\n\n" + input if present)
+    cnndm     : abisee/cnn_dailymail 3.0.0 test, 200 (seed 0), "Summarize the following article:\n" + article[:2000]
+    nq        : google-research-datasets/nq_open validation, 200 (seed 0), the question
+    python code/01_cache.py --sets sharegpt_train,sharegpt_val,mtbench,humaneval,alpaca,cnndm,nq --max-new 200 --bs 24
 """
 
 import argparse
@@ -44,6 +56,35 @@ def prompt_mbpp(text):
     return f"{SYS} USER: Write a Python function for this task: {text.strip()} ASSISTANT:"
 
 
+def prompt_plain(q):
+    return f"{SYS} USER: {q.strip()} ASSISTANT:"
+
+
+def _sharegpt_prompts(args):
+    from huggingface_hub import hf_hub_download
+    path = hf_hub_download("anon8231489123/ShareGPT_Vicuna_unfiltered",
+                           "ShareGPT_V3_unfiltered_cleaned_split.json", repo_type="dataset")
+    with open(path) as f:
+        data = json.load(f)
+    qs = []
+    for c in data:
+        turns = [t for t in c.get("conversations", []) if t.get("from") == "human"]
+        if not turns:
+            continue
+        q = (turns[0].get("value") or "").strip()
+        if not (10 <= len(q) <= 1500):
+            continue
+        if sum(ch.isascii() for ch in q) < 0.9 * len(q):
+            continue
+        qs.append(q)
+    import random
+    random.Random(0).shuffle(qs)
+    n_tr, n_va = args.n_sharegpt_train, args.n_sharegpt_val
+    print(f"sharegpt: {len(qs)} prompts after filtering", flush=True)
+    assert len(qs) >= n_tr + n_va
+    return qs[:n_tr], qs[n_tr:n_tr + n_va]
+
+
 def get_prompts(args):
     sets = [x.strip() for x in args.sets.split(",") if x.strip()]
     out = {}
@@ -68,6 +109,29 @@ def get_prompts(args):
             print("mbpp 'full' failed:", e, "-> trying 'mbpp'", flush=True)
             mb = load_dataset("google-research-datasets/mbpp", "mbpp", split="test")
         out["mbpp"] = [prompt_mbpp(r["text"]) for r in mb.select(range(min(args.n_mbpp, len(mb))))]
+    if "sharegpt_train" in sets or "sharegpt_val" in sets:
+        tr, va = _sharegpt_prompts(args)
+        if "sharegpt_train" in sets:
+            out["sharegpt_train"] = [prompt_plain(q) for q in tr]
+        if "sharegpt_val" in sets:
+            out["sharegpt_val"] = [prompt_plain(q) for q in va]
+    if "mtbench" in sets:
+        mt = load_dataset("HuggingFaceH4/mt_bench_prompts", split="train")
+        out["mtbench"] = [prompt_plain(r["prompt"][0]) for r in mt.select(range(min(args.n_mtbench, len(mt))))]
+    if "humaneval" in sets:
+        he = load_dataset("openai_humaneval", split="test")
+        out["humaneval"] = [prompt_plain("Complete the following Python function:\n" + r["prompt"])
+                            for r in he.select(range(min(args.n_humaneval, len(he))))]
+    if "alpaca" in sets:
+        al = load_dataset("tatsu-lab/alpaca", split="train").shuffle(seed=0).select(range(args.n_alpaca))
+        out["alpaca"] = [prompt_plain(r["instruction"] + (("\n\n" + r["input"]) if r["input"].strip() else ""))
+                         for r in al]
+    if "cnndm" in sets:
+        cn = load_dataset("abisee/cnn_dailymail", "3.0.0", split="test").shuffle(seed=0).select(range(args.n_cnndm))
+        out["cnndm"] = [prompt_plain("Summarize the following article:\n" + r["article"][:2000]) for r in cn]
+    if "nq" in sets:
+        nq = load_dataset("google-research-datasets/nq_open", split="validation").shuffle(seed=0).select(range(args.n_nq))
+        out["nq"] = [prompt_plain(r["question"]) for r in nq]
     unknown = set(sets) - set(out)
     assert not unknown, f"unknown sets {unknown}"
     return {k: out[k] for k in sets}
@@ -116,10 +180,21 @@ class Frontend(torch.nn.Module):
 def generate(model, tok, prompts, max_new, bs):
     order = sorted(range(len(prompts)), key=lambda i: len(prompts[i]))
     out = [None] * len(prompts)
-    for s in range(0, len(order), bs):
-        idx = order[s:s + bs]
-        enc = tok([prompts[i] for i in idx], return_tensors="pt", padding=True).to("cuda")
-        gen = model.generate(**enc, do_sample=False, max_new_tokens=max_new, pad_token_id=tok.pad_token_id)
+    def run(idx):
+        # OOM-safe: on CUDA OOM (long prompts at large bs) split the batch in half and retry.
+        oom = False
+        try:
+            enc = tok([prompts[i] for i in idx], return_tensors="pt", padding=True).to("cuda")
+            gen = model.generate(**enc, do_sample=False, max_new_tokens=max_new, pad_token_id=tok.pad_token_id)
+        except torch.OutOfMemoryError:
+            oom = True
+        if oom:   # retry outside the except block so the failed batch's tensors are freed
+            enc = gen = None
+            torch.cuda.empty_cache()
+            assert len(idx) > 1, "OOM with a single prompt"
+            h = len(idx) // 2
+            run(idx[:h]); run(idx[h:])
+            return
         gen = gen[:, enc.input_ids.shape[1]:]
         for r, i in enumerate(idx):
             p = enc.input_ids[r][enc.attention_mask[r].bool()].tolist()
@@ -130,8 +205,11 @@ def generate(model, tok, prompts, max_new, bs):
                 while g and g[-1] == tok.pad_token_id:
                     g.pop()
             out[i] = (p, g)
+
+    for s in range(0, len(order), bs):
+        idx = order[s:s + bs]
+        run(idx)
         print(f"  generated {min(s + bs, len(order))}/{len(order)}", flush=True)
-        del enc, gen
     return out
 
 
@@ -174,6 +252,13 @@ def main():
     ap.add_argument("--n-spider", type=int, default=300)
     ap.add_argument("--n-spider-train", type=int, default=1200)
     ap.add_argument("--n-mbpp", type=int, default=400)
+    ap.add_argument("--n-sharegpt-train", type=int, default=3000)
+    ap.add_argument("--n-sharegpt-val", type=int, default=300)
+    ap.add_argument("--n-mtbench", type=int, default=80)
+    ap.add_argument("--n-humaneval", type=int, default=164)
+    ap.add_argument("--n-alpaca", type=int, default=200)
+    ap.add_argument("--n-cnndm", type=int, default=200)
+    ap.add_argument("--n-nq", type=int, default=200)
     ap.add_argument("--sets", default="train,gsm_test,spider")
     ap.add_argument("--max-new", type=int, default=256)
     ap.add_argument("--bs", type=int, default=32)
