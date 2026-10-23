@@ -98,3 +98,15 @@ It is a side result. It costs K× draft compute, so it is reported against V_fus
 - **Reading:** post-hoc combination of fixed drafts can't capture the headroom an oracle selector has. That headroom is mostly selection noise. Specialization has to come from training and data, which is the premise of the main E4 experiment.
 
 Details: `results/e4a_report.md`.
+
+## Planned generalization phase (added 2026-10-23, before E4 results)
+
+GSM8K, Spider and MBPP are narrow, cleanly separated domains. Whichever approach turns out competitive (E4's MIX-K, or an E2 arm) is re-tested on broad data before any claim is made:
+
+- **Caching:** cache teacher responses for EAGLE's evaluation suite: MT-Bench (80 multi-turn questions), HumanEval, Alpaca, CNN/DailyMail and Natural Questions, plus GSM8K. Each set is subsampled to roughly 100–300 prompts.
+- **Stream data:** ShareGPT-style chat is the broad source for training and streaming. It is B0's own training distribution, so this is a fair home-turf test for EAGLE.
+- **Measures:**
+  - gain over B0 on domains seen in the stream vs domains never seen;
+  - forgetting;
+  - whether specialization still emerges (domain–adapter MI) when there are many fuzzy domains instead of 3 clean ones.
+- **Pass bar:** the approach must keep a gain of at least 1 point over B0 on the broad stream, and lose no more than 0.5 points on unseen sets.
