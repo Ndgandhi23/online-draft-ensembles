@@ -1,0 +1,86 @@
+=== E5r split-half routing headroom. Candidates ['B0', 'D1bstar', 'K4_SP1', 'K4_SP4']; requests with >= 32 positions only (all columns on the same requests). ===
+n requests kept / total: mtbench 73/80, humaneval 164/164, alpaca 150/200, cnndm 200/200, nq 171/200, gsm_test 274/300, spider 298/300, mbpp 400/400
+Columns: B0; ORACLE (biased, best-of-4 per request on its own cov@N, all positions); SH-cov / SH-loss = split-half cross-validated selector (select on half A by cov@2 / mean T1, ties -> B0, score on half B; and reverse; pooled over both directions = every position scored by a choice made from the other half); D1b*. SH selectors choose by cov@2 and the same choice is scored for cov@1.
+First-16 block: select on positions < 16 by cov@2, score on positions >= 16; its own B0/D1b*/ORACLE references are on positions >= 16 of the same requests.
+
+--- coverage@1 (%), full positions ---
+set                 B0      ORACLE      SH-cov     SH-loss        D1b*
+mtbench          76.14       77.09       76.01       75.90       75.99
+humaneval        83.81       84.83       83.83       83.85       84.04
+alpaca           74.43       75.40       74.12       74.19       73.81
+cnndm            74.02       74.86       73.96       73.92       73.81
+nq               64.03       65.39       63.77       63.85       63.84
+gsm_test         79.44       80.45       79.35       79.31       79.37
+spider           81.86       82.99       81.82       81.74       81.97
+mbpp             82.60       83.90       82.75       82.83       82.90
+MACRO            77.04       78.11       76.95       76.95       76.96
+
+--- coverage@1 (%), positions >= 16 ---
+set             B0_r16         F16    D1b*_r16  ORACLE_r16
+mtbench          75.98       75.97       75.88       76.94
+humaneval        83.61       83.52       83.59       84.52
+alpaca           74.39       74.12       73.63       75.35
+cnndm            74.37       74.32       74.15       75.26
+nq               63.14       62.98       62.89       64.63
+gsm_test         80.07       80.05       79.90       81.09
+spider           82.73       82.76       82.71       83.83
+mbpp             82.31       82.12       82.09       83.39
+MACRO            77.08       76.98       76.86       78.13
+
+--- coverage@2 (%), full positions ---
+set                 B0      ORACLE      SH-cov     SH-loss        D1b*
+mtbench          86.60       87.52       86.62       86.62       86.58
+humaneval        92.18       93.05       92.15       92.35       92.38
+alpaca           85.39       86.17       85.22       85.14       85.07
+cnndm            83.86       84.79       83.82       83.93       83.93
+nq               76.38       77.59       76.15       76.33       76.46
+gsm_test         89.43       90.15       89.32       89.15       89.21
+spider           91.08       91.98       91.13       91.19       91.31
+mbpp             91.60       92.63       91.70       91.85       91.85
+MACRO            87.07       87.99       87.01       87.07       87.10
+
+--- coverage@2 (%), positions >= 16 ---
+set             B0_r16         F16    D1b*_r16  ORACLE_r16
+mtbench          86.45       86.54       86.32       87.34
+humaneval        92.31       92.09       92.07       92.93
+alpaca           85.35       85.25       84.92       86.08
+cnndm            84.25       84.24       84.23       85.16
+nq               75.50       75.43       75.54       76.76
+gsm_test         89.99       89.85       89.70       90.75
+spider           91.93       91.83       91.75       92.64
+mbpp             91.72       91.46       91.43       92.46
+MACRO            87.19       87.09       86.99       88.01
+
+=== paired bootstrap (prompts, 2000 resamples), macro difference in points [95% CI] ===
+@1 ORACLE (biased) - B0               +1.07 [+1.01,+1.14]
+@1 split-half(cov) - B0               -0.09 [-0.17,-0.01]
+@1 split-half(loss) - B0              -0.09 [-0.17,-0.00]
+@1 D1b* - B0                          -0.08 [-0.16,+0.02]
+@1 first-16(cov) - B0 (pos >= 16)     -0.10 [-0.17,-0.02]
+@1 ORACLE (biased) - B0 (pos >= 16)   +1.05 [+0.99,+1.12]
+@1 D1b* - B0 (pos >= 16)              -0.22 [-0.32,-0.12]
+@2 ORACLE (biased) - B0               +0.92 [+0.86,+0.98]
+@2 split-half(cov) - B0               -0.05 [-0.12,+0.02]
+@2 split-half(loss) - B0              +0.00 [-0.07,+0.08]
+@2 D1b* - B0                          +0.03 [-0.04,+0.12]
+@2 first-16(cov) - B0 (pos >= 16)     -0.10 [-0.15,-0.05]
+@2 ORACLE (biased) - B0 (pos >= 16)   +0.83 [+0.77,+0.88]
+@2 D1b* - B0 (pos >= 16)              -0.20 [-0.27,-0.11]
+
+per-set @2 differences vs B0 [95% CI]:
+split-half(cov): mtbench +0.02 [-0.30,+0.32]; humaneval -0.03 [-0.19,+0.14]; alpaca -0.17 [-0.35,+0.03]; cnndm -0.04 [-0.20,+0.14]; nq -0.23 [-0.48,+0.02]; gsm_test -0.11 [-0.23,+0.02]; spider +0.04 [-0.07,+0.16]; mbpp +0.10 [-0.01,+0.22]
+split-half(loss): mtbench +0.02 [-0.28,+0.33]; humaneval +0.17 [+0.00,+0.33]; alpaca -0.25 [-0.47,-0.03]; cnndm +0.07 [-0.10,+0.24]; nq -0.05 [-0.34,+0.26]; gsm_test -0.28 [-0.45,-0.11]; spider +0.10 [-0.03,+0.23]; mbpp +0.24 [+0.13,+0.36]
+first-16: mtbench +0.09 [-0.11,+0.33]; humaneval -0.22 [-0.38,-0.07]; alpaca -0.11 [-0.26,+0.05]; cnndm -0.01 [-0.12,+0.12]; nq -0.07 [-0.24,+0.11]; gsm_test -0.13 [-0.28,-0.01]; spider -0.10 [-0.22,+0.02]; mbpp -0.26 [-0.39,-0.14]
+
+=== selection stability (fraction of requests where the half-A choice == half-B choice) ===
+set         cov agree  loss agree  cov nonB0  loss nonB0
+mtbench          30.1        38.4       61.0        85.6
+humaneval        22.6        33.5       71.6        91.2
+alpaca           32.0        30.0       53.3        84.7
+cnndm            29.0        33.5       58.8        80.5
+nq               32.7        37.4       50.6        85.4
+gsm_test         36.9        36.9       45.4        90.9
+spider           30.9        34.9       57.9        91.6
+mbpp             24.5        44.2       67.4        94.9
+macro            29.8        36.1       58.2        88.1
+pooled           29.6        37.1       58.5        89.5

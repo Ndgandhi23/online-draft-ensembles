@@ -149,3 +149,17 @@ Full tables are in `results/e5r_report.txt`; the figure is `results/fig_e5r.png`
 **Next steps:**
 1. An honest split-half check of the per-request oracle. The candidate is selected on the first half of each request and scored on the second half.
 2. **E6:** multi-step acceptance length (τ), the metric the EAGLE paper reports. One-step coverage is near its ceiling for B0, and errors compound with depth, which is where diversity might matter.
+
+## Split-half check (2026-10-23): no real per-request routing headroom
+
+The oracle is selection-biased because it picks the best candidate per request using the same tokens it is scored on. This check makes the choice on one half of each request and scores it on the other half. All figures are macro coverage@2 relative to B0.
+
+| Selector | Gain vs B0 |
+|---|---|
+| ORACLE-req (biased) | +0.92 |
+| Split-half, choice by coverage | −0.05 [−0.12, +0.02] |
+| Split-half, choice by loss | +0.00 [−0.07, +0.08] |
+| Choice made on the first 16 positions | −0.10 [−0.15, −0.05] |
+
+- The choice made on one half matches the choice made on the other on only 30–37% of requests. Picking at random would match 25% of the time.
+- So the oracle's apparent +0.9 is selection bias. Among these near-identical candidates, routing per request has nothing real to exploit. Full tables are in `results/e5r_splithalf.txt`.
