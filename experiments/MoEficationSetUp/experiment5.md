@@ -123,3 +123,29 @@ Full tables are in `results/e5_report.txt`; the figure is `results/fig_e5.png`.
 **Rules:** H5.1–H5.4 are unchanged, except that D1b-long is replaced by the best single model on val.
 
 **What a failure would mean:** if no fine-tuned model beats B0 on val, then broad fine-tuning cannot beat EAGLE's own training at this data scale. Specialists built from B0 plus the generalist fallback is then the only route left, and it is tested regardless.
+
+## E5r result (2026-10-23): broad fine-tuning cannot beat EAGLE's own head at this scale
+
+Full tables are in `results/e5r_report.txt`; the figure is `results/fig_e5r.png`.
+
+**Early stopping:**
+- The best broad fine-tune, D1b* (lr 1e-5, 1 epoch), scores val cov@1 76.08, below B0's 76.31. So INIT = B0.
+- Only 2 of the 4 specialists built from B0 survive pruning (SP1, and SP4 for code), each at +0.23 on its own val cluster.
+
+**Hypotheses:**
+
+| Hypothesis | Verdict | Detail |
+|---|---|---|
+| H5.1 | FAIL | D1b* − B0 = +0.03 |
+| H5.2 | PASS | no set below −0.5; worst is Alpaca at −0.32 |
+| H5.3 | FAIL | the variant chosen on val, GS-centroid, is −0.05 vs B0 |
+| H5.4 | FAIL for GS-centroid | specialist share 22%. The loss-routed variants would pass (MI 0.47–0.73 bits, share 36–50%) |
+
+- Specialists add nothing beyond the fallback: GS-loss vs G-only is −0.01.
+- ORACLE-req is +0.93 over B0, but that number is selection-biased.
+
+**Conclusion.** The large narrow-domain gains in E2 and E3 were in-domain effects: fine-tuning on GSM/Spider and testing on GSM/Spider. On broad data, FFN-only fine-tuning on 3000 prompts cannot beat the public EAGLE head (trained by the EAGLE authors on about 68k conversations). Label-free specialization does emerge (code requests go to the code specialist), but the specialists are barely better than the generalist.
+
+**Next steps:**
+1. An honest split-half check of the per-request oracle. The candidate is selected on the first half of each request and scored on the second half.
+2. **E6:** multi-step acceptance length (τ), the metric the EAGLE paper reports. One-step coverage is near its ceiling for B0, and errors compound with depth, which is where diversity might matter.
