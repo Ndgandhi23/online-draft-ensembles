@@ -6,3 +6,4 @@ __pycache__/
 
 # per-position hit/top-k arrays (large, regenerable)
 experiments/MoEficationSetUp/results/*.npz
+experiments/MoEficationSetUp/results/*.npy
