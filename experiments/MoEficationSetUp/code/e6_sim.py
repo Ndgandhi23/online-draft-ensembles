@@ -20,9 +20,15 @@ CKPT = {"B0": None, "D1b": "e5r_D1b_lr1e-05.pt", "SP4": "e5r_K4_SP4.pt", "SP1": 
 dev = "cuda"
 
 
+E7_NAMES = {"T1": "e7_T1.pt", "T1s": "e7_T1s.pt", "MCLA": "e7_MCLA.pt", "MCLB": "e7_MCLB.pt"}   # E7: full-head checkpoints (all params except embed)
+
+
 def build_head(name):
     m = e3.Head(e3.load_sd(), 1).to(dev).eval()
-    if CKPT[name]:
+    if name in E7_NAMES:
+        r = m.load_state_dict(torch.load(os.path.join(CACHE, "ckpt", E7_NAMES[name])), strict=False)
+        assert r.unexpected_keys == [] and r.missing_keys == ["embed"], r
+    elif CKPT[name]:
         sd = torch.load(os.path.join(CACHE, "ckpt", CKPT[name]))
         for k, mod in (("gate", m.gate), ("up", m.up), ("down", m.down)): mod.weight.data.copy_(sd[k].float())
         m.norm_w.data.copy_(sd["norm_w"].float())
@@ -228,7 +234,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--draft"); ap.add_argument("--sets", default="mtbench,humaneval,alpaca,cnndm,nq,gsm_test,spider,mbpp,sharegpt_val")
     ap.add_argument("--stride", type=int, default=1); ap.add_argument("--exact-check", action="store_true")
-    ap.add_argument("--max-seqs", type=int, default=None)
+    ap.add_argument("--max-seqs", type=int, default=None); ap.add_argument("--prefix", default="e6")
     a = ap.parse_args(); torch.backends.cuda.matmul.allow_tf32 = False
     if a.exact_check: return exact_check()
     lm = torch.load(os.path.join(CACHE, "lm_head.pt")).to(dev).float()
@@ -255,7 +261,7 @@ def main():
         if not mixed:
             hit = out["chain_ids"][:, :, 0] == out["teach"]                         # [S,D]
             out["tau_chain"] = (1 + np.cumprod(hit, 1).sum(1)).astype(np.int8)
-        np.savez(os.path.join(RES, f"e6_{a.draft}_{s}.npz"), **out)
+        np.savez(os.path.join(RES, f"{a.prefix}_{a.draft}_{s}.npz"), **out)
         msg = f"[{a.draft}/{s}] n={len(out['pid'])} seqs={len(seqs)} tau_tree={out['tau_tree'].mean():.3f}"
         if not mixed: msg += f" tau_chain={out['tau_chain'].mean():.3f}"
         print(msg + f" wall={time.time()-t0:.0f}s", flush=True)

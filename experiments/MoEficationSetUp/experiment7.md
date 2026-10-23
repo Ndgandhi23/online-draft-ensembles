@@ -70,3 +70,32 @@ If H7.1 fails, the MCL arms still run, judged against B0 and the seed control. T
 - Per-depth union gain (as in E6b) for MCL vs seeds.
 - Win shares of the MCL heads by depth and by eval set: do the heads split by depth, by domain, or by token type?
 - The 8-set per-set table of τ_tree.
+
+## Result (2026-10-23)
+
+H7.1 and H7.2 pass, and the expected complementarity at depth appears. H7.3 and H7.4 fail. Full tables are in `results/e7_report.txt`, and the figure is `results/fig_e7.png`.
+
+All numbers are macro tree τ over the 8 eval sets. "Speedup" is the estimate τ / (1 + 0.036 · F), where F is the number of draft forward passes (5 for one head, 10 for a MIX tree).
+
+| Draft | Tree τ | Speedup |
+|---|---|---|
+| B0 | 3.794 | 3.217 |
+| **T1 (TTT)** | **3.848** | **3.264** |
+| T1s | 3.855 | 3.269 |
+| MCL-A | 3.793 | 3.217 |
+| MCL-B | 3.732 | 3.165 |
+| MIX(T1, T1s) | 3.854 | 2.837 |
+| MIX(MCL-A, MCL-B) | 3.826 | 2.817 |
+
+- **H7.1 PASS.** T1 − B0 = +0.055 τ [+0.051, +0.059]. This is the first method in the project to beat the original EAGLE head on broad held-out data.
+- **H7.2 PASS.** The MCL heads disagree on top-1 at d=3 on 24.9% of positions, against 9.8% for the seed pair. Neither head collapses: the win share is 0.47.
+- **The first real complementarity in the project, and it grows with depth.** For the MCL pair, the union gain from d=1 to d=5 is +0.50, +0.91, +1.14 [1.00, 1.28], +1.11 and +1.12 points. For the seed pair it is about 0 at every depth.
+- **H7.3 FAIL.** MIX(MCL) is 0.022 below T1. Two causes:
+  - the MCL heads are individually weaker;
+  - the naive MIX tree splits children at every depth, which halves the depth-1 slots, where there is no complementarity.
+- **H7.4 FAIL.** Running two heads doubles the draft cost, so MIX(MCL)'s speedup (2.82) is far below T1's (3.26).
+
+**Next (E8).** Each failure mode has a design fix:
+- *Depth-gated* mixing: the primary head owns depth 1, and the partner adds siblings only at depth ≥ 2.
+- MCL warm-started from T1, so the heads keep T1's quality.
+- A one-trunk, K-expert (LoRA) MCL head: self-specializing experts inside one draft at about 1× cost. This is the MoE intuition in its efficient form.
