@@ -1,0 +1,94 @@
+=== E6 report ===
+Setup: starts = every response position j with j+7<=L-1 (all positions, no sampling); exact sequences only. Chain depth 6, tree = mc_sim_7b_63 (25 nodes + root, depth<=5).
+
+--- mean tau (chain / tree) per set ---
+set           B0 chain   B0 tree  D1b chain  D1b tree  SP4 chain  SP4 tree  SP1 chain  SP1 tree
+mtbench          3.088     3.711      3.067     3.709      3.059     3.686      3.068     3.704
+humaneval        3.784     4.283      3.781     4.284      3.746     4.271      3.757     4.274
+alpaca           3.028     3.664      2.994     3.642      2.992     3.638      3.008     3.648
+cnndm            2.800     3.396      2.767     3.367      2.765     3.365      2.796     3.392
+nq               2.381     3.054      2.386     3.046      2.361     3.030      2.381     3.043
+gsm_test         3.223     3.883      3.187     3.857      3.214     3.871      3.208     3.872
+spider           3.609     4.149      3.602     4.141      3.602     4.140      3.580     4.131
+mbpp             3.639     4.207      3.641     4.218      3.630     4.214      3.619     4.200
+sharegpt_val      3.131     3.748      3.104     3.732      3.108     3.729      3.115     3.738
+MACRO(8)         3.194     3.794      3.178     3.783      3.171     3.777      3.177     3.783
+(n starts: mtbench=11840, humaneval=31301, alpaca=23745, cnndm=30043, nq=17655, gsm_test=37580, spider=44137, mbpp=70777, sharegpt_val=50073)
+
+--- E6a / H6.1 ---  B0 tau_tree mtbench = 3.711; paper (arXiv 2401.15077 Table 2, Vicuna-7B T=0, MT-bench) = 3.94 (confirmed via WebFetch of arxiv HTML); band +-15% = [3.35,4.53]; deviation -5.8%  -> PASS
+    chain tau mtbench = 3.088; paper Table 5 chain draft tau = 3.20 (via WebFetch summary)
+    paper (Table 1, T=0, Vicuna-7B tree tau): HumanEval 4.29, GSM8K 4.00, Alpaca 3.86 ; ours: 4.28, 3.88, 3.66
+
+--- tau_tree difference vs B0 (paired bootstrap over prompts, 95% CI) ---
+tau_tree  D1b -B0: mtbench=-0.003 humaneval=+0.000 alpaca=-0.022 cnndm=-0.028 nq=-0.008 gsm_test=-0.026 spider=-0.008 mbpp=+0.011 | macro -0.010 [-0.014,-0.007]
+tau_tree  SP4 -B0: mtbench=-0.025 humaneval=-0.013 alpaca=-0.027 cnndm=-0.030 nq=-0.024 gsm_test=-0.012 spider=-0.009 mbpp=+0.006 | macro -0.017 [-0.020,-0.014]
+tau_tree  SP1 -B0: mtbench=-0.007 humaneval=-0.009 alpaca=-0.016 cnndm=-0.003 nq=-0.011 gsm_test=-0.011 spider=-0.018 mbpp=-0.007 | macro -0.010 [-0.013,-0.008]
+tau_chain D1b -B0: mtbench=-0.021 humaneval=-0.003 alpaca=-0.034 cnndm=-0.033 nq=+0.005 gsm_test=-0.036 spider=-0.007 mbpp=+0.002 | macro -0.016 [-0.021,-0.011]
+tau_chain SP4 -B0: mtbench=-0.029 humaneval=-0.038 alpaca=-0.036 cnndm=-0.034 nq=-0.021 gsm_test=-0.009 spider=-0.007 mbpp=-0.009 | macro -0.023 [-0.028,-0.018]
+tau_chain SP1 -B0: mtbench=-0.019 humaneval=-0.026 alpaca=-0.021 cnndm=-0.004 nq=-0.000 gsm_test=-0.015 spider=-0.029 mbpp=-0.020 | macro -0.017 [-0.021,-0.012]
+
+--- E6b: filled union@2 minus max(top2 A, top2 B), points; conditioned on both chains correct through d-1 ---
+
+Pair (B0, D1b)
+ d=1 macro gain +0.05 [-0.03,+0.09]  top1-disagree 7.4%  rescue(B hits,A misses) 2.4% (A hits,B misses) 2.4%  n_pos(total over 8 sets)=267078
+      per set: mtbench:+0.17[-0.16,+0.28](n=11840)  humaneval:+0.04[-0.12,+0.20](n=31301)  alpaca:+0.10[-0.01,+0.20](n=23745)  cnndm:-0.08[-0.29,+0.03](n=30043)  nq:-0.06[-0.32,+0.10](n=17655)  gsm_test:+0.05[-0.03,+0.11](n=37580)  spider:-0.10[-0.23,+0.04](n=44137)  mbpp:+0.25[+0.13,+0.36](n=70777)
+ d=2 macro gain +0.04 [-0.03,+0.07]  top1-disagree 9.6%  rescue(B hits,A misses) 2.6% (A hits,B misses) 2.9%  n_pos(total over 8 sets)=204454
+      per set: mtbench:+0.06[-0.14,+0.22](n=8684)  humaneval:+0.21[+0.09,+0.28](n=25664)  alpaca:+0.01[-0.12,+0.13](n=16908)  cnndm:-0.06[-0.18,+0.06](n=21562)  nq:+0.03[-0.24,+0.18](n=10755)  gsm_test:-0.08[-0.17,+0.01](n=29000)  spider:-0.02[-0.10,+0.06](n=35133)  mbpp:+0.16[-0.01,+0.20](n=56748)
+ d=3 macro gain +0.07 [-0.03,+0.12]  top1-disagree 10.8%  rescue(B hits,A misses) 2.9% (A hits,B misses) 3.2%  n_pos(total over 8 sets)=142128
+      per set: mtbench:+0.16[-0.28,+0.41](n=5712)  humaneval:+0.19[+0.06,+0.31](n=19360)  alpaca:-0.05[-0.41,+0.10](n=10904)  cnndm:+0.01[-0.16,+0.19](n=13411)  nq:+0.30[-0.07,+0.56](n=5706)  gsm_test:-0.11[-0.22,-0.01](n=19854)  spider:+0.04[-0.07,+0.13](n=25353)  mbpp:+0.04[-0.14,+0.13](n=41828)
+ d=4 macro gain +0.02 [-0.16,+0.11]  top1-disagree 11.6%  rescue(B hits,A misses) 3.1% (A hits,B misses) 3.3%  n_pos(total over 8 sets)=94834
+      per set: mtbench:+0.03[-0.61,+0.31](n=3629)  humaneval:+0.06[-0.24,+0.19](n=13914)  alpaca:+0.13[-0.24,+0.36](n=6844)  cnndm:+0.03[-0.21,+0.26](n=7611)  nq:-0.47[-1.43,+0.31](n=2956)  gsm_test:+0.05[-0.11,+0.19](n=12754)  spider:+0.17[+0.00,+0.27](n=17908)  mbpp:+0.15[-0.11,+0.27](n=29218)
+ d=5 macro gain -0.06 [-0.26,+0.07]  top1-disagree 11.7%  rescue(B hits,A misses) 3.2% (A hits,B misses) 3.4%  n_pos(total over 8 sets)=62462
+      per set: mtbench:-0.44[-1.40,+0.31](n=2262)  humaneval:+0.12[-0.24,+0.34](n=9885)  alpaca:-0.19[-0.94,+0.25](n=4281)  cnndm:-0.19[-0.48,+0.08](n=4137)  nq:+0.34[-0.30,+0.88](n=1479)  gsm_test:-0.16[-0.38,+0.03](n=7891)  spider:-0.04[-0.18,+0.09](n=12580)  mbpp:+0.09[-0.20,+0.31](n=19947)
+
+Pair (B0, SP4)
+ d=1 macro gain +0.08 [+0.03,+0.11]  top1-disagree 6.6%  rescue(B hits,A misses) 2.0% (A hits,B misses) 2.2%  n_pos(total over 8 sets)=267078
+      per set: mtbench:+0.08[-0.08,+0.23](n=11840)  humaneval:+0.12[-0.05,+0.27](n=31301)  alpaca:+0.05[-0.04,+0.14](n=23745)  cnndm:+0.02[-0.03,+0.08](n=30043)  nq:-0.04[-0.15,+0.07](n=17655)  gsm_test:+0.01[-0.05,+0.07](n=37580)  spider:+0.12[-0.00,+0.20](n=44137)  mbpp:+0.24[+0.14,+0.35](n=70777)
+ d=2 macro gain +0.02 [-0.03,+0.06]  top1-disagree 8.7%  rescue(B hits,A misses) 2.4% (A hits,B misses) 2.7%  n_pos(total over 8 sets)=204720
+      per set: mtbench:+0.05[-0.12,+0.21](n=8719)  humaneval:+0.08[-0.03,+0.18](n=25664)  alpaca:+0.04[-0.07,+0.15](n=17009)  cnndm:-0.05[-0.16,+0.07](n=21543)  nq:+0.05[-0.15,+0.23](n=10812)  gsm_test:-0.01[-0.09,+0.08](n=29035)  spider:+0.07[-0.02,+0.13](n=35193)  mbpp:-0.07[-0.23,+0.06](n=56745)
+ d=3 macro gain -0.01 [-0.11,+0.04]  top1-disagree 9.9%  rescue(B hits,A misses) 2.6% (A hits,B misses) 3.0%  n_pos(total over 8 sets)=142555
+      per set: mtbench:+0.03[-0.23,+0.27](n=5749)  humaneval:+0.00[-0.17,+0.11](n=19344)  alpaca:-0.05[-0.22,+0.10](n=11053)  cnndm:-0.01[-0.17,+0.13](n=13410)  nq:+0.12[-0.41,+0.33](n=5777)  gsm_test:-0.00[-0.14,+0.11](n=20030)  spider:-0.06[-0.16,+0.03](n=25486)  mbpp:-0.11[-0.29,+0.07](n=41706)
+ d=4 macro gain +0.01 [-0.11,+0.07]  top1-disagree 10.4%  rescue(B hits,A misses) 2.7% (A hits,B misses) 3.1%  n_pos(total over 8 sets)=95521
+      per set: mtbench:+0.14[-0.28,+0.39](n=3631)  humaneval:+0.02[-0.16,+0.15](n=13894)  alpaca:+0.27[-0.12,+0.41](n=6961)  cnndm:-0.05[-0.25,+0.14](n=7681)  nq:-0.03[-0.41,+0.27](n=2988)  gsm_test:+0.16[-0.21,+0.27](n=12982)  spider:-0.10[-0.37,+0.07](n=18130)  mbpp:-0.30[-0.53,-0.08](n=29254)
+ d=5 macro gain -0.13 [-0.32,-0.01]  top1-disagree 10.9%  rescue(B hits,A misses) 2.8% (A hits,B misses) 3.1%  n_pos(total over 8 sets)=63124
+      per set: mtbench:-0.48[-1.37,+0.26](n=2269)  humaneval:+0.04[-0.36,+0.24](n=9765)  alpaca:-0.09[-0.73,+0.13](n=4365)  cnndm:-0.16[-0.45,+0.09](n=4244)  nq:+0.26[-0.22,+0.78](n=1513)  gsm_test:-0.01[-0.45,+0.12](n=8068)  spider:-0.02[-0.24,+0.07](n=12822)  mbpp:-0.54[-0.84,-0.25](n=20078)
+
+Pair (B0, SP1)
+ d=1 macro gain -0.03 [-0.08,-0.01]  top1-disagree 5.3%  rescue(B hits,A misses) 1.5% (A hits,B misses) 1.8%  n_pos(total over 8 sets)=267078
+      per set: mtbench:-0.14[-0.40,+0.01](n=11840)  humaneval:-0.01[-0.11,+0.03](n=31301)  alpaca:-0.12[-0.19,-0.04](n=23745)  cnndm:+0.00[-0.16,+0.06](n=30043)  nq:+0.16[+0.01,+0.24](n=17655)  gsm_test:-0.05[-0.10,+0.01](n=37580)  spider:-0.05[-0.10,-0.01](n=44137)  mbpp:-0.02[-0.12,+0.05](n=70777)
+ d=2 macro gain +0.00 [-0.05,+0.03]  top1-disagree 7.0%  rescue(B hits,A misses) 1.9% (A hits,B misses) 2.1%  n_pos(total over 8 sets)=206024
+      per set: mtbench:-0.02[-0.18,+0.12](n=8778)  humaneval:-0.07[-0.24,+0.01](n=25878)  alpaca:+0.10[-0.01,+0.21](n=17091)  cnndm:-0.02[-0.11,+0.06](n=21677)  nq:+0.09[-0.08,+0.25](n=10867)  gsm_test:-0.03[-0.10,+0.03](n=29200)  spider:-0.03[-0.15,+0.02](n=35222)  mbpp:+0.01[-0.12,+0.05](n=57311)
+ d=3 macro gain -0.02 [-0.07,+0.02]  top1-disagree 7.9%  rescue(B hits,A misses) 2.1% (A hits,B misses) 2.4%  n_pos(total over 8 sets)=144754
+      per set: mtbench:+0.02[-0.24,+0.19](n=5838)  humaneval:-0.02[-0.10,+0.06](n=19745)  alpaca:-0.03[-0.19,+0.12](n=11209)  cnndm:-0.01[-0.18,+0.09](n=13652)  nq:+0.09[-0.14,+0.29](n=5856)  gsm_test:-0.13[-0.22,-0.04](n=20209)  spider:+0.02[-0.07,+0.11](n=25601)  mbpp:-0.07[-0.13,-0.01](n=42644)
+ d=4 macro gain +0.01 [-0.07,+0.06]  top1-disagree 8.2%  rescue(B hits,A misses) 2.2% (A hits,B misses) 2.3%  n_pos(total over 8 sets)=97682
+      per set: mtbench:+0.08[-0.23,+0.24](n=3736)  humaneval:-0.02[-0.23,+0.06](n=14331)  alpaca:-0.04[-0.24,+0.13](n=7139)  cnndm:+0.16[-0.01,+0.34](n=7898)  nq:-0.16[-0.48,+0.11](n=3055)  gsm_test:+0.02[-0.16,+0.11](n=13156)  spider:+0.03[-0.07,+0.12](n=18198)  mbpp:+0.02[-0.06,+0.09](n=30169)
+ d=5 macro gain -0.15 [-0.31,-0.05]  top1-disagree 8.3%  rescue(B hits,A misses) 2.1% (A hits,B misses) 2.3%  n_pos(total over 8 sets)=65013
+      per set: mtbench:-0.72[-1.57,+0.04](n=2354)  humaneval:-0.04[-0.19,+0.05](n=10220)  alpaca:-0.27[-0.63,-0.06](n=4519)  cnndm:+0.09[-0.23,+0.31](n=4395)  nq:+0.13[-0.33,+0.53](n=1570)  gsm_test:-0.08[-0.47,+0.05](n=8240)  spider:-0.23[-0.35,-0.11](n=12846)  mbpp:-0.06[-0.16,+0.02](n=20869)
+
+Pair (D1b, SP4)
+ d=1 macro gain +0.03 [-0.01,+0.06]  top1-disagree 7.3%  rescue(B hits,A misses) 2.3% (A hits,B misses) 2.4%  n_pos(total over 8 sets)=267078
+      per set: mtbench:-0.05[-0.20,+0.09](n=11840)  humaneval:+0.05[-0.11,+0.11](n=31301)  alpaca:+0.07[-0.06,+0.16](n=23745)  cnndm:+0.00[-0.08,+0.08](n=30043)  nq:+0.01[-0.13,+0.13](n=17655)  gsm_test:+0.06[-0.01,+0.13](n=37580)  spider:+0.08[+0.02,+0.14](n=44137)  mbpp:+0.04[-0.07,+0.12](n=70777)
+ d=2 macro gain -0.02 [-0.11,+0.02]  top1-disagree 10.0%  rescue(B hits,A misses) 2.8% (A hits,B misses) 2.9%  n_pos(total over 8 sets)=204571
+      per set: mtbench:+0.10[-0.13,+0.28](n=8662)  humaneval:-0.01[-0.12,+0.07](n=25746)  alpaca:-0.07[-0.28,+0.06](n=16826)  cnndm:+0.09[-0.17,+0.20](n=21457)  nq:-0.03[-0.26,+0.16](n=10706)  gsm_test:-0.02[-0.26,+0.13](n=28875)  spider:-0.10[-0.26,+0.05](n=35148)  mbpp:-0.16[-0.31,-0.01](n=57151)
+ d=3 macro gain -0.13 [-0.25,-0.06]  top1-disagree 11.4%  rescue(B hits,A misses) 3.1% (A hits,B misses) 3.2%  n_pos(total over 8 sets)=141553
+      per set: mtbench:+0.04[-0.34,+0.24](n=5652)  humaneval:-0.17[-0.42,+0.03](n=19327)  alpaca:-0.16[-0.42,+0.01](n=10791)  cnndm:+0.14[-0.12,+0.26](n=13216)  nq:-0.18[-0.76,+0.21](n=5667)  gsm_test:-0.35[-0.62,-0.08](n=19669)  spider:-0.17[-0.39,-0.00](n=25356)  mbpp:-0.17[-0.34,-0.02](n=41875)
+ d=4 macro gain -0.04 [-0.19,+0.04]  top1-disagree 11.8%  rescue(B hits,A misses) 3.1% (A hits,B misses) 3.4%  n_pos(total over 8 sets)=94302
+      per set: mtbench:+0.03[-0.41,+0.35](n=3559)  humaneval:+0.01[-0.15,+0.15](n=13880)  alpaca:-0.04[-0.52,+0.19](n=6715)  cnndm:+0.17[-0.33,+0.44](n=7438)  nq:-0.07[-0.52,+0.37](n=2911)  gsm_test:-0.02[-0.42,+0.21](n=12568)  spider:-0.10[-0.37,+0.12](n=17903)  mbpp:-0.29[-0.50,-0.10](n=29328)
+ d=5 macro gain -0.09 [-0.30,+0.01]  top1-disagree 12.0%  rescue(B hits,A misses) 3.2% (A hits,B misses) 3.3%  n_pos(total over 8 sets)=62034
+      per set: mtbench:+0.27[-0.61,+0.55](n=2205)  humaneval:-0.10[-0.33,+0.04](n=9797)  alpaca:-0.05[-0.40,+0.24](n=4183)  cnndm:-0.02[-0.67,+0.42](n=4021)  nq:+0.00[-0.70,+0.56](n=1431)  gsm_test:-0.26[-0.74,+0.14](n=7696)  spider:-0.18[-0.48,+0.02](n=12639)  mbpp:-0.37[-0.67,-0.08](n=20062)
+
+--- H6.2 verdict (rule: d=3 gain >=+1pt with CI lower>0 on >=2 eval sets for >=1 pair, AND d=3 gain > d=1 gain for that pair) ---
+  (B0,D1b): sets meeting d=3 criterion: []; macro d3 +0.07 vs d1 +0.05; larger-than-d1=True -> fail
+  (B0,SP4): sets meeting d=3 criterion: []; macro d3 -0.01 vs d1 +0.08; larger-than-d1=False -> fail
+  (B0,SP1): sets meeting d=3 criterion: []; macro d3 -0.02 vs d1 -0.03; larger-than-d1=True -> fail
+  (D1b,SP4): sets meeting d=3 criterion: []; macro d3 -0.13 vs d1 +0.03; larger-than-d1=False -> fail
+H6.2 overall: FAIL;  best B0 partner by macro d=3 gain: D1b (+0.07)
+
+--- E6c: multi-draft tree (H6.3) ---
+SKIPPED (H6.2 failed).
+
+--- per-depth conditional acceptance (macro over 8 sets) ---
+B0  : d1=0.769 d2=0.696 d3=0.667 d4=0.652 d5=0.650 d6=0.651
+D1b : d1=0.769 d2=0.692 d3=0.664 d4=0.650 d5=0.647 d6=0.648
+SP4 : d1=0.767 d2=0.691 d3=0.663 d4=0.648 d5=0.648 d6=0.648
+SP1 : d1=0.767 d2=0.695 d3=0.665 d4=0.651 d5=0.648 d6=0.648

@@ -64,3 +64,41 @@ In real EAGLE drafting, step d ≥ 2 reads the draft's **own predicted** feature
 **Statistics.** Paired bootstrap over prompts, 2000 resamples, 95% CI.
 
 **Eval sets.** mtbench, humaneval, alpaca, cnndm, nq, gsm_test, spider, mbpp, plus sharegpt_val as a reference.
+
+## Result (2026-10-23)
+
+The simulator is validated against EAGLE; H6.2 fails, but the test was weak. Full tables: `results/e6_report.txt`. Figure: `results/fig_e6.png`.
+
+### H6.1: PASS. The simulator reproduces the EAGLE-1 paper (Vicuna-7B, T=0)
+
+The tree is `mc_sim_7b_63` from the EAGLE repo: 26 nodes including the root.
+
+| Set | Drafting | Our τ | Paper τ |
+|---|---|---|---|
+| MT-Bench | tree | 3.71 | 3.94 |
+| MT-Bench | chain | 3.09 | 3.20 |
+| HumanEval | tree | 4.28 | 4.29 |
+| GSM8K | tree | 3.88 | 4.00 |
+| Alpaca | tree | 3.66 | 3.86 |
+
+The small shortfall fits a 4-bit teacher and the 200-token cap. The simulator matches a naive implementation exactly (0 mismatches).
+
+### B0 baseline
+
+- Macro τ over the 8 eval sets: chain 3.19, tree 3.79.
+- D1b*, SP4 and SP1 are all 0.01–0.02 lower.
+- Chain acceptance at depth d, given that every earlier step was accepted, decays as the draft runs further on its own features. That decay is where the headroom is.
+
+| Depth d | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Acceptance | 0.77 | 0.70 | 0.67 | 0.65 | 0.65 | 0.65 |
+
+### H6.2: FAIL, with a caveat
+
+The union@2 gain stays within ±0.15 points at every depth for every pair. But the partners were near-copies of B0: FFN-only fine-tunes, with top-1 disagreement of 7–12%. Complementarity at depth between *genuinely different* drafts remains untested.
+
+E6c was skipped.
+
+### Next: E7
+
+The depth decay is what training-time-test (TTT) training fixes; HASS and EAGLE-3 both use it. E7 combines that with self-specialization: two heads trained jointly with TTT unrolling and a winner-take-all loss, so each head specializes on its own rollout errors.
