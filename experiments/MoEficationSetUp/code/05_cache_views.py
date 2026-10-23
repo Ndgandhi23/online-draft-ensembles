@@ -26,7 +26,7 @@ def encode(tok, rec, expect=None, max_new=200):
 
 
 @torch.no_grad()
-def run_split(model, tok, lm_head, name, bs):
+def run_split(model, tok, lm_head, name, bs, layers=LAYERS):
     recs = [json.loads(l) for l in open(os.path.join(CACHE, f"responses_{name}.jsonl"))]
     oldp = os.path.join(CACHE, f"{name}.pt")
     exp = torch.bincount(torch.load(oldp)["pid"].long(), minlength=len(recs)).tolist() if os.path.exists(oldp) else [None] * len(recs)
@@ -34,27 +34,36 @@ def run_split(model, tok, lm_head, name, bs):
     exact = [e is None or (len(g) == e) for (p, g), e in zip(seqs, exp)]
     print(f"[{name}] sequences whose response length differs from old cache: {[i for i, x in enumerate(exact) if not x]}", flush=True)
     order = sorted(range(len(seqs)), key=lambda i: len(seqs[i][0]) + len(seqs[i][1]))
-    H = {L: [None] * len(seqs) for L in LAYERS}
+    H = {L: [None] * len(seqs) for L in layers}
     lab, ent = [None] * len(seqs), [None] * len(seqs)
+    def do_batch(idx):
+        try:
+            Lm = max(len(seqs[i][0]) + len(seqs[i][1]) for i in idx)
+            ids = torch.zeros(len(idx), Lm, dtype=torch.long, device="cuda"); am = torch.zeros_like(ids)
+            for r, i in enumerate(idx):
+                p, g = seqs[i]; ids[r, :len(p) + len(g)] = torch.tensor(p + g); am[r, :len(p) + len(g)] = 1
+            need_hs = any(k != "final" for k in layers)
+            out = model.model(input_ids=ids, attention_mask=am, use_cache=False, output_hidden_states=need_hs)
+            hs = {"final": out.last_hidden_state}
+            if need_hs: hs.update({"8": out.hidden_states[8], "16": out.hidden_states[16], "24": out.hidden_states[24]})
+            for r, i in enumerate(idx):
+                p, g = seqs[i]; L = len(p) + len(g)
+                for k in layers: H[k][i] = hs[k][r, :L].cpu()
+                P = len(p); lo, hi = max(P - 2, 0), L - 2
+                if hi > lo:
+                    lg = F.linear(hs["final"][r, :L][1:][lo:hi], lm_head).float(); lp = lg.log_softmax(-1)
+                    lab[i] = lg.argmax(-1).cpu().int(); ent[i] = (-(lp.exp() * lp).sum(-1)).half().cpu()
+                else:
+                    lab[i] = torch.zeros(0, dtype=torch.int32); ent[i] = torch.zeros(0, dtype=torch.half)
+            del out, hs
+        except torch.cuda.OutOfMemoryError:
+            if len(idx) == 1: raise
+            torch.cuda.empty_cache(); h = len(idx) // 2
+            print(f"  OOM at batch {len(idx)}; splitting", flush=True)
+            do_batch(idx[:h]); do_batch(idx[h:])
     for s0 in range(0, len(order), bs):
-        idx = order[s0:s0 + bs]
-        Lm = max(len(seqs[i][0]) + len(seqs[i][1]) for i in idx)
-        ids = torch.zeros(len(idx), Lm, dtype=torch.long, device="cuda"); am = torch.zeros_like(ids)
-        for r, i in enumerate(idx):
-            p, g = seqs[i]; ids[r, :len(p) + len(g)] = torch.tensor(p + g); am[r, :len(p) + len(g)] = 1
-        out = model.model(input_ids=ids, attention_mask=am, use_cache=False, output_hidden_states=True)
-        hs = {"8": out.hidden_states[8], "16": out.hidden_states[16], "24": out.hidden_states[24], "final": out.last_hidden_state}
-        for r, i in enumerate(idx):
-            p, g = seqs[i]; L = len(p) + len(g)
-            for k in LAYERS: H[k][i] = hs[k][r, :L].cpu()
-            P = len(p); lo, hi = max(P - 2, 0), L - 2
-            if hi > lo:
-                lg = F.linear(hs["final"][r, :L][1:][lo:hi], lm_head).float(); lp = lg.log_softmax(-1)
-                lab[i] = lg.argmax(-1).cpu().int(); ent[i] = (-(lp.exp() * lp).sum(-1)).half().cpu()
-            else:
-                lab[i] = torch.zeros(0, dtype=torch.int32); ent[i] = torch.zeros(0, dtype=torch.half)
+        do_batch(order[s0:s0 + bs])
         print(f"  [{name}] {min(s0 + bs, len(order))}/{len(order)}", flush=True)
-        del out, hs
     lens = [len(p) + len(g) for p, g in seqs]
     off = torch.tensor([0] + lens).cumsum(0)[:-1]
     P = torch.tensor([len(p) for p, g in seqs])
@@ -65,39 +74,49 @@ def run_split(model, tok, lm_head, name, bs):
                 label=torch.cat(lab), ent=torch.cat(ent),
                 pid=torch.cat([torch.full((int(n),), i, dtype=torch.int32) for i, n in enumerate(npos)]))
     tot = sum(lens); print(f"[{name}] seqs={len(seqs)} tokens={tot} positions={len(meta['label'])} "
-                           f"size/layer={tot * 4096 * 2 / 2**30:.2f} GiB (x4)", flush=True)
+                           f"size/layer={tot * 4096 * 2 / 2**30:.2f} GiB (x{len(layers)})", flush=True)
     torch.save(meta, os.path.join(VIEWS, f"{name}_meta.pt"))
-    for k in LAYERS:
+    for k in layers:
         torch.save(torch.cat(H[k]), os.path.join(VIEWS, f"{name}_L{k}.pt")); H[k] = None
     return meta
 
 
 def verify(name):
-    meta = torch.load(os.path.join(VIEWS, f"{name}_meta.pt")); old = torch.load(os.path.join(CACHE, f"{name}.pt"))
+    meta = torch.load(os.path.join(VIEWS, f"{name}_meta.pt")); oldp = os.path.join(CACHE, f"{name}.pt")
+    old = torch.load(oldp) if os.path.exists(oldp) else None
     lm = torch.load(os.path.join(CACHE, "lm_head.pt")).cuda()
-    print(f"[verify {name}] positions new={len(meta['label'])} old={len(old['label'])}")
-    print("  non-exact seqs:", (~meta["exact"]).nonzero().flatten().tolist())
-    print("  pid equal:", torch.equal(meta["pid"], old["pid"]))
-    for i in range(3):
-        a, b = int(meta["poff"][i]), int(meta["poff"][i + 1]); m = old["pid"] == i
-        print(f"  prompt {i}: new n={b - a} old n={int(m.sum())} labels equal={torch.equal(meta['label'][a:b], old['label'][m])}")
     fin = torch.load(os.path.join(VIEWS, f"{name}_Lfinal.pt"), mmap=True)
-    n = len(meta["label"]); agree = 0; agree_old = 0; mx = 0.0; tot = 0
-    for i in range(len(meta["len"])):
+    nseq = len(meta["len"]); nex = int(meta["exact"].sum())
+    print(f"[verify {name}] seqs={nseq} exact={nex} positions new={len(meta['label'])}" + (f" old={len(old['label'])}" if old else ""))
+    print("  non-exact seqs:", (~meta["exact"]).nonzero().flatten().tolist()[:30])
+    if old is not None: print("  pid equal:", torch.equal(meta["pid"], old["pid"]))
+    agree = agree_old = tot = 0; mx = 0.0; bad = 0
+    for i in range(nseq):
         a, b = int(meta["poff"][i]), int(meta["poff"][i + 1])
-        if b == a or not meta["exact"][i]: continue
         o = int(meta["off"][i]); lo, hi = int(meta["lo"][i]), int(meta["hi"][i])
+        if b == a: continue
         h = fin[o + lo + 1:o + hi + 1].cuda()
+        if not torch.isfinite(h).all(): bad += 1
         agree += (F.linear(h, lm).argmax(-1).cpu().int() == meta["label"][a:b]).sum().item(); tot += b - a
-        om = old["pid"] == i
-        agree_old += (meta["label"][a:b] == old["label"][om]).sum().item()
-        mx = max(mx, (h.cpu().float() - old["tgt"][om].float()).abs().max().item())
-    print(f"  final-view lm_head argmax agreement={agree / tot:.6f}  label-vs-old-cache={agree_old / tot:.6f}  max|final[j+1]-tgt|={mx:.3e} over {tot} positions")
+        if old is not None and meta["exact"][i]:
+            om = old["pid"] == i
+            agree_old += (meta["label"][a:b] == old["label"][om]).sum().item()
+            mx = max(mx, (h.cpu().float() - old["tgt"][om].float()).abs().max().item())
+    print(f"  lm_head(final) vs stored label agreement={agree / max(tot,1):.6f} over {tot} positions; seqs with non-finite final in window={bad}")
+    if old is not None:
+        pe = sum(int(meta["poff"][i + 1] - meta["poff"][i]) for i in range(nseq) if meta["exact"][i])
+        print(f"  label-vs-old-cache (exact seqs)={agree_old / max(pe,1):.6f} over {pe} positions  max|final[j+1]-tgt|={mx:.3e}")
+    # whole-tensor finiteness check in chunks
+    badall = 0
+    for s0 in range(0, fin.shape[0], 200000): badall += (~torch.isfinite(fin[s0:s0 + 200000])).sum().item()
+    print(f"  non-finite values in whole final tensor: {badall}; shape={tuple(fin.shape)} meta finite ent={bool(torch.isfinite(meta['ent'].float()).all())}")
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--bs", type=int, default=24)
-    ap.add_argument("--sets", default="gsm_test,spider,train,spider_train,mbpp"); args = ap.parse_args()
+    ap.add_argument("--sets", "--splits", dest="sets", default="gsm_test,spider,train,spider_train,mbpp")
+    ap.add_argument("--layers", default=",".join(LAYERS), help="comma list from 8,16,24,final")
+    args = ap.parse_args(); layers = args.layers.split(","); assert all(l in LAYERS for l in layers)
     sets = []
     for s in args.sets.split(","):
         if os.path.exists(os.path.join(CACHE, f"responses_{s}.jsonl")): sets.append(s)
@@ -108,8 +127,8 @@ def main():
         quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16)).eval()
     lm_head = model.lm_head.weight.detach().half()
     for name in sets:
-        t0 = time.time(); run_split(model, tok, lm_head, name, args.bs)
-        if name in ("gsm_test", "spider", "train"): verify(name)
+        t0 = time.time(); run_split(model, tok, lm_head, name, args.bs, layers)
+        if "final" in layers: verify(name)
         print(f"[{name}] done {time.time() - t0:.0f}s", flush=True)
 
 
