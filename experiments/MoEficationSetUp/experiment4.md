@@ -82,3 +82,19 @@ On test, compare the scorer against round-robin pooling, the B3 average, V_final
 **Rule:** the combiner recovers at least 30% of the gap between V_final and the oracle selector at N = 2 on at least 2 of 3 test sets.
 
 It is a side result. It costs K× draft compute, so it is reported against V_fused at 1×.
+
+## E4a result (2026-10-23): FAIL
+
+- **Rule:** the combiner must recover ≥ 30% of the V_final → oracle gap at N=2 on 2 of the 3 test sets. It reaches that on none, for either draft set.
+- **Gap recovered at N=2** (GSM / Spider / MBPP):
+
+| Draft set | GSM | Spider | MBPP |
+|---|---|---|---|
+| views | 9% | 1% | −16% |
+| seeds | 17% | 5% | 11% |
+
+- **Views:** the scorer learns "trust V_final". It lands within about 0.2 points of V_fused while costing 3× the compute, and it hurts MBPP: weights fitted on GSM/Spider val do not transfer to it.
+- **Seeds:** the scorer reduces to plain averaging (B3).
+- **Reading:** post-hoc combination of fixed drafts can't capture the headroom an oracle selector has. That headroom is mostly selection noise. Specialization has to come from training and data, which is the premise of the main E4 experiment.
+
+Details: `results/e4a_report.md`.
