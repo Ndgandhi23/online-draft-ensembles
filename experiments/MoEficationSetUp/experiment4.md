@@ -110,3 +110,4 @@ GSM8K, Spider and MBPP are narrow, cleanly separated domains. Whichever approach
   - forgetting;
   - whether specialization still emerges (domain–adapter MI) when there are many fuzzy domains instead of 3 clean ones.
 - **Pass bar:** the approach must keep a gain of at least 1 point over B0 on the broad stream, and lose no more than 0.5 points on unseen sets.
+- **Clarification (2026-10-23):** both the fine-tuning data and the test data were narrow. Any approach that looks competitive must be **trained or streamed on broad data (ShareGPT)** and compared with B0 on held-out broad sets. Gains from narrow fine-tuning that is then tested on the same narrow domains count only as mechanism evidence, not as a result. The broad cache is being built now (`cache/sharegpt*.pt` plus the EAGLE eval suite).
