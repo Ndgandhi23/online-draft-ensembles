@@ -3,3 +3,6 @@ lectures/
 
 experiments/MoEficationSetUp/cache/
 __pycache__/
+
+# per-position hit/top-k arrays (large, regenerable)
+experiments/MoEficationSetUp/results/*.npz

@@ -40,15 +40,37 @@ def prompt_spider(q, db):
     return f"{SYS} USER: Write a SQL query for the database '{db}' that answers: {q.strip()} ASSISTANT:"
 
 
+def prompt_mbpp(text):
+    return f"{SYS} USER: Write a Python function for this task: {text.strip()} ASSISTANT:"
+
+
 def get_prompts(args):
-    gsm = load_dataset("openai/gsm8k", "main")
-    spider = load_dataset("xlangai/spider", split="validation")
-    return {
-        "train": [prompt_gsm(r["question"]) for r in gsm["train"].select(range(args.n_train))],
-        "gsm_test": [prompt_gsm(r["question"]) for r in gsm["test"].select(range(args.n_gsm_test))],
-        "spider": [prompt_spider(r["question"], r["db_id"])
-                   for r in spider.shuffle(seed=0).select(range(args.n_spider))],
-    }
+    sets = [x.strip() for x in args.sets.split(",") if x.strip()]
+    out = {}
+    if "train" in sets or "gsm_test" in sets:
+        gsm = load_dataset("openai/gsm8k", "main")
+        if "train" in sets:
+            out["train"] = [prompt_gsm(r["question"]) for r in gsm["train"].select(range(args.n_train))]
+        if "gsm_test" in sets:
+            out["gsm_test"] = [prompt_gsm(r["question"]) for r in gsm["test"].select(range(args.n_gsm_test))]
+    if "spider" in sets:
+        spider = load_dataset("xlangai/spider", split="validation")
+        out["spider"] = [prompt_spider(r["question"], r["db_id"])
+                         for r in spider.shuffle(seed=0).select(range(args.n_spider))]
+    if "spider_train" in sets:
+        st = load_dataset("xlangai/spider", split="train")
+        out["spider_train"] = [prompt_spider(r["question"], r["db_id"])
+                               for r in st.shuffle(seed=0).select(range(args.n_spider_train))]
+    if "mbpp" in sets:
+        try:
+            mb = load_dataset("google-research-datasets/mbpp", "full", split="test")
+        except Exception as e:
+            print("mbpp 'full' failed:", e, "-> trying 'mbpp'", flush=True)
+            mb = load_dataset("google-research-datasets/mbpp", "mbpp", split="test")
+        out["mbpp"] = [prompt_mbpp(r["text"]) for r in mb.select(range(min(args.n_mbpp, len(mb))))]
+    unknown = set(sets) - set(out)
+    assert not unknown, f"unknown sets {unknown}"
+    return {k: out[k] for k in sets}
 
 
 # ---------------------------------------------------------------- frozen head front-end
@@ -150,6 +172,9 @@ def main():
     ap.add_argument("--n-train", type=int, default=1200)
     ap.add_argument("--n-gsm-test", type=int, default=300)
     ap.add_argument("--n-spider", type=int, default=300)
+    ap.add_argument("--n-spider-train", type=int, default=1200)
+    ap.add_argument("--n-mbpp", type=int, default=400)
+    ap.add_argument("--sets", default="train,gsm_test,spider")
     ap.add_argument("--max-new", type=int, default=256)
     ap.add_argument("--bs", type=int, default=32)
     ap.add_argument("--tag", default="")
@@ -162,7 +187,9 @@ def main():
         quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                                bnb_4bit_compute_dtype=torch.float16)).eval()
     lm_head = model.lm_head.weight.detach().half()
-    torch.save(lm_head.cpu(), os.path.join(CACHE, "lm_head.pt"))
+    lm_path = os.path.join(CACHE, "lm_head.pt")
+    if not os.path.exists(lm_path):
+        torch.save(lm_head.cpu(), lm_path)
     front = Frontend(torch.load(os.path.join(CACHE, "eagle_head", "pytorch_model.bin"), map_location="cpu"))
     print("GPU mem after load (GB):", torch.cuda.memory_allocated() / 2**30, flush=True)
 

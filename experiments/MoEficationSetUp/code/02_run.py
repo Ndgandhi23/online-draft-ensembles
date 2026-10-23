@@ -47,7 +47,7 @@ def head_ffn_weights():
             sd[p + "mlp.up_proj.weight"], sd[p + "mlp.down_proj.weight"])
 
 
-def train(model, data, val, lm_head, mode, K, epochs, lr, bs, beta=0.0, lb=0.0, seed=0, log=None):
+def train(model, data, val, lm_head, mode, K, epochs, lr, bs, beta=0.0, lb=0.0, seed=0, log=None, allon=0.0):
     g = torch.Generator(device="cuda").manual_seed(seed)
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=lr, betas=(0.9, 0.95), weight_decay=0.0)
@@ -70,7 +70,13 @@ def train(model, data, val, lm_head, mode, K, epochs, lr, bs, beta=0.0, lb=0.0, 
                     tprob = F.linear(tgt, lm_head).float().softmax(-1)
                 out, info = model(x, mode, K)
                 feat, soft, hard = eagle_terms(out, tgt, tprob, lm_head, y)
+                if allon > 0:
+                    out2, _ = model(x, "all", 1)
+                    feat2, soft2, _ = eagle_terms(out2, tgt, tprob, lm_head, y)
             loss = (V_W * feat + P_W * soft).mean()                         # T1
+            if allon > 0:
+                l_allon = (V_W * feat2 + P_W * soft2).mean()
+                loss = loss + allon * l_allon
             if beta > 0 and K > 1:
                 loss = loss + beta * P_W * wta(hard)                        # T3, beta relative to the CE weight
             if lb > 0:
@@ -82,6 +88,8 @@ def train(model, data, val, lm_head, mode, K, epochs, lr, bs, beta=0.0, lb=0.0, 
             if step % 100 == 0 or step == total:
                 rec = dict(step=step, loss=loss.item(), feat=feat.tolist(), soft=soft.tolist(),
                            hard=hard.mean(0).tolist(), t=round(time.time() - t0))
+                if allon > 0:
+                    rec["allon"] = l_allon.item()
                 if info and "lam" in info:
                     rec["lam"] = info["lam"].mean().item()
                 log.append(rec); print(rec, flush=True)
@@ -119,6 +127,7 @@ def main():
     ap.add_argument("--K", type=int, default=3)
     ap.add_argument("--n-train", type=int, default=None, help="cap on training prompts (smoke tests)")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--allon-weight", type=float, default=0.0, help="S1 only: extra T1 on the all-on pass")
     args = ap.parse_args()
     torch.manual_seed(args.seed); np.random.seed(args.seed)
     name = f"{args.run}{args.tag}_s{args.seed}"
@@ -156,7 +165,7 @@ def main():
 
     plan = {"B0": [("dense", "all", 1)],
             "B1": [("dense", "all", 1)],
-            "S1": [("R0_top4of16", "R0", 1), ("all_on", "all", 1), ("R1_noretrain", "R1", args.K), ("rand_floor", "rand", args.K)],
+            "S1": [("R0_top4of16", "R0", 1), ("all_on", "all", 1), ("R1_noretrain", "R1", args.K), ("rand_floor", "rand", args.K), ("oracle", "oracle", 1)],
             "A": [("R1", "R1", args.K), ("all_on", "all", 1)],
             "G0": [("R4", "R4", args.K), ("all_on", "all", 1)], "G1": [("R4", "R4", args.K), ("all_on", "all", 1)],
             "G2": [("R4", "R4", args.K), ("all_on", "all", 1)], "G3": [("R4", "R4", args.K), ("all_on", "all", 1)]}[args.run]
@@ -179,7 +188,7 @@ def main():
         r, _ = evaluate(model, va, lm_head, "R0", 1); print("S1 pre-train (random router) val", r["single"])
         pretrain_router(model, tr)
         r, _ = evaluate(model, va, lm_head, "R0", 1); notes["pre_finetune_val"] = r["single"]; print("S1 router-pretrained val", r["single"], flush=True)
-        train(model, tr, va, lm_head, "R0", 1, args.epochs, args.lr, args.bs, lb=0.01, seed=args.seed, log=log)
+        train(model, tr, va, lm_head, "R0", 1, args.epochs, args.lr, args.bs, lb=0.01, seed=args.seed, log=log, allon=args.allon_weight)
         torch.save(model.state_dict(), os.path.join(CACHE, "ckpt", f"S1{args.tag}_s{args.seed}.pt"))
         run_evals("final")
     elif args.run == "B0":

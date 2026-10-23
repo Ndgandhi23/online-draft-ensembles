@@ -92,7 +92,7 @@ class MoEFFN(nn.Module):
         n = rms(x, self.norm_w)
         return n, F.silu(F.linear(n, self.gate)) * F.linear(n, self.up)
 
-    def route(self, n, mode, K):
+    def route(self, n, mode, K, a=None):
         r = self.router(n).float()
         lam = F.softplus(self.lam(n).float())                         # [B, 1]
         used = torch.zeros_like(r, dtype=torch.bool)
@@ -105,6 +105,8 @@ class MoEFFN(nn.Module):
                 z = r - lam * u
             elif mode == "rand":  # random disjoint routes: noise floor, carries no router information
                 z = torch.rand_like(r).masked_fill(used, -1e9)
+            elif mode == "oracle":  # diagnostic: top-k by true activation energy (K=1)
+                z = a.float().pow(2).view(-1, E, S).sum(-1)
             else:                 # R0: plain top-k
                 z = r
             idx = z.topk(self.topk, -1).indices
@@ -122,7 +124,7 @@ class MoEFFN(nn.Module):
         if mode == "all":
             masks, info = [torch.ones(x.shape[0], E, device=x.device)], {}
         else:
-            masks, info = self.route(n, mode, K)
+            masks, info = self.route(n, mode, K, a)
         outs = [x + F.linear(a * m.repeat_interleave(S, 1).to(a.dtype), self.down) for m in masks]
         return torch.stack(outs, 1), info
 
@@ -154,7 +156,7 @@ def load_balance(info):
 
 # ---------------------------------------------------------------- evaluation
 
-def pooled_cover(topk_ids, label, Ns=(1, 2, 4, 8)):
+def pooled_cover(topk_ids, label, Ns=(1, 2, 3, 4, 5, 6, 7, 8)):
     """topk_ids [n, K, R] (rank order). Round-robin over passes by rank, dedupe, first N unique.
     Returns {N: bool [n]} hit vectors."""
     n, K, R = topk_ids.shape
@@ -171,7 +173,7 @@ def pooled_cover(topk_ids, label, Ns=(1, 2, 4, 8)):
 
 @torch.no_grad()
 def evaluate(model, data, lm_head, mode, K, bs=1024, R=8):
-    """data: dict from 01_cache. Returns (summary dict, per-position hit arrays for N=4)."""
+    """data: dict from 01_cache. Returns (summary dict, per-position hit arrays for every method and N=1..8, plus ent and entq)."""
     model.eval()
     Nn = data["label"].shape[0]
     tops, avg_tops, lam_all, ranks = [], [], [], []
@@ -192,18 +194,18 @@ def evaluate(model, data, lm_head, mode, K, bs=1024, R=8):
     avg = torch.cat(avg_tops)                                         # [n,R]
     label = data["label"].cuda().long()
     ent = data["ent"].cuda().float()
-    Ns = (1, 2, 4, 8)
+    Ns = (1, 2, 3, 4, 5, 6, 7, 8)
     res, hits = {}, {}
     single = {N: (top[:, 0, :N] == label[:, None]).any(1) for N in Ns}
     res["single"] = {N: single[N].float().mean().item() for N in Ns}
-    hits["single_4"] = single[4]
+    hits.update({f"single_{N}": single[N] for N in Ns})
     if K > 1:
         pooled = pooled_cover(top[:, :, :R], label, Ns)
         res["pooled"] = {N: pooled[N].float().mean().item() for N in Ns}
-        hits["pooled_4"] = pooled[4]
+        hits.update({f"pooled_{N}": pooled[N] for N in Ns})
         avgc = {N: (avg[:, :N] == label[:, None]).any(1) for N in Ns}
         res["avg_b3"] = {N: avgc[N].float().mean().item() for N in Ns}
-        hits["avg_4"] = avgc[4]
+        hits.update({f"avg_{N}": avgc[N] for N in Ns})
         t1 = top[:, :, 0]
         res["per_pass_top1"] = (t1 == label[:, None]).float().mean(0).tolist()
         t4 = (top[:, :, :4] == label[:, None, None]).any(-1)          # [n,K]
@@ -221,11 +223,10 @@ def evaluate(model, data, lm_head, mode, K, bs=1024, R=8):
             lam = torch.cat(lam_all)
             res["lam_by_ent_quartile"] = quartile_means(lam, ent)
     q = quartile_ids(ent)
-    res["cover4_by_ent_quartile"] = {
-        "single": [single[4][q == i].float().mean().item() for i in range(4)],
-    }
-    if K > 1:
-        res["cover4_by_ent_quartile"]["pooled"] = [hits["pooled_4"][q == i].float().mean().item() for i in range(4)]
+    res["cover_by_ent_quartile"] = {
+        m: {N: [hits[f"{k}_{N}"][q == i].float().mean().item() for i in range(4)] for N in Ns}
+        for m, k in (("single", "single"), ("pooled", "pooled"), ("avg_b3", "avg")) if f"{k}_1" in hits}
+    hits["ent"], hits["entq"] = ent, q
     # where the single (pass-1) top-4 misses: how far down is the teacher token?
     rank = torch.cat(ranks)
     miss = ~single[4]
