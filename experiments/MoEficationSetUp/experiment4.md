@@ -111,3 +111,21 @@ GSM8K, Spider and MBPP are narrow, cleanly separated domains. Whichever approach
   - whether specialization still emerges (domain–adapter MI) when there are many fuzzy domains instead of 3 clean ones.
 - **Pass bar:** the approach must keep a gain of at least 1 point over B0 on the broad stream, and lose no more than 0.5 points on unseen sets.
 - **Clarification (2026-10-23):** both the fine-tuning data and the test data were narrow. Any approach that looks competitive must be **trained or streamed on broad data (ShareGPT)** and compared with B0 on held-out broad sets. Gains from narrow fine-tuning that is then tested on the same narrow domains count only as mechanism evidence, not as a result. The broad cache is being built now (`cache/sharegpt*.pt` plus the EAGLE eval suite).
+
+## E4 result (2026-10-23)
+
+These are narrow streams with FFN-only LoRA (rank 16), scored prequentially. Full tables are in `results/e4_report.md`; the figure is `results/fig_e4.png`.
+
+| Hypothesis | Stream A | Stream B | Verdict |
+|---|---|---|---|
+| H1: OSD-1 − B0, coverage@1 | +1.16 [1.05, 1.27] | +1.21 [1.09, 1.32] | FAIL (real gain, but below the 1.5 bar) |
+| H2: MIX-K − OSD-1+R, return segments | +0.29 | +0.17 | FAIL |
+| H3: domain–adapter MI | 0.44 bits | 1.12 bits | split |
+| H4: MIX-K vs ORACLE-D | within 0.1 | within 0.1 | PASS |
+
+- **No forgetting at this scale.** Return segments score about the same as first visits for every online arm, so MIX-K's anti-forgetting advantage had nothing to correct. Replay was slightly worse than plain OSD-1. All online arms land within 0.3 points of each other.
+- **Specialization partly emerges.** GSM gets its own adapter on both streams. Spider and MBPP share one adapter on stream A. The spawn rule is degenerate: all 4 slots fill early with near-copies. Routing costs about 26% extra FFN compute.
+- **Reading.** One or two FFN-only LoRA steps per prompt move the draft too little to produce either big gains or forgetting. For comparison, offline full-head tuning on in-domain data gave +4 to +6 points (E3).
+- **Next: E5, on broad data** (the user's concern that fine-tuning and test data are too narrow):
+  - **E5a:** offline emergent specialization (adapters routed by clusters of hidden states, and an upcycled MoE) trained on ShareGPT and tested on the held-out EAGLE suite.
+  - **E5b:** an online broad stream, with a fixed spawn rule and stronger adapters.
