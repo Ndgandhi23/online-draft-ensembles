@@ -40,3 +40,22 @@ Macro tree τ over the 8 eval sets; paired bootstrap over prompts, 2000 resample
 ## Cost
 
 Inference cost is zero, the same as T1. The training cost is identical, apart from computing the weights.
+
+## Result (2026-10-24): boosting does not help
+
+Full tables are in `results/e10_report.txt`; the figure is `results/fig_e10.png`.
+
+| Arm | Macro tree τ | Est. speedup |
+|---|---|---|
+| B0 | 3.794 | 3.22 |
+| T1-12k | 3.890 | 3.30 |
+| **T1-long** | **3.904** | **3.31** |
+| miss α=1 (selected on val) | 3.890 | 3.30 |
+| focal γ=1 | 3.879 | 3.29 |
+
+- **H10.1 FAIL.** Continued training adds +0.014 τ, which is real but below the +0.02 threshold.
+- **H10.2 FAIL.**
+  - The miss family scores −0.014 against T1-long.
+  - The focal family scores −0.025.
+- **H10.3 not supported.** Reweighting toward missed tokens hurts most at depth ≥ 3, and focal hurts the most.
+- **Caveat.** The boosted arms early-stopped at step 910, while T1-long ran to step 1460, so part of the gap is less training. Even so, boosting at best only ties T1-12k.

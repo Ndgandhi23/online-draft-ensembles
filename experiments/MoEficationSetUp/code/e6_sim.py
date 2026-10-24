@@ -21,7 +21,8 @@ dev = "cuda"
 
 
 E7_NAMES = {"T1": "e7_T1.pt", "T1s": "e7_T1s.pt", "MCLA": "e7_MCLA.pt", "MCLB": "e7_MCLB.pt",
-            "T1k12": "e9_T1_12k.pt", "T1sk12": "e9_T1s_12k.pt", "MCLAk12": "e9_MCLA_12k.pt", "MCLBk12": "e9_MCLB_12k.pt"}   # E9   # E7: full-head checkpoints (all params except embed)
+            "T1k12": "e9_T1_12k.pt", "T1sk12": "e9_T1s_12k.pt", "MCLAk12": "e9_MCLA_12k.pt", "MCLBk12": "e9_MCLB_12k.pt",
+            "T1long": "e10_T1long.pt", "missA1": "e10_missA1.pt", "missA3": "e10_missA3.pt", "focalG1": "e10_focalG1.pt", "focalG2": "e10_focalG2.pt"}   # E10   # E9   # E7: full-head checkpoints (all params except embed)
 
 
 def build_head(name):

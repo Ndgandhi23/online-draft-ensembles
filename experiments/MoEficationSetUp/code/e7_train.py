@@ -44,6 +44,51 @@ def pos_losses(pred, tgt, lm):
     return feat, -(tprob * logp).sum(-1)
 
 
+def pos_weights(pred, tgt, lm, weight, alpha=1.0, gamma=1.0):
+    """E10: raw (unnormalised, detached) per-position weights from the draft's own logits at this unroll step.
+    teacher token = argmax of the teacher distribution (the label). miss: 1 + alpha*1[teacher tok not in draft top-2];
+    focal: (1 - softmax(draft)[teacher tok])**gamma."""
+    with torch.no_grad():
+        lmx = lm if torch.is_autocast_enabled() else lm.float()
+        lab = F.linear(tgt.to(lmx.dtype), lmx).float().argmax(-1)
+        lg = F.linear(pred, lmx).float()
+        if weight == "miss":
+            top2 = lg.topk(2, -1).indices
+            return 1.0 + alpha * (~(top2 == lab[:, None]).any(-1)).float()
+        if weight == "focal":
+            p = lg.softmax(-1).gather(-1, lab[:, None])[:, 0]
+            return (1.0 - p).clamp_min(0) ** gamma
+        return torch.ones(len(lab), device=pred.device)
+
+
+def weighted_batch_loss(h, batch, lm, N, weight, alpha, gamma, micro, noise=True, backward=True):
+    """E10 loss for one single-head TTT batch (list of items). Two passes: (1) no-grad forward over all micro-batches (same RNG
+    state as pass 2) -> raw weights, normalised per unroll step to mean 1 over the batch's N valid positions; (2) forward+backward
+    with loss = sum_k sum_pos w*(V_W*SmoothL1 + P_W*softCE) / N. Returns (loss value, per-step unweighted parts, list of per-step (mean raw w))."""
+    mbs = micro_split(batch, micro); raw, sums = [], np.zeros(U); states = []
+    for mb in mbs:
+        states.append((torch.get_rng_state(), torch.cuda.get_rng_state()))
+        bt = e3.make_batch(mb, ["final"], SC); mk = bt["mask"]; tgt = bt["tgt"][mk]
+        with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+            outs = unroll(h, bt, U, noise=noise)
+            ws = [pos_weights(o[mk], tgt, lm, weight, alpha, gamma) for o in outs]
+        raw.append(ws); sums += np.array([w.sum().item() for w in ws])
+    mean_w = sums / N; tot = 0.0; parts = np.zeros(U)
+    for mb, ws, (cs, gs) in zip(mbs, raw, states):
+        torch.set_rng_state(cs); torch.cuda.set_rng_state(gs)       # replay identical noise
+        with torch.set_grad_enabled(backward):
+            bt = e3.make_batch(mb, ["final"], SC); mk = bt["mask"]; tgt = bt["tgt"][mk]
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                outs = unroll(h, bt, U, noise=noise); loss = 0.0
+                for k, o in enumerate(outs):
+                    ft_, sf_ = pos_losses(o[mk], tgt, lm); l = V_W * (ft_ + (P_W / V_W) * sf_)
+                    loss = loss + ((ws[k] / float(mean_w[k])) * l).sum() / N; parts[k] += l.detach().sum().item() / N
+        if not torch.isfinite(loss): raise SystemExit("non-finite loss")
+        if backward: loss.backward()
+        tot += float(loss.detach())
+    return tot, parts, mean_w
+
+
 def micro_split(items, budget=MICRO):
     """Split a batch (list of items) into micro-batches with padded size <= budget tokens."""
     items = sorted(items, key=lambda it: int(e3.split(it[0]).meta["len"][it[1]])); out, cur = [], []
@@ -147,6 +192,48 @@ def unit_check():
     return ok
 
 
+# ---------------------------------------------------------------- E10 weight unit check
+@torch.no_grad()
+def weight_unit_check(a):
+    """(1) weight none and miss alpha=0 reproduce the E7 loss exactly (same batch, noise off, both micro-batched);
+    (2) miss/focal weights match a direct computation; normalised weights have mean 1 over the batch (also under micro-batching)."""
+    torch.backends.cuda.matmul.allow_tf32 = False
+    lm = torch.load(os.path.join(CACHE, "lm_head.pt")).to(dev)
+    m = new_head(e3.load_sd()); 
+    if a.init: m.load_state_dict(torch.load(os.path.join(CACHE, "ckpt", a.init)), strict=False)
+    m.eval(); ex = [i for i in range(len(e3.split("sharegpt_val").meta["len"])) if bool(e3.split("sharegpt_val").meta["exact"][i])][:12]
+    batch = [("sharegpt_val", i) for i in ex]; N = nresp(batch); ok = True
+    def e7_loss():   # the original E7 inline computation, micro-batched
+        tot = 0.0
+        for mb in micro_split(batch, a.micro):
+            bt = e3.make_batch(mb, ["final"], SC); mk = bt["mask"]; tgt = bt["tgt"][mk]
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                outs = unroll(m, bt, U, noise=False)
+                tot += float(sum((V_W * (lambda t: t[0] + (P_W / V_W) * t[1])(pos_losses(o[mk], tgt, lm))).sum() for o in outs) / N)
+        return tot
+    base = e7_loss(); print(f"[wunit] N={N} micro-batches={len(micro_split(batch, a.micro))}  E7 loss={base:.8f}")
+    for nm, kw in [("none", dict(weight="none")), ("miss a=0", dict(weight="miss", alpha=0.0)), ("focal g=0", dict(weight="focal", gamma=0.0))]:
+        v, _, mw = weighted_batch_loss(m, batch, lm, N, kw["weight"], kw.get("alpha", 1.0), kw.get("gamma", 1.0), a.micro, noise=False, backward=False)
+        d = abs(v - base); print(f"[wunit] {nm}: loss={v:.8f} |diff vs E7|={d:.2e} raw mean w by step={np.round(mw,4).tolist()}"); ok &= d < 1e-6 * max(1, abs(base))
+    # weights vs direct computation + mean-1 normalisation
+    for kw in [dict(weight="miss", alpha=3.0), dict(weight="focal", gamma=2.0)]:
+        acc = np.zeros(U); mins = [1e9] * U; maxs = [-1e9] * U; sums = np.zeros(U)
+        for mb in micro_split(batch, a.micro):
+            bt = e3.make_batch(mb, ["final"], SC); mk = bt["mask"]; tgt = bt["tgt"][mk]
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                outs = unroll(m, bt, U, noise=False)
+                for k, o in enumerate(outs):
+                    w = pos_weights(o[mk], tgt, lm, kw["weight"], kw.get("alpha", 1.0), kw.get("gamma", 1.0)); sums[k] += w.sum().item()
+                    lab = F.linear(tgt.float(), lm.float()).argmax(-1) if False else F.linear(tgt, lm).float().argmax(-1)
+                    lg = F.linear(o[mk], lm).float()
+                    if kw["weight"] == "miss": ref = torch.tensor([1.0 + kw["alpha"] * (int(lab[i]) not in lg[i].topk(2).indices.tolist()) for i in range(len(lab))], device=dev)
+                    else: ref = (1 - torch.softmax(lg[:, :], -1)[torch.arange(len(lab)), lab]) ** kw["gamma"]
+                    acc[k] = max(acc[k], (w - ref).abs().max().item()); mins[k] = min(mins[k], w.min().item()); maxs[k] = max(maxs[k], w.max().item())
+        mean_raw = sums / N; print(f"[wunit] {kw}: max|w - direct|={acc.max():.2e}; raw mean by step={np.round(mean_raw,4).tolist()}; raw min/max={np.round(mins,3).tolist()}/{np.round(maxs,3).tolist()}; normalised mean = 1 by construction (sum/N / mean = 1)")
+        ok &= acc.max() < 1e-4 and abs(sums[0] / N / mean_raw[0] - 1) < 1e-9
+    print("[wunit]", "PASS" if ok else "FAIL"); return ok
+
+
 # ---------------------------------------------------------------- training
 def main():
     ap = argparse.ArgumentParser()
@@ -156,15 +243,23 @@ def main():
     ap.add_argument("--splits", default="sharegpt_train", help="E9: comma list of training splits (exact sequences only)")
     ap.add_argument("--ckname", default=None, help="E9: comma list of output names -> cache/ckpt/e9_<name>.pt; also selects among trained checkpoints only (step 0 excluded)")
     ap.add_argument("--exclude-json", default=None, help="E9: json {split: [seq idx]} to drop from training")
+    ap.add_argument("--init", default=None, help="E10: start from this checkpoint (cache/ckpt/<name>.pt) instead of B0")
+    ap.add_argument("--weight", default="none", choices=["none", "miss", "focal"], help="E10 token-level boosting weights")
+    ap.add_argument("--alpha", type=float, default=1.0); ap.add_argument("--gamma", type=float, default=1.0)
+    ap.add_argument("--ckprefix", default="e9", help="checkpoint file prefix for --ckname"); ap.add_argument("--tree-val", action="store_true", help="E10: also record val tree tau at each validation")
+    ap.add_argument("--wunit-check", action="store_true")
     ap.add_argument("--ws-heads", default="MCLA,MCLB"); ap.add_argument("--ws-out", default="e7_winshare.json")
     a = ap.parse_args()
     if a.unit_check: sys.exit(0 if unit_check() else 1)
+    if a.wunit_check: sys.exit(0 if weight_unit_check(a) else 1)
     if a.winshare: return winshare(a.ws_heads.split(","), a.ws_out)
     torch.backends.cuda.matmul.allow_tf32 = False
     arm, mcl = a.arm, a.arm == "MCL2"; tag = a.tag or f"e7_{arm}_lr{a.lr:g}_s{a.seed}"
     torch.manual_seed(a.seed); t0 = time.time()
     sd = e3.load_sd(); lm16 = torch.load(os.path.join(CACHE, "lm_head.pt")).to(dev); lm = lm16
     heads = [new_head(sd)]
+    if a.init:
+        r_ = heads[0].load_state_dict(torch.load(os.path.join(CACHE, "ckpt", a.init)), strict=False); assert r_.unexpected_keys == [] and r_.missing_keys == ["embed"], r_
     if mcl:
         hb = new_head(sd)
         with torch.no_grad():
@@ -186,6 +281,7 @@ def main():
     def evaluate():
         for h in heads: h.eval()
         r = dict(sel=val.tau(heads, mode))
+        if a.tree_val: r["tree"] = val.tau(heads, "tree")
         if mcl: r["chainA"] = val.tau([heads[0]], "chain"); r["chainB"] = val.tau([heads[1]], "chain")
         return r
     curve = [dict(step=0, epoch=0.0, **evaluate())]
@@ -196,14 +292,18 @@ def main():
     for step in range(total):
         for h in heads: h.train()
         batch = plans[step]; N = nresp(batch); opt.zero_grad(set_to_none=True); lsum = np.zeros(len(heads)); parts = np.zeros((len(heads), U))
-        for mb in micro_split(batch, a.micro):
+        wmode = (not mcl) and a.weight != "none"
+        if wmode:   # E10 weighted TTT (two-pass; handles micro-batching itself)
+            _, pw, mw = weighted_batch_loss(heads[0], batch, lm, N, a.weight, a.alpha, a.gamma, a.micro); parts[0] += pw
+            wstat = mw
+        for mb in ([] if wmode else micro_split(batch, a.micro)):
             bt = e3.make_batch(mb, ["final"], SC); mk = bt["mask"]; tgt = bt["tgt"][mk]
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 L = []   # L[h][k] per-position loss [Nm]
                 for h in heads:
                     outs = unroll(h, bt, U, noise=True)
                     L.append([V_W * (lambda ft_sf: ft_sf[0] + (P_W / V_W) * ft_sf[1])(pos_losses(o[mk], tgt, lm)) for o in outs])
-                if not mcl: loss = sum(l.sum() for l in L[0]) / N
+                if not mcl and a.weight == "none": loss = sum(l.sum() for l in L[0]) / N
                 else:
                     tot = 0.0
                     for k in range(U):
@@ -222,6 +322,7 @@ def main():
         opt.step(); sched.step()
         if (step + 1) % 10 == 0 or step + 1 == total:
             r = dict(step=step + 1, gn=round(float(gn), 3), per_head_step_loss=parts.round(4).tolist(), n=N, t=round(time.time() - t0))
+            if wmode: r["raw_w_mean_by_step"] = np.round(wstat, 4).tolist()
             if mcl: r["winA_share_by_step"] = (wins[0] / np.maximum(wcnt, 1)).round(3).tolist(); r["winA_overall"] = round(float(wins[0].sum() / max(wcnt.sum(), 1)), 3)
             log.append(r); print(r, flush=True)
             if mcl and (r["winA_overall"] > .95 or r["winA_overall"] < .05): print("  !! COLLAPSE: one head wins >95%", flush=True)
@@ -233,16 +334,16 @@ def main():
             if r["sel"] > best[0]:
                 best = (r["sel"], step + 1); best_sd = [trainable_sd(h) for h in heads]
                 if a.ckname:   # E9: persist every selected checkpoint immediately (survives a later crash)
-                    for nm_, s_ in zip(a.ckname.split(","), best_sd): torch.save(s_, os.path.join(CACHE, "ckpt", f"e9_{nm_}.pt"))
+                    for nm_, s_ in zip(a.ckname.split(","), best_sd): torch.save(s_, os.path.join(CACHE, "ckpt", f"{a.ckprefix}_{nm_}.pt"))
     all_below = bool(a.ckname) and all(c["sel"] < curve[0]["sel"] for c in curve[1:])
     if a.ckname: print(f"[{tag}] best trained step {best[1]} val {best[0]:.4f} vs step0 {curve[0]['sel']:.4f}; all trained checkpoints below step 0: {all_below}", flush=True)
     names = ["T1" if arm == "T1" and a.seed == 0 else ("T1s" if arm == "T1" else None)] if not mcl else ["MCLA", "MCLB"]
     ck = []
     for nm, s in zip(names, best_sd):
         pth = os.path.join(CACHE, "ckpt", f"{tag}_{nm}.pt" if nm is None else f"e7_{nm}_lr{a.lr:g}.pt")
-        if a.ckname: pth = os.path.join(CACHE, "ckpt", f"e9_{a.ckname.split(',')[len(ck)]}.pt")
+        if a.ckname: pth = os.path.join(CACHE, "ckpt", f"{a.ckprefix}_{a.ckname.split(',')[len(ck)]}.pt")
         torch.save(s, pth); ck.append(pth)
-    out = dict(tag=tag, arm=arm, lr=a.lr, seed=a.seed, steps=total, steps_per_epoch=spe, best_step=best[1], best_val=best[0], val_mode=mode,
+    out = dict(weight=a.weight, alpha=a.alpha, gamma=a.gamma, init=a.init, tag=tag, arm=arm, lr=a.lr, seed=a.seed, steps=total, steps_per_epoch=spe, best_step=best[1], best_val=best[0], val_mode=mode,
                curve=curve, log=log, ckpts=ck, splits=a.splits, n_train_seqs=len(items), all_trained_below_step0=all_below, wall=time.time() - t0, B0_val=curve[0]["sel"])
     if mcl: out["win_final"] = (wins[0] / np.maximum(wcnt, 1)).tolist(); out["win_overall"] = float(wins[0].sum() / wcnt.sum())
     json.dump(out, open(os.path.join(RES, f"{tag}.json"), "w"), indent=1)

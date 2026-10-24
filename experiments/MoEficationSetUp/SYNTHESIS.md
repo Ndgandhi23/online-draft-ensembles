@@ -1,6 +1,6 @@
 # Synthesis: draft diversity and self-specialization for EAGLE speculative decoding (experiments 1–8)
 
-Last updated 2026-10-24 (through E9). Each experiment's pre-registered design and results are in `experiment*.md` and `roadmap.md`, and the numbers are in `results/`. Setup throughout:
+Last updated 2026-10-24 (through E10). Each experiment's pre-registered design and results are in `experiment*.md` and `roadmap.md`, and the numbers are in `results/`. Setup throughout:
 
 - Vicuna-7B-v1.3 teacher in 4-bit; EAGLE-1 head; greedy decoding.
 - 8 held-out eval sets: MT-Bench, HumanEval, Alpaca, CNN/DM, NQ, GSM8K, Spider, MBPP.
@@ -57,3 +57,24 @@ All specialization tests used ≤ 3000 broad prompts. Specialization could matte
 - MCL complementarity and depth-gated τ.
 
 If complementarity does not at least double, the diversity line closes as a negative result with the mechanism above.
+
+## E10: token-level boosting inside one draft fails
+
+E10 upweights the tokens a TTT draft currently misses, a "cover what's missed" approach at 1× cost:
+
+- With hard-miss weighting it only ties plain continued TTT; with focal weighting it loses (−0.014 and −0.025 τ against T1-long).
+- It hurts most at depth.
+
+**Best draft overall:** TTT with 12k prompts and 4 epochs in total, τ 3.904 vs B0 3.794 (+0.11; est. speedup 3.31 vs 3.22, +2.9%).
+
+## Bottom line
+
+In EAGLE-style tree drafting at matched compute:
+
+- **What fails:**
+  - Diversity among drafts, specialized or not.
+  - Reweighting toward missed tokens.
+- **What works:** better single-draft training at depth (training-time test) plus more data. That is known from HASS and EAGLE-3.
+- **Why diversity fails:**
+  - Depth-1 misses are fixed by the input every draft shares.
+  - Depth-≥2 complementarity is real (about 1.2 points under winner-take-all) but is worth ≲0.02 τ in a 26-node tree.
