@@ -1,0 +1,168 @@
+=== E9 report: does self-specialization grow with data scale? ===
+Setup: E7 recipes unchanged (TTT U=3, lr 1e-5, bs ~8k padded tokens, 3% warmup, <=2 epochs, val every 0.25 epoch on the fixed 100-prompt sharegpt_val subset; MCL2 eps=0.1 separate heads from B0, validated on MIX-tree tau). Training set 12k = sharegpt_train + 4 sharegpt_more shards, exact sequences only. Eval: E6 exact simulator, mc_sim_7b_63 tree, macro over 8 sets; paired bootstrap over prompts, 2000 resamples, 95% CI. Speedup = tau/(1+F*c), c=0.0358, F=5 (one head), 10 (two separate heads, naive MIX); gated pairs F=5+partner levels (e6_sim.partner_levels): g=1: 10, g=2: 10, g=3: 10.
+Gate selection on val (g in 1,2,3): T1k12+MCLAk12: g=1 3.8643, g=2 3.8644, g=3 3.8637 -> g=2; MCLAk12+MCLBk12: g=1 3.7972, g=2 3.7896, g=3 3.7723 -> g=1
+val own-tree tau: T1k12 3.8619, T1sk12 3.8508, MCLAk12 3.7546, MCLBk12 3.7477
+
+--- training curves (val on 100-prompt sharegpt_val subset: chain tau for TTT, MIX-tree tau for MCL2) ---
+e9_MCL2_lr1e-05_s0: train seqs=11918 steps=1459 (729/epoch) metric=tree best step=1456 (epoch 2.00) val=3.7972 step0(B0)=3.7538 all trained ckpts below step0: False wall=2568s ckpt=['e9_MCLA_12k.pt', 'e9_MCLB_12k.pt']
+   epoch: 0.00:3.754 0.25:3.738 0.50:3.749 0.75:3.755 1.00:3.778 1.25:3.789 1.50:3.778 1.75:3.781 2.00:3.797 2.00:3.791
+   chainA : 0.00:3.138 0.25:3.030 0.50:3.044 0.75:3.039 1.00:3.069 1.25:3.104 1.50:3.080 1.75:3.078 2.00:3.100 2.00:3.097
+   chainB : 0.00:3.138 0.25:3.038 0.50:3.072 0.75:3.092 1.00:3.082 1.25:3.106 1.50:3.133 1.75:3.113 2.00:3.124 2.00:3.123
+   train win share head A: overall 0.446, by unroll step [0.456, 0.444, 0.436]
+e9_T1_lr1e-05_s0: train seqs=11918 steps=1459 (729/epoch) metric=chain best step=1459 (epoch 2.00) val=3.2687 step0(B0)=3.1384 all trained ckpts below step0: False wall=915s ckpt=['e9_T1_12k.pt']
+   epoch: 0.00:3.138 0.25:3.175 0.50:3.197 0.75:3.214 1.00:3.227 1.25:3.239 1.50:3.238 1.75:3.241 2.00:3.262 2.00:3.269
+e9_T1_lr1e-05_s1: train seqs=11918 steps=1460 (730/epoch) metric=chain best step=1460 (epoch 2.00) val=3.2541 step0(B0)=3.1384 all trained ckpts below step0: False wall=902s ckpt=['e9_T1s_12k.pt']
+   epoch: 0.00:3.138 0.25:3.173 0.50:3.194 0.75:3.222 1.00:3.217 1.25:3.241 1.50:3.254 1.75:3.224 2.00:3.241 2.00:3.254
+
+--- macro tau over 8 eval sets, 95% bootstrap CI; speedup = tau/(1+F*c) ---
+arm                                    tree tau          95% CI chain tau   F  speedup          95% CI
+B0                                        3.794  [3.773,3.815]     3.194   5    3.218  [3.200,3.236]
+T1-3k                                     3.848  [3.827,3.872]     3.257   5    3.264  [3.246,3.284]
+T1-12k                                    3.890  [3.868,3.913]     3.314   5    3.299  [3.281,3.319]
+T1s-3k                                    3.855  [3.833,3.878]     3.268   5    3.270  [3.251,3.290]
+T1s-12k                                   3.897  [3.875,3.920]     3.323   5    3.305  [3.287,3.325]
+MCL-A-3k                                  3.793  [3.772,3.816]     3.177   5    3.217  [3.199,3.237]
+MCL-B-3k                                  3.732  [3.710,3.755]     3.121   5    3.166  [3.147,3.185]
+MCL-A-12k                                 3.808  [3.786,3.831]     3.183   5    3.230  [3.211,3.249]
+MCL-B-12k                                 3.758  [3.736,3.780]     3.160   5    3.187  [3.169,3.207]
+MIX(MCL-A,B)-3k naive                     3.826  [3.805,3.849]         -  10    2.817  [2.802,2.834]
+MIX(MCL-A,B)-12k naive                    3.850  [3.828,3.874]         -  10    2.835  [2.819,2.852]
+gated MIX(T1,MCL-A)-12k g=2               3.897  [3.875,3.920]         -  10    2.869  [2.853,2.886]
+gated MIX(MCL-A,MCL-B)-12k g=1            3.850  [3.828,3.874]         -  10    2.835  [2.819,2.852]
+
+--- per-set tree tau (tree) ---
+set                             B0                  T1-3k                 T1-12k                 T1s-3k                T1s-12k               MCL-A-3k               MCL-B-3k              MCL-A-12k              MCL-B-12k  MIX(MCL-A,B)-3k naive  MIX(MCL-A,B)-12k naiv  gated MIX(T1,MCL-A)-1  gated MIX(MCL-A,MCL-B
+mtbench                      3.711                  3.753                  3.798                  3.774                  3.802                  3.686                  3.666                  3.694                  3.693                  3.722                  3.735                  3.798                  3.735
+humaneval                    4.283                  4.355                  4.401                  4.369                  4.420                  4.283                  4.249                  4.257                  4.280                  4.318                  4.310                  4.404                  4.310
+alpaca                       3.664                  3.692                  3.725                  3.693                  3.727                  3.637                  3.606                  3.635                  3.633                  3.667                  3.679                  3.726                  3.679
+cnndm                        3.396                  3.438                  3.458                  3.440                  3.465                  3.435                  3.293                  3.460                  3.287                  3.457                  3.483                  3.471                  3.483
+nq                           3.054                  3.102                  3.140                  3.099                  3.143                  3.043                  3.012                  3.060                  3.028                  3.089                  3.108                  3.144                  3.108
+gsm_test                     3.883                  3.931                  3.981                  3.936                  3.989                  3.906                  3.778                  3.951                  3.816                  3.932                  3.984                  3.996                  3.984
+spider                       4.149                  4.211                  4.253                  4.215                  4.248                  4.140                  4.084                  4.174                  4.106                  4.169                  4.214                  4.263                  4.214
+mbpp                         4.207                  4.305                  4.364                  4.314                  4.380                  4.216                  4.170                  4.230                  4.217                  4.255                  4.289                  4.370                  4.289
+sharegpt_val                  3.748                  3.807                  3.852                  3.805                  3.844                  3.731                  3.712                  3.748                  3.734                  3.766                  3.795                  3.855                  3.795
+MACRO(8)                     3.794                  3.848                  3.890                  3.855                  3.897                  3.793                  3.732                  3.808                  3.758                  3.826                  3.850                  3.897                  3.850
+
+--- per-set chain tau (single drafts) ---
+set                      B0           T1-3k          T1-12k          T1s-3k         T1s-12k        MCL-A-3k        MCL-B-3k       MCL-A-12k       MCL-B-12k
+mtbench               3.088           3.129           3.195           3.153           3.195           3.027           3.031           3.040           3.081
+humaneval             3.784           3.873           3.924           3.895           3.967           3.774           3.716           3.677           3.770
+alpaca                3.028           3.049           3.098           3.057           3.100           2.978           2.953           2.971           2.995
+cnndm                 2.800           2.843           2.875           2.845           2.883           2.845           2.690           2.861           2.696
+nq                    2.381           2.426           2.470           2.421           2.469           2.366           2.349           2.377           2.371
+gsm_test              3.223           3.292           3.344           3.291           3.361           3.249           3.121           3.289           3.146
+spider                3.609           3.676           3.752           3.699           3.733           3.561           3.517           3.614           3.573
+mbpp                  3.639           3.773           3.850           3.783           3.874           3.621           3.587           3.636           3.650
+sharegpt_val           3.131           3.200           3.258           3.199           3.248           3.093           3.085           3.108           3.118
+MACRO(8)              3.194           3.257           3.314           3.268           3.323           3.177           3.121           3.183           3.160
+
+--- per-depth conditional top-1 acceptance, chain (macro over 8 sets): P(depth d correct | 1..d-1 correct) ---
+B0          : d1=0.769 d2=0.696 d3=0.667 d4=0.652 d5=0.650 d6=0.651
+T1-3k       : d1=0.772 d2=0.705 d3=0.679 d4=0.668 d5=0.666 d6=0.663
+T1-12k      : d1=0.774 d2=0.714 d3=0.690 d4=0.680 d5=0.674 d6=0.674
+T1s-3k      : d1=0.772 d2=0.706 d3=0.681 d4=0.670 d5=0.667 d6=0.664
+T1s-12k     : d1=0.775 d2=0.715 d3=0.692 d4=0.681 d5=0.676 d6=0.674
+MCL-A-3k    : d1=0.760 d2=0.694 d3=0.669 d4=0.660 d5=0.659 d6=0.658
+MCL-B-3k    : d1=0.762 d2=0.685 d3=0.655 d4=0.640 d5=0.633 d6=0.631
+MCL-A-12k   : d1=0.759 d2=0.697 d3=0.673 d4=0.663 d5=0.660 d6=0.663
+MCL-B-12k   : d1=0.761 d2=0.691 d3=0.664 d4=0.653 d5=0.649 d6=0.651
+
+--- per-depth unconditional chain acceptance (all depths 1..d correct), macro over 8 sets ---
+B0          : d1=0.769 d2=0.539 d3=0.365 d4=0.244 d5=0.164 d6=0.112
+T1-3k       : d1=0.772 d2=0.548 d3=0.378 d4=0.258 d5=0.178 d6=0.123
+T1-12k      : d1=0.774 d2=0.557 d3=0.390 d4=0.271 d5=0.188 d6=0.132
+T1s-3k      : d1=0.772 d2=0.550 d3=0.380 d4=0.261 d5=0.180 d6=0.125
+T1s-12k     : d1=0.775 d2=0.558 d3=0.392 d4=0.273 d5=0.191 d6=0.134
+MCL-A-3k    : d1=0.760 d2=0.532 d3=0.361 d4=0.244 d5=0.166 d6=0.114
+MCL-B-3k    : d1=0.762 d2=0.526 d3=0.351 d4=0.231 d5=0.151 d6=0.100
+MCL-A-12k   : d1=0.759 d2=0.532 d3=0.364 d4=0.246 d5=0.167 d6=0.115
+MCL-B-12k   : d1=0.761 d2=0.530 d3=0.358 d4=0.240 d5=0.162 d6=0.110
+
+--- per-depth union gain (E6b method: filled union@2 minus max(top-2 A, top-2 B), points) and top-1 disagreement (%), conditioned on both chains correct through d-1; macro over 8 sets ---
+Pair MCL 12k (MCL-A-12k, MCL-B-12k)
+ d=1 union gain +0.58 [+0.50,+0.65]   top-1 disagreement 17.63% [17.38,17.88]
+ d=2 union gain +1.11 [+1.00,+1.22]   top-1 disagreement 24.72% [24.38,25.07]
+ d=3 union gain +1.24 [+1.08,+1.39]   top-1 disagreement 26.91% [26.51,27.29]
+ d=4 union gain +1.47 [+1.26,+1.68]   top-1 disagreement 27.71% [27.15,28.26]
+ d=5 union gain +1.25 [+0.91,+1.56]   top-1 disagreement 27.42% [26.66,28.18]
+Pair MCL 3k (E7) (MCL-A-3k, MCL-B-3k)
+ d=1 union gain +0.50 [+0.42,+0.58]   top-1 disagreement 15.56% [15.32,15.79]
+ d=2 union gain +0.91 [+0.80,+1.01]   top-1 disagreement 22.48% [22.16,22.81]
+ d=3 union gain +1.14 [+1.00,+1.28]   top-1 disagreement 24.90% [24.49,25.29]
+ d=4 union gain +1.11 [+0.91,+1.31]   top-1 disagreement 25.75% [25.20,26.29]
+ d=5 union gain +1.12 [+0.84,+1.39]   top-1 disagreement 26.35% [25.59,27.08]
+Pair seeds 12k (T1-12k, T1s-12k)
+ d=1 union gain -0.03 [-0.07,+0.01]   top-1 disagreement 5.11% [4.99,5.24]
+ d=2 union gain +0.04 [-0.03,+0.11]   top-1 disagreement 8.65% [8.48,8.84]
+ d=3 union gain +0.02 [-0.07,+0.10]   top-1 disagreement 10.91% [10.67,11.15]
+ d=4 union gain +0.08 [-0.05,+0.21]   top-1 disagreement 12.05% [11.75,12.35]
+ d=5 union gain +0.01 [-0.15,+0.17]   top-1 disagreement 13.02% [12.63,13.42]
+Pair seeds 3k (E7) (T1-3k, T1s-3k)
+ d=1 union gain -0.02 [-0.06,+0.01]   top-1 disagreement 4.37% [4.26,4.47]
+ d=2 union gain -0.04 [-0.11,+0.02]   top-1 disagreement 7.87% [7.71,8.03]
+ d=3 union gain -0.03 [-0.12,+0.07]   top-1 disagreement 9.77% [9.56,9.98]
+ d=4 union gain -0.00 [-0.14,+0.13]   top-1 disagreement 11.13% [10.84,11.43]
+ d=5 union gain +0.07 [-0.09,+0.21]   top-1 disagreement 11.86% [11.48,12.26]
+MCL union gain at d=3, 12k minus 3k: +0.10 [-0.09,+0.29] points
+
+--- MCL win shares at evaluation (share of positions where head A has lower unrolled loss; ties to A), by unroll step 1/2/3 ---
+MCL-12k      mtbench      winA [0.463, 0.443, 0.433] lossA [0.5591, 0.6776, 0.7466] lossB [0.5579, 0.6713, 0.7357]
+MCL-12k      humaneval    winA [0.446, 0.435, 0.419] lossA [0.5022, 0.5966, 0.6559] lossB [0.4995, 0.5921, 0.65]
+MCL-12k      alpaca       winA [0.431, 0.418, 0.41] lossA [0.5547, 0.6697, 0.7373] lossB [0.5513, 0.6629, 0.7268]
+MCL-12k      cnndm        winA [0.563, 0.545, 0.543] lossA [0.6013, 0.745, 0.8372] lossB [0.6125, 0.7582, 0.8529]
+MCL-12k      nq           winA [0.483, 0.466, 0.449] lossA [0.7186, 0.8501, 0.9224] lossB [0.7223, 0.8486, 0.9141]
+MCL-12k      gsm_test     winA [0.539, 0.498, 0.474] lossA [0.5234, 0.6464, 0.7263] lossB [0.5259, 0.6447, 0.7162]
+MCL-12k      spider       winA [0.446, 0.441, 0.428] lossA [0.4858, 0.5908, 0.6582] lossB [0.4868, 0.592, 0.6587]
+MCL-12k      mbpp         winA [0.416, 0.407, 0.402] lossA [0.4847, 0.5764, 0.6333] lossB [0.4786, 0.5674, 0.6232]
+MCL-12k      sharegpt_val winA [0.446, 0.43, 0.424] lossA [0.556, 0.6663, 0.7304] lossB [0.5543, 0.662, 0.7241]
+MCL-12k      pooled 8 sets: winA by step [0.466, 0.451, 0.44] overall 0.452 (less-used share 0.452)
+MCL-3k (E7)  mtbench      winA [0.468, 0.462, 0.461] lossA [0.5581, 0.6837, 0.7567] lossB [0.5573, 0.6819, 0.7572]
+MCL-3k (E7)  humaneval    winA [0.462, 0.456, 0.458] lossA [0.5002, 0.598, 0.6583] lossB [0.4987, 0.5999, 0.6654]
+MCL-3k (E7)  alpaca       winA [0.439, 0.441, 0.448] lossA [0.5535, 0.6765, 0.7487] lossB [0.5503, 0.673, 0.7463]
+MCL-3k (E7)  cnndm        winA [0.553, 0.551, 0.558] lossA [0.5994, 0.754, 0.8578] lossB [0.6073, 0.77, 0.881]
+MCL-3k (E7)  nq           winA [0.487, 0.483, 0.478] lossA [0.7177, 0.8565, 0.9326] lossB [0.7224, 0.8604, 0.9366]
+MCL-3k (E7)  gsm_test     winA [0.528, 0.509, 0.504] lossA [0.5213, 0.6536, 0.7391] lossB [0.5231, 0.6583, 0.747]
+MCL-3k (E7)  spider       winA [0.463, 0.46, 0.451] lossA [0.4848, 0.5948, 0.6638] lossB [0.4854, 0.5969, 0.6695]
+MCL-3k (E7)  mbpp         winA [0.437, 0.446, 0.457] lossA [0.4822, 0.5776, 0.6339] lossB [0.4785, 0.5757, 0.638]
+MCL-3k (E7)  sharegpt_val winA [0.456, 0.457, 0.462] lossA [0.5545, 0.6716, 0.74] lossB [0.5532, 0.6725, 0.744]
+MCL-3k (E7)  pooled 8 sets: winA by step [0.475, 0.473, 0.475] overall 0.474 (less-used share 0.474)
+
+=== Hypothesis verdicts ===
+H9.1 TTT scales: T1-12k tree tau 3.890 vs T1-3k 3.848: diff +0.042 [+0.038,+0.046] (rule point diff >= +0.03) -> PASS; chain diff +0.056 [+0.050,+0.062]; T1s-12k minus T1s-3k +0.042 [+0.038,+0.046]; T1-12k minus T1s-12k -0.007 [-0.010,-0.004]; T1-12k minus B0 +0.097 [+0.091,+0.102]
+H9.2 specialization grows: MCL-12k union gain at d=3 +1.24 [+1.08,+1.39] (need >= 2.0; E7 3k +1.14) -> fail; top-1 disagreement d=3 26.91% [26.51,27.29] vs E7 24.90% (need >=) -> ok => FAIL
+      [extra] MCL-12k less-used head win share 0.452 (E7: 0.474); seeds-12k disagreement d=3 10.91% union gain +0.02
+H9.3 [val-selected best gated tree] gated MIX(T1,MCL-A)-12k g=2: tau 3.897 minus T1-12k +0.007 [+0.005,+0.008] (need >= +0.05); speedup 2.869 vs T1-12k 3.299 (diff -0.430 [-0.433,-0.427]) -> FAIL
+H9.3 [eval-best gated tree (optimistic)] gated MIX(T1,MCL-A)-12k g=2: tau 3.897 minus T1-12k +0.007 [+0.005,+0.008] (need >= +0.05); speedup 2.869 vs T1-12k 3.299 (diff -0.430 [-0.433,-0.427]) -> FAIL
+      gated MIX(T1,MCL-A)-12k g=2: tau 3.897; minus T1-12k +0.007 [+0.005,+0.008]; minus MCL-A-12k +0.089 [+0.084,+0.093]; speedup 2.869
+      gated MIX(MCL-A,MCL-B)-12k g=1: tau 3.850; minus T1-12k -0.040 [-0.044,-0.036]; minus MCL-A-12k +0.042 [+0.040,+0.045]; speedup 2.835
+      MIX(MCL-A,B)-12k naive: tau 3.850; minus T1-12k -0.040 [-0.044,-0.036]; minus MCL-A-12k +0.042 [+0.040,+0.045]; speedup 2.835
+
+--- other macro paired tree-tau differences (95% CI) ---
+T1-3k                          - B0                      : +0.055 [+0.051,+0.059]
+T1-12k                         - B0                      : +0.097 [+0.091,+0.102]
+T1s-12k                        - B0                      : +0.103 [+0.098,+0.109]
+MCL-A-12k                      - B0                      : +0.014 [+0.008,+0.020]
+MCL-B-12k                      - B0                      : -0.036 [-0.042,-0.030]
+MCL-A-12k                      - MCL-A-3k                : +0.015 [+0.010,+0.019]
+MCL-B-12k                      - MCL-B-3k                : +0.025 [+0.021,+0.030]
+MCL-A-12k                      - T1-12k                  : -0.082 [-0.087,-0.078]
+MIX(MCL-A,B)-12k naive         - MIX(MCL-A,B)-3k naive   : +0.024 [+0.020,+0.028]
+MIX(MCL-A,B)-12k naive         - T1-12k                  : -0.040 [-0.044,-0.036]
+
+--- wall times ---
+train e9_MCL2_lr1e-05_s0: 2568s
+train e9_T1_lr1e-05_s0: 915s
+train e9_T1_lr1e-05_s1: 902s
+e9_cache_0.log: 1288s over 1 entries
+e9_cache_1.log: 1281s over 1 entries
+e9_cache_2.log: 1246s over 1 entries
+e9_cache_3.log: 1266s over 1 entries
+e9_sim_MCLAk12.log: 455s over 9 entries
+e9_sim_MCLBk12.log: 444s over 9 entries
+e9_sim_MIX_MCLAk12_MCLBk12.log: 615s over 9 entries
+e9_sim_MIX_T1k12_MCLAk12_g2.log: 604s over 9 entries
+e9_sim_T1k12.log: 459s over 9 entries
+e9_sim_T1sk12.log: 448s over 9 entries
+e9_train_MCL2.log: 2568s over 1 entries
+e9_train_T1.log: 915s over 1 entries
+e9_train_T1s.log: 902s over 1 entries

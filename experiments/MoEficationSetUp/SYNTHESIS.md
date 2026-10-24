@@ -1,6 +1,6 @@
 # Synthesis: draft diversity and self-specialization for EAGLE speculative decoding (experiments 1–8)
 
-Last updated 2026-10-24. Each experiment's pre-registered design and results are in `experiment*.md` and `roadmap.md`, and the numbers are in `results/`. Setup throughout:
+Last updated 2026-10-24 (through E9). Each experiment's pre-registered design and results are in `experiment*.md` and `roadmap.md`, and the numbers are in `results/`. Setup throughout:
 
 - Vicuna-7B-v1.3 teacher in 4-bit; EAGLE-1 head; greedy decoding.
 - 8 held-out eval sets: MT-Bench, HumanEval, Alpaca, CNN/DM, NQ, GSM8K, Spider, MBPP.
@@ -40,7 +40,17 @@ The user's intuition: drafts that **self-specialize** (MoE experts, an ensemble,
 - **Training-time test on broad data:** +0.055 τ over EAGLE-1 B0, with no extra inference cost.
 - The validated exact simulator, plus the broad cache, make every future idea cheap to test against EAGLE's published numbers.
 
-## Open variable and next step
+## Data scale (E9): the diversity line is closed
+
+At 4× more data (12k ShareGPT prompts):
+
+- TTT improves further: +0.097 τ over B0, estimated speedup 3.30 vs 3.22.
+- MCL complementarity does not grow: +1.24 vs +1.14 points at d=3.
+- The best mixed tree still adds only +0.007 τ, at 2× draft cost.
+
+Under the pre-registered rule, the multi-draft diversity line closes as a negative result, for the mechanism above.
+
+## Former open variable (resolved by E9)
 
 All specialization tests used ≤ 3000 broad prompts. Specialization could matter more with richer, more heterogeneous data. **E9** scales the ShareGPT training set about 4× and re-tests:
 - T1 (TTT) scaling;

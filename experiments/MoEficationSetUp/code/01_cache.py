@@ -81,8 +81,9 @@ def _sharegpt_prompts(args):
     random.Random(0).shuffle(qs)
     n_tr, n_va = args.n_sharegpt_train, args.n_sharegpt_val
     print(f"sharegpt: {len(qs)} prompts after filtering", flush=True)
-    assert len(qs) >= n_tr + n_va
-    return qs[:n_tr], qs[n_tr:n_tr + n_va]
+    assert len(qs) >= n_tr + n_va + (args.n_sharegpt_more if "sharegpt_more" in args.sets else 0)
+    more = qs[n_tr + n_va:n_tr + n_va + args.n_sharegpt_more]   # E9: pool indices 3300..12299 with defaults
+    return qs[:n_tr], qs[n_tr:n_tr + n_va], more
 
 
 def get_prompts(args):
@@ -109,8 +110,15 @@ def get_prompts(args):
             print("mbpp 'full' failed:", e, "-> trying 'mbpp'", flush=True)
             mb = load_dataset("google-research-datasets/mbpp", "mbpp", split="test")
         out["mbpp"] = [prompt_mbpp(r["text"]) for r in mb.select(range(min(args.n_mbpp, len(mb))))]
-    if "sharegpt_train" in sets or "sharegpt_val" in sets:
-        tr, va = _sharegpt_prompts(args)
+    if "sharegpt_train" in sets or "sharegpt_val" in sets or "sharegpt_more" in sets:
+        tr, va, more = _sharegpt_prompts(args)
+        if "sharegpt_more" in sets:
+            # E9: pool indices [n_tr+n_va, n_tr+n_va+n_more). --shard i/n takes a contiguous slice; the global pool
+            # index of every prompt is written to cache/sharegpt_more{tag}_pool.json (pids inside the .pt stay shard-local).
+            base = args.n_sharegpt_train + args.n_sharegpt_val; i, n = (int(x) for x in args.shard.split("/"))
+            sz = math.ceil(len(more) / n); lo, hi = i * sz, min(len(more), (i + 1) * sz)
+            out["sharegpt_more"] = [prompt_plain(q) for q in more[lo:hi]]
+            json.dump(list(range(base + lo, base + hi)), open(os.path.join(CACHE, f"sharegpt_more{args.tag}_pool.json"), "w"))
         if "sharegpt_train" in sets:
             out["sharegpt_train"] = [prompt_plain(q) for q in tr]
         if "sharegpt_val" in sets:
@@ -254,6 +262,8 @@ def main():
     ap.add_argument("--n-mbpp", type=int, default=400)
     ap.add_argument("--n-sharegpt-train", type=int, default=3000)
     ap.add_argument("--n-sharegpt-val", type=int, default=300)
+    ap.add_argument("--n-sharegpt-more", type=int, default=9000)
+    ap.add_argument("--shard", default="0/1", help="i/n: shard of sharegpt_more (use with --tag _i)")
     ap.add_argument("--n-mtbench", type=int, default=80)
     ap.add_argument("--n-humaneval", type=int, default=164)
     ap.add_argument("--n-alpaca", type=int, default=200)

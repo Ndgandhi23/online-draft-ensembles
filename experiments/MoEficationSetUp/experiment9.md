@@ -46,3 +46,18 @@ All comparisons are macro over the 8 sets, using a paired bootstrap with 95% CI.
 If H9.2 or H9.3 fails, the draft-diversity line is closed as a negative result, with the mechanism in `SYNTHESIS.md`.
 
 **Stated prior:** H9.1 likely; H9.2 and H9.3 unlikely.
+
+## Result (2026-10-24)
+
+**Verdict:** TTT scales with data; specialization does not. Under the pre-registered rule, the draft-diversity line is now closed. Full tables: `results/e9_report.txt`. Figure: `results/fig_e9.png`.
+
+- **H9.1 PASS.**
+  - T1 trained on 12k prompts reaches tree τ 3.890. That is +0.042 [0.038, 0.046] over T1 on 3k, and +0.097 over EAGLE's B0.
+  - Estimated speedup is 3.30, against B0's 3.22.
+  - It was still improving when training hit the 2-epoch cap.
+- **H9.2 FAIL.**
+  - The MCL union gain at d=3 is +1.24 points on 12k, against +1.14 on 3k. The difference, +0.10, has a CI that includes 0.
+  - Top-1 disagreement is 26.9%, against 24.9%.
+- **H9.3 FAIL.**
+  - The best depth-gated tree, MIX(T1-12k, MCL-A-12k), adds +0.007 τ over T1-12k at an estimated speedup of 2.87 (T1-12k: 3.30).
+  - The MCL heads are still 0.08–0.13 τ weaker than T1-12k.

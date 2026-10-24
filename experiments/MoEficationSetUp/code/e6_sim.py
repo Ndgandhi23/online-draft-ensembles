@@ -20,7 +20,8 @@ CKPT = {"B0": None, "D1b": "e5r_D1b_lr1e-05.pt", "SP4": "e5r_K4_SP4.pt", "SP1": 
 dev = "cuda"
 
 
-E7_NAMES = {"T1": "e7_T1.pt", "T1s": "e7_T1s.pt", "MCLA": "e7_MCLA.pt", "MCLB": "e7_MCLB.pt"}   # E7: full-head checkpoints (all params except embed)
+E7_NAMES = {"T1": "e7_T1.pt", "T1s": "e7_T1s.pt", "MCLA": "e7_MCLA.pt", "MCLB": "e7_MCLB.pt",
+            "T1k12": "e9_T1_12k.pt", "T1sk12": "e9_T1s_12k.pt", "MCLAk12": "e9_MCLA_12k.pt", "MCLBk12": "e9_MCLB_12k.pt"}   # E9   # E7: full-head checkpoints (all params except embed)
 
 
 def build_head(name):

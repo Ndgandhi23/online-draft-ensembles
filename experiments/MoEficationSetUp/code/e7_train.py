@@ -153,9 +153,13 @@ def main():
     ap.add_argument("--arm", default="T1"); ap.add_argument("--lr", type=float, default=1e-5); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--max-steps", type=int, default=None); ap.add_argument("--unit-check", action="store_true"); ap.add_argument("--winshare", action="store_true")
     ap.add_argument("--tag", default=None); ap.add_argument("--micro", type=int, default=MICRO)
+    ap.add_argument("--splits", default="sharegpt_train", help="E9: comma list of training splits (exact sequences only)")
+    ap.add_argument("--ckname", default=None, help="E9: comma list of output names -> cache/ckpt/e9_<name>.pt; also selects among trained checkpoints only (step 0 excluded)")
+    ap.add_argument("--exclude-json", default=None, help="E9: json {split: [seq idx]} to drop from training")
+    ap.add_argument("--ws-heads", default="MCLA,MCLB"); ap.add_argument("--ws-out", default="e7_winshare.json")
     a = ap.parse_args()
     if a.unit_check: sys.exit(0 if unit_check() else 1)
-    if a.winshare: return winshare()
+    if a.winshare: return winshare(a.ws_heads.split(","), a.ws_out)
     torch.backends.cuda.matmul.allow_tf32 = False
     arm, mcl = a.arm, a.arm == "MCL2"; tag = a.tag or f"e7_{arm}_lr{a.lr:g}_s{a.seed}"
     torch.manual_seed(a.seed); t0 = time.time()
@@ -166,8 +170,10 @@ def main():
         with torch.no_grad():
             for n, p in hb.named_parameters(): p.add_(torch.randn_like(p) * (1e-4 * p.std()))
         heads.append(hb)
-    meta = e3.split("sharegpt_train").meta
-    items = [("sharegpt_train", i) for i in range(len(meta["len"])) if bool(meta["exact"][i])]
+    items = []
+    for sn in a.splits.split(","):
+        meta = e3.split(sn).meta; exc = set(json.load(open(a.exclude_json)).get(sn, [])) if a.exclude_json else set()
+        items += [(sn, i) for i in range(len(meta["len"])) if bool(meta["exact"][i]) and i not in exc]
     print(f"[{tag}] train seqs (exact)={len(items)} heads={len(heads)} lr={a.lr} seed={a.seed}", flush=True)
     plans = [b for p in e3.epoch_plans(items, a.seed, EPOCHS) for b in p]
     spe = len(plans) // EPOCHS; total = len(plans)
@@ -185,6 +191,7 @@ def main():
     curve = [dict(step=0, epoch=0.0, **evaluate())]
     print(f"[{tag}] steps/epoch={spe} total={total} eval_every={ev_every} warm={warm}; step0 (B0) val {mode} tau = {curve[0]['sel']:.4f}", flush=True)
     best = (curve[0]["sel"], 0); best_sd = [trainable_sd(h) for h in heads]   # step 0 == B0 (+ tiny noise for B)
+    if a.ckname: best = (-1e9, -1)                                              # E9: select among trained checkpoints only; step 0 reported separately
     wins = np.zeros((2, U)); wcnt = np.zeros(U); wins_log = []; log = []
     for step in range(total):
         for h in heads: h.train()
@@ -222,14 +229,21 @@ def main():
             r = dict(step=step + 1, epoch=round((step + 1) / spe, 3), **evaluate())
             if mcl: r["winA_share_cum"] = (wins[0] / np.maximum(wcnt, 1)).round(3).tolist()
             curve.append(r); print("[val]", r, flush=True)
+            if a.ckname: torch.cuda.empty_cache()
             if r["sel"] > best[0]:
                 best = (r["sel"], step + 1); best_sd = [trainable_sd(h) for h in heads]
+                if a.ckname:   # E9: persist every selected checkpoint immediately (survives a later crash)
+                    for nm_, s_ in zip(a.ckname.split(","), best_sd): torch.save(s_, os.path.join(CACHE, "ckpt", f"e9_{nm_}.pt"))
+    all_below = bool(a.ckname) and all(c["sel"] < curve[0]["sel"] for c in curve[1:])
+    if a.ckname: print(f"[{tag}] best trained step {best[1]} val {best[0]:.4f} vs step0 {curve[0]['sel']:.4f}; all trained checkpoints below step 0: {all_below}", flush=True)
     names = ["T1" if arm == "T1" and a.seed == 0 else ("T1s" if arm == "T1" else None)] if not mcl else ["MCLA", "MCLB"]
     ck = []
     for nm, s in zip(names, best_sd):
-        pth = os.path.join(CACHE, "ckpt", f"{tag}_{nm}.pt" if nm is None else f"e7_{nm}_lr{a.lr:g}.pt"); torch.save(s, pth); ck.append(pth)
+        pth = os.path.join(CACHE, "ckpt", f"{tag}_{nm}.pt" if nm is None else f"e7_{nm}_lr{a.lr:g}.pt")
+        if a.ckname: pth = os.path.join(CACHE, "ckpt", f"e9_{a.ckname.split(',')[len(ck)]}.pt")
+        torch.save(s, pth); ck.append(pth)
     out = dict(tag=tag, arm=arm, lr=a.lr, seed=a.seed, steps=total, steps_per_epoch=spe, best_step=best[1], best_val=best[0], val_mode=mode,
-               curve=curve, log=log, ckpts=ck, wall=time.time() - t0, B0_val=curve[0]["sel"])
+               curve=curve, log=log, ckpts=ck, splits=a.splits, n_train_seqs=len(items), all_trained_below_step0=all_below, wall=time.time() - t0, B0_val=curve[0]["sel"])
     if mcl: out["win_final"] = (wins[0] / np.maximum(wcnt, 1)).tolist(); out["win_overall"] = float(wins[0].sum() / wcnt.sum())
     json.dump(out, open(os.path.join(RES, f"{tag}.json"), "w"), indent=1)
     print(f"[{tag}] done. best step {best[1]} val {best[0]:.4f} (B0 {curve[0]['sel']:.4f}) wall={out['wall']:.0f}s ckpts={ck}", flush=True)
@@ -237,10 +251,10 @@ def main():
 
 # ---------------------------------------------------------------- MCL win shares at evaluation
 @torch.no_grad()
-def winshare():
+def winshare(heads=("MCLA", "MCLB"), outname="e7_winshare.json"):
     torch.backends.cuda.matmul.allow_tf32 = False
     lm = torch.load(os.path.join(CACHE, "lm_head.pt")).to(dev)
-    A, B = sim.build_head("MCLA"), sim.build_head("MCLB"); res = {}
+    A, B = sim.build_head(heads[0]), sim.build_head(heads[1]); res = {}
     sets = ["mtbench", "humaneval", "alpaca", "cnndm", "nq", "gsm_test", "spider", "mbpp", "sharegpt_val"]
     for s in sets:
         meta = e3.split(s).meta; items = [(s, i) for i in range(len(meta["len"])) if bool(meta["exact"][i])]
@@ -254,7 +268,7 @@ def winshare():
                 wa[k] += (la <= lb).sum().item(); n[k] += len(la); lA[k] += la.sum().item(); lB[k] += lb.sum().item()
         res[s] = dict(winA=(wa / n).tolist(), lossA=(lA / n).tolist(), lossB=(lB / n).tolist(), n=n.tolist())
         print(s, {k: np.round(v, 4).tolist() for k, v in res[s].items()}, flush=True)
-    json.dump(res, open(os.path.join(RES, "e7_winshare.json"), "w"), indent=1)
+    json.dump(res, open(os.path.join(RES, outname), "w"), indent=1)
 
 
 if __name__ == "__main__":
