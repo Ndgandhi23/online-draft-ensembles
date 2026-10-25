@@ -48,7 +48,7 @@ This gives a testable prediction. The set's advantage over one draft should shri
 
 ## What's already been done
 
-SpecInfer (2023) built a set of drafts on purpose, training each new draft on the prompts the earlier ones got wrong. Everything else either combines drafts trained separately, picks one draft per request, or trains a single draft.
+SpecInfer (2023) built a set of drafts on purpose, training each new draft on the prompts the earlier ones got wrong. Almost everything else combines drafts trained separately, picks one draft per request, or trains a single draft. The exception we found is tensor-decomposition multi-token prediction (arXiv 2410.17765), which trains several heads jointly with a mixture likelihood; it collapsed onto one head.
 
 No paper found trains several drafts jointly so that together they cover the target's tokens, offline or online.
 
