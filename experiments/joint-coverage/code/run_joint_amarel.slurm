@@ -12,6 +12,7 @@
 #
 # Usage:
 #   sbatch --exclude=gpuk007 --export=ALL,LAM=0,LR=5e-5 infra/run_joint_amarel.slurm
+#   sbatch --exclude=gpuk007 --export=ALL,LOSS=seqreweight,ALPHA=3,LR=1.5e-4 infra/run_joint_amarel.slurm
 #   smoke test: add SMOKE=1
 
 set -euo pipefail
@@ -30,11 +31,20 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 python -c "import torch; assert torch.cuda.is_available(); p = torch.cuda.get_device_properties(0); print(p.name, round(p.total_memory / 2**30), 'GB'); assert p.total_memory >= 36 * 2**30, 'GPU under 36 GiB'"
 
-EXTRA=(--run-test)
-OUT=$BIG/joint/lam${LAM:?set LAM}_lr${LR:?set LR}${SUFFIX:-}
+EXTRA=(--run-test --loss "${LOSS:-coverage}" --lam "${LAM:-0}" --alpha "${ALPHA:-1}" --tau "${TAU:-1}"
+       --target "${TARGET:-soft}" --anchor "${ANCHOR:-0}")
+case "${LOSS:-coverage}" in
+  coverage)    TAG=lam${LAM:-0} ;;
+  margin)      TAG=margin_lam${LAM:-0}_tau${TAU:-1} ;;
+  reweight|seqreweight) TAG=${LOSS}_a${ALPHA:-1} ;;
+  *)           TAG=$LOSS ;;
+esac
+[ "${TARGET:-soft}" = hard ] && TAG=${TAG}_hard
+[ "${ANCHOR:-0}" != 0 ] && TAG=${TAG}_anchor${ANCHOR}
+OUT=$BIG/joint/${TAG}_lr${LR:?set LR}${SUFFIX:-}
 if [ -n "${SMOKE:-}" ]; then
   EXTRA+=(--max-train 48 --max-eval 16 --epochs 1)
-  OUT=$BIG/joint/smoke_lam${LAM}
+  OUT=$BIG/joint/smoke_${TAG}
 fi
 
 cd "$UP"
@@ -43,5 +53,5 @@ python "$IMPL/train_joint.py" \
   --warmup-ckpt "${WARMUP:-$BIG/ckpts/vicuna/gsm_shift}" \
   --chunk-dir "$BIG/results/run_gsm/chunks" \
   --out-dir "$OUT" \
-  --lam "$LAM" --lr "$LR" --epochs "${EPOCHS:-3}" \
+  --lr "$LR" --epochs "${EPOCHS:-3}" \
   "${EXTRA[@]}"

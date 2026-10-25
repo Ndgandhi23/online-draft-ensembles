@@ -46,7 +46,7 @@ def main():
         pull()
 
     val_final, test = [], []
-    for path in sorted(glob.glob(os.path.join(RESULTS, "lam*", "log.jsonl"))):
+    for path in sorted([p for p in glob.glob(os.path.join(RESULTS, "*", "log.jsonl")) if "smoke" not in p]):
         name = os.path.basename(os.path.dirname(path))
         recs = load(path)
         vals = [r for r in recs if r.get("event") == "eval" and r["split"] == "val"]
@@ -58,7 +58,7 @@ def main():
         if tests:
             test.append((name, tests[-1]))
     if val_final:
-        table([("init (warm-up)", load(glob.glob(os.path.join(RESULTS, "lam*", "log.jsonl"))[0])[0])], "Starting point (val)")
+        table([("init (warm-up)", load([p for p in glob.glob(os.path.join(RESULTS, "*", "log.jsonl")) if "smoke" not in p][0])[0])], "Starting point (val)")
     table(val_final, "Val, latest epoch")
     if test:
         table(test, "Test (final epoch; pick the run on val, not here)")

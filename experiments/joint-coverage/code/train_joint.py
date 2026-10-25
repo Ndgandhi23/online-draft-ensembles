@@ -123,6 +123,30 @@ def coverage_nll(logps, y):
     return nll.mean()
 
 
+def margin_coverage_nll(logps, y, tau):
+    """Rank-aware coverage: -log(1 - prod_j (1 - sigmoid(margin_j / tau))), where margin_j is
+    log q_j(y) minus the best other token's log-prob, so the term rewards y being SOME head's
+    top guess rather than just having probability."""
+    log_miss = 0
+    for lp in logps:
+        ly = lp.gather(-1, y[:, None]).squeeze(-1)
+        top2 = lp.topk(2, -1)
+        other = torch.where(top2.indices[:, 0] == y, top2.values[:, 1], top2.values[:, 0])
+        log_miss = log_miss + F.logsigmoid(-(ly - other) / tau)  # log(1 - sigmoid(m/tau))
+    nll = -torch.log((-torch.expm1(log_miss)).clamp(min=1e-12))
+    return nll.mean()
+
+
+@torch.no_grad()
+def others_wrong(top1, y, k, sequential):
+    """[P] bool: every other head's top guess misses y (heads before k only if sequential).
+    Head 0 under a sequential loss has no predecessors: all False."""
+    others = [j for j in range(len(top1)) if j != k and (not sequential or j < k)]
+    if not others:
+        return torch.zeros_like(y, dtype=torch.bool)
+    return torch.stack([top1[j] != y for j in others]).all(0)
+
+
 # ---------------------------------------------------------------- eval
 
 @torch.no_grad()
@@ -151,6 +175,14 @@ def evaluate(heads, lm_head, base, data, device, pad_id, bs=8):
             any_r = torch.stack([h[:, :r].any(-1) for h in hit]).any(0)
             add(f"cover_top{r}", any_r.sum())
         top1 = torch.stack([t[:, 0] for t in top9])        # [n, P]
+        # distinct slots, as a tree would fill them: head k takes its best token not already taken
+        picks = []
+        for k in range(n):
+            free = torch.ones_like(top9[k], dtype=torch.bool)
+            for pk in picks:
+                free &= top9[k] != pk[:, None]
+            picks.append(top9[k].gather(-1, free.float().argmax(-1, keepdim=True)).squeeze(-1))
+        add("cover_distinct", torch.stack([pk == y for pk in picks]).any(0).sum())
         right = top1 == y[None]
         add("all_right", right.all(0).sum())
         add("all_wrong", (~right).all(0).sum())
@@ -191,7 +223,20 @@ def main():
     ap.add_argument("--chunk-dir", required=True, help="dir with chunk_XXX_with_assist.jsonl")
     ap.add_argument("--config-path", default="config/config.json")
     ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--lam", type=float, required=True)
+    ap.add_argument("--loss", default="coverage",
+                    choices=["coverage", "margin", "reweight", "seqreweight", "seqresidual", "mcl"],
+                    help="coverage/margin: add lam x set term; reweight: upweight positions the other heads' "
+                         "top-1 misses by alpha; seqreweight: same, head k looks only at heads < k; "
+                         "seqresidual: head k fits the target with heads < k's top-1 tokens removed; "
+                         "mcl: relaxed multiple choice learning, each union position's soft-CE goes to the head with "
+                         "the highest q(y*), the others get weight alpha (feature loss stays on own batch)")
+    ap.add_argument("--lam", type=float, default=0.0)
+    ap.add_argument("--alpha", type=float, default=1.0)
+    ap.add_argument("--tau", type=float, default=1.0)
+    ap.add_argument("--target", default="soft", choices=["soft", "hard"],
+                    help="soft: fit the target distribution p (EAGLE); hard: fit the target's greedy token y*")
+    ap.add_argument("--anchor", type=float, default=0.0,
+                    help="seqresidual: weight of the plain target loss kept on heads k > 0")
     ap.add_argument("--lr", type=float, required=True)
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--bs", type=int, default=4, help="samples per head per step")
@@ -252,7 +297,8 @@ def main():
     logf = open(log_path, "w")
 
     def log(rec):
-        rec.update(lam=args.lam, lr=args.lr)
+        rec.update(loss=args.loss, target=args.target, anchor=args.anchor, lam=args.lam, alpha=args.alpha,
+                   tau=args.tau, lr=args.lr)
         logf.write(json.dumps(rec) + "\n")
         logf.flush()
         print(json.dumps(rec))
@@ -263,7 +309,7 @@ def main():
     t0 = time.time()
     for epoch in range(1, args.epochs + 1):
         orders = [rng.sample(range(len(train)), len(train)) for rng in rngs]
-        run = {"own": [0.0] * n, "cov": 0.0, "k": 0}
+        run = {"own": [0.0] * n, "cov": 0.0, "hard": [0.0] * n, "k": 0}
         for s in range(steps_per_epoch):
             idx = [o[s * args.bs:(s + 1) * args.bs] for o in orders]
             union = [train[i] for ix in idx for i in ix]
@@ -273,20 +319,57 @@ def main():
 
             loss = 0
             owner = torch.tensor(owner, device=device)[tb["rows"]]
-            t_p = tb["t_logp"].exp()
+            y = tb["y"]
+            if args.target == "hard":
+                t_p = F.one_hot(y, tb["t_logp"].shape[-1]).float()
+            else:
+                t_p = tb["t_logp"].exp()
+            top1 = [lp.argmax(-1).detach() for lp in logps]
+            sequential = args.loss in ("seqreweight", "seqresidual")
+            if args.loss == "mcl":
+                with torch.no_grad():
+                    winner = torch.stack([lp.gather(-1, y[:, None]).squeeze(-1) for lp in logps]).argmax(0)
             for k in range(n):
                 m = (owner == k).float()
+                if args.loss == "mcl":
+                    # soft-CE on every union position, weighted by whether head k wins it
+                    wp = torch.where(winner == k, 1.0, args.alpha)
+                    run["hard"][k] += (winner == k).float().mean().item()
+                    ploss = -((t_p * logps[k]).sum(-1) * wp).sum() / wp.sum()
+                    vloss = (F.smooth_l1_loss(feats[k], tb["target"], reduction="none").mean(-1) * m).sum() / m.sum().clamp(min=1)
+                    own_loss = V_W * vloss + P_W * ploss
+                    loss = loss + own_loss
+                    run["own"][k] += own_loss.item()
+                    continue
+                if args.loss in ("reweight", "seqreweight"):
+                    w = 1 + args.alpha * others_wrong(top1, y, k, sequential).float()
+                    run["hard"][k] += ((w > 1).float() * m).sum().item() / m.sum().clamp(min=1).item()
+                    m = m * w
                 den = m.sum().clamp(min=1)
-                ploss = -((t_p * logps[k]).sum(-1) * m).sum() / den
+                target_p = t_p
+                if args.loss == "seqresidual" and k > 0:
+                    # head k's target: the target distribution with earlier heads' top-1 tokens removed
+                    keep = torch.ones_like(t_p)
+                    for j in range(k):
+                        keep.scatter_(-1, top1[j][:, None], 0.0)
+                    target_p = t_p * keep
+                    # hard target: positions an earlier head already got right drop out entirely
+                    target_p = target_p / target_p.sum(-1, keepdim=True).clamp(min=1e-12)
+                ploss = -((target_p * logps[k]).sum(-1) * m).sum() / den
+                if args.loss == "seqresidual" and k > 0 and args.anchor > 0:
+                    ploss = ploss - args.anchor * ((t_p * logps[k]).sum(-1) * m).sum() / den
                 vloss = (F.smooth_l1_loss(feats[k], tb["target"], reduction="none").mean(-1) * m).sum() / den
                 own_loss = V_W * vloss + P_W * ploss
                 loss = loss + own_loss
                 run["own"][k] += own_loss.item()
-            cov = coverage_nll(logps, tb["y"])
+            if args.loss == "margin":
+                cov = margin_coverage_nll(logps, y, args.tau)
+            else:
+                cov = coverage_nll(logps, y)
             if not (torch.isfinite(cov) and torch.isfinite(loss)):
                 raise FloatingPointError(f"non-finite loss at step {step}: own {loss.item()}, cov {cov.item()}")
             run["cov"] += cov.item()
-            if args.lam > 0:
+            if args.loss in ("coverage", "margin") and args.lam > 0:
                 loss = loss + args.lam * cov
 
             for o in opts:
@@ -301,8 +384,9 @@ def main():
             if step % 100 == 0:
                 log({"event": "train", "epoch": epoch, "step": step, "elapsed_s": round(time.time() - t0),
                      "own_loss": [round(x / run["k"], 4) for x in run["own"]],
-                     "cov_nll": round(run["cov"] / run["k"], 4)})
-                run = {"own": [0.0] * n, "cov": 0.0, "k": 0}
+                     "cov_nll": round(run["cov"] / run["k"], 4),
+                     "hard_share": [round(x / run["k"], 4) for x in run["hard"]]})
+                run = {"own": [0.0] * n, "cov": 0.0, "hard": [0.0] * n, "k": 0}
             del tb, feats, logps, loss, cov, t_p
 
         log({"event": "eval", "split": "val", "epoch": epoch, **evaluate(heads, lm_head, base, val, device, pad_id)})

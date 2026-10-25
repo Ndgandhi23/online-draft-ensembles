@@ -8,3 +8,15 @@
 61875472 lam=1 lr=5e-5 (coverage-loss fix)
 61875473 lam=0.1 lr=1.5e-4 (coverage-loss fix)
 61875474 lam=1 lr=1.5e-4 (coverage-loss fix)
+61919107 LOSS=reweight,ALPHA=1 LR=1.5e-4 FAILED: landed on RTX 3090, resubmitted
+61919108 LOSS=reweight,ALPHA=3 LR=1.5e-4
+61919109 LOSS=seqreweight,ALPHA=3 LR=1.5e-4
+61919110 LOSS=margin,LAM=0.1 LR=1.5e-4
+61919111 LOSS=margin,LAM=1 LR=1.5e-4
+61919112 LOSS=seqresidual LR=1.5e-4
+61919128 LOSS=mcl,ALPHA=0.1 LR=1.5e-4 FAILED: landed on RTX 3090, resubmitted
+61919573 LOSS=reweight,ALPHA=1 LR=1.5e-4
+61919574 LOSS=mcl,ALPHA=0.1 LR=1.5e-4
+61919575 LOSS=coverage,LAM=0,TARGET=hard LR=1.5e-4
+61919576 LOSS=seqresidual,TARGET=hard LR=1.5e-4
+61919577 LOSS=seqresidual,TARGET=hard,ANCHOR=0.5 LR=1.5e-4
