@@ -11,7 +11,7 @@ Does training $K$ draft heads *jointly*, to teach each head to catch the tokens 
 
 ## Motivation and prior work
 
-In speculative decoding, a small draft proposes tokens and a large target verifies them in one pass; with a draft tree, any matching candidate is accepted. Every multi-draft method trains its drafts separately, so their candidates overlap.
+In speculative decoding, a small draft proposes tokens and a large target verifies them in one pass; with a draft tree, any matching candidate is accepted. Every multi-draft method trains its drafts separately, so their candidates overlap. No set can beat a perfect single draft's top-$K$ guesses, so a set must get closer to that ideal more cheaply than one larger draft.
 
 - **OnlineSPEC** (ICML 2026) proposes Ens-EAGLE, the only online draft ensemble.
   - **Reproduced** on Vicuna-7B: one head was best in 99 of 100 rounds.
@@ -64,8 +64,8 @@ In speculative decoding, a small draft proposes tokens and a large target verifi
 | 9–10 | Buffer; report |
 
 **Roles.**
-- *Neil:* data preparation, training runs, coverage and speed measurements, the Ens-EAGLE reproduction, the online experiments, figures.
-- *Daniel:* the theory: the joint loss, why it should spread drafts apart, and when it can beat a single draft; the shared-tree design; which baselines are fair.
+- *Neil:* the theory: the joint loss, why it should spread drafts apart, and when it can beat a single draft; the shared-tree design; which baselines are fair.
+- *Daniel:* data preparation, training runs, coverage and speed measurements, the Ens-EAGLE reproduction, the online experiments, figures.
 - *Both:* analysis and writing.
 
 **LLM use.** Claude Code for coding, debugging and cluster scripts. All results come from our own runs; we read every cited paper and review LLM-written code.
