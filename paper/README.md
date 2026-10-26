@@ -4,6 +4,7 @@ Everything needed to write the paper. Start with `plan.md`, then `PROBLEM.md`.
 
 | Doc | What it is for |
 |---|---|
+| `QUEUE.md` | What we're doing next, in order |
 | `plan.md` | The working plan (started from the proposal) |
 | `PROBLEM.md` | The problem claim and which parts are confirmed |
 | `../proposal/proposal.md` | The proposal as submitted (frozen) |
