@@ -106,3 +106,23 @@ All comparisons use macro or stream-mean τ, a paired bootstrap over requests (2
 ## Cost
 
 Everything uses cached teacher features and the validated E6 simulator. The total budget is roughly one GPU-day on the A5000s.
+
+## Addendum (2026-10-26, before any E11 result): bootstrap posterior variant
+
+The user asked for this arm. It is added to E11b.
+
+### MoE-FL-BS
+
+Each expert is a set of M = 3 bootstrap LoRA members, together forming an approximate posterior.
+
+- **Training.** Each update weights every request by an independent Poisson(1) draw for each member.
+- **Novelty detection.** Before routing, the routed expert's members run on the request's *prompt* positions. EAGLE already processes these with prefill features, so no response tokens are spent. Novelty is the mean pairwise top-1 disagreement over the last ≤ 32 prompt positions; JS divergence is also logged.
+- **Spawn and fallback.** A new expert is spawned when novelty exceeds the expert's running 90th percentile. The two spawn criteria are compared with `--spawn {fl, bs, fl_or_bs}`. The router falls back to the trunk when novelty is above a second quantile, chosen on the dev stream.
+- **Serving.** One member, drawn uniformly at random, serves the request (Thompson sampling).
+- **Allocation.** Full-information allocation uses the members' mean loss.
+
+### Extra hypotheses
+
+- **H11.6:** novelty detects regime shifts. In the first 10 requests after a regime boundary, novelty is higher than in the last 10 requests before it. The AUROC for detecting "first 10 after a shift" must be ≥ 0.75.
+- **H11.7:** the bootstrap posterior helps the MoE. MoE-FL-BS ≥ MoE-FL + 0.02 τ over the stream, with no loss on return segments.
+- **Cost reporting:** the M-member prompt pass is reported as a fraction of draft cost per request.
