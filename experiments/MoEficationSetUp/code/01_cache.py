@@ -86,6 +86,123 @@ def _sharegpt_prompts(args):
     return qs[:n_tr], qs[n_tr:n_tr + n_va], more
 
 
+# ---------------------------------------------------------------- Experiment 11 splits (added 2026-10-26)
+# Regime train / test / dev splits. All use seed-0 shuffles and fixed index windows so they are disjoint from the
+# older caches and from each other. Window plan (n = 900 train, 150 test/dev):
+#   gsm_train11 / math_dev11   : GSM8K train idx 1200..2099 / 2100..2249 (train.pt used 0..1199)
+#   spider_train11 / sql_dev11 : Spider train shuffle(0) idx 1200..2099 / 2100..2249 (spider_train.pt used 0..1199)
+#   code_train11/code_test11/code_dev11 : python_code_instructions_18k_alpaca (fallback CodeAlpaca-20k), shuffle(0),
+#       exact-text dedupe, then 0..899 / 900..1049 / 1050..1199
+#   sum_train11 / sum_dev11    : CNN/DM 3.0.0 train shuffle(0) 0..899 / 900..1049, prefix as `cnndm`
+#   qa_train11 / qa_dev11      : NQ-open train shuffle(0) 0..899 / 900..1049, as `nq`
+#   ml_train11/ml_test11/ml_dev11 : ShareGPT non-English human turns (<90% ASCII, ANY turn; see DEVIATION; 10..1500 chars, mostly letters),
+#       shuffle(0), 0..899 / 900..1049 / 1050..1199. Script/language tags -> cache/ml_{split}_lang.json
+#   chat_train11 / chat_dev11  : English ShareGPT pool (same filter/shuffle as sharegpt_more) idx 12300..13199 /
+#       13200..13349, minus any prompt whose text occurs in pool[:12300] (train/val/more) or in another chat split.
+E11_SPLITS = ["gsm_train11", "math_dev11", "spider_train11", "sql_dev11", "code_train11", "code_test11", "code_dev11",
+              "sum_train11", "sum_dev11", "qa_train11", "qa_dev11", "ml_train11", "ml_test11", "ml_dev11",
+              "chat_train11", "chat_dev11"]
+
+
+def script_tag(q):
+    import unicodedata
+    c = {"Kana": 0, "Hangul": 0, "CJK": 0, "Cyrillic": 0, "LatinDiac": 0, "Other": 0}
+    for ch in q:
+        o = ord(ch)
+        if 0x3040 <= o <= 0x30FF: c["Kana"] += 1
+        elif 0xAC00 <= o <= 0xD7AF or 0x1100 <= o <= 0x11FF: c["Hangul"] += 1
+        elif 0x4E00 <= o <= 0x9FFF or 0x3400 <= o <= 0x4DBF: c["CJK"] += 1
+        elif 0x0400 <= o <= 0x04FF: c["Cyrillic"] += 1
+        elif not ch.isascii() and ch.isalpha() and "LATIN" in unicodedata.name(ch, ""): c["LatinDiac"] += 1
+        elif not ch.isascii() and ch.isalpha(): c["Other"] += 1
+    if c["Kana"]: return "Kana"          # Japanese text mixes kana with CJK
+    for k in ("Hangul", "CJK", "Cyrillic"):
+        if c[k] >= max(c.values()) and c[k] > 0: return k
+    best = max(c, key=c.get)
+    return best if c[best] > 0 else "Other"
+
+
+def _add_e11_splits(sets, out):
+    want = [s for s in sets if s in E11_SPLITS]
+    if not want:
+        return
+    import random
+    sel = lambda ds, lo, hi: [r for r in ds.shuffle(seed=0).select(range(lo, hi))]
+    if any(s in want for s in ("gsm_train11", "math_dev11")):
+        g = load_dataset("openai/gsm8k", "main", split="train")
+        if "gsm_train11" in want: out["gsm_train11"] = [prompt_gsm(r["question"]) for r in g.select(range(1200, 2100))]
+        if "math_dev11" in want: out["math_dev11"] = [prompt_gsm(r["question"]) for r in g.select(range(2100, 2250))]
+    if any(s in want for s in ("spider_train11", "sql_dev11")):
+        st = load_dataset("xlangai/spider", split="train").shuffle(seed=0)
+        if "spider_train11" in want: out["spider_train11"] = [prompt_spider(r["question"], r["db_id"]) for r in st.select(range(1200, 2100))]
+        if "sql_dev11" in want: out["sql_dev11"] = [prompt_spider(r["question"], r["db_id"]) for r in st.select(range(2100, 2250))]
+    if any(s in want for s in ("code_train11", "code_test11", "code_dev11")):
+        try:
+            cd = load_dataset("iamtarun/python_code_instructions_18k_alpaca", split="train"); src = "iamtarun"
+        except Exception as e:
+            print("iamtarun code dataset failed:", e, "-> CodeAlpaca-20k", flush=True)
+            cd = load_dataset("sahil2801/CodeAlpaca-20k", split="train"); src = "CodeAlpaca"
+        print("code source:", src, len(cd), flush=True)
+        ps, seen = [], set()
+        for r in cd.shuffle(seed=0):
+            t = r["instruction"].strip() + (("\n\n" + r["input"].strip()) if (r.get("input") or "").strip() else "")
+            if t in seen: continue
+            seen.add(t); ps.append(prompt_plain(t))
+        if "code_train11" in want: out["code_train11"] = ps[:900]
+        if "code_test11" in want: out["code_test11"] = ps[900:1050]
+        if "code_dev11" in want: out["code_dev11"] = ps[1050:1200]
+    if any(s in want for s in ("sum_train11", "sum_dev11")):
+        cn = load_dataset("abisee/cnn_dailymail", "3.0.0", split="train").shuffle(seed=0).select(range(1050))
+        f = lambda rs: [prompt_plain("Summarize the following article:\n" + r["article"][:2000]) for r in rs]
+        if "sum_train11" in want: out["sum_train11"] = f([cn[i] for i in range(0, 900)])
+        if "sum_dev11" in want: out["sum_dev11"] = f([cn[i] for i in range(900, 1050)])
+    if any(s in want for s in ("qa_train11", "qa_dev11")):
+        nq = load_dataset("google-research-datasets/nq_open", split="train").shuffle(seed=0).select(range(1050))
+        if "qa_train11" in want: out["qa_train11"] = [prompt_plain(nq[i]["question"]) for i in range(0, 900)]
+        if "qa_dev11" in want: out["qa_dev11"] = [prompt_plain(nq[i]["question"]) for i in range(900, 1050)]
+    if any(s in want for s in ("ml_train11", "ml_test11", "ml_dev11", "chat_train11", "chat_dev11")):
+        from huggingface_hub import hf_hub_download
+        path = hf_hub_download("anon8231489123/ShareGPT_Vicuna_unfiltered",
+                               "ShareGPT_V3_unfiltered_cleaned_split.json", repo_type="dataset")
+        data = json.load(open(path))
+        # DEVIATION (2026-10-26): first-turn-only non-English prompts with <70% ASCII number just 276 (unique), far
+        # short of the 1200 needed. The ml pool therefore uses ANY human turn of any conversation, <90% ASCII (the exact
+        # complement of the English filter, so it is disjoint from sharegpt_* by construction), deduped by text.
+        eng, ml, mlseen = [], [], set()
+        for c in data:
+            hts = [(t.get("value") or "").strip() for t in c.get("conversations", []) if t.get("from") == "human"]
+            for j, q in enumerate(hts):
+                if not (10 <= len(q) <= 1500): continue
+                na = sum(ch.isascii() for ch in q)
+                if j == 0 and na >= 0.9 * len(q): eng.append(q)
+                elif na < 0.9 * len(q):
+                    ns = [ch for ch in q if not ch.isspace()]
+                    if sum(ch.isalpha() for ch in ns) >= 0.5 * len(ns) and q not in mlseen:   # not purely code/symbols
+                        mlseen.add(q); ml.append(q)
+        random.Random(0).shuffle(eng); random.Random(0).shuffle(ml)
+        print(f"sharegpt english pool={len(eng)} non-english pool={len(ml)}", flush=True)
+        for name, lo, hi in (("ml_train11", 0, 900), ("ml_test11", 900, 1050), ("ml_dev11", 1050, 1200)):
+            if name in want:
+                qs = ml[lo:hi]
+                out[name] = [prompt_plain(q) for q in qs]
+                json.dump({"lang": [script_tag(q) for q in qs], "pool_idx": list(range(lo, hi))},
+                          open(os.path.join(CACHE, f"{name}_lang.json"), "w"))
+        used = set(eng[:12300])
+        for name, lo, hi in (("chat_train11", 12300, 13200), ("chat_dev11", 13200, 13350)):
+            if name in want:
+                qs, seen, idx = [], set(), []
+                for k in range(lo, hi):
+                    q = eng[k]
+                    if q in used or q in seen: continue
+                    seen.add(q); qs.append(q); idx.append(k)
+                if name == "chat_dev11":   # also disjoint from chat_train11
+                    tr = set(eng[12300:13200]); keep = [(q, k) for q, k in zip(qs, idx) if q not in tr]
+                    qs, idx = [q for q, k in keep], [k for q, k in keep]
+                print(f"[{name}] kept {len(qs)}/{hi - lo} after text-dedupe", flush=True)
+                out[name] = [prompt_plain(q) for q in qs]
+                json.dump({"pool_idx": idx}, open(os.path.join(CACHE, f"{name}_pool.json"), "w"))
+
+
 def get_prompts(args):
     sets = [x.strip() for x in args.sets.split(",") if x.strip()]
     out = {}
@@ -140,6 +257,7 @@ def get_prompts(args):
     if "nq" in sets:
         nq = load_dataset("google-research-datasets/nq_open", split="validation").shuffle(seed=0).select(range(args.n_nq))
         out["nq"] = [prompt_plain(r["question"]) for r in nq]
+    _add_e11_splits(sets, out)
     unknown = set(sets) - set(out)
     assert not unknown, f"unknown sets {unknown}"
     return {k: out[k] for k in sets}

@@ -150,3 +150,25 @@ Each expert is a set of M = 3 bootstrap LoRA members, together forming an approx
 | OFFLINE-MT | SambaNova's "offline domain distillation", which reports an 11–25% advantage over online. That is the bar for online arms. |
 
 **Added secondary arm, HEDGE-SEL.** It uses MoE-oracle's experts. Selection follows Hedge's full-information weights per prompt-embedding cluster, instead of nearest-centroid routing. This separates the contribution of our routing from that of full-information selection.
+
+## Addendum (2026-10-26, after the smoke tests and before any real E11 run): tuning the spawn rule
+
+**What the smoke test showed.** The Meyerson spawn rule with the default f = 3 filled all expert slots within the first batch. After that, almost every request was routed to one expert: MI was 0.02–0.08 bits, against H = 1.10. Typical distances between normalized prompt embeddings are about 0.76 within a regime and about 1.2 across regimes, so f = 3 spawns roughly 40% of the time.
+
+**Tuning plan.** As already pre-registered, f is tuned on the dev stream, never on the test stream:
+- Dev stream: the `*_dev11` splits, 7 regimes × 2 passes × about 70 requests each.
+- Grid: f ∈ {3, 10, 30, 100} and Kmax = 10.
+- Selection: f is chosen by dev-stream τ.
+
+**Pre-declared fix, used only if needed.** If every f gives dev MI below 0.3·H, one change to the rule is allowed: an expert's centroid is frozen after its first 20 routed requests (centroid warm-up), and the f grid is re-tuned.
+
+**Other settings, also tuned on the dev stream:**
+- the fallback threshold (P(adv > 0) ∈ {0.6, 0.8});
+- the posterior prior scale;
+- the BS novelty quantiles.
+
+**Normalization.** Prompt embeddings are normalized with the `*_train11` splits.
+
+**Two further changes:**
+- OFFLINE-MT in E11b uses the E11a MT model.
+- The stream report computes recovery time and return-segment analysis from the saved per-request arrays.
