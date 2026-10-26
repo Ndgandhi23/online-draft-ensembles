@@ -50,3 +50,25 @@ Pre-registered 2026-10-26, before any E12 result.
 - H12.3 is about 25%.
 
 Steps 2 and 3 run only if H12.1 passes.
+
+## Result (2026-10-26): H12.1 fails, so steps 2 and 3 were not run (binding gate)
+
+Full tables are in `results/e12_report.txt`; the figure is `results/fig_e12.png`.
+
+**Gate H12.1: fail.** At depth ≥ 2, adding the MCL disagreement features to T1-12k's confidence improves the acceptance predictor only trivially. The CIs exclude 0, but both changes are far below the thresholds.
+
+| Measure | Change | Threshold |
+|---|---|---|
+| AUROC | +0.0006 [+0.0005, +0.0008] | +0.01 |
+| Log-loss | −0.5% | −3% |
+
+**Calibration.**
+- Single-head confidence is well calibrated at every depth: ECE is 0.016–0.019 for the fitted model and 0.01–0.026 for the raw node probability.
+- That refutes the hypothesis that miscalibration compounds with depth, and agrees with EAGLE-2's claim.
+- The raw path-product probability does degrade as a conditional estimate, reaching ECE 0.09 at depth 6.
+
+**Disagreement on its own.**
+- Disagreement does track acceptance marginally. At d=3, rank-0 acceptance is 0.83 when the MCL heads agree and 0.43 when they disagree.
+- T1's own confidence already captures that information. Disagreement's standalone AUROC is about 0.52.
+
+**Conclusion.** Under a fixed distribution, diversity adds nothing a single well-trained head lacks, either as candidates (E8) or as an uncertainty signal (E12). The one setting left where it could matter is shift and novelty, which E11 tests.
