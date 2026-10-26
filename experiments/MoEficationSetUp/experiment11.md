@@ -172,3 +172,78 @@ Each expert is a set of M = 3 bootstrap LoRA members, together forming an approx
 **Two further changes:**
 - OFFLINE-MT in E11b uses the E11a MT model.
 - The stream report computes recovery time and return-segment analysis from the saved per-request arrays.
+
+## Run log (2026-10-26): how E11 was actually run (choices, deviations, bugs fixed)
+
+Full numbers: `results/e11_report.txt`; figures `results/fig_e11a.png`, `results/fig_e11b.png`; dev selection `results/e11b_dev_selection.json`.
+
+- **Leakage rule.** Per train pool, the first 400 exact prompts by pid are STREAM prompts (E11b streams only; stream A pass 1 = first 200 of the seeded-shuffled 400, pass 2 = the other 200). The rest (about 380-500) are OFFLINE prompts (E11a training, router centroids, embedding mu/sd). Dev stream = `*_dev11`, 70 + 70 per regime, seed 1. Test sets as in the regime map; regime tau = mean over its test sets.
+- **E11a.** T1-12k trunk, LoRA r=64, lr 3e-4, MT 420 steps (about 3 epochs; early stopping on dev macro chain tau picked step 350), experts 60 steps each, MT-wide r=448 with alpha fixed at 64. Router centroids on all offline prompts, fallback fitted on 100 dev prompts per regime. B0 scored by `code/e11a_b0.py`.
+- **Dev selection (tau_tree, 980 dev requests).** SINGLE and SINGLE+R: lr 3e-4, 4 steps/batch. MoE arms reuse these. MoE-FL: f=100, fallback threshold 0.6 (tie with 0.8). MoE-FL-BS: spawn=fl, novelty quantiles (0.98, 0.95). HEDGE-SEL: eta=30. SINGLE-wide+R: 6x (MoE-FL final expert count on dev). No collapse (MI/H >= 0.3 for f in {3, 10, 100}), so the centroid warm-up was NOT used.
+- **Bugs found and fixed during the run (affect which results are valid).**
+  1. `score_items` with serve id -1 (trunk fallback) applied a stale active expert unmerged, because merged weights ignore `ctl.active` but plain trunk does not merge anything. All first dev MoE-FL/HEDGE runs were contaminated and discarded (`results/_contaminated_dev/`); fixed by `set_active(-1)` in `score_items`; verified that serve=-1 requests have tau identical to FROZEN.
+  2. E11a router fit: a NaN advantage (request without scoring starts) poisoned a bin's posterior and forced permanent fallback; NaNs are now dropped; E11a was rerun from the saved LoRA states (`--resume`), not retrained.
+  3. GPU memory leak (about 0.4 GB per 50 requests; reference cycle in the `sim.run_seq` closure) killed the first test runs with OOM after about 30 batches (logs in `logs/oom_failed/`). Fixed with `gc.collect()` per batch; test runs use `--micro 2048` (dev used 4096; same gradient up to summation order), plus an OOM-retry in `ttt_step`.
+- **Additions to the harness.** `--restrict-stream`, `--norm-offline`, `--warmup`, OFFLINE-MT and HEDGE-SEL arms; HEDGE-SEL samples an expert from per-cluster Hedge weights (k-means k=7 on offline embeddings, candidates = trunk + existing experts, loss = relative TTT loss).
+- **Verdicts.** H11.1 FAIL, H11.2 PASS, H11.3 FAIL, H11.4 FAIL, H11.5 PASS (trivially: fallback serves the trunk), H11.6 FAIL, H11.7 FAIL.
+
+## Results (2026-10-26)
+
+Verdicts: **H11.1 FAIL, H11.2 PASS, H11.3 FAIL, H11.4 FAIL, H11.5 PASS (trivially), H11.6 FAIL, H11.7 FAIL.**
+
+### E11a: no interference once parameters are matched
+
+Macro τ_tree over 7 regimes:
+
+| Arm | Macro τ_tree |
+|---|---|
+| B0 | 3.679 |
+| T1-12k | 3.780 |
+| MT | 3.912 |
+| MT-wide | 3.934 |
+| EXP-oracle | 3.940 |
+| EXP-router | 3.937 |
+
+- **Experts barely beat one wide head.** EXP-oracle − MT-wide is +0.005 [+0.000, +0.011], against the +0.05 bar.
+- **The real effect is domain data.** MT − T1-12k is +0.13 macro (sql +0.38, math +0.21).
+
+### E11b: semi-online streams
+
+Stream A has 2800 requests with B = 50. Values are τ_tree.
+
+| Arm | Stream A | Stream B | Note |
+|---|---|---|---|
+| FROZEN | 3.826 | 3.850 | |
+| SINGLE | 3.880 | 3.929 | |
+| SINGLE+R | 3.868 | 3.917 | |
+| SINGLE-wide+R | 3.878 | 3.929 | |
+| MoE-oracle | 3.906 | 3.952 | Regime-labelled bank |
+| HEDGE-SEL | 3.898 | 3.926 | Label-free selection over the oracle bank |
+| MoE-FL | 3.828 | 3.855 | 68% of requests fall back to the trunk |
+| MoE-FL-BS | 3.830 | 3.859 | Est. speedup 3.11 after the novelty-pass cost |
+| OFFLINE-MT | 3.961 | 3.985 | Knows the future |
+
+### Interpretation
+
+1. **Online adaptation pays, but offline multitask pays more.**
+   - SINGLE − FROZEN is +0.054.
+   - OFFLINE-MT − FROZEN is +0.135.
+   - That gap of about 0.08 is the online-learning inefficiency. It matches SambaNova's offline > online.
+2. **Expert isolation helps against forgetting, but below the bar.**
+   - MoE-oracle − SINGLE-wide+R is +0.028 overall.
+   - Return gain (pass 2 − pass 1) is +0.043 for MoE-oracle and +0.035 for SINGLE-wide+R.
+   - The upside of any label-free MoE in this setup is therefore capped at about +0.03 τ.
+3. **The label-free failure is routing, not the bank.**
+   - HEDGE-SEL is within 0.009 of MoE-oracle.
+   - MoE-FL (prompt-embedding facility location plus Bayesian fallback) fragments the bank: MI/H is 0.48.
+   - It is also too conservative: 68% of requests fall back to the trunk.
+   - Its math expert hurt on return, scoring −0.14 against pass 1.
+4. **Bootstrap-posterior novelty carries no signal.**
+   - Novelty AUROC at shifts is 0.55. Poisson-bootstrap LoRA members on a shared trunk stay nearly identical.
+   - This is a second independent null for ensemble disagreement as an epistemic signal on EAGLE heads, after E12.
+5. **Fallback check.** On requests routed to an expert, MoE-FL − FROZEN is +0.007 [−0.001, +0.016].
+
+### Follow-ups
+
+- **Full-information spawning plus Hedge selection.** Build the bank without labels, by spawning when every expert's full-information loss on a batch is worse than the trunk's, then select with Hedge. Its upside is capped at about +0.03.
+- **Closing the online-to-offline gap of about 0.08.** Options: more steps per batch, a short offline consolidation pass every N batches, or distilling the online bank into one head.

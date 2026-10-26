@@ -1,0 +1,773 @@
+{
+ "args": {
+  "tag": "smoke2",
+  "init": "T1k12",
+  "arms": "FROZEN,SINGLE,SINGLE+R,MoE-oracle,MoE-FL,MoE-FL-BS",
+  "stream": "segments:gsm_test:100,spider:100,mbpp:100",
+  "regimes_map": null,
+  "order": null,
+  "seg": 200,
+  "passes": 2,
+  "total": 2800,
+  "seed": 0,
+  "batch": 50,
+  "max_requests": null,
+  "rank": 64,
+  "lr": 0.0005,
+  "steps_per_batch": 4,
+  "micro": 4096,
+  "replay_tokens": 14000,
+  "wide_mult": 4,
+  "stride": 1,
+  "kmax": 6,
+  "f": 2.0,
+  "fb_thr": 0.8,
+  "post_decay": 0.95,
+  "post_s0": 0.1,
+  "members": 3,
+  "spawn": "fl_or_bs",
+  "nov_q_spawn": 0.95,
+  "nov_q_fb": 0.9,
+  "nov_min_hist": 10,
+  "norm_splits": null,
+  "norm_n": 100,
+  "unit_check": false,
+  "unit_n": 4
+ },
+ "arms": {
+  "FROZEN": {
+   "arm": "FROZEN",
+   "wall": 62.58395719528198,
+   "batches": [
+    {
+     "batch": 0,
+     "t_route_score": 9.840855836868286,
+     "t_update": 1.5974044799804688e-05,
+     "t_total": 9.842375040054321,
+     "n_experts": 0
+    },
+    {
+     "batch": 1,
+     "t_route_score": 8.748347759246826,
+     "t_update": 5.0067901611328125e-06,
+     "t_total": 8.749879598617554,
+     "n_experts": 0
+    },
+    {
+     "batch": 2,
+     "t_route_score": 10.302241086959839,
+     "t_update": 9.059906005859375e-06,
+     "t_total": 10.303783178329468,
+     "n_experts": 0
+    },
+    {
+     "batch": 3,
+     "t_route_score": 9.838293313980103,
+     "t_update": 8.106231689453125e-06,
+     "t_total": 9.839728832244873,
+     "n_experts": 0
+    },
+    {
+     "batch": 4,
+     "t_route_score": 11.66506552696228,
+     "t_update": 1.0251998901367188e-05,
+     "t_total": 11.666543006896973,
+     "n_experts": 0
+    },
+    {
+     "batch": 5,
+     "t_route_score": 12.176324367523193,
+     "t_update": 1.1682510375976562e-05,
+     "t_total": 12.17838716506958,
+     "n_experts": 0
+    }
+   ],
+   "sec_per_batch": 10.430116136868795,
+   "tau_tree": 4.17764453057228,
+   "tau_chain": 3.625455934926913,
+   "train_flops": 0.0,
+   "fullinfo_flops": 0.0,
+   "flops_per_served_token": 0.0,
+   "served_resp_tokens": 47530,
+   "spawn_events": [],
+   "n_experts_final": 0,
+   "extra": {},
+   "segments": [
+    {
+     "seg": 0,
+     "regime": "gsm_test",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 3.9139424475116438,
+     "tau_chain": 3.268573807409873
+    },
+    {
+     "seg": 1,
+     "regime": "spider",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 4.272722451806593,
+     "tau_chain": 3.796115248491116
+    },
+    {
+     "seg": 2,
+     "regime": "mbpp",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 4.346268692398603,
+     "tau_chain": 3.8116787488797494
+    }
+   ]
+  },
+  "SINGLE": {
+   "arm": "SINGLE",
+   "wall": 77.68807816505432,
+   "batches": [
+    {
+     "batch": 0,
+     "t_route_score": 9.13142466545105,
+     "t_update": 3.7929506301879883,
+     "t_total": 12.926562309265137,
+     "n_experts": 0
+    },
+    {
+     "batch": 1,
+     "t_route_score": 8.97895622253418,
+     "t_update": 1.6793785095214844,
+     "t_total": 10.660505771636963,
+     "n_experts": 0
+    },
+    {
+     "batch": 2,
+     "t_route_score": 10.545633792877197,
+     "t_update": 2.272158622741699,
+     "t_total": 12.820111989974976,
+     "n_experts": 0
+    },
+    {
+     "batch": 3,
+     "t_route_score": 10.07447361946106,
+     "t_update": 2.1603612899780273,
+     "t_total": 12.237247705459595,
+     "n_experts": 0
+    },
+    {
+     "batch": 4,
+     "t_route_score": 11.851222038269043,
+     "t_update": 2.373080015182495,
+     "t_total": 14.226573944091797,
+     "n_experts": 0
+    },
+    {
+     "batch": 5,
+     "t_route_score": 12.345245361328125,
+     "t_update": 2.4672248363494873,
+     "t_total": 14.814238786697388,
+     "n_experts": 0
+    }
+   ],
+   "sec_per_batch": 12.947540084520975,
+   "tau_tree": 4.1978652775102345,
+   "tau_chain": 3.662393643542967,
+   "train_flops": 586703635808256.0,
+   "fullinfo_flops": 0.0,
+   "flops_per_served_token": 12343859368.993393,
+   "served_resp_tokens": 47530,
+   "spawn_events": [],
+   "n_experts_final": 1,
+   "extra": {
+    "mem_tokens": 0
+   },
+   "segments": [
+    {
+     "seg": 0,
+     "regime": "gsm_test",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 3.923578956565278,
+     "tau_chain": 3.281166860045492
+    },
+    {
+     "seg": 1,
+     "regime": "spider",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 4.314774021879257,
+     "tau_chain": 3.8573427037170678
+    },
+    {
+     "seg": 2,
+     "regime": "mbpp",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 4.35524285408617,
+     "tau_chain": 3.8486713668663413
+    }
+   ]
+  },
+  "SINGLE+R": {
+   "arm": "SINGLE+R",
+   "wall": 76.84078049659729,
+   "batches": [
+    {
+     "batch": 0,
+     "t_route_score": 9.187128067016602,
+     "t_update": 1.7309167385101318,
+     "t_total": 10.91953706741333,
+     "n_experts": 0
+    },
+    {
+     "batch": 1,
+     "t_route_score": 9.049707651138306,
+     "t_update": 2.3354721069335938,
+     "t_total": 11.387365341186523,
+     "n_experts": 0
+    },
+    {
+     "batch": 2,
+     "t_route_score": 10.61963152885437,
+     "t_update": 2.3615195751190186,
+     "t_total": 12.98344087600708,
+     "n_experts": 0
+    },
+    {
+     "batch": 3,
+     "t_route_score": 10.114309549331665,
+     "t_update": 2.250946044921875,
+     "t_total": 12.367734909057617,
+     "n_experts": 0
+    },
+    {
+     "batch": 4,
+     "t_route_score": 11.885802745819092,
+     "t_update": 2.4091479778289795,
+     "t_total": 14.297452211380005,
+     "n_experts": 0
+    },
+    {
+     "batch": 5,
+     "t_route_score": 12.382182121276855,
+     "t_update": 2.4958865642547607,
+     "t_total": 14.880869626998901,
+     "n_experts": 0
+    }
+   ],
+   "sec_per_batch": 12.806066672007242,
+   "tau_tree": 4.197661417329052,
+   "tau_chain": 3.6651558619035622,
+   "train_flops": 597045590360064.0,
+   "fullinfo_flops": 0.0,
+   "flops_per_served_token": 12561447304.019861,
+   "served_resp_tokens": 47530,
+   "spawn_events": [],
+   "n_experts_final": 1,
+   "extra": {
+    "mem_tokens": 13886
+   },
+   "segments": [
+    {
+     "seg": 0,
+     "regime": "gsm_test",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 3.9239308034858635,
+     "tau_chain": 3.2820719862018315
+    },
+    {
+     "seg": 1,
+     "regime": "spider",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 4.316693295458578,
+     "tau_chain": 3.865799574590097
+    },
+    {
+     "seg": 2,
+     "regime": "mbpp",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 4.352360153042715,
+     "tau_chain": 3.847596024918758
+    }
+   ]
+  },
+  "MoE-oracle": {
+   "arm": "MoE-oracle",
+   "wall": 76.44003534317017,
+   "batches": [
+    {
+     "batch": 0,
+     "t_route_score": 9.246463298797607,
+     "t_update": 1.7284469604492188,
+     "t_total": 10.977214336395264,
+     "n_experts": 0
+    },
+    {
+     "batch": 1,
+     "t_route_score": 9.075217008590698,
+     "t_update": 1.731781005859375,
+     "t_total": 10.809846639633179,
+     "n_experts": 0
+    },
+    {
+     "batch": 2,
+     "t_route_score": 10.694169044494629,
+     "t_update": 2.2674334049224854,
+     "t_total": 12.964062690734863,
+     "n_experts": 0
+    },
+    {
+     "batch": 3,
+     "t_route_score": 10.150952577590942,
+     "t_update": 2.197596788406372,
+     "t_total": 12.351412057876587,
+     "n_experts": 0
+    },
+    {
+     "batch": 4,
+     "t_route_score": 11.962201356887817,
+     "t_update": 2.3738324642181396,
+     "t_total": 14.337605714797974,
+     "n_experts": 0
+    },
+    {
+     "batch": 5,
+     "t_route_score": 12.388494729995728,
+     "t_update": 2.600834846496582,
+     "t_total": 14.992327451705933,
+     "n_experts": 0
+    }
+   ],
+   "sec_per_batch": 12.738744815190634,
+   "tau_tree": 4.221693981539896,
+   "tau_chain": 3.6884838004511162,
+   "train_flops": 586703635808256.0,
+   "fullinfo_flops": 0.0,
+   "flops_per_served_token": 12343859368.993393,
+   "served_resp_tokens": 47530,
+   "spawn_events": [],
+   "n_experts_final": 3,
+   "extra": {},
+   "segments": [
+    {
+     "seg": 0,
+     "regime": "gsm_test",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 3.92328410359198,
+     "tau_chain": 3.28108271756004
+    },
+    {
+     "seg": 1,
+     "regime": "spider",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 4.376121887735999,
+     "tau_chain": 3.9387506253483093
+    },
+    {
+     "seg": 2,
+     "regime": "mbpp",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 4.365675953291708,
+     "tau_chain": 3.8456180584449995
+    }
+   ],
+   "MI_regime_expert": null,
+   "H_regime": null
+  },
+  "MoE-FL": {
+   "arm": "MoE-FL",
+   "wall": 107.45137000083923,
+   "batches": [
+    {
+     "batch": 0,
+     "t_route_score": 9.386699438095093,
+     "t_update": 8.225533246994019,
+     "t_total": 17.614530324935913,
+     "n_experts": 6
+    },
+    {
+     "batch": 1,
+     "t_route_score": 9.475645065307617,
+     "t_update": 7.309994697570801,
+     "t_total": 16.788030862808228,
+     "n_experts": 6
+    },
+    {
+     "batch": 2,
+     "t_route_score": 10.673383235931396,
+     "t_update": 6.566446542739868,
+     "t_total": 17.24236249923706,
+     "n_experts": 6
+    },
+    {
+     "batch": 3,
+     "t_route_score": 10.559046030044556,
+     "t_update": 6.354224920272827,
+     "t_total": 16.915644645690918,
+     "n_experts": 6
+    },
+    {
+     "batch": 4,
+     "t_route_score": 11.921405553817749,
+     "t_update": 7.38886833190918,
+     "t_total": 19.31274175643921,
+     "n_experts": 6
+    },
+    {
+     "batch": 5,
+     "t_route_score": 12.382111549377441,
+     "t_update": 7.184371471405029,
+     "t_total": 19.56875777244568,
+     "n_experts": 6
+    }
+   ],
+   "sec_per_batch": 17.907011310259502,
+   "tau_tree": 4.189984066434157,
+   "tau_chain": 3.666547072398376,
+   "train_flops": 698896247095296.0,
+   "fullinfo_flops": 1227850462003200.0,
+   "flops_per_served_token": 40537485989.86947,
+   "served_resp_tokens": 47530,
+   "spawn_events": [
+    {
+     "req": 0,
+     "parent": -1,
+     "new": 0,
+     "d": Infinity,
+     "reason": "init",
+     "nov": NaN
+    },
+    {
+     "req": 1,
+     "parent": 0,
+     "new": 1,
+     "d": 1.5663437843322754,
+     "reason": "fl",
+     "nov": NaN
+    },
+    {
+     "req": 2,
+     "parent": 1,
+     "new": 2,
+     "d": 1.4103763103485107,
+     "reason": "fl",
+     "nov": NaN
+    },
+    {
+     "req": 3,
+     "parent": 1,
+     "new": 3,
+     "d": 1.3086107969284058,
+     "reason": "fl",
+     "nov": NaN
+    },
+    {
+     "req": 4,
+     "parent": 1,
+     "new": 4,
+     "d": 1.4750349521636963,
+     "reason": "fl",
+     "nov": NaN
+    },
+    {
+     "req": 12,
+     "parent": 1,
+     "new": 5,
+     "d": 1.0939018726348877,
+     "reason": "fl",
+     "nov": NaN
+    }
+   ],
+   "n_experts_final": 6,
+   "extra": {
+    "n_experts": 6
+   },
+   "segments": [
+    {
+     "seg": 0,
+     "regime": "gsm_test",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 3.8942251808713673,
+     "tau_chain": 3.265053215078563
+    },
+    {
+     "seg": 1,
+     "regime": "spider",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 4.337399488371871,
+     "tau_chain": 3.904161416590158
+    },
+    {
+     "seg": 2,
+     "regime": "mbpp",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 4.3383275300592326,
+     "tau_chain": 3.830426585526407
+    }
+   ],
+   "MI_regime_expert": 0.07396814414578726,
+   "H_regime": 1.0986122886681096
+  },
+  "MoE-FL-BS": {
+   "arm": "MoE-FL-BS",
+   "wall": 189.24237656593323,
+   "batches": [
+    {
+     "batch": 0,
+     "t_route_score": 10.838878393173218,
+     "t_update": 24.790040254592896,
+     "t_total": 35.631192445755005,
+     "n_experts": 6
+    },
+    {
+     "batch": 1,
+     "t_route_score": 10.286058902740479,
+     "t_update": 19.26611328125,
+     "t_total": 29.55384397506714,
+     "n_experts": 6
+    },
+    {
+     "batch": 2,
+     "t_route_score": 11.788187265396118,
+     "t_update": 18.62917923927307,
+     "t_total": 30.41891860961914,
+     "n_experts": 6
+    },
+    {
+     "batch": 3,
+     "t_route_score": 11.242471933364868,
+     "t_update": 17.145168781280518,
+     "t_total": 28.390411376953125,
+     "n_experts": 6
+    },
+    {
+     "batch": 4,
+     "t_route_score": 12.891018390655518,
+     "t_update": 19.03224802017212,
+     "t_total": 31.92569851875305,
+     "n_experts": 6
+    },
+    {
+     "batch": 5,
+     "t_route_score": 13.3150475025177,
+     "t_update": 20.000161170959473,
+     "t_total": 33.31798720359802,
+     "n_experts": 6
+    }
+   ],
+   "sec_per_batch": 31.53967535495758,
+   "tau_tree": 4.169961995475838,
+   "tau_chain": 3.618834819536049,
+   "train_flops": 2057860869783552.0,
+   "fullinfo_flops": 3332736968294400.0,
+   "flops_per_served_token": 113414639976.39285,
+   "served_resp_tokens": 47530,
+   "spawn_events": [
+    {
+     "req": 0,
+     "parent": -1,
+     "new": 0,
+     "d": Infinity,
+     "reason": "init",
+     "nov": NaN
+    },
+    {
+     "req": 1,
+     "parent": 0,
+     "new": 1,
+     "d": 1.5663437843322754,
+     "reason": "fl",
+     "nov": 0.0
+    },
+    {
+     "req": 2,
+     "parent": 1,
+     "new": 2,
+     "d": 1.4103763103485107,
+     "reason": "fl",
+     "nov": 0.0
+    },
+    {
+     "req": 6,
+     "parent": 1,
+     "new": 3,
+     "d": 1.3603497743606567,
+     "reason": "fl",
+     "nov": 0.0
+    },
+    {
+     "req": 8,
+     "parent": 1,
+     "new": 4,
+     "d": 1.2866336107254028,
+     "reason": "fl",
+     "nov": 0.0
+    },
+    {
+     "req": 9,
+     "parent": 1,
+     "new": 5,
+     "d": 0.8378006815910339,
+     "reason": "fl",
+     "nov": 0.0
+    }
+   ],
+   "n_experts_final": 6,
+   "extra": {
+    "n_experts": 6
+   },
+   "segments": [
+    {
+     "seg": 0,
+     "regime": "gsm_test",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 3.9139424475116438,
+     "tau_chain": 3.268573807409873
+    },
+    {
+     "seg": 1,
+     "regime": "spider",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 4.272722451806593,
+     "tau_chain": 3.796115248491116
+    },
+    {
+     "seg": 2,
+     "regime": "mbpp",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 4.323221087109273,
+     "tau_chain": 3.7918154027071598
+    }
+   ],
+   "bs": {
+    "novelty_flops": 40698642432000.0,
+    "tree_serving_flops": 153768307046669.53,
+    "novelty_pass_total_vs_tree": 0.2646751025206237,
+    "novelty_pass_extra_vs_tree": 0.17645006834708246,
+    "M": 3,
+    "note": "total = M member prompt passes + top-1 on last 32 positions; extra = (M-1)/M of it (serving member's prompt pass is the normal prefill)",
+    "novelty_boundaries": [
+     {
+      "boundary_req": 100,
+      "new_regime": "spider",
+      "prev_regime": "gsm_test",
+      "trace": [
+       0.083,
+       0.156,
+       0.062,
+       0.104,
+       0.104,
+       0.062,
+       0.062,
+       0.125,
+       0.115,
+       0.083,
+       0.125,
+       0.083,
+       0.042,
+       0.042,
+       0.021,
+       0.104,
+       0.062,
+       0.094,
+       0.083,
+       0.104
+      ],
+      "offsets": [
+       -10,
+       -9,
+       -8,
+       -7,
+       -6,
+       -5,
+       -4,
+       -3,
+       -2,
+       -1,
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "mean_before": 0.09583333333333335,
+      "mean_after": 0.07604166666666666,
+      "spawns_after": 0,
+      "fallbacks_after": 10
+     },
+     {
+      "boundary_req": 200,
+      "new_regime": "mbpp",
+      "prev_regime": "spider",
+      "trace": [
+       0.062,
+       0.062,
+       0.083,
+       0.156,
+       0.042,
+       0.115,
+       0.062,
+       0.042,
+       0.062,
+       0.104,
+       0.062,
+       0.104,
+       0.083,
+       0.052,
+       0.083,
+       0.062,
+       0.146,
+       0.042,
+       0.042,
+       0.052
+      ],
+      "offsets": [
+       -10,
+       -9,
+       -8,
+       -7,
+       -6,
+       -5,
+       -4,
+       -3,
+       -2,
+       -1,
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "mean_before": 0.07916666666666666,
+      "mean_after": 0.07291666666666667,
+      "spawns_after": 0,
+      "fallbacks_after": 1
+     }
+    ],
+    "novelty_mean_within": 0.06330128205128205,
+    "js_mean": 0.00556758826918263
+   },
+   "MI_regime_expert": 0.04563581730993643,
+   "H_regime": 1.0986122886681096
+  }
+ }
+}

@@ -67,6 +67,22 @@ E10 upweights the tokens a TTT draft currently misses, a "cover what's missed" a
 
 **Best draft overall:** TTT with 12k prompts and 4 epochs in total, τ 3.904 vs B0 3.794 (+0.11; est. speedup 3.31 vs 3.22, +2.9%).
 
+## E11: MoE as conditional computation under diverse data and shift (semi-online)
+
+E11 used 7 regimes (math, sql, code, summarization, qa, multilingual, chat), a LoRA expert bank on T1-12k, and 1× serving compute.
+
+- **Offline: no interference.**
+  - One parameter-matched multitask LoRA ties per-regime experts (+0.005 τ).
+  - Domain data itself is worth +0.13 macro τ over T1-12k (sql +0.38).
+- **Semi-online: adaptation helps, but less than offline.**
+  - A single online LoRA gains +0.054 over frozen.
+  - Offline multitask gains +0.135, beating every online arm.
+- **Expert banks.**
+  - A regime-labelled bank beats the best single online head with replay by only +0.028, mostly on returning regimes.
+  - Label-free Hedge selection over that bank nearly matches it.
+  - Our prompt-embedding facility-location spawning plus Bayesian fallback did not help (≈ frozen).
+- **Bootstrap-posterior novelty.** Detection of regime shifts is near chance (AUROC 0.55). Together with E12, ensemble disagreement on EAGLE heads gives no epistemic signal beyond confidence.
+
 ## Bottom line
 
 In EAGLE-style tree drafting at matched compute:
@@ -78,3 +94,4 @@ In EAGLE-style tree drafting at matched compute:
 - **Why diversity fails:**
   - Depth-1 misses are fixed by the input every draft shares.
   - Depth-≥2 complementarity is real (about 1.2 points under winner-take-all) but is worth ≲0.02 τ in a 26-node tree.
+- **Under shift (E11):** modular experts add at most about 0.03 τ over one adapted head at matched parameters. Getting the right *data* into one head (offline multitask) dominates.

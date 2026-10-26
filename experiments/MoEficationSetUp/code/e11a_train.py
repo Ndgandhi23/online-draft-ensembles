@@ -57,6 +57,19 @@ def exact_items(name, n=None, seed=None):
     return its
 
 
+NSTREAM = 400
+
+
+def stream_pids(name, n=NSTREAM):
+    """E11 leakage rule: the first n exact prompts (by pid order) of a train pool are STREAM prompts (E11b only)."""
+    return [it[1] for it in exact_items(name)][:n]
+
+
+def offline_items(name, n=NSTREAM):
+    """Exact prompts of a train pool that are NOT stream prompts (E11a training / router centroids / embedding normalisation)."""
+    ss = set(stream_pids(name, n)); return [it for it in exact_items(name) if it[1] not in ss]
+
+
 def ntok(it): return int(e3.split(it[0]).meta["len"][it[1]])
 
 
@@ -107,8 +120,12 @@ def make_opt(lh, k, lr):
 def ttt_step(lh, k, items, opt, micro, lr=None, flops=None):
     if lr is not None:
         for g in opt.param_groups: g["lr"] = lr
-    opt.zero_grad(set_to_none=True)
-    loss, N = ttt_backward(lh, k, items, micro)
+    while True:   # (robustness) on CUDA OOM free the cache and retry the same step with half the micro-batch token budget (same gradient up to summation order)
+        opt.zero_grad(set_to_none=True)
+        try: loss, N = ttt_backward(lh, k, items, micro); break
+        except torch.OutOfMemoryError:
+            opt.zero_grad(set_to_none=True); torch.cuda.empty_cache(); micro = max(256, micro // 2); print(f"[OOM-retry] micro={micro}", flush=True)
+            if micro <= 256: raise
     gn = torch.nn.utils.clip_grad_norm_(lh.params(k), 0.5)
     if not torch.isfinite(gn): raise SystemExit("non-finite grad")
     opt.step()
@@ -158,6 +175,7 @@ def score_item(head, lm32, item, stride=1, tree=True):
 def score_items(lh, ks, items, stride=1, tree=True):
     """ks: per-item expert id (-1 trunk). Groups by expert, merges once per group. Returns arrays tree, chain, nstarts."""
     lm32 = get_lm().float(); ks = np.asarray(ks); tr = np.full(len(items), np.nan); ch = tr.copy(); ns = np.zeros(len(items), int)
+    lh.set_active(-1)   # (fix) merged weights ignore ctl.active, but k=-1 (plain trunk) does not merge anything: a stale active expert id from training would be applied unmerged
     for k in np.unique(ks):
         lh.merge(int(k))
         for i in np.where(ks == k)[0]: tr[i], ch[i], ns[i] = score_item(lh.head, lm32, items[i], stride, tree)
@@ -249,13 +267,14 @@ def main():
     ap.add_argument("--mt-mode", default="regime", choices=["regime", "mixed"])
     ap.add_argument("--arms", default="MT,MTwide,EXP"); ap.add_argument("--resume", action="store_true", help="reuse saved LoRA states for this tag")
     ap.add_argument("--router-n", type=int, default=300); ap.add_argument("--fb-thr", type=float, default=0.8); ap.add_argument("--fb-bins", type=int, default=3)
+    ap.add_argument("--offline-skip", type=int, default=0, help="E11 leakage rule: skip the first N exact prompts of each train pool (they are E11b stream prompts)")
     ap.add_argument("--fb-prior-sd", type=float, default=0.5); ap.add_argument("--fb-dev-n", type=int, default=None)
     a = ap.parse_args(); torch.backends.cuda.matmul.allow_tf32 = False; torch.manual_seed(a.seed)
     regimes = json.loads(a.regimes); R = len(regimes); names = list(regimes)
     dev_map = json.loads(a.dev_map) if a.dev_map else {r: f"{r}_dev11" for r in names}
     test_map = json.loads(a.test_map); arms = a.arms.split(",")
     logf = lambda s: print(s, flush=True)
-    train = {r: [it for sn in regimes[r] for it in exact_items(sn)] for r in names}
+    train = {r: [it for sn in regimes[r] for it in (offline_items(sn, a.offline_skip) if a.offline_skip else exact_items(sn))] for r in names}
     dev_sets = {r: exact_items(dev_map[r], a.dev_n, 0) for r in names}
     logf(f"[E11a {a.tag}] regimes={names} train seqs={ {r: len(v) for r, v in train.items()} } dev subset={ {r: len(v) for r, v in dev_sets.items()} } steps={a.steps}")
     ck = lambda n: os.path.join(CACHE, "ckpt", f"e11a_{a.tag}_{n}.pt"); t_all = time.time(); timing = {}
@@ -293,7 +312,8 @@ def main():
         rng = np.random.default_rng(a.seed)
         tr_embs = {}
         for r in names:
-            allit = [(sn, i) for sn in regimes[r] for i in range(len(e3.split(sn).meta["len"]))]
+            skipset = {sn: (set(stream_pids(sn, a.offline_skip)) if a.offline_skip else set()) for sn in regimes[r]}
+            allit = [(sn, i) for sn in regimes[r] for i in range(len(e3.split(sn).meta["len"])) if i not in skipset[sn]]
             sel = rng.choice(len(allit), min(a.router_n, len(allit)), replace=False); tr_embs[r] = embed_items([allit[i] for i in sel])
         router = Router(tr_embs)
         fb_items = [(r, it) for r in names for it in exact_items(dev_map[r], a.fb_dev_n or a.dev_n, 0)]
@@ -304,7 +324,7 @@ def main():
         _, ch_ex, _ = score_items(lh, near, its, a.dev_stride, tree=False); adv = ch_ex - ch_mt
         fb = {}
         for ki in range(R):
-            m = near == ki; dd = dmin[m]
+            m = (near == ki) & ~np.isnan(adv); dd = dmin[m]   # (fix) drop requests whose tau is NaN (no scoring starts): a NaN poisoned a whole bin's posterior -> permanent fallback
             edges = np.quantile(dd, np.linspace(0, 1, a.fb_bins + 1)[1:-1]) if m.sum() >= 2 * a.fb_bins else np.array([])
             bins = [NormalPost(a.fb_prior_sd, 1e-2) for _ in range(len(edges) + 1)]
             for d_, x_ in zip(dd, adv[m]): bins[int(np.searchsorted(edges, d_))].add(x_)

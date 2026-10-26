@@ -40,7 +40,7 @@ import argparse, json, math, os, sys, time, gc
 import numpy as np, torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import e3_views as e3, e6_sim as sim
-from e11a_train import (get_lm, get_set, exact_items, ntok, nresp1, Flops, ttt_step, make_opt, seq_losses, score_items, embed_items, NormalPost,
+from e11a_train import (offline_items, stream_pids, get_lm, get_set, exact_items, ntok, nresp1, Flops, ttt_step, make_opt, seq_losses, score_items, embed_items, NormalPost,
                         ChunkIter, LM_PARAMS, U)
 from e11_lora import LoraHead, load_trunk
 import torch.nn.functional as F
@@ -49,6 +49,9 @@ dev = "cuda"
 
 
 # ------------------------------------------------------------------ stream construction
+RESTRICT = {}   # {split: [allowed pids]} (E11 leakage rule: stream pools = first 400 exact prompts of each train pool)
+
+
 def expand_segments(segs, seed=0):
     """segs: list of {"split","regime"(opt),"count"|"pids"}. Returns (items, regimes, seg_id, seg_meta)."""
     pools, ptr, items, regs, sid, meta = {}, {}, [], [], [], []
@@ -56,6 +59,7 @@ def expand_segments(segs, seed=0):
         sp = s["split"]
         if sp not in pools:
             ex = [i for i in range(len(e3.split(sp).meta["len"])) if bool(e3.split(sp).meta["exact"][i]) and int(e3.split(sp).meta["hi"][i]) > int(e3.split(sp).meta["lo"][i])]
+            if sp in RESTRICT: ex = [i for i in ex if i in set(RESTRICT[sp])]
             pools[sp] = [ex[j] for j in np.random.default_rng(seed + __import__("zlib").crc32(sp.encode()) % 1000).permutation(len(ex))]; ptr[sp] = 0
         if "pids" in s and isinstance(s["pids"], list) and len(s["pids"]) == 2 and s.get("range", True) and "count" not in s:
             a, b = s["pids"]; pid = [p for p in range(a, b) if p in set(pools[sp])]
@@ -146,6 +150,43 @@ class Oracle(Arm):
         for r in set(regs): s.train_on(s.ids[r], [it for it, rr in zip(items, regs) if rr == r])
 
 
+class OfflineMT(Arm):
+    """E11a's MT LoRA (trained offline on all regimes), frozen. Reference only (knows the future)."""
+    name = "OFFLINE-MT"
+    def __init__(s, a):
+        super().__init__(a, a.init); s.make_lh(1, a.rank); s.lh.load_state(0, torch.load(os.path.join(CACHE, "ckpt", f"e11a_{a.mt_tag}_MT.pt")))
+    def route(s, items, regs, embs): return [D(0, 0, 0) for _ in items]
+
+
+class HedgeSel(Oracle):
+    """MoE-oracle's experts (trained on true-regime batches, exactly as MoE-oracle), but SERVED by full-information Hedge weights per
+    prompt-embedding cluster (k-means, k=--hedge-k, fit on offline embeddings). Candidates = trunk (-1) + existing experts. After each batch every
+    candidate is scored on every request (pre-update weights; loss l_e = L_e/L_trunk, the relative TTT loss) and the cluster's weights are updated
+    w_e *= exp(-eta*l_e) per request. A new expert enters with the cluster's mean log-weight. Serving samples an expert from the cluster's weights."""
+    name = "HEDGE-SEL"
+    def __init__(s, a): super().__init__(a); s.lw = {}; s.name = "HEDGE-SEL"; s.hist = []
+    def cl(s, emb): z = (emb - s.mu) / s.sd; return int(((s.km - z) ** 2).sum(1).argmin())
+    def route(s, items, regs, embs):
+        for r in set(regs):
+            if r not in s.ids: s.ids[r] = s.lh.add_expert(); s.labels.append(r)
+        out = []
+        for it, emb in zip(items, embs):
+            c = s.cl(emb); lw = s.lw.setdefault(c, {-1: 0.0})
+            keys = list(lw); w = np.exp(np.array([lw[k] for k in keys]) - max(lw.values())); w /= w.sum(); kk = keys[int(s.rng.choice(len(keys), p=w))]
+            out.append(D(kk, kk if kk >= 0 else -1, 0, near=c)); out[-1]["p"] = float(w[keys.index(kk)])
+        return out
+    def update(s, items, regs, embs, dec):
+        ids = sorted(s.ids.values()); s.flops.add_fullinfo(items, 1 + len(ids))
+        Lt = seq_losses(s.lh, -1, items, s.a.micro); Le = {k: seq_losses(s.lh, k, items, s.a.micro) for k in ids}
+        for j, emb in enumerate(embs):
+            c = s.cl(emb); lw = s.lw.setdefault(c, {-1: 0.0})
+            for k in ids:
+                if k not in lw: lw[k] = float(np.mean(list(lw.values())))
+            for k in ids: lw[k] -= s.a.eta * Le[k][j] / max(Lt[j], 1e-8)
+            lw[-1] -= s.a.eta * 1.0
+        super().update(items, regs, embs, dec)
+
+
 class Expert:
     def __init__(s, eid, members, c, post): s.eid, s.members, s.c, s.n, s.post, s.nov = eid, members, c, 1, post, []
 
@@ -201,7 +242,9 @@ class MoEFL(Arm):
                 new = s.spawn_expert(near, z, near.post if near is not None else None); s.spawn_events.append(dict(req=None, parent=-1 if near is None else near.eid, new=new.eid, d=dmin, reason=reason, nov=nov))
                 d_["spawn"] = 1; d_["spawn_idx"] = len(s.spawn_events) - 1; tgt = new
             else:
-                near.n += 1; near.c += (z - near.c) / near.n; tgt = near
+                near.n += 1
+                if a.warmup == 0 or near.n <= a.warmup: near.c += (z - near.c) / near.n   # pre-declared centroid warm-up: centroid frozen after its first `warmup` routed requests
+                tgt = near
             p = tgt.post.p_pos(); fb = (p < a.fb_thr) or (fb_nov and not sp)
             mem = int(s.rng.integers(len(tgt.members))) if s.bs else 0
             d_.update(near=tgt.eid, expert=tgt.eid, nov=nov, js=js, p=p, fallback=int(fb), member=mem, serve=-1 if fb else tgt.members[mem], dist=dmin)
@@ -235,7 +278,7 @@ class MoEFL(Arm):
 
 
 ARMS = {"FROZEN": lambda a: Frozen(a), "SINGLE": lambda a: Single(a), "SINGLE+R": lambda a: Single(a, True), "SINGLE-wide+R": lambda a: Single(a, True, a.wide_mult),
-        "MoE-oracle": lambda a: Oracle(a), "MoE-FL": lambda a: MoEFL(a), "MoE-FL-BS": lambda a: MoEFL(a, True)}
+        "MoE-oracle": lambda a: Oracle(a), "OFFLINE-MT": lambda a: OfflineMT(a), "HEDGE-SEL": lambda a: HedgeSel(a), "MoE-FL": lambda a: MoEFL(a), "MoE-FL-BS": lambda a: MoEFL(a, True)}
 
 
 # ------------------------------------------------------------------ run
@@ -245,8 +288,11 @@ def tree_cost_per_request(tau_tree, nresp):
     return lambda pb: (nresp / max(tau_tree, 1.0)) * ((n_int + tau_tree) * 2 * pb + n_nodes * 2 * LM_PARAMS)
 
 
+KM = None
+
+
 def run_arm(a, arm, items, regs, seg_id, meta, mu, sd):
-    n = len(items); B = a.batch; arm.mu, arm.sd = mu, sd; t0 = time.time(); R = {k: [] for k in ["tree", "chain", "ns", "serve", "expert", "member", "near", "spawn", "fallback", "nov", "js", "p", "assigned"]}
+    n = len(items); B = a.batch; arm.mu, arm.sd = mu, sd; arm.km = KM; t0 = time.time(); R = {k: [] for k in ["tree", "chain", "ns", "serve", "expert", "member", "near", "spawn", "fallback", "nov", "js", "p", "assigned"]}
     bt = []; tree_cost = 0.0; resp_tok = 0
     for b0 in range(0, n, B):
         its, rg = items[b0:b0 + B], regs[b0:b0 + B]; ts = time.time()
@@ -259,8 +305,9 @@ def run_arm(a, arm, items, regs, seg_id, meta, mu, sd):
             R["tree"].append(tr[j]); R["chain"].append(ch[j]); R["ns"].append(ns[j])
             for k in ["serve", "expert", "member", "near", "spawn", "fallback", "nov", "js", "p"]: R[k].append(d[k])
             R["assigned"].append(d.get("assigned", -1)); tree_cost += tree_cost_per_request(tr[j], nresp1(its[j]))(arm.lh.n_base_params()); resp_tok += nresp1(its[j])
+        gc.collect(); torch.cuda.empty_cache()   # (fix) sim.run_seq's recursive closure forms a reference cycle holding GPU tensors until gc runs: ~0.4 GB/batch leaked -> OOM after ~30 batches
         bt.append(dict(batch=b0 // B, t_route_score=t_sc, t_update=t_up, t_total=time.time() - ts, n_experts=arm.extra.get("n_experts", 0)))
-        print(f"  [{arm.name}] batch {b0 // B + 1}/{math.ceil(n / B)} tau_tree={np.nanmean(tr):.3f} tau_chain={np.nanmean(ch):.3f} score {t_sc:.1f}s update {t_up:.1f}s experts={arm.extra.get('n_experts', '-')}", flush=True)
+        print(f"  [{arm.name}] batch {b0 // B + 1}/{math.ceil(n / B)} tau_tree={np.nanmean(tr):.3f} tau_chain={np.nanmean(ch):.3f} score {t_sc:.1f}s update {t_up:.1f}s experts={arm.extra.get('n_experts', '-')} gpu_alloc={torch.cuda.memory_allocated() / 2**30:.2f}G", flush=True)
     out = {k: np.array(v) for k, v in R.items()}; out["seg_id"] = seg_id; out["regime"] = np.array(regs); out["pid"] = np.array([i for _, i in items]); out["split"] = np.array([s for s, _ in items])
     sm = dict(arm=arm.name, wall=time.time() - t0, batches=bt, sec_per_batch=float(np.mean([x["t_total"] for x in bt])), tau_tree=float(np.nanmean(out["tree"])), tau_chain=float(np.nanmean(out["chain"])),
               train_flops=arm.flops.train, fullinfo_flops=arm.flops.fullinfo, flops_per_served_token=(arm.flops.train + arm.flops.fullinfo) / resp_tok, served_resp_tokens=resp_tok,
@@ -299,6 +346,10 @@ def main():
     ap.add_argument("--replay-tokens", type=int, default=14000); ap.add_argument("--wide-mult", type=int, default=4); ap.add_argument("--stride", type=int, default=1)
     ap.add_argument("--kmax", type=int, default=10); ap.add_argument("--f", type=float, default=3.0); ap.add_argument("--fb-thr", type=float, default=0.8)
     ap.add_argument("--post-decay", type=float, default=0.95); ap.add_argument("--post-s0", type=float, default=0.1)
+    ap.add_argument("--warmup", type=int, default=0, help="0 = off; N = freeze an expert's centroid after its first N routed requests (pre-declared collapse fix)")
+    ap.add_argument("--restrict-stream", type=int, default=0, help="N>0: stream pools = first N exact prompts of each stream split (E11 leakage rule)")
+    ap.add_argument("--norm-offline", type=int, default=0, help="N>0: embedding mu/sd from offline prompts (not the first N exact) of the --norm-splits (train pools)")
+    ap.add_argument("--mt-tag", default="main", help="E11a tag whose MT LoRA is OFFLINE-MT"); ap.add_argument("--eta", type=float, default=10.0, help="HEDGE-SEL learning rate"); ap.add_argument("--hedge-k", type=int, default=7)
     ap.add_argument("--members", type=int, default=3); ap.add_argument("--spawn", default="fl_or_bs", choices=["fl", "bs", "fl_or_bs"])
     ap.add_argument("--nov-q-spawn", type=float, default=0.95); ap.add_argument("--nov-q-fb", type=float, default=0.90); ap.add_argument("--nov-min-hist", type=int, default=10)
     ap.add_argument("--norm-splits", default=None, help="comma list of splits whose prompts give the embedding mean/std (default: the stream's splits)"); ap.add_argument("--norm-n", type=int, default=300)
@@ -312,14 +363,21 @@ def main():
     else:
         rm = json.loads(a.regimes_map); order = a.order.split(",") if a.order else list(rm)
         segs = build_stream_A(rm, order, a.seg, a.passes, a.seed) if a.stream == "A" else build_stream_B(rm, order, a.total, a.seed, seg=a.seg)
+    if a.restrict_stream:
+        for sp in {x["split"] for x in segs}: RESTRICT[sp] = stream_pids(sp, a.restrict_stream)
     items, regs, seg_id, meta = expand_segments(segs, a.seed)
     if a.stream == "B": seg_id = np.arange(len(items)) // a.seg; meta = [dict(split="mix", regime=f"block{i}", n=int((seg_id == i).sum()), pass_=1) for i in range(seg_id.max() + 1)]
     if a.max_requests: items, regs, seg_id = items[:a.max_requests], regs[:a.max_requests], seg_id[:a.max_requests]
     print(f"[E11b {a.tag}] stream: {len(items)} requests, {len(meta)} segments: {[(m['regime'], m['n']) for m in meta][:12]}", flush=True)
     ns_ = a.norm_splits.split(",") if a.norm_splits else sorted({s for s, _ in items}); rng = np.random.default_rng(0); nm_items = []
     for sp in ns_:
-        ln = len(e3.split(sp).meta["len"]); nm_items += [(sp, int(i)) for i in rng.choice(ln, min(a.norm_n, ln), replace=False)]
+        if a.norm_offline:
+            pool = [i for _, i in offline_items(sp, a.norm_offline)]; nm_items += [(sp, int(i)) for i in rng.choice(pool, min(a.norm_n, len(pool)), replace=False)]
+        else:
+            ln = len(e3.split(sp).meta["len"]); nm_items += [(sp, int(i)) for i in rng.choice(ln, min(a.norm_n, ln), replace=False)]
     E_ = embed_items(nm_items); mu, sd = E_.mean(0), E_.std(0) + 1e-6
+    global KM; zz = (E_ - mu) / sd; kr = np.random.default_rng(0); KM = zz[kr.choice(len(zz), a.hedge_k, replace=False)]
+    for _ in range(50): KM = np.stack([zz[((zz[:, None] - KM[None]) ** 2).sum(-1).argmin(1) == c].mean(0) if (((zz[:, None] - KM[None]) ** 2).sum(-1).argmin(1) == c).any() else KM[c] for c in range(a.hedge_k)])
     z = (embed_items(items[:min(len(items), 150)]) - mu) / sd; dd = np.linalg.norm(z[:, None] - z[None], axis=-1) / math.sqrt(z.shape[1]); rr = np.array(regs[:len(z)])
     same = rr[:, None] == rr[None]; print(f"[embed] pairwise dist (first {len(z)} reqs): within-regime mean {dd[same & (dd > 0)].mean():.3f}, between-regime mean {dd[~same].mean():.3f}; f={a.f}", flush=True)
     summ = {}; outp = os.path.join(RES, f"e11b_{a.tag}.json")
