@@ -126,3 +126,27 @@ Each expert is a set of M = 3 bootstrap LoRA members, together forming an approx
 - **H11.6:** novelty detects regime shifts. In the first 10 requests after a regime boundary, novelty is higher than in the last 10 requests before it. The AUROC for detecting "first 10 after a shift" must be ≥ 0.75.
 - **H11.7:** the bootstrap posterior helps the MoE. MoE-FL-BS ≥ MoE-FL + 0.02 τ over the stream, with no loss on return segments.
 - **Cost reporting:** the M-member prompt pass is reported as a fraction of draft cost per request.
+
+## Addendum (2026-10-26): claims and baselines after the novelty search
+
+`prior-art/e11-novelty-search.md` changes how E11 is framed. Nothing that has already run changes.
+
+**Framing.** E11 is a *measurement study*: under recurring shift, at matched parameters and 1× serving compute, do expert banks beat a single online drafter that has replay?
+
+**Not claimed as new**, because prior work already covers each:
+
+| Idea | Prior art |
+|---|---|
+| Routing among specialist drafters | TaskSpec, TAPS |
+| Online drafter adaptation | OSD, OnlineSPEC, Aurora, EvoSpec, SpecRoll |
+| Full-information drafter selection | Not-a-Bandit / HedgeSpec |
+| Threshold- or DP-based expert spawning | CN-DPM, SEDEM, MixLoRA-DSI |
+
+**Baseline mapping:**
+
+| E11 arm | Prior-work equivalent |
+|---|---|
+| SINGLE | EvoSpec-style single online LoRA |
+| OFFLINE-MT | SambaNova's "offline domain distillation", which reports an 11–25% advantage over online. That is the bar for online arms. |
+
+**Added secondary arm, HEDGE-SEL.** It uses MoE-oracle's experts. Selection follows Hedge's full-information weights per prompt-embedding cluster, instead of nearest-centroid routing. This separates the contribution of our routing from that of full-information selection.
