@@ -12,6 +12,9 @@
 #   sbatch --exclude=gpuk007,gpu017 --dependency=afterok:<probe job> --export=ALL,ARM=set infra/run_online_set.slurm
 # ARM: set | merge | single3x | routed | hedge | labeled (single = set's head 1: deterministic, same seed)
 # STEP=mixed builds the mixed GSM8K + Spider stream; then STREAM=mixed uses it.
+# STEP=gen generates target responses for CNN/DM and WMT14 De-En; STEP=mixed4 then builds the
+# 4-domain stream and probe; STREAM=mixed4 uses both (add DOMAINS=gsm8k:spider:cnndm:wmt; colons,
+# since sbatch --export splits on commas).
 # WARMUP=sharegpt starts from the official EAGLE head (ShareGPT-trained, neutral between domains).
 # EXTRA passes more flags to online_set.py, e.g. EXTRA="--pick-order confidence".
 
@@ -39,12 +42,25 @@ if [ "${STEP:-train}" = probe ]; then
     --out "$OUT/probe.jsonl"
   exit 0
 fi
+if [ "${STEP:-train}" = gen ]; then
+  for D in cnndm wmt; do
+    python "$IMPL/gen_domain.py" --base-model-path "$BIG/PTM/vicuna-7b-v1.3" --domain $D --out-dir "$OUT/domains"
+  done
+  exit 0
+fi
+if [ "${STEP:-train}" = mixed4 ]; then
+  python "$IMPL/make_mixed.py" "$BIG/results/run_switch_v2A_fix/chunks" "$OUT/mixed4_chunks" \
+    --probe "$OUT/probe.jsonl" --extra "$OUT/domains/cnndm_stream.jsonl" "$OUT/domains/wmt_stream.jsonl"
+  exit 0
+fi
 if [ "${STEP:-train}" = mixed ]; then
   python "$IMPL/make_mixed.py" "$BIG/results/run_switch_v2A_fix/chunks" "$OUT/mixed_chunks"
   exit 0
 fi
 CHUNKS=$BIG/results/run_switch_v2A_fix/chunks
+PROBE=$OUT/probe.jsonl
 [ "${STREAM:-switch}" = mixed ] && CHUNKS=$OUT/mixed_chunks
+[ "${STREAM:-switch}" = mixed4 ] && CHUNKS=$OUT/mixed4_chunks && PROBE=$CHUNKS/probe.jsonl
 WARM=$BIG/ckpts/vicuna/gsm_shift
 [ "${WARMUP:-gsm}" = sharegpt ] && WARM=$BIG/ckpts/vicuna/eagle_official
 
@@ -53,6 +69,6 @@ python "$IMPL/online_set.py" \
   --base-model-path "$BIG/PTM/vicuna-7b-v1.3" \
   --warmup-ckpt "$WARM" \
   --chunk-dir "$CHUNKS" \
-  --probe "$OUT/probe.jsonl" \
+  --probe "$PROBE" \
   --out-dir "$OUT/${ARM}${SUFFIX:-}" \
-  --rounds "${ROUNDS:-100}" --seed-offset "${SEED:-0}" ${EXTRA:-}
+  --rounds "${ROUNDS:-100}" --seed-offset "${SEED:-0}" ${DOMAINS:+--domains ${DOMAINS//:/,}} ${EXTRA:-}

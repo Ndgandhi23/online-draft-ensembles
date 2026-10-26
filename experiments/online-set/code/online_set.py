@@ -19,11 +19,20 @@ Arms:
             rates lr, 2lr, 4lr (paper B.10: 3e-5, 6e-5, 1.2e-4) train independently; the served
             head is their weight average with Hedge weights softmax(-eps * cumulative training
             loss); probe saves the served head first, then the 3 heads
-  labeled   3 heads with domain labels (TAPS-style reference for a mixed stream): head 1 trains
-            on the round's GSM8K rows only, head 2 on Spider only, head 3 on all rows
+  complement 1 head trained to complement a free lookup drafter (prompt lookup over the context):
+            positions where lookup's first candidate is the target's token get loss weight
+            --look-weight (default 1 = normal training); see experiments/lookup-overlap
+  labeled   one head per domain plus one (TAPS/MetaSD-style reference for a mixed stream): head k
+            trains on the round's rows of domain k only (--domains order), the last head on all
+            rows (= single, same seed). Served by label: the request's domain head
 
-Mixed streams (make_mixed.py) carry a "domain" field per row; routed then also logs win
-shares per domain. --pick-order confidence lets the most confident head take its slot first
+--head-layers N (N > 1) gives every head N decoder layers instead of EAGLE-1's one: layer 0
+and fc come from the warm-up head, the extra layers start with zero output projections
+(o_proj, down_proj), so the deeper head starts as exactly the warm-up head's function. With
+`single`, the equal-capacity baseline for `labeled` (N = D heads' parameters).
+
+Mixed streams (make_mixed.py) carry a "domain" field per row (names in --domains); routed
+then also logs win shares per domain. --pick-order confidence lets the most confident head take its slot first
 (random tie-break), so identical heads start symmetric; the default keeps head order.
 
 Each round:
@@ -52,19 +61,20 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from eagle.model.cnets import Model
 from eagle.model.configs import EConfig
 from measure_round import load_head_state_dict, load_lm_head
+from lookup_overlap import lookup_candidates
 from train_joint import GRAD_CLIP, P_W, V_W, encode, run_heads, target_batch
 
 ARMS = {"set": (3, 1, False), "merge": (3, 1, True), "single": (1, 1, False), "single3x": (1, 3, False),
         "routed": (3, 1, False), "hedge": (3, 1, False),
-        "labeled": (3, 1, False)}
+        "labeled": (3, 1, False), "complement": (1, 1, False)}
 
 
 # ---------------------------------------------------------------- cached target outputs
 
 @torch.no_grad()
-def cache_samples(base, samples, device, pad_id, keep_logits, spider=None):
+def cache_samples(base, samples, device, pad_id, keep_logits, dom=None, lookup=False):
     """Run the target once per sample; keep what heads need (fp16 to save memory).
-    spider: optional per-sample domain flags, kept so batches can report per-domain stats."""
+    dom: optional per-sample domain index, kept so batches can report per-domain stats."""
     out = []
     for i, s in enumerate(samples):
         tb = target_batch(base, [s], device, pad_id)
@@ -72,8 +82,12 @@ def cache_samples(base, samples, device, pad_id, keep_logits, spider=None):
                  target=tb["target"].half())
         if keep_logits:
             c["t_logp"] = tb["t_logp"].half()
-        if spider is not None:
-            c["spider"] = spider[i]
+        if dom is not None:
+            c["dom"] = dom[i]
+        if lookup:                       # lookup's first candidate at each scored position j (context to x_{j+1})
+            cand = lookup_candidates(s[0].tolist(), k=1)
+            js = tb["sel"][0].nonzero().squeeze(-1).tolist()
+            c["look"] = torch.tensor([cand[j + 1][0] if cand[j + 1] else -1 for j in js], device=device)
         out.append(c)
         del tb
     return out
@@ -96,9 +110,11 @@ def assemble(cached):
         tb["target"] = torch.cat([c["target"] for c in cached]).float()
     if "t_logp" in cached[0]:
         tb["t_logp"] = torch.cat([c["t_logp"] for c in cached]).float()
-    if "spider" in cached[0]:
-        tb["spider"] = torch.cat([torch.full((int(c["sel"].sum()),), c["spider"], dtype=torch.bool, device=dev)
-                                  for c in cached])
+    if "look" in cached[0]:
+        tb["look"] = torch.cat([c["look"] for c in cached])
+    if "dom" in cached[0]:
+        tb["dom"] = torch.cat([torch.full((int(c["sel"].sum()),), c["dom"], dtype=torch.long, device=dev)
+                               for c in cached])
     return tb
 
 
@@ -141,7 +157,7 @@ def chunk_metrics(tops, y):
 
 # ---------------------------------------------------------------- training
 
-def train_round(head, cached, lm_head, lr, epochs, bs, seed, warmup_ratio):
+def train_round(head, cached, lm_head, lr, epochs, bs, seed, warmup_ratio, look_weight=1.0):
     rng = random.Random(seed)
     opt = torch.optim.AdamW([p for p in head.parameters() if p.requires_grad], lr=lr, betas=(0.9, 0.95))
     steps = math.ceil(len(cached) / bs) * epochs
@@ -153,8 +169,14 @@ def train_round(head, cached, lm_head, lr, epochs, bs, seed, warmup_ratio):
         for s in range(0, len(order), bs):
             tb = assemble([cached[i] for i in order[s:s + bs]])
             feats, logps = run_heads([head], lm_head, tb)
-            ploss = -(tb["t_logp"].exp() * logps[0]).sum(-1).mean()
-            vloss = F.smooth_l1_loss(feats[0], tb["target"], reduction="none").mean(-1).mean()
+            if "look" in tb and look_weight != 1.0:     # down-weight tokens lookup already gets
+                w = torch.where(tb["look"] == tb["y"], look_weight, 1.0)
+                ploss = -((tb["t_logp"].exp() * logps[0]).sum(-1) * w).sum() / w.sum().clamp(min=1e-6)
+                vloss = (F.smooth_l1_loss(feats[0], tb["target"], reduction="none").mean(-1) * w).sum() \
+                    / w.sum().clamp(min=1e-6)
+            else:
+                ploss = -(tb["t_logp"].exp() * logps[0]).sum(-1).mean()
+                vloss = F.smooth_l1_loss(feats[0], tb["target"], reduction="none").mean(-1).mean()
             loss = V_W * vloss + P_W * ploss
             if not torch.isfinite(loss):
                 raise FloatingPointError(f"non-finite loss {loss.item()}")
@@ -195,7 +217,7 @@ def distinct_picks(tops, conf=None):
 
 
 def train_routed(heads, cached, lm_head, lr, epochs, bs, seed, warmup_ratio, alpha, share, decay,
-                 pick_order="index"):
+                 pick_order="index", domains=()):
     """All heads see the same batches; each position's weight is 1 for the routed head, alpha
     for the rest. share: running win share per head (updated in place)."""
     n = len(heads)
@@ -207,7 +229,7 @@ def train_routed(heads, cached, lm_head, lr, epochs, bs, seed, warmup_ratio, alp
     ramp = max(1, round(warmup_ratio * steps))
     scheds = [torch.optim.lr_scheduler.LambdaLR(o, lambda s: min(1.0, (s + 1) / ramp)) for o in opts]
     stats = {"loss": [0.0] * n, "won": [0.0] * n, "explored": [0.0] * n, "miss": 0.0, "positions": 0.0,
-             "won_spider": [0.0] * n, "spider_positions": 0.0}
+             "won_dom": [[0.0] * n for _ in domains], "dom_positions": [0.0] * len(domains)}
     for _ in range(epochs):
         order = rng.sample(range(len(cached)), len(cached))
         for s in range(0, len(order), bs):
@@ -232,10 +254,12 @@ def train_routed(heads, cached, lm_head, lr, epochs, bs, seed, warmup_ratio, alp
                     stats["explored"][k] += (miss & (route == k)).sum().item()
                 stats["miss"] += miss.sum().item()
                 stats["positions"] += y.numel()
-                if "spider" in tb:
-                    for k in range(n):
-                        stats["won_spider"][k] += (won[k] & tb["spider"]).sum().item()
-                    stats["spider_positions"] += tb["spider"].sum().item()
+                if "dom" in tb:
+                    for d in range(len(domains)):
+                        m = tb["dom"] == d
+                        for k in range(n):
+                            stats["won_dom"][d][k] += (won[k] & m).sum().item()
+                        stats["dom_positions"][d] += m.sum().item()
             t_p = tb["t_logp"].exp()
             for k, (h, o, sc) in enumerate(zip(heads, opts, scheds)):
                 w = torch.where(route == k, 1.0, alpha)
@@ -253,10 +277,9 @@ def train_routed(heads, cached, lm_head, lr, epochs, bs, seed, warmup_ratio, alp
             del tb, feats, logps, t_p
     P = max(stats["positions"], 1)
     out = {}
-    if stats["spider_positions"]:
-        S, G = stats["spider_positions"], max(P - stats["spider_positions"], 1)
-        out["won_share_spider"] = [w / S for w in stats["won_spider"]]
-        out["won_share_gsm"] = [(w - ws) / G for w, ws in zip(stats["won"], stats["won_spider"])]
+    for d, name in enumerate(domains):
+        if stats["dom_positions"][d]:
+            out[f"won_share_{name}"] = [w / stats["dom_positions"][d] for w in stats["won_dom"][d]]
     return {**out, "loss": stats["loss"], "won_share": [w / P for w in stats["won"]],
             "explored_share": [e / P for e in stats["explored"]], "miss_share": stats["miss"] / P,
             "running_share": list(share)}
@@ -292,11 +315,19 @@ def main():
     ap.add_argument("--alpha", type=float, default=0.1, help="routed: weight for heads that don't own a token")
     ap.add_argument("--share-decay", type=float, default=0.99, help="routed: running win-share decay per step")
     ap.add_argument("--hedge-eps", type=float, default=10.0, help="hedge: epsilon (paper B.10: 10)")
+    ap.add_argument("--look-weight", type=float, default=1.0,
+                    help="complement: loss weight on tokens lookup's first candidate gets")
+    ap.add_argument("--head-layers", type=int, default=1, help="decoder layers per head (EAGLE-1: 1)")
+    ap.add_argument("--domains", default="gsm8k,spider",
+                    help="mixed stream: domain names in order (labeled: one head each, then one on all)")
     ap.add_argument("--pick-order", default="index", choices=["index", "confidence"],
                     help="routed: which head takes its slot first")
     args = ap.parse_args()
 
     n_heads, mult, merge = ARMS[args.arm]
+    domains = args.domains.split(",")
+    if args.arm == "labeled":
+        n_heads = len(domains) + 1
     os.makedirs(os.path.join(args.out_dir, "probe"), exist_ok=True)
     device = "cuda"
     torch.manual_seed(args.seed_offset)
@@ -307,12 +338,23 @@ def main():
     lm_head = load_lm_head(args.base_model_path, device).to(torch.bfloat16)
 
     config = EConfig.from_pretrained(args.config_path)
+    config.num_hidden_layers = args.head_layers
     state = load_head_state_dict(args.warmup_ckpt)
     heads = []
     for _ in range(n_heads):
         h = Model(config, load_emb=False, bias=True)
-        h.load_state_dict(state, strict=True)
+        missing, unexpected = h.load_state_dict(state, strict=args.head_layers == 1)
+        assert not unexpected and all(k.startswith("layers.") and int(k.split(".")[1]) > 0 for k in missing), \
+            (missing, unexpected)
+        with torch.no_grad():
+            for layer in h.layers[1:]:     # zero residual branches: the extra layers start as identity
+                for lin in (layer.self_attn.o_proj, layer.mlp.down_proj):
+                    lin.weight.zero_()
+                    if lin.bias is not None:
+                        lin.bias.zero_()
         heads.append(h.to(device).train())
+    print(f"{n_heads} heads x {sum(p.numel() for p in heads[0].parameters()) / 1e6:.0f}M parameters "
+          f"({args.head_layers} layers)", flush=True)
 
     served = None
     if args.arm == "hedge":
@@ -331,12 +373,14 @@ def main():
             probe_enc += e
             probe_dom.append(r["domain"])
     probe = cache_samples(base, probe_enc, device, pad_id, keep_logits=False)
-    dom = np.concatenate([np.full(int(c["sel"].sum()), d == "spider", dtype=bool) for c, d in zip(probe, probe_dom)])
+    dom = np.concatenate([np.full(int(c["sel"].sum()), domains.index(d), dtype=np.int8) for c, d in zip(probe, probe_dom)])
     sample_idx = np.concatenate([np.full(int(c["sel"].sum()), i, dtype=np.int32) for i, c in enumerate(probe)])
     np.savez_compressed(os.path.join(args.out_dir, "probe", "meta.npz"), y=torch.cat([c["y"] for c in probe]).cpu().numpy(),
-                        spider=dom, sample=sample_idx)
+                        domain=dom, domains=np.array(domains), spider=dom == domains.index("spider"),
+                        sample=sample_idx)
     print(f"arm {args.arm}: {n_heads} heads x {args.epochs * mult} epochs/round, merge={merge}; "
-          f"probe {len(probe)} samples, {len(dom)} positions ({dom.mean():.2f} Spider)", flush=True)
+          f"probe {len(probe)} samples, {len(dom)} positions; share by domain "
+          f"{dict(zip(domains, (np.bincount(dom, minlength=len(domains)) / len(dom)).round(2).tolist()))}", flush=True)
 
     def save_probe(tag):
         tops, qy, _ = top3(([served] if served is not None else []) + heads, lm_head, probe)
@@ -355,10 +399,11 @@ def main():
             for r in rows:
                 e = encode([r], tok)
                 enc += e
-                flags += [r["domain"] == "spider"] * len(e)
-            cached = cache_samples(base, enc, device, pad_id, keep_logits=True, spider=flags)
+                flags += [domains.index(r["domain"])] * len(e)
+            cached = cache_samples(base, enc, device, pad_id, keep_logits=True, dom=flags)
         else:
-            cached = cache_samples(base, encode(rows, tok), device, pad_id, keep_logits=True)
+            cached = cache_samples(base, encode(rows, tok), device, pad_id, keep_logits=True,
+                                   lookup=args.arm == "complement")
 
         if served is not None:          # weights from rounds < t, as in pipeline_ens.py
             w = torch.softmax(-args.hedge_eps * torch.tensor(cum_loss), 0).tolist()
@@ -372,20 +417,21 @@ def main():
         if args.arm == "routed":
             rec.update(train_routed(heads, cached, lm_head, args.lr, args.epochs, args.bs,
                                     args.seed_offset * 100000 + t, args.warmup_ratio, args.alpha, share,
-                                    args.share_decay, args.pick_order))
+                                    args.share_decay, args.pick_order, domains))
         elif args.arm == "labeled":
-            if "spider" not in cached[0]:
+            if "dom" not in cached[0]:
                 raise ValueError("labeled arm needs a mixed stream with a domain field")
-            subsets = [[c for c in cached if not c["spider"]], [c for c in cached if c["spider"]], cached]
+            subsets = [[c for c in cached if c["dom"] == d] for d in range(len(domains))] + [cached]
+            seed_k = [k + 1 for k in range(len(domains))] + [0]     # the all-rows head gets single's seed
             rec["loss"] = [train_round(h, sub, lm_head, args.lr, args.epochs, args.bs,
-                                       (args.seed_offset * 1000 + k) * 100000 + t, args.warmup_ratio) if sub else None
-                           for k, (h, sub) in enumerate(zip(heads, subsets))]
+                                       (args.seed_offset * 1000 + sk) * 100000 + t, args.warmup_ratio) if sub else None
+                           for h, sub, sk in zip(heads, subsets, seed_k)]
         else:
             losses = []
             for k, h in enumerate(heads):
                 seed = (args.seed_offset * 1000 + k) * 100000 + t
                 losses.append(train_round(h, cached, lm_head, lrs[k], args.epochs * mult, args.bs, seed,
-                                          args.warmup_ratio))
+                                          args.warmup_ratio, args.look_weight))
             cum_loss = [c + l for c, l in zip(cum_loss, losses)]
             if merge:
                 merge_heads(heads)

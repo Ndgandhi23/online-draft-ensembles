@@ -8,3 +8,21 @@
 62850475 smoke hedge 2 rounds
 62850476 hedge
 63043106 hedge (resubmit; 62850476 failed on gpu029 ECC)
+63047752 smoke complement look-weight 0.1, 2 rounds
+63047753 complement_b0.1
+63047754 complement_b0
+63049818 gen CNN/DM + WMT14 target responses (1000 stream + 100 probe each)
+63049819 build 4-domain mixed stream + probe (mixed4)
+63049823 smoke labeled mixed4, 2 rounds, ShareGPT warm-up
+63049824 labeled_mixed4 (4 domain heads + 1 all-rows head)
+63049825 set_mixed4
+63049940 smoke single 4-layer head mixed4, 2 rounds
+63049941 single_L2_mixed4 (2-layer head, ~2x params)
+63049942 single_L4_mixed4 (4-layer head, ~ capacity of 4 specialists)
+63056792 single_lr3e-5_e1_mixed4 (1 epoch/round) — does online training still hurt the official head?
+63056793 single_lr1e-5_e1_mixed4
+63056794 single_lr3e-6_e1_mixed4
+63060344 labeled_g_mixed4 (gentle recipe: lr 3e-6, 1 epoch/round)
+63060345 set_g_mixed4
+63060346 single_L4_g_mixed4
+63060347 single_lr1e-6_e1_mixed4
