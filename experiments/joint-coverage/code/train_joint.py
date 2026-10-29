@@ -150,7 +150,8 @@ def others_wrong(top1, y, k, sequential):
 # ---------------------------------------------------------------- eval
 
 @torch.no_grad()
-def evaluate(heads, lm_head, base, data, device, pad_id, bs=8):
+def evaluate(heads, lm_head, base, data, device, pad_id, bs=8, per_row=None):
+    """Aggregate metrics; if per_row is a list, also append one dict per sample (for bootstrap over prompts)."""
     for h in heads:
         h.eval()
     n = len(heads)
@@ -182,14 +183,28 @@ def evaluate(heads, lm_head, base, data, device, pad_id, bs=8):
             for pk in picks:
                 free &= top9[k] != pk[:, None]
             picks.append(top9[k].gather(-1, free.float().argmax(-1, keepdim=True)).squeeze(-1))
-        add("cover_distinct", torch.stack([pk == y for pk in picks]).any(0).sum())
+        covered = torch.stack([pk == y for pk in picks]).any(0)
+        add("cover_distinct", covered.sum())
+        if per_row is not None:
+            nb = len(data[s:s + bs])
+            cnt = lambda v: torch.bincount(tb["rows"], weights=v.float(), minlength=nb).tolist()
+            pos = cnt(torch.ones_like(y))
+            cd = cnt(covered)
+            t1 = [cnt(hit[k][:, 0]) for k in range(n)]
+            t3 = [cnt(hit[k][:, :3].any(-1)) for k in range(n)]
+            for b in range(nb):
+                per_row.append({"positions": int(pos[b]), "cover_distinct": int(cd[b]),
+                                "head_top1": [int(t[b]) for t in t1], "head_top3": [int(t[b]) for t in t3]})
         right = top1 == y[None]
         add("all_right", right.all(0).sum())
         add("all_wrong", (~right).all(0).sum())
         # distinct top-1 tokens: the tree width the set actually uses
         add("distinct_top1", sum(len(set(col.tolist())) for col in top1.T))
         pairs = [(i, j) for i in range(n) for j in range(i + 1, n)]
-        dis = torch.stack([top1[i] != top1[j] for i, j in pairs]).float().mean(0)
+        if pairs:
+            dis = torch.stack([top1[i] != top1[j] for i, j in pairs]).float().mean(0)
+        else:  # single head
+            dis = torch.zeros_like(y, dtype=torch.float)
         some_wrong = ~right.all(0)
         add("disagree", dis.sum())
         add("disagree_somewrong", dis[some_wrong].sum())
@@ -237,6 +252,11 @@ def main():
                     help="soft: fit the target distribution p (EAGLE); hard: fit the target's greedy token y*")
     ap.add_argument("--anchor", type=float, default=0.0,
                     help="seqresidual: weight of the plain target loss kept on heads k > 0")
+    ap.add_argument("--mcl-own", action="store_true",
+                    help="mcl: each head's soft-CE only on its own batch (default: on the whole union, 3x the data)")
+    ap.add_argument("--union-ce", action="store_true",
+                    help="coverage: each head's soft-CE on the whole union batch (control for mcl's extra data); "
+                         "feature loss stays on its own batch")
     ap.add_argument("--lr", type=float, required=True)
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--bs", type=int, default=4, help="samples per head per step")
@@ -249,10 +269,14 @@ def main():
     ap.add_argument("--max-train", type=int, default=None, help="smoke test: cap train samples")
     ap.add_argument("--max-eval", type=int, default=None, help="smoke test: cap eval samples")
     args = ap.parse_args()
+    if args.union_ce and args.loss != "coverage":
+        ap.error("--union-ce only with --loss coverage")
+    if args.mcl_own and args.loss != "mcl":
+        ap.error("--mcl-own only with --loss mcl")
 
     os.makedirs(args.out_dir, exist_ok=True)
     device = "cuda"
-    torch.manual_seed(0)
+    torch.manual_seed(args.seeds[0])
     n = len(args.seeds)
 
     tokenizer = AutoTokenizer.from_pretrained(args.base_model_path, use_fast=False)
@@ -298,7 +322,8 @@ def main():
 
     def log(rec):
         rec.update(loss=args.loss, target=args.target, anchor=args.anchor, lam=args.lam, alpha=args.alpha,
-                   tau=args.tau, lr=args.lr)
+                   tau=args.tau, lr=args.lr, seeds=args.seeds, epochs=args.epochs,
+                   mcl_own=args.mcl_own, union_ce=args.union_ce)
         logf.write(json.dumps(rec) + "\n")
         logf.flush()
         print(json.dumps(rec))
@@ -334,6 +359,8 @@ def main():
                 if args.loss == "mcl":
                     # soft-CE on every union position, weighted by whether head k wins it
                     wp = torch.where(winner == k, 1.0, args.alpha)
+                    if args.mcl_own:
+                        wp = wp * m
                     run["hard"][k] += (winner == k).float().mean().item()
                     ploss = -((t_p * logps[k]).sum(-1) * wp).sum() / wp.sum()
                     vloss = (F.smooth_l1_loss(feats[k], tb["target"], reduction="none").mean(-1) * m).sum() / m.sum().clamp(min=1)
@@ -355,7 +382,10 @@ def main():
                     target_p = t_p * keep
                     # hard target: positions an earlier head already got right drop out entirely
                     target_p = target_p / target_p.sum(-1, keepdim=True).clamp(min=1e-12)
-                ploss = -((target_p * logps[k]).sum(-1) * m).sum() / den
+                if args.union_ce:
+                    ploss = -(target_p * logps[k]).sum(-1).mean()
+                else:
+                    ploss = -((target_p * logps[k]).sum(-1) * m).sum() / den
                 if args.loss == "seqresidual" and k > 0 and args.anchor > 0:
                     ploss = ploss - args.anchor * ((t_p * logps[k]).sum(-1) * m).sum() / den
                 vloss = (F.smooth_l1_loss(feats[k], tb["target"], reduction="none").mean(-1) * m).sum() / den
@@ -396,8 +426,11 @@ def main():
         os.makedirs(d, exist_ok=True)
         torch.save({kk: v.to(torch.bfloat16) for kk, v in h.state_dict().items()}, os.path.join(d, "pytorch_model.bin"))
     if args.run_test:
+        per_row = []
         log({"event": "eval", "split": "test", "epoch": args.epochs,
-             **evaluate(heads, lm_head, base, test, device, pad_id)})
+             **evaluate(heads, lm_head, base, test, device, pad_id, per_row=per_row)})
+        with open(os.path.join(args.out_dir, "test_per_row.jsonl"), "w") as f:
+            f.writelines(json.dumps(r) + "\n" for r in per_row)
     log({"event": "done", "elapsed_s": round(time.time() - t0)})
 
 

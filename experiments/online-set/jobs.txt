@@ -26,3 +26,33 @@
 63060345 set_g_mixed4
 63060346 single_L4_g_mixed4
 63060347 single_lr1e-6_e1_mixed4
+63067744 single_lr3e-6_e1_recurring (GSM8K -> Spider -> CNN/DM -> WMT -> GSM8K, official head)
+63067745 single_lr1e-5_e1_recurring
+63067746 single_v2_recurring (lr 3e-5, 5 epochs)
+63073186 gen hard domains: code (CodeAlpaca, 1700), MATH, WMT14 En->De, WMT19 En->Zh
+63073187 build hard mixed stream + probe, hard recurring stream (code,math,ende,enzh,code)
+63073188 smoke labeled hard, 2 rounds
+63073189 labeled_g_hard (lr 3e-6, 1 epoch)
+63073190 set_g_hard
+63073191 single_L4_g_hard
+63073192 single_v2_hard (lr 3e-5, 5 epochs)
+63073193 single_lr3e-6_e1_hard_recurring
+63073194 single_v2_hard_recurring
+63073186 FAILED: OOM generating the MATH stream at batch 32; chain 63073187-94 cancelled
+63075722 gen hard domains (resume; MATH at batch 8)
+63075723 streams_hard; 63075724 smoke labeled hard
+63075725 labeled_g_hard; 63075726 set_g_hard; 63075727 single_L4_g_hard; 63075728 single_v2_hard
+63075729 single_lr3e-6_e1_hard_recurring; 63075730 single_v2_hard_recurring
+63079082 smoke labeled hard (resubmit after spider-flag fix); 63079083 labeled_g_hard; 63079084 set_g_hard; 63079085 single_L4_g_hard; 63079086 single_v2_hard; 63079087 single_lr3e-6_e1_hard_recurring; 63079088 single_v2_hard_recurring
+63081946-56 lr-set seeds and baselines: single_{g,v2}_hard_s{1,2}, single_lr1e-5_e1_hard, single_lr1e-5_e3_hard, single_lr3e-6_e6_hard (equal epochs to the set), single_{g,v2}_mixed4_s{1,2}
+63083145-47 non-English ceiling: 3 passes over the En->De + En->Zh stream (150 rounds): single lr 1e-5; single lr 3e-5 x3 epochs; 4-layer lr 1e-5
+63081946-56 done (scored 2026-10-26: lrset_hard.md, lrset_near.md)
+63130117-20 hedge, switch stream, gsm_shift warm-up, v2 recipe, data orders SEED=1..4 (hedge_s1..s4): does Hedge lock onto the same head?
+63130121-23 hedge, switch stream, official head, lr 3e-6 / 1 epoch, SEED=0..2 (hedge_official_g_s0..s2)
+63130117-23 done: Hedge locks onto the lr x2 head in all 8 runs; see README 'Hedge under different data orders'
+63130536-38 hedge with --hedge-lr-mult 1 (3 heads, same lr 3e-5, differ only in data order), switch stream, gsm_shift, SEED=0..2 (hedge_samelr_s0..s2)
+63130536-38 done: same-lr Hedge never locks (max w 0.38-0.64 at round 99)
+63224637-39 hedge, hard recurring stream, official head, lr 3e-6 x 3.1623^k / 1 epoch, --hedge-loss online --hedge-eps 10 --hedge-share 0.05, SEED=0..2 (hedge_ensfix_hard_recurring_s0..s2)
+63224640 hedge, same grid, paper weighting (--hedge-loss train, eps 10) (hedge_enspaper_hard_recurring)
+63224641-42 single, hard recurring, lr 9.4869e-6 / 3e-5, 1 epoch; 63224643-44 single, lr 3e-6 / 1e-5, 3 epochs (equal compute)
+63227538 set, hard recurring, lr 3e-6, 1 epoch (set_g_hard_recurring)

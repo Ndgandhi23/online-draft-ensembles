@@ -48,6 +48,7 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--probe", help="old 2-domain probe.jsonl (needed with --extra)")
     ap.add_argument("--extra", nargs="*", default=[], help="<domain>_stream.jsonl files from gen_domain.py")
+    ap.add_argument("--base", default="gsm8k,spider", help="switch-stream domains to include ('' for none)")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     if not args.extra:
@@ -59,8 +60,9 @@ def main():
         print(f"wrote 100 mixed chunks to {args.out}")
         return
 
-    pools = {"gsm8k": [dict(r, domain="gsm8k") for c in range(50) for r in chunk(args.src, c)],
-             "spider": [dict(r, domain="spider") for c in range(50, 100) for r in chunk(args.src, c)]}
+    switch = {"gsm8k": range(50), "spider": range(50, 100)}
+    base = [d for d in args.base.split(",") if d]
+    pools = {d: [dict(r, domain=d) for c in switch[d] for r in chunk(args.src, c)] for d in base}
     for p in args.extra:
         rows = read(p)
         pools[rows[0]["domain"]] = rows
@@ -71,8 +73,8 @@ def main():
         rows = [r for d in pools for r in pools[d][t * per:(t + 1) * per]]
         random.Random(t).shuffle(rows)
         write(os.path.join(args.out, f"chunk_{t:03d}_with_assist.jsonl"), rows)
-    old = read(args.probe)
-    probe = [r for d in ("gsm8k", "spider") for r in [x for x in old if x["domain"] == d][:400 // len(pools)]]
+    old = read(args.probe) if base else []
+    probe = [r for d in base for r in [x for x in old if x["domain"] == d][:400 // len(pools)]]
     for p in args.extra:
         probe += read(p.replace("_stream.jsonl", "_probe.jsonl"))[:400 // len(pools)]
     write(os.path.join(args.out, "probe.jsonl"), probe)

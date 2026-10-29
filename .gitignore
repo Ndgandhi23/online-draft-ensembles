@@ -3,3 +3,11 @@ lectures/
 proposal/*.aux
 proposal/*.log
 proposal/*.out
+
+# writing docs stay local
+new-guidelines.md
+milestone-2-midpoint/
+experiments/offline-repro/NOTES.md
+
+# probe dumps are large; only rounds.jsonl and result tables are tracked
+experiments/online-set/results/*/probe/

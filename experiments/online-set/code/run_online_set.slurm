@@ -48,6 +48,20 @@ if [ "${STEP:-train}" = gen ]; then
   done
   exit 0
 fi
+if [ "${STEP:-train}" = gen_hard ]; then     # domains far from ShareGPT; code first in the recurring stream
+  python "$IMPL/gen_domain.py" --base-model-path "$BIG/PTM/vicuna-7b-v1.3" --domain code --n-stream 1700 --out-dir "$OUT/domains"
+  for D in math ende enzh; do
+    python "$IMPL/gen_domain.py" --base-model-path "$BIG/PTM/vicuna-7b-v1.3" --domain $D --out-dir "$OUT/domains"
+  done
+  exit 0
+fi
+if [ "${STEP:-train}" = streams_hard ]; then
+  H="$OUT/domains/code_stream.jsonl $OUT/domains/math_stream.jsonl $OUT/domains/ende_stream.jsonl $OUT/domains/enzh_stream.jsonl"
+  python "$IMPL/make_mixed.py" "$BIG/results/run_switch_v2A_fix/chunks" "$OUT/hard_chunks" --base "" --extra $H
+  python "$IMPL/make_recurring.py" "$BIG/results/run_switch_v2A_fix/chunks" "$OUT/domains" "$OUT/hard_recurring_chunks" \
+    --blocks code,math,ende,enzh,code
+  exit 0
+fi
 if [ "${STEP:-train}" = mixed4 ]; then
   python "$IMPL/make_mixed.py" "$BIG/results/run_switch_v2A_fix/chunks" "$OUT/mixed4_chunks" \
     --probe "$OUT/probe.jsonl" --extra "$OUT/domains/cnndm_stream.jsonl" "$OUT/domains/wmt_stream.jsonl"
@@ -61,6 +75,11 @@ CHUNKS=$BIG/results/run_switch_v2A_fix/chunks
 PROBE=$OUT/probe.jsonl
 [ "${STREAM:-switch}" = mixed ] && CHUNKS=$OUT/mixed_chunks
 [ "${STREAM:-switch}" = mixed4 ] && CHUNKS=$OUT/mixed4_chunks && PROBE=$CHUNKS/probe.jsonl
+# recurring: GSM8K -> Spider -> CNN/DM -> WMT -> GSM8K blocks (make_recurring.py), 4-domain probe
+[ "${STREAM:-switch}" = recurring ] && CHUNKS=$OUT/recurring_chunks && PROBE=$OUT/mixed4_chunks/probe.jsonl
+# hard: code, MATH, En->De, En->Zh (STEP=gen_hard, then STEP=streams_hard); DOMAINS=code:math:ende:enzh
+[ "${STREAM:-switch}" = hard ] && CHUNKS=$OUT/hard_chunks && PROBE=$CHUNKS/probe.jsonl
+[ "${STREAM:-switch}" = hard_recurring ] && CHUNKS=$OUT/hard_recurring_chunks && PROBE=$OUT/hard_chunks/probe.jsonl
 WARM=$BIG/ckpts/vicuna/gsm_shift
 [ "${WARMUP:-gsm}" = sharegpt ] && WARM=$BIG/ckpts/vicuna/eagle_official
 

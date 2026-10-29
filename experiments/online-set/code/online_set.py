@@ -18,7 +18,9 @@ Arms:
   hedge     Ens-EAGLE (upstream pipeline_ens.py) with our training code: 3 heads at learning
             rates lr, 2lr, 4lr (paper B.10: 3e-5, 6e-5, 1.2e-4) train independently; the served
             head is their weight average with Hedge weights softmax(-eps * cumulative training
-            loss); probe saves the served head first, then the 3 heads
+            loss); probe saves the served head first, then the 3 heads. --hedge-loss online
+            weights by each head's 1 - top-1 on the round before it trains on it, and
+            --hedge-share adds fixed share so the weights can move after a shift
   complement 1 head trained to complement a free lookup drafter (prompt lookup over the context):
             positions where lookup's first candidate is the target's token get loss weight
             --look-weight (default 1 = normal training); see experiments/lookup-overlap
@@ -285,6 +287,14 @@ def train_routed(heads, cached, lm_head, lr, epochs, bs, seed, warmup_ratio, alp
             "running_share": list(share)}
 
 
+def hedge_update(w, losses, eps, share):
+    """One Hedge step, w * exp(-eps * loss) renormalized, then fixed share: mix in `share` of uniform.
+    With share 0 this equals softmax(-eps * cumulative loss)."""
+    w = torch.tensor(w, dtype=torch.float64) * torch.exp(-eps * torch.tensor(losses, dtype=torch.float64))
+    w = w / w.sum()
+    return ((1 - share) * w + share / len(w)).tolist()
+
+
 @torch.no_grad()
 def merge_heads(heads, weights=None, into=None):
     """Weighted average of the heads' weights, loaded into `into` (default: every head)."""
@@ -315,6 +325,15 @@ def main():
     ap.add_argument("--alpha", type=float, default=0.1, help="routed: weight for heads that don't own a token")
     ap.add_argument("--share-decay", type=float, default=0.99, help="routed: running win-share decay per step")
     ap.add_argument("--hedge-eps", type=float, default=10.0, help="hedge: epsilon (paper B.10: 10)")
+    ap.add_argument("--hedge-lr-mult", type=float, default=2.0,
+                    help="hedge: head k trains at lr * mult**k (paper: 2); 1 = heads differ only in data order")
+    ap.add_argument("--hedge-loss", default="train", choices=["train", "online"],
+                    help="hedge: train = mean training loss on the round (paper B.10); online = 1 - top-1 on "
+                         "the round before training on it (Hedge's f_t(w_t), bounded in [0, 1])")
+    ap.add_argument("--hedge-share", type=float, default=0.0,
+                    help="hedge: fixed share, mix this much of uniform into the weights each round so they "
+                         "can move after a shift (0 = plain Hedge)")
+    ap.add_argument("--hedge-heads", type=int, default=3, help="hedge: number of heads (learning rates)")
     ap.add_argument("--look-weight", type=float, default=1.0,
                     help="complement: loss weight on tokens lookup's first candidate gets")
     ap.add_argument("--head-layers", type=int, default=1, help="decoder layers per head (EAGLE-1: 1)")
@@ -328,6 +347,8 @@ def main():
     domains = args.domains.split(",")
     if args.arm == "labeled":
         n_heads = len(domains) + 1
+    if args.arm == "hedge":
+        n_heads = args.hedge_heads
     os.makedirs(os.path.join(args.out_dir, "probe"), exist_ok=True)
     device = "cuda"
     torch.manual_seed(args.seed_offset)
@@ -361,8 +382,8 @@ def main():
         served = Model(config, load_emb=False, bias=True)
         served.load_state_dict(state, strict=True)
         served = served.to(device).eval()
-    lrs = [args.lr * 2 ** k for k in range(n_heads)] if args.arm == "hedge" else [args.lr] * n_heads
-    cum_loss = [0.0] * n_heads
+    lrs = [args.lr * args.hedge_lr_mult ** k for k in range(n_heads)] if args.arm == "hedge" else [args.lr] * n_heads
+    hedge_w = [1.0 / n_heads] * n_heads
 
     with open(args.probe) as f:
         probe_rows = [json.loads(l) for l in f if l.strip()]
@@ -376,7 +397,7 @@ def main():
     dom = np.concatenate([np.full(int(c["sel"].sum()), domains.index(d), dtype=np.int8) for c, d in zip(probe, probe_dom)])
     sample_idx = np.concatenate([np.full(int(c["sel"].sum()), i, dtype=np.int32) for i, c in enumerate(probe)])
     np.savez_compressed(os.path.join(args.out_dir, "probe", "meta.npz"), y=torch.cat([c["y"] for c in probe]).cpu().numpy(),
-                        domain=dom, domains=np.array(domains), spider=dom == domains.index("spider"),
+                        domain=dom, domains=np.array(domains), spider=dom == (domains.index("spider") if "spider" in domains else -1),
                         sample=sample_idx)
     print(f"arm {args.arm}: {n_heads} heads x {args.epochs * mult} epochs/round, merge={merge}; "
           f"probe {len(probe)} samples, {len(dom)} positions; share by domain "
@@ -406,13 +427,14 @@ def main():
                                    lookup=args.arm == "complement")
 
         if served is not None:          # weights from rounds < t, as in pipeline_ens.py
-            w = torch.softmax(-args.hedge_eps * torch.tensor(cum_loss), 0).tolist()
+            w = hedge_w
             merge_heads(heads, w, into=[served])
             served.eval()
         tops, _, y = top3(([served] if served is not None else []) + heads, lm_head, cached)
         rec = {"round": t, "positions": int(y.numel()), **chunk_metrics(tops, y)}
         if served is not None:
             rec["hedge_w"] = w
+            rec["online_loss"] = (tops[1:, :, 0] != y[None]).float().mean(1).tolist()   # heads, before training
 
         if args.arm == "routed":
             rec.update(train_routed(heads, cached, lm_head, args.lr, args.epochs, args.bs,
@@ -432,13 +454,15 @@ def main():
                 seed = (args.seed_offset * 1000 + k) * 100000 + t
                 losses.append(train_round(h, cached, lm_head, lrs[k], args.epochs * mult, args.bs, seed,
                                           args.warmup_ratio, args.look_weight))
-            cum_loss = [c + l for c, l in zip(cum_loss, losses)]
+            if served is not None:
+                hedge_w = hedge_update(hedge_w, losses if args.hedge_loss == "train" else rec["online_loss"],
+                                       args.hedge_eps, args.hedge_share)
             if merge:
                 merge_heads(heads)
             rec["loss"] = losses
         rec["elapsed_s"] = round(time.time() - t0)
         if served is not None:          # probe the head that would be served next round
-            rec["hedge_w_next"] = torch.softmax(-args.hedge_eps * torch.tensor(cum_loss), 0).tolist()
+            rec["hedge_w_next"] = hedge_w
             merge_heads(heads, rec["hedge_w_next"], into=[served])
         save_probe(f"round_{t:03d}")
         logf.write(json.dumps(rec) + "\n")
