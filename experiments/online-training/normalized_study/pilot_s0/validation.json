@@ -1,0 +1,105 @@
+{
+  "passed": true,
+  "checks": [
+    "exactparentIDsandprompthashes",
+    "correcteta_over_k",
+    "positiveidenticalstarts",
+    "finiteKLdiagnostics",
+    "triangleboundparameterpath",
+    "reruncontrolquality_loss_gradnormexact"
+  ],
+  "resolved_arms": [
+    {
+      "stream": "math_code_return",
+      "nominal_eta": 0.0003,
+      "k": 1,
+      "actual_lr": 0.0003
+    },
+    {
+      "stream": "math_code_return",
+      "nominal_eta": 0.0003,
+      "k": 2,
+      "actual_lr": 0.00015
+    },
+    {
+      "stream": "math_code_return",
+      "nominal_eta": 0.0003,
+      "k": 4,
+      "actual_lr": 7.5e-05
+    },
+    {
+      "stream": "math_code_return",
+      "nominal_eta": 0.0006,
+      "k": 1,
+      "actual_lr": 0.0006
+    },
+    {
+      "stream": "math_code_return",
+      "nominal_eta": 0.0006,
+      "k": 2,
+      "actual_lr": 0.0003
+    },
+    {
+      "stream": "math_code_return",
+      "nominal_eta": 0.0006,
+      "k": 4,
+      "actual_lr": 0.00015
+    },
+    {
+      "stream": "math_sql_return",
+      "nominal_eta": 0.0003,
+      "k": 1,
+      "actual_lr": 0.0003
+    },
+    {
+      "stream": "math_sql_return",
+      "nominal_eta": 0.0003,
+      "k": 2,
+      "actual_lr": 0.00015
+    },
+    {
+      "stream": "math_sql_return",
+      "nominal_eta": 0.0003,
+      "k": 4,
+      "actual_lr": 7.5e-05
+    },
+    {
+      "stream": "math_sql_return",
+      "nominal_eta": 0.0006,
+      "k": 1,
+      "actual_lr": 0.0006
+    },
+    {
+      "stream": "math_sql_return",
+      "nominal_eta": 0.0006,
+      "k": 2,
+      "actual_lr": 0.0003
+    },
+    {
+      "stream": "math_sql_return",
+      "nominal_eta": 0.0006,
+      "k": 4,
+      "actual_lr": 0.00015
+    }
+  ],
+  "note": "Inherited parent manifest lrs field is provenance only; normalized run uses nominal_etas and eta/k; actual per-arm rates are recorded explicitly.",
+  "sha256": {
+    "math_code_return_eta0.0003_u2.json": "d54f24b6a4d8e1e3391670c47541ee3bb322071fabe153c891a5e9bc716a0bf8",
+    "math_sql_return_eta0.0003_u1.json": "bf51dd1a17e295cb8be5fbbd0c09d980488817b4786bf2714fed91c382e34415",
+    "manifest.json": "0aa5600b84695b8e7b8a1b0c22da612fa050aefe9f9bbed59a87d5caa2525acc",
+    "math_sql_return_eta0.0006_u4.json": "c36ad8a32006c9f69b1705ec84c646fccaf64c24041f5d7e3f693dfcd4b053a6",
+    "math_code_return_eta0.0006_u2.json": "ace6d8649612e1840a94f29cbcbb91aa5951ebc0ab8e01f408b6fa8bcd99dfc4",
+    "math_sql_return_eta0.0006_u1.json": "ebc824dfeb64da48ee1a9bb9ef0ad3f5792e8d626548d2a472868faba225c89e",
+    "math_code_return_eta0_u0.json": "c365913cdb8acf81e185d6c5c90c74704952040e289ea8f92cc4ea10758d1026",
+    "math_sql_return_eta0.0003_u4.json": "de7d9f6c07cedda513e991bd6e04165a4bad8633846d08a4abafd953e5bbfafa",
+    "math_code_return_eta0.0003_u1.json": "e63d23235f488c46d9b31b80f16eb8dbe8049cd5f9476e37a8cfe62267f16b1a",
+    "summary.json": "ebc896c0ffeb86910f08787cec947e96d640d436703bb7d181629ed0912942de",
+    "math_sql_return_eta0.0003_u2.json": "35b42335bf6b8031c2250313f06693f5e6b0578f67e34050c501dac7b89e541c",
+    "math_code_return_eta0.0006_u4.json": "7b6d127b8d97a9bcace6eacde8633103642bdf2f3fd88d532421fe602bb7cbb1",
+    "math_sql_return_eta0_u0.json": "5cbb6008e86f117c7d990c8722e5723aac3550a8dcf5477435c17871856be494",
+    "deterministic_probe.json": "e43f745fcc5dfccacf9ea970342bb338258a3528f71a2f3e25e3a7f4f50962a1",
+    "math_code_return_eta0.0006_u1.json": "6d928a30b20c5ae00c12a4ed2866101ec88533353e78aee3e01f58d8cc0bab12",
+    "math_sql_return_eta0.0006_u2.json": "c8dd01024b43d98110e264206ac149d2fb3ad3ccbc06b5c2352b853bd509176e",
+    "math_code_return_eta0.0003_u4.json": "38f681c0c4cec303bfb068d35ab9339a9184af96def4354dbe6384487acaa941"
+  }
+}

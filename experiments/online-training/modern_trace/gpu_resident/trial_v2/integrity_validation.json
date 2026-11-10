@@ -1,0 +1,50 @@
+{
+  "integrity_pass": true,
+  "source_closure_all_hashes_exact": true,
+  "original_failed_gate_preserved": true,
+  "numerical_audit_preserved": true,
+  "raw_hook_checks_bitwise_exact": 192,
+  "cpu_gpu_tensor_and_byte_parity": true,
+  "lora_all_gradient_cases": 4,
+  "full_all_gradient_cases": 2,
+  "full_parameter_count": 136847360,
+  "target_storage_alias": false,
+  "warmups": 12,
+  "measured_rows": 48,
+  "all_counterbalanced_orders_counts_and_output_payloads_valid": true,
+  "optimizer_steps": 0,
+  "efficacy": false,
+  "paired_descriptive_summary": [
+    {
+      "prompt_id": "modern_math",
+      "all_paired_C_below_A": true,
+      "all_paired_C_below_B": true,
+      "median_paired_C_over_A": 0.9487245867498825,
+      "median_paired_C_over_B": 0.9608772128742167,
+      "paired_C_over_A_range": [
+        0.8384528054017231,
+        0.9590004075589078
+      ],
+      "paired_C_over_B_range": [
+        0.7537847338060875,
+        0.9864495806534384
+      ]
+    },
+    {
+      "prompt_id": "modern_code",
+      "all_paired_C_below_A": true,
+      "all_paired_C_below_B": true,
+      "median_paired_C_over_A": 0.9573924203425097,
+      "median_paired_C_over_B": 0.9842710398653693,
+      "paired_C_over_A_range": [
+        0.9068820025138635,
+        0.9604722636748496
+      ],
+      "paired_C_over_B_range": [
+        0.9740990473368459,
+        0.9869102614928162
+      ]
+    }
+  ],
+  "limitations": "Two fixed synthetic prompts and preparation boundaries only; math drift/outliers present; no trained online end-to-end speedup or generality claim."
+}

@@ -1,0 +1,714 @@
+{
+  "rows": [
+    {
+      "mode": "head",
+      "updates": 1,
+      "lr": 0.0003,
+      "stream": "mathcode",
+      "gain": 0.04375000000000018,
+      "prequential_tau": 3.5208333333333335,
+      "frozen_tau": 3.4770833333333333,
+      "costs": {
+        "context_preparation_seconds": 0.07876738601044053,
+        "target_preparation_seconds": 0.168624150006508,
+        "frozen_feature_seconds": 0.0,
+        "base_logit_preparation_seconds": 0.0,
+        "backward_seconds": 2.734023146003892,
+        "optimizer_seconds": 0.06345740400138311,
+        "postupdate_materialization_seconds": 0.5872636310086818,
+        "current_score_seconds": 1.7146653459858499,
+        "diagnostic_dev_seconds": 0.3577296549847233,
+        "total_training_seconds": 2.9661047000117833,
+        "total_seconds": 5.719826151998859,
+        "mandatory_update_administration_seconds": 3.6321357170309057,
+        "mandatory_with_initial_materialization_seconds": 3.6426287150316057,
+        "bounded_online_proxy_excluding_dev_seconds": 5.3572940610174555
+      },
+      "arm_seconds": 5.945328824000171,
+      "clip_frequency": 0.55,
+      "peak_gpu_allocated_bytes": 5108042240,
+      "output_materialized_matrix_bytes": 0,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 57.781015699456,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathcode_head_steps1_lr0.0003.json"
+    },
+    {
+      "mode": "head",
+      "updates": 2,
+      "lr": 0.0003,
+      "stream": "mathcode",
+      "gain": 0.05624999999999991,
+      "prequential_tau": 3.533333333333333,
+      "frozen_tau": 3.4770833333333333,
+      "costs": {
+        "context_preparation_seconds": 0.08203512100226362,
+        "target_preparation_seconds": 0.16873826100709266,
+        "frozen_feature_seconds": 0.0,
+        "base_logit_preparation_seconds": 0.0,
+        "backward_seconds": 5.55536483200558,
+        "optimizer_seconds": 0.12906867601486738,
+        "postupdate_materialization_seconds": 0.5889617179782363,
+        "current_score_seconds": 1.7321077459819207,
+        "diagnostic_dev_seconds": 0.3581419999827631,
+        "total_training_seconds": 5.85317176902754,
+        "total_seconds": 8.63830038400556,
+        "mandatory_update_administration_seconds": 6.52416860800804,
+        "mandatory_with_initial_materialization_seconds": 6.534230588007631,
+        "bounded_online_proxy_excluding_dev_seconds": 8.266338333989552
+      },
+      "arm_seconds": 8.90670066900202,
+      "clip_frequency": 0.775,
+      "peak_gpu_allocated_bytes": 5108042240,
+      "output_materialized_matrix_bytes": 0,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 113.206405414912,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathcode_head_steps2_lr0.0003.json"
+    },
+    {
+      "mode": "lowrank",
+      "updates": 2,
+      "lr": 0.0003,
+      "stream": "mathcode",
+      "gain": 0.023958333333333304,
+      "prequential_tau": 3.5010416666666666,
+      "frozen_tau": 3.4770833333333333,
+      "costs": {
+        "context_preparation_seconds": 0.07689821700114408,
+        "target_preparation_seconds": 0.16809591299897875,
+        "frozen_feature_seconds": 1.0734756139936508,
+        "base_logit_preparation_seconds": 0.4542468200015719,
+        "backward_seconds": 0.3924776690037106,
+        "optimizer_seconds": 0.06475568699897849,
+        "postupdate_materialization_seconds": 0.21987064601125894,
+        "current_score_seconds": 1.70908806600346,
+        "diagnostic_dev_seconds": 0.3561895969796751,
+        "total_training_seconds": 2.1530517029968905,
+        "total_seconds": 4.5378856690076645,
+        "mandatory_update_administration_seconds": 2.4498205660092935,
+        "mandatory_with_initial_materialization_seconds": 2.454255381009716,
+        "bounded_online_proxy_excluding_dev_seconds": 4.163343447013176
+      },
+      "arm_seconds": 4.732018786999106,
+      "clip_frequency": 0.8333333333333334,
+      "peak_gpu_allocated_bytes": 4278515712,
+      "output_materialized_matrix_bytes": 524288000,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 30.020567179264,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathcode_lowrank_steps2_lr0.0003.json"
+    },
+    {
+      "mode": "lowrank",
+      "updates": 2,
+      "lr": 0.001,
+      "stream": "mathcode",
+      "gain": 0.022916666666666696,
+      "prequential_tau": 3.5,
+      "frozen_tau": 3.4770833333333333,
+      "costs": {
+        "context_preparation_seconds": 0.07573204200161854,
+        "target_preparation_seconds": 0.16813272000217694,
+        "frozen_feature_seconds": 1.0755400800153438,
+        "base_logit_preparation_seconds": 0.4547154209976725,
+        "backward_seconds": 0.39144711001063115,
+        "optimizer_seconds": 0.06453604502530652,
+        "postupdate_materialization_seconds": 0.22034707000057097,
+        "current_score_seconds": 1.7076162939956703,
+        "diagnostic_dev_seconds": 0.3557838269880449,
+        "total_training_seconds": 2.154371376051131,
+        "total_seconds": 4.536595054996724,
+        "mandatory_update_administration_seconds": 2.4504504880533204,
+        "mandatory_with_initial_materialization_seconds": 2.456378952054365,
+        "bounded_online_proxy_excluding_dev_seconds": 4.163995246050035
+      },
+      "arm_seconds": 4.732159085997409,
+      "clip_frequency": 0.9583333333333334,
+      "peak_gpu_allocated_bytes": 4278515712,
+      "output_materialized_matrix_bytes": 524288000,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 30.020567179264,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathcode_lowrank_steps2_lr0.001.json"
+    },
+    {
+      "mode": "lowrank",
+      "updates": 4,
+      "lr": 0.0003,
+      "stream": "mathcode",
+      "gain": 0.03229166666666661,
+      "prequential_tau": 3.509375,
+      "frozen_tau": 3.4770833333333333,
+      "costs": {
+        "context_preparation_seconds": 0.07528663900666288,
+        "target_preparation_seconds": 0.16768071799742756,
+        "frozen_feature_seconds": 1.0724358040024526,
+        "base_logit_preparation_seconds": 0.4544108039808634,
+        "backward_seconds": 0.7803853140139836,
+        "optimizer_seconds": 0.12359836601171992,
+        "postupdate_materialization_seconds": 0.22011284999462077,
+        "current_score_seconds": 1.703917460010416,
+        "diagnostic_dev_seconds": 0.3578556909924373,
+        "total_training_seconds": 2.598511006006447,
+        "total_seconds": 4.987277210002503,
+        "mandatory_update_administration_seconds": 2.893910495007731,
+        "mandatory_with_initial_materialization_seconds": 2.9005238030113105,
+        "bounded_online_proxy_excluding_dev_seconds": 4.604441263021727
+      },
+      "arm_seconds": 5.184761854001408,
+      "clip_frequency": 0.9375,
+      "peak_gpu_allocated_bytes": 4278515712,
+      "output_materialized_matrix_bytes": 524288000,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 30.067274825728,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathcode_lowrank_steps4_lr0.0003.json"
+    },
+    {
+      "mode": "lowrank",
+      "updates": 4,
+      "lr": 0.001,
+      "stream": "mathcode",
+      "gain": 0.051041666666666874,
+      "prequential_tau": 3.528125,
+      "frozen_tau": 3.4770833333333333,
+      "costs": {
+        "context_preparation_seconds": 0.07632354597444646,
+        "target_preparation_seconds": 0.16799939302291023,
+        "frozen_feature_seconds": 1.0766933399936534,
+        "base_logit_preparation_seconds": 0.4546640780099551,
+        "backward_seconds": 0.7856845460119075,
+        "optimizer_seconds": 0.12041533601950505,
+        "postupdate_materialization_seconds": 0.22000481800569105,
+        "current_score_seconds": 1.706866974982404,
+        "diagnostic_dev_seconds": 0.35896877300547203,
+        "total_training_seconds": 2.6054566930579313,
+        "total_seconds": 4.999021974992502,
+        "mandatory_update_administration_seconds": 2.9017850570380688,
+        "mandatory_with_initial_materialization_seconds": 2.9083719360387477,
+        "bounded_online_proxy_excluding_dev_seconds": 4.615238911021152
+      },
+      "arm_seconds": 5.197511483998824,
+      "clip_frequency": 0.9916666666666667,
+      "peak_gpu_allocated_bytes": 4278515712,
+      "output_materialized_matrix_bytes": 524288000,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 30.067274825728,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathcode_lowrank_steps4_lr0.001.json"
+    },
+    {
+      "mode": "lowrank",
+      "updates": 8,
+      "lr": 0.0003,
+      "stream": "mathcode",
+      "gain": 0.05312500000000009,
+      "prequential_tau": 3.5302083333333334,
+      "frozen_tau": 3.4770833333333333,
+      "costs": {
+        "context_preparation_seconds": 0.07538841799396323,
+        "target_preparation_seconds": 0.1679786660024547,
+        "frozen_feature_seconds": 1.0694065589996171,
+        "base_logit_preparation_seconds": 0.4540830839978298,
+        "backward_seconds": 1.5591761670220876,
+        "optimizer_seconds": 0.2339688040301553,
+        "postupdate_materialization_seconds": 0.22000487399782287,
+        "current_score_seconds": 1.7050361299843644,
+        "diagnostic_dev_seconds": 0.35799334897092194,
+        "total_training_seconds": 3.4846132800521445,
+        "total_seconds": 5.891376026989747,
+        "mandatory_update_administration_seconds": 3.7800065720439306,
+        "mandatory_with_initial_materialization_seconds": 3.786624191045121,
+        "bounded_online_proxy_excluding_dev_seconds": 5.491660321029485
+      },
+      "arm_seconds": 6.090865473001031,
+      "clip_frequency": 0.9916666666666667,
+      "peak_gpu_allocated_bytes": 4278515712,
+      "output_materialized_matrix_bytes": 524288000,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 30.160690118656,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathcode_lowrank_steps8_lr0.0003.json"
+    },
+    {
+      "mode": "lowrank",
+      "updates": 8,
+      "lr": 0.001,
+      "stream": "mathcode",
+      "gain": 0.007291666666666696,
+      "prequential_tau": 3.484375,
+      "frozen_tau": 3.4770833333333333,
+      "costs": {
+        "context_preparation_seconds": 0.07663256502200966,
+        "target_preparation_seconds": 0.1681200790044386,
+        "frozen_feature_seconds": 1.0721151730103884,
+        "base_logit_preparation_seconds": 0.4547382240089064,
+        "backward_seconds": 1.5562151599478966,
+        "optimizer_seconds": 0.23337680295662722,
+        "postupdate_materialization_seconds": 0.22008388301401283,
+        "current_score_seconds": 1.704589148004743,
+        "diagnostic_dev_seconds": 0.3588295030021982,
+        "total_training_seconds": 3.484565438928257,
+        "total_seconds": 5.892729705996317,
+        "mandatory_update_administration_seconds": 3.7812818869642797,
+        "mandatory_with_initial_materialization_seconds": 3.7871904609637568,
+        "bounded_online_proxy_excluding_dev_seconds": 5.4917796089685
+      },
+      "arm_seconds": 6.091709247000836,
+      "clip_frequency": 0.9958333333333333,
+      "peak_gpu_allocated_bytes": 4278515712,
+      "output_materialized_matrix_bytes": 524288000,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 30.160690118656,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathcode_lowrank_steps8_lr0.001.json"
+    },
+    {
+      "mode": "head",
+      "updates": 1,
+      "lr": 0.0003,
+      "stream": "mathsql",
+      "gain": 0.06770833333333304,
+      "prequential_tau": 3.425,
+      "frozen_tau": 3.357291666666667,
+      "costs": {
+        "context_preparation_seconds": 0.07993044800241478,
+        "target_preparation_seconds": 0.16631471696746303,
+        "frozen_feature_seconds": 0.0,
+        "base_logit_preparation_seconds": 0.0,
+        "backward_seconds": 2.775478359992121,
+        "optimizer_seconds": 0.05837777301348979,
+        "postupdate_materialization_seconds": 0.5875469770107884,
+        "current_score_seconds": 1.6865189030104375,
+        "diagnostic_dev_seconds": 0.34162383100556326,
+        "total_training_seconds": 3.000170849973074,
+        "total_seconds": 5.711153412979911,
+        "mandatory_update_administration_seconds": 3.667648274986277,
+        "mandatory_with_initial_materialization_seconds": 3.6783005019860866,
+        "bounded_online_proxy_excluding_dev_seconds": 5.364819404996524
+      },
+      "arm_seconds": 5.939605089999532,
+      "clip_frequency": 0.6333333333333333,
+      "peak_gpu_allocated_bytes": 5108042240,
+      "output_materialized_matrix_bytes": 0,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 55.53977724928,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathsql_head_steps1_lr0.0003.json"
+    },
+    {
+      "mode": "head",
+      "updates": 2,
+      "lr": 0.0003,
+      "stream": "mathsql",
+      "gain": 0.08020833333333321,
+      "prequential_tau": 3.4375,
+      "frozen_tau": 3.357291666666667,
+      "costs": {
+        "context_preparation_seconds": 0.07817782699203235,
+        "target_preparation_seconds": 0.16568072100926656,
+        "frozen_feature_seconds": 0.0,
+        "base_logit_preparation_seconds": 0.0,
+        "backward_seconds": 5.284298703987588,
+        "optimizer_seconds": 0.10739555500549613,
+        "postupdate_materialization_seconds": 0.5875535649975063,
+        "current_score_seconds": 1.6825444279784278,
+        "diagnostic_dev_seconds": 0.34170514201468905,
+        "total_training_seconds": 5.557374980002351,
+        "total_seconds": 8.267904577984154,
+        "mandatory_update_administration_seconds": 6.223106371991889,
+        "mandatory_with_initial_materialization_seconds": 6.233130181990418,
+        "bounded_online_proxy_excluding_dev_seconds": 7.915674609968846
+      },
+      "arm_seconds": 8.482504615003563,
+      "clip_frequency": 0.8666666666666667,
+      "peak_gpu_allocated_bytes": 5108042240,
+      "output_materialized_matrix_bytes": 0,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 108.87020486656,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathsql_head_steps2_lr0.0003.json"
+    },
+    {
+      "mode": "lowrank",
+      "updates": 2,
+      "lr": 0.0003,
+      "stream": "mathsql",
+      "gain": 0.011458333333333126,
+      "prequential_tau": 3.36875,
+      "frozen_tau": 3.357291666666667,
+      "costs": {
+        "context_preparation_seconds": 0.08235951597816893,
+        "target_preparation_seconds": 0.27677035398664884,
+        "frozen_feature_seconds": 1.0581408499965619,
+        "base_logit_preparation_seconds": 0.44884691800325527,
+        "backward_seconds": 0.3901050720087369,
+        "optimizer_seconds": 0.19322312499934924,
+        "postupdate_materialization_seconds": 0.22074215799511876,
+        "current_score_seconds": 1.6805663019986241,
+        "diagnostic_dev_seconds": 0.34084022800743696,
+        "total_training_seconds": 2.367086318994552,
+        "total_seconds": 4.716498211004364,
+        "mandatory_update_administration_seconds": 2.67018799296784,
+        "mandatory_with_initial_materialization_seconds": 2.674631417969067,
+        "bounded_online_proxy_excluding_dev_seconds": 4.355197719967691
+      },
+      "arm_seconds": 4.910570930001995,
+      "clip_frequency": 0.8916666666666667,
+      "peak_gpu_allocated_bytes": 4278810624,
+      "output_materialized_matrix_bytes": 524288000,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 28.826694172672,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathsql_lowrank_steps2_lr0.0003.json"
+    },
+    {
+      "mode": "lowrank",
+      "updates": 2,
+      "lr": 0.001,
+      "stream": "mathsql",
+      "gain": 0.03750000000000009,
+      "prequential_tau": 3.394791666666667,
+      "frozen_tau": 3.357291666666667,
+      "costs": {
+        "context_preparation_seconds": 0.079542904986738,
+        "target_preparation_seconds": 0.16567889900761656,
+        "frozen_feature_seconds": 1.0530711650208104,
+        "base_logit_preparation_seconds": 0.44918187800067244,
+        "backward_seconds": 0.3774247420078609,
+        "optimizer_seconds": 0.06519096001284197,
+        "postupdate_materialization_seconds": 0.22052228300162824,
+        "current_score_seconds": 1.6852963719902618,
+        "diagnostic_dev_seconds": 0.33770919399830746,
+        "total_training_seconds": 2.1105476440498023,
+        "total_seconds": 4.457397103007679,
+        "mandatory_update_administration_seconds": 2.4106128320381686,
+        "mandatory_with_initial_materialization_seconds": 2.4170939700379677,
+        "bounded_online_proxy_excluding_dev_seconds": 4.1023903420282295
+      },
+      "arm_seconds": 4.646824977000506,
+      "clip_frequency": 0.975,
+      "peak_gpu_allocated_bytes": 4278515712,
+      "output_materialized_matrix_bytes": 524288000,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 28.826694172672,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathsql_lowrank_steps2_lr0.001.json"
+    },
+    {
+      "mode": "lowrank",
+      "updates": 4,
+      "lr": 0.0003,
+      "stream": "mathsql",
+      "gain": 0.022916666666666696,
+      "prequential_tau": 3.3802083333333335,
+      "frozen_tau": 3.357291666666667,
+      "costs": {
+        "context_preparation_seconds": 0.07374302399693988,
+        "target_preparation_seconds": 0.16545682298965403,
+        "frozen_feature_seconds": 1.055493886986369,
+        "base_logit_preparation_seconds": 0.449118371012446,
+        "backward_seconds": 0.7581756919971667,
+        "optimizer_seconds": 0.12209282603362226,
+        "postupdate_materialization_seconds": 0.2203500790092221,
+        "current_score_seconds": 1.6822544479873613,
+        "diagnostic_dev_seconds": 0.3417658539983677,
+        "total_training_seconds": 2.550337599019258,
+        "total_seconds": 4.900379655005963,
+        "mandatory_update_administration_seconds": 2.84443070202542,
+        "mandatory_with_initial_materialization_seconds": 2.8509870700254396,
+        "bounded_online_proxy_excluding_dev_seconds": 4.533241518012801
+      },
+      "arm_seconds": 5.095152778001648,
+      "clip_frequency": 0.9708333333333333,
+      "peak_gpu_allocated_bytes": 4278515712,
+      "output_materialized_matrix_bytes": 524288000,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 28.870501433344,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathsql_lowrank_steps4_lr0.0003.json"
+    },
+    {
+      "mode": "lowrank",
+      "updates": 4,
+      "lr": 0.001,
+      "stream": "mathsql",
+      "gain": 0.054166666666666696,
+      "prequential_tau": 3.4114583333333335,
+      "frozen_tau": 3.357291666666667,
+      "costs": {
+        "context_preparation_seconds": 0.0743500510143349,
+        "target_preparation_seconds": 0.16564727598597528,
+        "frozen_feature_seconds": 1.0503498079888232,
+        "base_logit_preparation_seconds": 0.44853442098610685,
+        "backward_seconds": 0.75866318098997,
+        "optimizer_seconds": 0.12206613295347779,
+        "postupdate_materialization_seconds": 0.2200839130091481,
+        "current_score_seconds": 1.678551807999611,
+        "diagnostic_dev_seconds": 0.340477698999166,
+        "total_training_seconds": 2.545260818904353,
+        "total_seconds": 4.890330895988882,
+        "mandatory_update_administration_seconds": 2.839694782927836,
+        "mandatory_with_initial_materialization_seconds": 2.846273049926822,
+        "bounded_online_proxy_excluding_dev_seconds": 4.524824857926433
+      },
+      "arm_seconds": 5.082124996999482,
+      "clip_frequency": 0.9916666666666667,
+      "peak_gpu_allocated_bytes": 4278515712,
+      "output_materialized_matrix_bytes": 524288000,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 28.870501433344,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathsql_lowrank_steps4_lr0.001.json"
+    },
+    {
+      "mode": "lowrank",
+      "updates": 8,
+      "lr": 0.0003,
+      "stream": "mathsql",
+      "gain": 0.03229166666666661,
+      "prequential_tau": 3.3895833333333334,
+      "frozen_tau": 3.357291666666667,
+      "costs": {
+        "context_preparation_seconds": 0.07504961000086041,
+        "target_preparation_seconds": 0.16546716401717276,
+        "frozen_feature_seconds": 1.048755687999801,
+        "base_logit_preparation_seconds": 0.44863222800631775,
+        "backward_seconds": 1.500448738974228,
+        "optimizer_seconds": 0.2353592359686445,
+        "postupdate_materialization_seconds": 0.22015858999657212,
+        "current_score_seconds": 1.6743173379982181,
+        "diagnostic_dev_seconds": 0.34023065500878147,
+        "total_training_seconds": 3.398663054966164,
+        "total_seconds": 5.756252506020246,
+        "mandatory_update_administration_seconds": 3.6938712549635966,
+        "mandatory_with_initial_materialization_seconds": 3.7004037449660245,
+        "bounded_online_proxy_excluding_dev_seconds": 5.374721082964243
+      },
+      "arm_seconds": 5.950922238000203,
+      "clip_frequency": 0.9916666666666667,
+      "peak_gpu_allocated_bytes": 4278515712,
+      "output_materialized_matrix_bytes": 524288000,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 28.958115954688,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathsql_lowrank_steps8_lr0.0003.json"
+    },
+    {
+      "mode": "lowrank",
+      "updates": 8,
+      "lr": 0.001,
+      "stream": "mathsql",
+      "gain": 0.02499999999999991,
+      "prequential_tau": 3.3822916666666667,
+      "frozen_tau": 3.357291666666667,
+      "costs": {
+        "context_preparation_seconds": 0.07477178697445197,
+        "target_preparation_seconds": 0.16499690400087275,
+        "frozen_feature_seconds": 1.0465093159873504,
+        "base_logit_preparation_seconds": 0.4479171310158563,
+        "backward_seconds": 1.4949896980142512,
+        "optimizer_seconds": 0.23541190702235326,
+        "postupdate_materialization_seconds": 0.22014139402017463,
+        "current_score_seconds": 1.6737296390165284,
+        "diagnostic_dev_seconds": 0.34028636200673645,
+        "total_training_seconds": 3.389824956040684,
+        "total_seconds": 5.7458016330092505,
+        "mandatory_update_administration_seconds": 3.6847381370353105,
+        "mandatory_with_initial_materialization_seconds": 3.6913182960342965,
+        "bounded_online_proxy_excluding_dev_seconds": 5.365047935050825
+      },
+      "arm_seconds": 5.9386902269980055,
+      "clip_frequency": 0.9958333333333333,
+      "peak_gpu_allocated_bytes": 4278515712,
+      "output_materialized_matrix_bytes": 524288000,
+      "teacher_debug_clone_bytes": 524288000,
+      "estimated_train_matmul_tflops": 28.958115954688,
+      "path": "experiments/online-training/results/output_study/budget_extension_seed0_v1/mathsql_lowrank_steps8_lr0.001.json"
+    }
+  ],
+  "common_configurations": [
+    {
+      "mode": "head",
+      "updates": 1,
+      "lr": 0.0003,
+      "macro_tau_gain": 0.05572916666666661,
+      "mean_mandatory_seconds": 3.660464608508846,
+      "mean_bounded_online_proxy_seconds": 5.36105673300699,
+      "by_stream": {
+        "mathcode": {
+          "gain": 0.04375000000000018,
+          "mandatory_seconds": 3.6426287150316057,
+          "bounded_online_proxy_seconds": 5.3572940610174555
+        },
+        "mathsql": {
+          "gain": 0.06770833333333304,
+          "mandatory_seconds": 3.6783005019860866,
+          "bounded_online_proxy_seconds": 5.364819404996524
+        }
+      }
+    },
+    {
+      "mode": "head",
+      "updates": 2,
+      "lr": 0.0003,
+      "macro_tau_gain": 0.06822916666666656,
+      "mean_mandatory_seconds": 6.383680384999025,
+      "mean_bounded_online_proxy_seconds": 8.091006471979199,
+      "by_stream": {
+        "mathcode": {
+          "gain": 0.05624999999999991,
+          "mandatory_seconds": 6.534230588007631,
+          "bounded_online_proxy_seconds": 8.266338333989552
+        },
+        "mathsql": {
+          "gain": 0.08020833333333321,
+          "mandatory_seconds": 6.233130181990418,
+          "bounded_online_proxy_seconds": 7.915674609968846
+        }
+      }
+    },
+    {
+      "mode": "lowrank",
+      "updates": 2,
+      "lr": 0.0003,
+      "macro_tau_gain": 0.017708333333333215,
+      "mean_mandatory_seconds": 2.5644433994893916,
+      "mean_bounded_online_proxy_seconds": 4.259270583490434,
+      "by_stream": {
+        "mathcode": {
+          "gain": 0.023958333333333304,
+          "mandatory_seconds": 2.454255381009716,
+          "bounded_online_proxy_seconds": 4.163343447013176
+        },
+        "mathsql": {
+          "gain": 0.011458333333333126,
+          "mandatory_seconds": 2.674631417969067,
+          "bounded_online_proxy_seconds": 4.355197719967691
+        }
+      }
+    },
+    {
+      "mode": "lowrank",
+      "updates": 2,
+      "lr": 0.001,
+      "macro_tau_gain": 0.030208333333333393,
+      "mean_mandatory_seconds": 2.4367364610461664,
+      "mean_bounded_online_proxy_seconds": 4.133192794039132,
+      "by_stream": {
+        "mathcode": {
+          "gain": 0.022916666666666696,
+          "mandatory_seconds": 2.456378952054365,
+          "bounded_online_proxy_seconds": 4.163995246050035
+        },
+        "mathsql": {
+          "gain": 0.03750000000000009,
+          "mandatory_seconds": 2.4170939700379677,
+          "bounded_online_proxy_seconds": 4.1023903420282295
+        }
+      }
+    },
+    {
+      "mode": "lowrank",
+      "updates": 4,
+      "lr": 0.0003,
+      "macro_tau_gain": 0.027604166666666652,
+      "mean_mandatory_seconds": 2.875755436518375,
+      "mean_bounded_online_proxy_seconds": 4.568841390517264,
+      "by_stream": {
+        "mathcode": {
+          "gain": 0.03229166666666661,
+          "mandatory_seconds": 2.9005238030113105,
+          "bounded_online_proxy_seconds": 4.604441263021727
+        },
+        "mathsql": {
+          "gain": 0.022916666666666696,
+          "mandatory_seconds": 2.8509870700254396,
+          "bounded_online_proxy_seconds": 4.533241518012801
+        }
+      }
+    },
+    {
+      "mode": "lowrank",
+      "updates": 4,
+      "lr": 0.001,
+      "macro_tau_gain": 0.052604166666666785,
+      "mean_mandatory_seconds": 2.8773224929827848,
+      "mean_bounded_online_proxy_seconds": 4.570031884473792,
+      "by_stream": {
+        "mathcode": {
+          "gain": 0.051041666666666874,
+          "mandatory_seconds": 2.9083719360387477,
+          "bounded_online_proxy_seconds": 4.615238911021152
+        },
+        "mathsql": {
+          "gain": 0.054166666666666696,
+          "mandatory_seconds": 2.846273049926822,
+          "bounded_online_proxy_seconds": 4.524824857926433
+        }
+      }
+    },
+    {
+      "mode": "lowrank",
+      "updates": 8,
+      "lr": 0.0003,
+      "macro_tau_gain": 0.04270833333333335,
+      "mean_mandatory_seconds": 3.7435139680055727,
+      "mean_bounded_online_proxy_seconds": 5.433190701996864,
+      "by_stream": {
+        "mathcode": {
+          "gain": 0.05312500000000009,
+          "mandatory_seconds": 3.786624191045121,
+          "bounded_online_proxy_seconds": 5.491660321029485
+        },
+        "mathsql": {
+          "gain": 0.03229166666666661,
+          "mandatory_seconds": 3.7004037449660245,
+          "bounded_online_proxy_seconds": 5.374721082964243
+        }
+      }
+    },
+    {
+      "mode": "lowrank",
+      "updates": 8,
+      "lr": 0.001,
+      "macro_tau_gain": 0.016145833333333304,
+      "mean_mandatory_seconds": 3.7392543784990266,
+      "mean_bounded_online_proxy_seconds": 5.428413772009662,
+      "by_stream": {
+        "mathcode": {
+          "gain": 0.007291666666666696,
+          "mandatory_seconds": 3.7871904609637568,
+          "bounded_online_proxy_seconds": 5.4917796089685
+        },
+        "mathsql": {
+          "gain": 0.02499999999999991,
+          "mandatory_seconds": 3.6913182960342965,
+          "bounded_online_proxy_seconds": 5.365047935050825
+        }
+      }
+    }
+  ],
+  "best_common_output_configuration": {
+    "mode": "lowrank",
+    "updates": 4,
+    "lr": 0.001,
+    "macro_tau_gain": 0.052604166666666785,
+    "mean_mandatory_seconds": 2.8773224929827848,
+    "mean_bounded_online_proxy_seconds": 4.570031884473792,
+    "by_stream": {
+      "mathcode": {
+        "gain": 0.051041666666666874,
+        "mandatory_seconds": 2.9083719360387477,
+        "bounded_online_proxy_seconds": 4.615238911021152
+      },
+      "mathsql": {
+        "gain": 0.054166666666666696,
+        "mandatory_seconds": 2.846273049926822,
+        "bounded_online_proxy_seconds": 4.524824857926433
+      }
+    }
+  },
+  "contrast_vs_head1": {
+    "macro_tau_delta": -0.0031249999999998224,
+    "mandatory_time_ratio": 0.7860539031833208
+  },
+  "contrast_vs_head2": {
+    "macro_tau_delta": -0.015624999999999778,
+    "mandatory_time_ratio": 0.45073097640417414
+  },
+  "total_execution_seconds": 104.119610296,
+  "checks": "16arms60requests, exactmandatorysum7persistedcomponents everyrow, modelversionscorrect, finite losses/gradients, teacherimmutable, positive matchedchainstarts, finalstateSHAverified,60JSONLlines.",
+  "caveats": [
+    "Common config chosen by two-stream macro, not perstreamoracle.",
+    "Mandatorycost includes contextprep+alltraining+onepostupdatematerialization+initialmaterialization; devdiagnosticexcluded, currentboundedchainscoreseparate.",
+    "No end-to-end live serving/targetacquisition measurement; no sealedtest ormultiseedconfidence.",
+    "Mergedoutputmatrix524288000bytes preservesverifier; peakallocation includesdebugteacherclone."
+  ]
+}

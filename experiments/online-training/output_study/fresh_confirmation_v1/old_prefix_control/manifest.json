@@ -1,0 +1,135 @@
+{
+  "config": {
+    "output_dir": "experiments/online-training/results/output_study/fresh_confirmation_v1/old_prefix_control",
+    "requests": 60,
+    "locked_plan": "experiments/online-training/results/output_study/fresh_confirmation_v1/old_data_probe_plan.json",
+    "smoke_requests": 3,
+    "seed": 0,
+    "max_length": 512,
+    "starts": 16,
+    "dev_every": 20
+  },
+  "locked_plan_sha256": "8fbaae4c2c73f55064132f50d7a2e4e830610e83e1fd51ccf4e9a6cc9321a661",
+  "arm_order": {
+    "mathsql": [
+      "output4",
+      "head1",
+      "head2"
+    ],
+    "mathcode": [
+      "output4",
+      "head1",
+      "head2"
+    ]
+  },
+  "teacher_projection_sha256": "1ef05a6bec3c7d38a50474bb3cf64402f91cab756e36ef27c2d80c1d969e5c61",
+  "command": [
+    "/common/home/djk255/miniforge3/envs/cudaPy/bin/python",
+    "experiments/online-training/run_output_confirmation.py",
+    "--output-dir",
+    "experiments/online-training/results/output_study/fresh_confirmation_v1/old_prefix_control",
+    "--locked-plan",
+    "experiments/online-training/results/output_study/fresh_confirmation_v1/old_data_probe_plan.json",
+    "--requests",
+    "60",
+    "--smoke-requests",
+    "3",
+    "--seed",
+    "0",
+    "--max-length",
+    "512",
+    "--starts",
+    "16",
+    "--dev-every",
+    "20"
+  ],
+  "checkpoint": "T1k12/e9_T1_12k.pt",
+  "checkpoint_sha256": "4a70173b56fc0cbac91d3f14387f333261051e5d7c3fb8b387d54d8263b4164e",
+  "source_sha256": {
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/run_output_confirmation.py": "2a581880cdfa1d4ccc7e53dda2cc494aae40eb3d8147807fc7c1615e5d0d1ec2",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/prepare_output_confirmation.py": "9493ea8fa54e833b8690923f14d64fb905e82b2f21ab49a6d8d321cdecb240e8",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/analyze_output_confirmation.py": "59356d5f6f5a61d4ec45d1f3c8c25d4356cae233590159c9484a75fed0227732",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/test_output_confirmation.py": "f630e72ed30ee8e5886612f9f3ee305629292e679fa5c200e9758964d94f4e9b",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/results/output_study/PREREG_FRESH_CONFIRMATION.md": "670d95f1ee9bb70d48d9acda47faea03e39ea4fff0e38c46adfb327dfe8d563a",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/output_study.py": "fe76e035100772565ed8b1311eb5bf46032b203202c741cde9d1f9898b3ec2c0",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/loss_study.py": "25e4acf0f61147aee0eef3ad23c1a80b32f52efbfb543993928ce1ecffad84dc",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/optimizer_study.py": "7048ee54a7cbd0b5fcde2d3fefb880d8fa7f8344c145d7e404b9115b48480b1c",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/rollout.py": "41e9ee06b4d9a584accee0b794376ab24b8efe752aa893bdfb33e5cf7334b12c",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/e3_views.py": "f3f6d9cea281425357de01c230fb14a6b0a8202b9e8913c9a4b6f6f560fa43e5",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/e6_sim.py": "89bff74c8da988b6adbe8e63da82f025b56a5265d3448fd8c9bd4484ac421506",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/e11_lora.py": "e8cd696bd504401618e203f0b070a6fae9515f5bbbe17f6171de49239cc49640",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/moe.py": "e67a0f03753b54f077c9986c9fb7ecc85828cf0f6b9be4cd25952e7cbf31d09c"
+  },
+  "streams": {
+    "mathsql": [
+      [
+        "gsm_train11",
+        223
+      ],
+      [
+        "gsm_train11",
+        322
+      ],
+      [
+        "gsm_train11",
+        864
+      ]
+    ],
+    "mathcode": [
+      [
+        "gsm_train11",
+        223
+      ],
+      [
+        "gsm_train11",
+        322
+      ],
+      [
+        "gsm_train11",
+        864
+      ]
+    ]
+  },
+  "dev": {
+    "math": [
+      [
+        "math_dev11",
+        0
+      ],
+      [
+        "math_dev11",
+        1
+      ]
+    ],
+    "sql": [
+      [
+        "sql_dev11",
+        0
+      ],
+      [
+        "sql_dev11",
+        1
+      ]
+    ],
+    "code": [
+      [
+        "code_dev11",
+        0
+      ],
+      [
+        "code_dev11",
+        1
+      ]
+    ]
+  },
+  "train_prompt_hashes": {
+    "gsm_train11:223": "8a3f89e6c2d8a668c295472e6719064a9fdf5019023c37aa98d28a896ac5667d",
+    "gsm_train11:322": "4578694089a23b754d3c0b0cc415e051a4c82cbbac50c60b5ac11c17ea7afb6a",
+    "gsm_train11:864": "b635eeef34d062589ae25c07b673e19d07b27c430e208828f7dabb391ceccb48"
+  },
+  "dev_prompt_hashes": [],
+  "torch_version": "2.12.0",
+  "gpu": "NVIDIA RTX A5000",
+  "deterministic_algorithms": true,
+  "cublas_workspace": ":4096:8"
+}

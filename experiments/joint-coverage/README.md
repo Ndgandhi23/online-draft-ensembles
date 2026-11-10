@@ -26,7 +26,7 @@ The code runs on Amarel from the onlinespec repo (it imports `measure_round.py` 
 ```bash
 rsync -a code/train_joint.py amarel:onlinespec-rashomon-experiment/implementation/rashomon/
 rsync -a code/run_joint_amarel.slurm amarel:onlinespec-rashomon-experiment/infra/
-ssh amarel 'cd ~/onlinespec-rashomon-experiment && sbatch --exclude=gpuk007 --export=ALL,LAM=0.1,LR=5e-5 infra/run_joint_amarel.slurm'
+ssh amarel 'cd ~/onlinespec-rashomon-experiment && sbatch --exclude=gpuk 007 --export=ALL, LAM=0.1, LR=5e-5 infra/run_joint_amarel.slurm'
 ```
 
 Outputs go to `/scratch/ndg53/onlinespec-rashomon/joint/lam<λ>_lr<lr>/` (`log.jsonl` plus the heads). Pull `log.jsonl` files into `results/`.
@@ -36,3 +36,11 @@ Outputs go to `/scratch/ndg53/onlinespec-rashomon/joint/lam<λ>_lr<lr>/` (`log.j
 - 2026-09-26: first smoke test ran out of memory (full-vocab log-probs over padding); fixed. Smoke test ran end to end.
 - 2026-09-26: grid launched, λ ∈ {0, 0.1, 1} × lr ∈ {5e-5, 1.5e-4}; job IDs in `results/jobs.txt`.
 - 2026-09-26: bug: the coverage term was always NaN with zero gradient (`-x.clamp()` clamped before negating), so λ > 0 trained like λ = 0. Fixed, checked against a direct computation, and a non-finite loss now stops training. The λ > 0 jobs were cancelled and resubmitted; the λ = 0 jobs were unaffected and kept running.
+
+## Archived outcome and disposition
+
+**Intuition:** explicitly rewarding set coverage may make three heads cover different teacher tokens while retaining individual quality. The λ=0independent-training control and equal-candidate single-head top 3 comparison separate coverage reward from simply increasing candidate count.
+
+**Results available here:** the smoke completed after an OOM fix; a NaN/zero-gradient coverage bug required cancelling and resubmitting λ>0jobs. The local [job record](results/jobs.txt) contains launch evidence. No final grid logs, selected hyperparameters or held-out comparative scores are archived in this folder. Final success is therefore unknown.
+
+**Status:** launched historical experiment; comparative outcome pending evidence retrieval. Do not infer success from submitted jobs. [Canonical training source](code/train_joint.py).

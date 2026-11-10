@@ -1,0 +1,36 @@
+{
+  "read_only": true,
+  "training_steps": 0,
+  "parameters_bitwise_equal": true,
+  "layers": [
+    {
+      "raw_layer": 1,
+      "hf_tuple": 2,
+      "selected_matches_hook_bitwise": true,
+      "max_abs": 8.58306884765625e-06,
+      "relative_l2": 8.635578296889435e-07,
+      "mismatch_count_at_previous_tolerance": 0,
+      "elements": 167936
+    },
+    {
+      "raw_layer": 13,
+      "hf_tuple": 14,
+      "selected_matches_hook_bitwise": true,
+      "max_abs": 7.2479248046875e-05,
+      "relative_l2": 1.0372348668852283e-07,
+      "mismatch_count_at_previous_tolerance": 0,
+      "elements": 167936
+    },
+    {
+      "raw_layer": 24,
+      "hf_tuple": 25,
+      "selected_matches_hook_bitwise": true,
+      "max_abs": 0.0009765625,
+      "relative_l2": 7.709887768214685e-07,
+      "mismatch_count_at_previous_tolerance": 1,
+      "elements": 167936
+    }
+  ],
+  "teacher_greedy_argmax_agreement": 0.9999999403953552,
+  "note": "Same fp32 checkpoint parameters, exact hook semantic indices; cross-implementation arithmetic differences quantified, no tolerance silently changed."
+}

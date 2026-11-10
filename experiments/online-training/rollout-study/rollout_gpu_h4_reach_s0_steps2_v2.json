@@ -1,0 +1,200 @@
+{
+  "config": {
+    "steps": 2,
+    "horizon": 4,
+    "mode": "reach",
+    "split": "sharegpt_train",
+    "max_length": 128,
+    "seed": 0,
+    "dev_prompts": 4,
+    "output": "experiments/online-training/results/rollout_gpu_h4_reach_s0_steps2_v2.json"
+  },
+  "records": [
+    {
+      "step": 1,
+      "item": [
+        "sharegpt_train",
+        19
+      ],
+      "loss": 2.917572021484375,
+      "gradient_norm": 120.57733917236328,
+      "weight_min": 0.3746753931045532,
+      "weight_max": 2.311913251876831,
+      "seconds": 0.5236606260004919,
+      "estimated_matmul_flops": 657787846656
+    },
+    {
+      "step": 2,
+      "item": [
+        "sharegpt_train",
+        26
+      ],
+      "loss": 2.7815511226654053,
+      "gradient_norm": 80.42352294921875,
+      "weight_min": 0.3941595256328583,
+      "weight_max": 2.113970994949341,
+      "seconds": 0.07281349600089015,
+      "estimated_matmul_flops": 665809649664
+    }
+  ],
+  "dev_before": [
+    {
+      "item": [
+        "sharegpt_val",
+        11
+      ],
+      "response_tokens": 15,
+      "uniform_loss_by_depth": [
+        0.4215575158596039,
+        0.6652607917785645,
+        0.9755538105964661,
+        1.3282995223999023
+      ],
+      "greedy_top1_accuracy_by_depth": [
+        0.7333333492279053,
+        0.6000000238418579,
+        0.3333333432674408,
+        0.20000001788139343
+      ]
+    },
+    {
+      "item": [
+        "sharegpt_val",
+        12
+      ],
+      "response_tokens": 33,
+      "uniform_loss_by_depth": [
+        0.3488779366016388,
+        0.560734212398529,
+        0.8084193468093872,
+        1.1245166063308716
+      ],
+      "greedy_top1_accuracy_by_depth": [
+        0.8787878751754761,
+        0.6666666865348816,
+        0.4848484992980957,
+        0.1818181872367859
+      ]
+    },
+    {
+      "item": [
+        "sharegpt_val",
+        24
+      ],
+      "response_tokens": 68,
+      "uniform_loss_by_depth": [
+        0.4446721076965332,
+        0.6839941740036011,
+        0.9333771467208862,
+        1.1762735843658447
+      ],
+      "greedy_top1_accuracy_by_depth": [
+        0.8235294222831726,
+        0.5735294222831726,
+        0.38235294818878174,
+        0.19117647409439087
+      ]
+    },
+    {
+      "item": [
+        "sharegpt_val",
+        26
+      ],
+      "response_tokens": 13,
+      "uniform_loss_by_depth": [
+        0.39155346155166626,
+        0.6331248879432678,
+        0.9844922423362732,
+        1.3481425046920776
+      ],
+      "greedy_top1_accuracy_by_depth": [
+        0.692307710647583,
+        0.5384615659713745,
+        0.23076924681663513,
+        0.1538461595773697
+      ]
+    }
+  ],
+  "dev_after": [
+    {
+      "item": [
+        "sharegpt_val",
+        11
+      ],
+      "response_tokens": 15,
+      "uniform_loss_by_depth": [
+        0.4498519003391266,
+        0.7455145716667175,
+        0.9822056293487549,
+        1.177449345588684
+      ],
+      "greedy_top1_accuracy_by_depth": [
+        0.6666666865348816,
+        0.3333333432674408,
+        0.2666666805744171,
+        0.2666666805744171
+      ]
+    },
+    {
+      "item": [
+        "sharegpt_val",
+        12
+      ],
+      "response_tokens": 33,
+      "uniform_loss_by_depth": [
+        0.3771741986274719,
+        0.6809384822845459,
+        0.9013318419456482,
+        1.0790653228759766
+      ],
+      "greedy_top1_accuracy_by_depth": [
+        0.8787878751754761,
+        0.5454545617103577,
+        0.27272728085517883,
+        0.3030303120613098
+      ]
+    },
+    {
+      "item": [
+        "sharegpt_val",
+        24
+      ],
+      "response_tokens": 68,
+      "uniform_loss_by_depth": [
+        0.4481821656227112,
+        0.6647830605506897,
+        0.810308039188385,
+        0.9279042482376099
+      ],
+      "greedy_top1_accuracy_by_depth": [
+        0.8235294222831726,
+        0.6764705777168274,
+        0.44117647409439087,
+        0.38235294818878174
+      ]
+    },
+    {
+      "item": [
+        "sharegpt_val",
+        26
+      ],
+      "response_tokens": 13,
+      "uniform_loss_by_depth": [
+        0.4257064163684845,
+        0.6859011054039001,
+        0.8091045022010803,
+        0.9286355376243591
+      ],
+      "greedy_top1_accuracy_by_depth": [
+        0.7692307829856873,
+        0.6153846383094788,
+        0.5384615659713745,
+        0.5384615659713745
+      ]
+    }
+  ],
+  "pilot_seconds_including_dev": 1.4259770909993676,
+  "timing_scope": "Per-step seconds cover synchronized forward, loss, backward, clipping and optimizer; exclude batching, zero_grad and dev. pilot_seconds includes dev and batches, excludes model/cache loading.",
+  "gpu": "NVIDIA RTX A5000",
+  "caveat": "Bounded training pilot; fixed short development prompts are diagnostic only, no tau or speed measurement or heldout performance proof. Soft greedy-label reach proxy; teacher-forced tokens and approximate parallel attention."
+}

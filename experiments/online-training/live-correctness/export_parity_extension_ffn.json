@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "lora_state": "experiments/online-training/locality_study/extension_s31/math_code_return_ffn_lr0.0001_state.pt",
+  "cases": [
+    {
+      "length": 1,
+      "max_abs": 9.5367431640625e-07,
+      "mean_abs": 1.5412933862535283e-07
+    },
+    {
+      "length": 7,
+      "max_abs": 6.67572021484375e-06,
+      "mean_abs": 3.462303652668197e-07
+    },
+    {
+      "length": 31,
+      "max_abs": 9.5367431640625e-06,
+      "mean_abs": 4.749420554617245e-07
+    },
+    {
+      "cache_item": [
+        "sharegpt_train",
+        19
+      ],
+      "length": 82,
+      "max_abs": 2.002716064453125e-05
+    }
+  ],
+  "tolerance": {
+    "rtol": 0.0002,
+    "atol": 0.0002
+  },
+  "dtype": "float32",
+  "note": "Head feature parity, not fp16 token identity or target quantization parity."
+}

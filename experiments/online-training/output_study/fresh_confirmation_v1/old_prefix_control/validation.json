@@ -1,0 +1,44 @@
+[
+  {
+    "stream": "mathsql",
+    "arm": "output4",
+    "three_request_exact_prior_parity": true,
+    "teacher_immutable": true,
+    "optimizer_steps_correct": true
+  },
+  {
+    "stream": "mathsql",
+    "arm": "head1",
+    "three_request_exact_prior_parity": true,
+    "teacher_immutable": true,
+    "optimizer_steps_correct": true
+  },
+  {
+    "stream": "mathsql",
+    "arm": "head2",
+    "three_request_exact_prior_parity": true,
+    "teacher_immutable": true,
+    "optimizer_steps_correct": true
+  },
+  {
+    "stream": "mathcode",
+    "arm": "output4",
+    "three_request_exact_prior_parity": true,
+    "teacher_immutable": true,
+    "optimizer_steps_correct": true
+  },
+  {
+    "stream": "mathcode",
+    "arm": "head1",
+    "three_request_exact_prior_parity": true,
+    "teacher_immutable": true,
+    "optimizer_steps_correct": true
+  },
+  {
+    "stream": "mathcode",
+    "arm": "head2",
+    "three_request_exact_prior_parity": true,
+    "teacher_immutable": true,
+    "optimizer_steps_correct": true
+  }
+]

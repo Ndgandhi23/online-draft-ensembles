@@ -1,0 +1,10 @@
+--- capture_only
++++ capture_with_independent_hook_indices
+@@ -125,6 +125,7 @@
+             hidden_state_new[:, retrieve_indices[best_candidate, : int(accept_length) + 1]],
+             logits[best_candidate, : int(accept_length) + 1],
+             step=int(step), accepted_extension=int(accept_length),
++            raw_indices=retrieve_indices[best_candidate, : int(accept_length) + 1],
+         )
+ 
+         # Update inference inputs

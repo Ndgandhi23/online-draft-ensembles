@@ -1,0 +1,10 @@
+{
+  "command": "CUDA_VISIBLE_DEVICES=1 /common/home/djk255/miniforge3/envs/cudaPy/bin/python experiments/online-training/run_online_pilot.py --segment 3 --output experiments/online-training/online_pilot.json",
+  "sha256": {
+    "experiments/online-training/run_online_pilot.py": "0276dce0ae7ead7620a81c75cd26658eccaa65ca9eda4aca5bd3a92793a6a89a",
+    "experiments/online-training/rollout.py": "41e9ee06b4d9a584accee0b794376ab24b8efe752aa893bdfb33e5cf7334b12c",
+    "experiments/online-training/replay.py": "8f471281da5e07f03ee48935603e148d80b87bb01ca6e3c1550dc9e06421c1f5",
+    "experiments/online-training/online_pilot.json": "5e7282d5191535fdcf81c8a3071e452cccef54f45145a3a46dcc859fca70d809"
+  },
+  "checks": "All arms 9 optimizer steps, 272 selected loss tokens; identical initial/frozen dev metrics; no changes to source during run."
+}

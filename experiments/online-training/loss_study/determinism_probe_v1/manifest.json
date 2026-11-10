@@ -1,0 +1,120 @@
+{
+  "config": {
+    "output_dir": "experiments/online-training/results/loss_study/determinism_probe_v1",
+    "requests": 6,
+    "updates": 2,
+    "seed": 0,
+    "max_length": 512,
+    "starts": 16,
+    "dev_every": 20,
+    "lrs": "1e-4",
+    "recipes": "mix0.1",
+    "streams": "return",
+    "repeats": 2
+  },
+  "command": [
+    "/common/home/djk255/miniforge3/envs/cudaPy/bin/python",
+    "experiments/online-training/loss_study.py",
+    "--output-dir",
+    "experiments/online-training/results/loss_study/determinism_probe_v1",
+    "--requests",
+    "6",
+    "--updates",
+    "2",
+    "--seed",
+    "0",
+    "--max-length",
+    "512",
+    "--starts",
+    "16",
+    "--dev-every",
+    "20",
+    "--recipes",
+    "mix0.1",
+    "--lrs",
+    "1e-4",
+    "--streams",
+    "return",
+    "--repeats",
+    "2"
+  ],
+  "checkpoint": "T1k12/e9_T1_12k.pt",
+  "checkpoint_sha256": "4a70173b56fc0cbac91d3f14387f333261051e5d7c3fb8b387d54d8263b4164e",
+  "source_sha256": {
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/loss_study.py": "25e4acf0f61147aee0eef3ad23c1a80b32f52efbfb543993928ce1ecffad84dc",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/optimizer_study.py": "7048ee54a7cbd0b5fcde2d3fefb880d8fa7f8344c145d7e404b9115b48480b1c",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/rollout.py": "41e9ee06b4d9a584accee0b794376ab24b8efe752aa893bdfb33e5cf7334b12c",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/e3_views.py": "f3f6d9cea281425357de01c230fb14a6b0a8202b9e8913c9a4b6f6f560fa43e5",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/e6_sim.py": "89bff74c8da988b6adbe8e63da82f025b56a5265d3448fd8c9bd4484ac421506",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/e11_lora.py": "e8cd696bd504401618e203f0b070a6fae9515f5bbbe17f6171de49239cc49640",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/moe.py": "e67a0f03753b54f077c9986c9fb7ecc85828cf0f6b9be4cd25952e7cbf31d09c"
+  },
+  "streams": {
+    "return": [
+      [
+        "gsm_train11",
+        223
+      ],
+      [
+        "gsm_train11",
+        322
+      ],
+      [
+        "code_train11",
+        223
+      ],
+      [
+        "code_train11",
+        498
+      ],
+      [
+        "gsm_train11",
+        864
+      ],
+      [
+        "gsm_train11",
+        366
+      ]
+    ]
+  },
+  "dev": {
+    "math": [
+      [
+        "math_dev11",
+        0
+      ],
+      [
+        "math_dev11",
+        1
+      ]
+    ],
+    "code": [
+      [
+        "code_dev11",
+        0
+      ],
+      [
+        "code_dev11",
+        1
+      ]
+    ]
+  },
+  "train_prompt_hashes": {
+    "code_train11:223": "120091e7261c95f3d46d2a7473695e5d23e92e54ed3bfe86b3ed6a2b52a519fb",
+    "code_train11:498": "2a9c807c50d6feae6e1adf84c399f07617387e73eb50222cbdea7831e61d0a0c",
+    "gsm_train11:223": "ed55b22b689a3523bd8d90eafa1772004f38be5246f8a006621802916c56bc40",
+    "gsm_train11:322": "7116831de73b8ef5790bca80fb30f1626b451d30cf6e5e881f2eb76b7877719c",
+    "gsm_train11:366": "2895a699d52c18fc3de2965a1a9ad7c271ac67df6c367df192b14aac5acd804a",
+    "gsm_train11:864": "e63f465cbd00aff711fda601b31ca21c843949501fe63e39785dac42c2bce64b"
+  },
+  "dev_prompt_hashes": [
+    "0c9d1f82b0e24df22fee51cc9db5df16c52be430bdaf67362d61a27a2b072459",
+    "11a81a6513a60b36533ed5fb5698b241a81cd15d4f337c5ca1390458db077be4",
+    "2195bdc3cd8912427695f4d0b6c17dc4a9f6832bfeacc73f3ff42f87a48bd72d",
+    "7a0c8e15f650e17b29338b9cae740ffa46f13a18d15c9eb34da92a7e66bbfeb8"
+  ],
+  "torch_version": "2.12.0",
+  "gpu": "NVIDIA RTX A5000",
+  "deterministic_algorithms": true,
+  "cublas_workspace": ":4096:8"
+}

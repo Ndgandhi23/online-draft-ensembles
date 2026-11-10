@@ -1,0 +1,21 @@
+{
+  "upstream_url": "https://github.com/SafeAILab/EAGLE",
+  "branch": "v1",
+  "commit": "4a9cf3a1f6cd4a294e6d30a4e7c77cba246d7ca5",
+  "upstream_patches": [],
+  "source_location": "/tmp/online-eagle-upstream",
+  "dependency_location": "/tmp/online-eagle-deps",
+  "isolated_dependencies": {
+    "sentencepiece": "0.2.3",
+    "protobuf": "7.36.2"
+  },
+  "existing_transformers": "4.57.6",
+  "script_sha256": "25416e33a1135453e22587a264cc9ed3d4efb53bc4822f229a7408af69a53118",
+  "reproduce": [
+    "git clone --branch v1 https://github.com/SafeAILab/EAGLE.git /tmp/online-eagle-upstream",
+    "git -C /tmp/online-eagle-upstream checkout 4a9cf3a1f6cd4a294e6d30a4e7c77cba246d7ca5",
+    "/common/home/djk255/miniforge3/envs/cudaPy/bin/pip install --target /tmp/online-eagle-deps sentencepiece==0.2.3 protobuf==7.36.2",
+    "CUDA_VISIBLE_DEVICES=2 PYTHONPATH=/tmp/online-eagle-deps HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /common/home/djk255/miniforge3/envs/cudaPy/bin/python experiments/online-training/live_probe.py --upstream /tmp/online-eagle-upstream --output experiments/online-training/live_eagle_probe.json"
+  ],
+  "note": "Source and isolated dependencies in /tmp are disposable; source download was authorized; no model downloads or environment changes."
+}

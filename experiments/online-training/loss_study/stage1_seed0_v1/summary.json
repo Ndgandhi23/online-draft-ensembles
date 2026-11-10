@@ -1,0 +1,830 @@
+{
+  "rows": [
+    {
+      "recipe": "feature",
+      "stream": "alternating",
+      "lr": 0.0001,
+      "gain": -0.055208333333333304,
+      "prequential_tau": 3.565625,
+      "frozen_tau": 3.620833333333333,
+      "segment_gains": [
+        0.046875,
+        -0.15,
+        -0.0625
+      ],
+      "clip_frequency": 0.016666666666666666,
+      "training_seconds": 4.738524704989686,
+      "scoring_seconds": 2.8568624240033387,
+      "arm_seconds": 7.980687202998524,
+      "estimated_train_matmul_tflops": 85.563955888128,
+      "context_tokens": 30084,
+      "loss_response_tokens": 19492,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.5625,
+        "code": 4.1875
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/alternating_feature_lr0.0001_repeat0.json"
+    },
+    {
+      "recipe": "feature",
+      "stream": "alternating",
+      "lr": 0.0003,
+      "gain": -0.09999999999999964,
+      "prequential_tau": 3.5208333333333335,
+      "frozen_tau": 3.620833333333333,
+      "segment_gains": [
+        0.0125,
+        -0.19375,
+        -0.11875
+      ],
+      "clip_frequency": 0.008333333333333333,
+      "training_seconds": 5.1769934270269005,
+      "scoring_seconds": 2.850214877995313,
+      "arm_seconds": 8.440652916997351,
+      "estimated_train_matmul_tflops": 85.563955888128,
+      "context_tokens": 30084,
+      "loss_response_tokens": 19492,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.5,
+        "code": 4.3125
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/alternating_feature_lr0.0003_repeat0.json"
+    },
+    {
+      "recipe": "mix0.03",
+      "stream": "alternating",
+      "lr": 0.0001,
+      "gain": 0.035416666666666874,
+      "prequential_tau": 3.65625,
+      "frozen_tau": 3.620833333333333,
+      "segment_gains": [
+        0.075,
+        -0.021875,
+        0.053125
+      ],
+      "clip_frequency": 0.08333333333333333,
+      "training_seconds": 6.44535557301424,
+      "scoring_seconds": 2.8320266980008455,
+      "arm_seconds": 9.658484086998214,
+      "estimated_train_matmul_tflops": 118.777076400128,
+      "context_tokens": 30084,
+      "loss_response_tokens": 19492,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.4375,
+        "code": 4.09375
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/alternating_mix0.03_lr0.0001_repeat0.json"
+    },
+    {
+      "recipe": "mix0.03",
+      "stream": "alternating",
+      "lr": 0.0003,
+      "gain": 0.03333333333333366,
+      "prequential_tau": 3.654166666666667,
+      "frozen_tau": 3.620833333333333,
+      "segment_gains": [
+        0.0375,
+        -0.025,
+        0.0875
+      ],
+      "clip_frequency": 0.075,
+      "training_seconds": 6.342743716020777,
+      "scoring_seconds": 2.816260517018236,
+      "arm_seconds": 9.55822672299837,
+      "estimated_train_matmul_tflops": 118.777076400128,
+      "context_tokens": 30084,
+      "loss_response_tokens": 19492,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.59375,
+        "code": 4.03125
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/alternating_mix0.03_lr0.0003_repeat0.json"
+    },
+    {
+      "recipe": "mix0.1",
+      "stream": "alternating",
+      "lr": 0.0001,
+      "gain": 0.03645833333333348,
+      "prequential_tau": 3.6572916666666666,
+      "frozen_tau": 3.620833333333333,
+      "segment_gains": [
+        -0.025,
+        0.015625,
+        0.11875
+      ],
+      "clip_frequency": 0.575,
+      "training_seconds": 5.737715507992107,
+      "scoring_seconds": 2.784795066992956,
+      "arm_seconds": 8.858692085999792,
+      "estimated_train_matmul_tflops": 118.777076400128,
+      "context_tokens": 30084,
+      "loss_response_tokens": 19492,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.4375,
+        "code": 4.09375
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/alternating_mix0.1_lr0.0001_repeat0.json"
+    },
+    {
+      "recipe": "mix0.1",
+      "stream": "alternating",
+      "lr": 0.0003,
+      "gain": 0.05312500000000009,
+      "prequential_tau": 3.673958333333333,
+      "frozen_tau": 3.620833333333333,
+      "segment_gains": [
+        0.0125,
+        0.015625,
+        0.13125
+      ],
+      "clip_frequency": 0.675,
+      "training_seconds": 5.764771426995139,
+      "scoring_seconds": 2.7906334710096417,
+      "arm_seconds": 8.89328221499818,
+      "estimated_train_matmul_tflops": 118.777076400128,
+      "context_tokens": 30084,
+      "loss_response_tokens": 19492,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.53125,
+        "code": 3.875
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/alternating_mix0.1_lr0.0003_repeat0.json"
+    },
+    {
+      "recipe": "mix0.3",
+      "stream": "alternating",
+      "lr": 0.0001,
+      "gain": 0.019791666666666874,
+      "prequential_tau": 3.640625,
+      "frozen_tau": 3.620833333333333,
+      "segment_gains": [
+        -0.034375,
+        0.0,
+        0.09375
+      ],
+      "clip_frequency": 1.0,
+      "training_seconds": 5.826213763011765,
+      "scoring_seconds": 2.7881191480155394,
+      "arm_seconds": 8.957556779998413,
+      "estimated_train_matmul_tflops": 118.777076400128,
+      "context_tokens": 30084,
+      "loss_response_tokens": 19492,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.4375,
+        "code": 4.09375
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/alternating_mix0.3_lr0.0001_repeat0.json"
+    },
+    {
+      "recipe": "mix0.3",
+      "stream": "alternating",
+      "lr": 0.0003,
+      "gain": 0.06875000000000009,
+      "prequential_tau": 3.689583333333333,
+      "frozen_tau": 3.620833333333333,
+      "segment_gains": [
+        0.025,
+        0.0,
+        0.18125
+      ],
+      "clip_frequency": 1.0,
+      "training_seconds": 5.843305203987256,
+      "scoring_seconds": 2.7905663220226415,
+      "arm_seconds": 8.983465684999828,
+      "estimated_train_matmul_tflops": 118.777076400128,
+      "context_tokens": 30084,
+      "loss_response_tokens": 19492,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.3125,
+        "code": 4.03125
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/alternating_mix0.3_lr0.0003_repeat0.json"
+    },
+    {
+      "recipe": "mix1.0",
+      "stream": "alternating",
+      "lr": 0.0001,
+      "gain": 0.018750000000000266,
+      "prequential_tau": 3.6395833333333334,
+      "frozen_tau": 3.620833333333333,
+      "segment_gains": [
+        -0.03125,
+        -0.00625,
+        0.09375
+      ],
+      "clip_frequency": 1.0,
+      "training_seconds": 5.820910905025812,
+      "scoring_seconds": 2.7902726359970984,
+      "arm_seconds": 8.956615158000204,
+      "estimated_train_matmul_tflops": 118.777076400128,
+      "context_tokens": 30084,
+      "loss_response_tokens": 19492,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.4375,
+        "code": 4.09375
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/alternating_mix1.0_lr0.0001_repeat0.json"
+    },
+    {
+      "recipe": "mix1.0",
+      "stream": "alternating",
+      "lr": 0.0003,
+      "gain": 0.04375000000000018,
+      "prequential_tau": 3.6645833333333333,
+      "frozen_tau": 3.620833333333333,
+      "segment_gains": [
+        0.01875,
+        -0.0375,
+        0.15
+      ],
+      "clip_frequency": 1.0,
+      "training_seconds": 5.828647199981788,
+      "scoring_seconds": 2.789024405006785,
+      "arm_seconds": 8.955261786999472,
+      "estimated_train_matmul_tflops": 118.777076400128,
+      "context_tokens": 30084,
+      "loss_response_tokens": 19492,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.40625,
+        "code": 4.03125
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/alternating_mix1.0_lr0.0003_repeat0.json"
+    },
+    {
+      "recipe": "token",
+      "stream": "alternating",
+      "lr": 0.0001,
+      "gain": 0.02187500000000009,
+      "prequential_tau": 3.642708333333333,
+      "frozen_tau": 3.620833333333333,
+      "segment_gains": [
+        -0.025,
+        -0.015625,
+        0.10625
+      ],
+      "clip_frequency": 1.0,
+      "training_seconds": 6.658241367018491,
+      "scoring_seconds": 2.8835948280102457,
+      "arm_seconds": 9.976260171999456,
+      "estimated_train_matmul_tflops": 118.777076400128,
+      "context_tokens": 30084,
+      "loss_response_tokens": 19492,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.46875,
+        "code": 4.09375
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/alternating_token_lr0.0001_repeat0.json"
+    },
+    {
+      "recipe": "token",
+      "stream": "alternating",
+      "lr": 0.0003,
+      "gain": 0.038541666666666696,
+      "prequential_tau": 3.659375,
+      "frozen_tau": 3.620833333333333,
+      "segment_gains": [
+        0.00625,
+        -0.028125,
+        0.1375
+      ],
+      "clip_frequency": 1.0,
+      "training_seconds": 6.669709149009577,
+      "scoring_seconds": 2.9566914650022227,
+      "arm_seconds": 10.030368323001312,
+      "estimated_train_matmul_tflops": 118.777076400128,
+      "context_tokens": 30084,
+      "loss_response_tokens": 19492,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.4375,
+        "code": 3.9375
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/alternating_token_lr0.0003_repeat0.json"
+    },
+    {
+      "recipe": "feature",
+      "stream": "return",
+      "lr": 0.0001,
+      "gain": -0.042708333333333126,
+      "prequential_tau": 3.434375,
+      "frozen_tau": 3.4770833333333333,
+      "segment_gains": [
+        -0.0375,
+        0.0125,
+        -0.103125
+      ],
+      "clip_frequency": 0.008333333333333333,
+      "training_seconds": 5.043497876009496,
+      "scoring_seconds": 2.751981592984521,
+      "arm_seconds": 8.184931792999123,
+      "estimated_train_matmul_tflops": 82.583267622912,
+      "context_tokens": 29036,
+      "loss_response_tokens": 17972,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.4375,
+        "code": 4.25
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/return_feature_lr0.0001_repeat0.json"
+    },
+    {
+      "recipe": "feature",
+      "stream": "return",
+      "lr": 0.0003,
+      "gain": -0.08854166666666652,
+      "prequential_tau": 3.388541666666667,
+      "frozen_tau": 3.4770833333333333,
+      "segment_gains": [
+        -0.159375,
+        0.015625,
+        -0.121875
+      ],
+      "clip_frequency": 0.008333333333333333,
+      "training_seconds": 4.876060567010427,
+      "scoring_seconds": 2.780307818997244,
+      "arm_seconds": 8.06079674799912,
+      "estimated_train_matmul_tflops": 82.583267622912,
+      "context_tokens": 29036,
+      "loss_response_tokens": 17972,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.46875,
+        "code": 4.1875
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/return_feature_lr0.0003_repeat0.json"
+    },
+    {
+      "recipe": "mix0.03",
+      "stream": "return",
+      "lr": 0.0001,
+      "gain": 0.010416666666666519,
+      "prequential_tau": 3.4875,
+      "frozen_tau": 3.4770833333333333,
+      "segment_gains": [
+        -0.009375,
+        -0.015625,
+        0.05625
+      ],
+      "clip_frequency": 0.13333333333333333,
+      "training_seconds": 6.337987741986581,
+      "scoring_seconds": 2.802075820014579,
+      "arm_seconds": 9.521282816000166,
+      "estimated_train_matmul_tflops": 113.206405414912,
+      "context_tokens": 29036,
+      "loss_response_tokens": 17972,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.53125,
+        "code": 3.9375
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/return_mix0.03_lr0.0001_repeat0.json"
+    },
+    {
+      "recipe": "mix0.03",
+      "stream": "return",
+      "lr": 0.0003,
+      "gain": 0.06458333333333321,
+      "prequential_tau": 3.5416666666666665,
+      "frozen_tau": 3.4770833333333333,
+      "segment_gains": [
+        0.05625,
+        -0.009375,
+        0.146875
+      ],
+      "clip_frequency": 0.10833333333333334,
+      "training_seconds": 6.738962500960042,
+      "scoring_seconds": 2.8938079809959163,
+      "arm_seconds": 10.04031033299907,
+      "estimated_train_matmul_tflops": 113.206405414912,
+      "context_tokens": 29036,
+      "loss_response_tokens": 17972,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.59375,
+        "code": 4.1875
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/return_mix0.03_lr0.0003_repeat0.json"
+    },
+    {
+      "recipe": "mix0.1",
+      "stream": "return",
+      "lr": 0.0001,
+      "gain": 0.02187500000000009,
+      "prequential_tau": 3.4989583333333334,
+      "frozen_tau": 3.4770833333333333,
+      "segment_gains": [
+        0.0,
+        -0.028125,
+        0.09375
+      ],
+      "clip_frequency": 0.65,
+      "training_seconds": 6.762832402029744,
+      "scoring_seconds": 2.88046152298557,
+      "arm_seconds": 10.041791652998654,
+      "estimated_train_matmul_tflops": 113.206405414912,
+      "context_tokens": 29036,
+      "loss_response_tokens": 17972,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.375,
+        "code": 4.09375
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/return_mix0.1_lr0.0001_repeat0.json"
+    },
+    {
+      "recipe": "mix0.1",
+      "stream": "return",
+      "lr": 0.0003,
+      "gain": 0.05624999999999991,
+      "prequential_tau": 3.533333333333333,
+      "frozen_tau": 3.4770833333333333,
+      "segment_gains": [
+        0.065625,
+        0.0125,
+        0.090625
+      ],
+      "clip_frequency": 0.775,
+      "training_seconds": 5.947881819014583,
+      "scoring_seconds": 2.790358489997743,
+      "arm_seconds": 9.111267912001495,
+      "estimated_train_matmul_tflops": 113.206405414912,
+      "context_tokens": 29036,
+      "loss_response_tokens": 17972,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.5,
+        "code": 4.0625
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/return_mix0.1_lr0.0003_repeat0.json"
+    },
+    {
+      "recipe": "mix0.3",
+      "stream": "return",
+      "lr": 0.0001,
+      "gain": 0.016666666666666607,
+      "prequential_tau": 3.49375,
+      "frozen_tau": 3.4770833333333333,
+      "segment_gains": [
+        0.015625,
+        -0.053125,
+        0.0875
+      ],
+      "clip_frequency": 1.0,
+      "training_seconds": 7.14529739698628,
+      "scoring_seconds": 2.9493450180052605,
+      "arm_seconds": 10.545480985001632,
+      "estimated_train_matmul_tflops": 113.206405414912,
+      "context_tokens": 29036,
+      "loss_response_tokens": 17972,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.375,
+        "code": 4.09375
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/return_mix0.3_lr0.0001_repeat0.json"
+    },
+    {
+      "recipe": "mix0.3",
+      "stream": "return",
+      "lr": 0.0003,
+      "gain": 0.035416666666666874,
+      "prequential_tau": 3.5125,
+      "frozen_tau": 3.4770833333333333,
+      "segment_gains": [
+        0.034375,
+        -0.015625,
+        0.0875
+      ],
+      "clip_frequency": 1.0,
+      "training_seconds": 6.441363357997034,
+      "scoring_seconds": 2.822549328997411,
+      "arm_seconds": 9.696235843999602,
+      "estimated_train_matmul_tflops": 113.206405414912,
+      "context_tokens": 29036,
+      "loss_response_tokens": 17972,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.375,
+        "code": 4.09375
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/return_mix0.3_lr0.0003_repeat0.json"
+    },
+    {
+      "recipe": "mix1.0",
+      "stream": "return",
+      "lr": 0.0001,
+      "gain": 0.028125000000000178,
+      "prequential_tau": 3.5052083333333335,
+      "frozen_tau": 3.4770833333333333,
+      "segment_gains": [
+        0.025,
+        -0.05,
+        0.109375
+      ],
+      "clip_frequency": 1.0,
+      "training_seconds": 6.260897991993261,
+      "scoring_seconds": 2.801820711007167,
+      "arm_seconds": 9.434603394998703,
+      "estimated_train_matmul_tflops": 113.206405414912,
+      "context_tokens": 29036,
+      "loss_response_tokens": 17972,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.4375,
+        "code": 4.09375
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/return_mix1.0_lr0.0001_repeat0.json"
+    },
+    {
+      "recipe": "mix1.0",
+      "stream": "return",
+      "lr": 0.0003,
+      "gain": 0.04270833333333357,
+      "prequential_tau": 3.519791666666667,
+      "frozen_tau": 3.4770833333333333,
+      "segment_gains": [
+        0.040625,
+        -0.034375,
+        0.121875
+      ],
+      "clip_frequency": 1.0,
+      "training_seconds": 6.5442987509777595,
+      "scoring_seconds": 2.8668033450048824,
+      "arm_seconds": 9.831558423000388,
+      "estimated_train_matmul_tflops": 113.206405414912,
+      "context_tokens": 29036,
+      "loss_response_tokens": 17972,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.5,
+        "code": 4.09375
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/return_mix1.0_lr0.0003_repeat0.json"
+    },
+    {
+      "recipe": "token",
+      "stream": "return",
+      "lr": 0.0001,
+      "gain": 0.048958333333333215,
+      "prequential_tau": 3.5260416666666665,
+      "frozen_tau": 3.4770833333333333,
+      "segment_gains": [
+        0.04375,
+        -0.046875,
+        0.15
+      ],
+      "clip_frequency": 1.0,
+      "training_seconds": 6.747585470009653,
+      "scoring_seconds": 2.8749929429832264,
+      "arm_seconds": 10.008702063001692,
+      "estimated_train_matmul_tflops": 113.206405414912,
+      "context_tokens": 29036,
+      "loss_response_tokens": 17972,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.4375,
+        "code": 4.09375
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/return_token_lr0.0001_repeat0.json"
+    },
+    {
+      "recipe": "token",
+      "stream": "return",
+      "lr": 0.0003,
+      "gain": 0.015625,
+      "prequential_tau": 3.4927083333333333,
+      "frozen_tau": 3.4770833333333333,
+      "segment_gains": [
+        -0.0125,
+        -0.03125,
+        0.090625
+      ],
+      "clip_frequency": 1.0,
+      "training_seconds": 6.089137505990948,
+      "scoring_seconds": 2.8114783660057583,
+      "arm_seconds": 9.276713006001955,
+      "estimated_train_matmul_tflops": 113.206405414912,
+      "context_tokens": 29036,
+      "loss_response_tokens": 17972,
+      "initial_dev": {
+        "math": 2.40625,
+        "code": 4.09375
+      },
+      "final_dev": {
+        "math": 2.53125,
+        "code": 4.03125
+      },
+      "path": "experiments/online-training/results/loss_study/stage1_seed0_v1/return_token_lr0.0003_repeat0.json"
+    }
+  ],
+  "tuned_per_stream": [
+    {
+      "stream": "return",
+      "recipe": "feature",
+      "lr": 0.0001,
+      "gain": -0.042708333333333126,
+      "delta_tuned_baseline": -0.09895833333333304,
+      "clip_frequency": 0.008333333333333333,
+      "training_seconds": 5.043497876009496,
+      "estimated_train_matmul_tflops": 82.583267622912
+    },
+    {
+      "stream": "return",
+      "recipe": "token",
+      "lr": 0.0001,
+      "gain": 0.048958333333333215,
+      "delta_tuned_baseline": -0.007291666666666696,
+      "clip_frequency": 1.0,
+      "training_seconds": 6.747585470009653,
+      "estimated_train_matmul_tflops": 113.206405414912
+    },
+    {
+      "stream": "return",
+      "recipe": "mix0.03",
+      "lr": 0.0003,
+      "gain": 0.06458333333333321,
+      "delta_tuned_baseline": 0.008333333333333304,
+      "clip_frequency": 0.10833333333333334,
+      "training_seconds": 6.738962500960042,
+      "estimated_train_matmul_tflops": 113.206405414912
+    },
+    {
+      "stream": "return",
+      "recipe": "mix0.1",
+      "lr": 0.0003,
+      "gain": 0.05624999999999991,
+      "delta_tuned_baseline": 0.0,
+      "clip_frequency": 0.775,
+      "training_seconds": 5.947881819014583,
+      "estimated_train_matmul_tflops": 113.206405414912
+    },
+    {
+      "stream": "return",
+      "recipe": "mix0.3",
+      "lr": 0.0003,
+      "gain": 0.035416666666666874,
+      "delta_tuned_baseline": -0.020833333333333037,
+      "clip_frequency": 1.0,
+      "training_seconds": 6.441363357997034,
+      "estimated_train_matmul_tflops": 113.206405414912
+    },
+    {
+      "stream": "return",
+      "recipe": "mix1.0",
+      "lr": 0.0003,
+      "gain": 0.04270833333333357,
+      "delta_tuned_baseline": -0.013541666666666341,
+      "clip_frequency": 1.0,
+      "training_seconds": 6.5442987509777595,
+      "estimated_train_matmul_tflops": 113.206405414912
+    },
+    {
+      "stream": "alternating",
+      "recipe": "feature",
+      "lr": 0.0001,
+      "gain": -0.055208333333333304,
+      "delta_tuned_baseline": -0.10833333333333339,
+      "clip_frequency": 0.016666666666666666,
+      "training_seconds": 4.738524704989686,
+      "estimated_train_matmul_tflops": 85.563955888128
+    },
+    {
+      "stream": "alternating",
+      "recipe": "token",
+      "lr": 0.0003,
+      "gain": 0.038541666666666696,
+      "delta_tuned_baseline": -0.014583333333333393,
+      "clip_frequency": 1.0,
+      "training_seconds": 6.669709149009577,
+      "estimated_train_matmul_tflops": 118.777076400128
+    },
+    {
+      "stream": "alternating",
+      "recipe": "mix0.03",
+      "lr": 0.0001,
+      "gain": 0.035416666666666874,
+      "delta_tuned_baseline": -0.017708333333333215,
+      "clip_frequency": 0.08333333333333333,
+      "training_seconds": 6.44535557301424,
+      "estimated_train_matmul_tflops": 118.777076400128
+    },
+    {
+      "stream": "alternating",
+      "recipe": "mix0.1",
+      "lr": 0.0003,
+      "gain": 0.05312500000000009,
+      "delta_tuned_baseline": 0.0,
+      "clip_frequency": 0.675,
+      "training_seconds": 5.764771426995139,
+      "estimated_train_matmul_tflops": 118.777076400128
+    },
+    {
+      "stream": "alternating",
+      "recipe": "mix0.3",
+      "lr": 0.0003,
+      "gain": 0.06875000000000009,
+      "delta_tuned_baseline": 0.015625,
+      "clip_frequency": 1.0,
+      "training_seconds": 5.843305203987256,
+      "estimated_train_matmul_tflops": 118.777076400128
+    },
+    {
+      "stream": "alternating",
+      "recipe": "mix1.0",
+      "lr": 0.0003,
+      "gain": 0.04375000000000018,
+      "delta_tuned_baseline": -0.009374999999999911,
+      "clip_frequency": 1.0,
+      "training_seconds": 5.828647199981788,
+      "estimated_train_matmul_tflops": 118.777076400128
+    }
+  ],
+  "promotion_gate_pass": false,
+  "total_execution_seconds": 238.3885315,
+  "checks": "24 arms60requests120updates, finite losses/gradient norms, matched chain starts,60 genuine JSONL lines; deterministic duplicate control exact.",
+  "caveats": [
+    "Exploratory seed0 tuning perstream is optimistic; no sealed test/live serving.",
+    "Raw coefficient sum normalization does not equalize gradient scales; token-only clips100%.",
+    "Feature-only saves feedback compute but loses tau on both streams."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "validated": "All starts positive and identical across arms, 60 updates and15300 padded tokens per adapted arm/stream; initial scores identical.",
+  "artifacts_sha256": {
+    "alternating_frozen.json": "5cfb2663b7fa17fd404ffde58b88bfe99aed4e973f662c44fbb6346a0b690a49",
+    "alternating_age_replay.json": "420cc25766df831e6c190a9ae09f8dd0caa1c0cdb21815717781fdeb6626ee1f",
+    "alternating_current_only.json": "96961f1de34b9f1e8df8217d4ab13316be06cb942e2e1dfa4ac6007d25c13540",
+    "summary.json": "9f26db7cbe6d89b4d1861a7f848a31a69afde8f7effdb3c3d14db1504ff3649f",
+    "math_code_return_age_replay.json": "ffb2a72300bbc651e2789814937f6d963e77d168bb43400b74e956905014bc4c",
+    "math_code_return_current_only.json": "79fb2cdd4e33a052eff1b6ce2f166dffd9a77520da646ba61b0bd1b50438f91c",
+    "manifest.json": "70e2fef106cde4a35aefbb5eb664d5aa92addd7e42a44ce2e8acf9fe7d6bc625",
+    "alternating_uniform_replay.json": "55a561be6e58212c0e71e99a91d9876d7cb15b7033233d039c33a99bacdfe93c",
+    "math_code_return_frozen.json": "3c687d1109cf7c9a09f3de65a38fa6e2e992e9e6ebc428f6a58a08a1d37e22fb",
+    "math_code_return_uniform_replay.json": "0213966355265874fd9189b7bdac42362f505a9466e618543a4cbb9f8a586bf7"
+  }
+}

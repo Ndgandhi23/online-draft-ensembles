@@ -1,0 +1,214 @@
+{
+  "rows": [
+    {
+      "horizon": 1,
+      "mode": "reach",
+      "steps": 2,
+      "update_seconds": 0.5594990449972101,
+      "pilot_seconds_including_dev": 1.309487408001587,
+      "estimated_matmul_tflops": 0.36333969408,
+      "dev_response_tokens": 129,
+      "dev_before_top1_by_depth": [
+        0.8139534966890202,
+        0.5968992409780044,
+        0.3875969093899394,
+        0.18604651751906373
+      ],
+      "dev_after_top1_by_depth": [
+        0.7519380075986996,
+        0.4728682163611863,
+        0.29457365270963937,
+        0.16279070287249808
+      ],
+      "dev_before_uniform_loss_by_depth": [
+        0.41212583697119426,
+        0.6451578934987386,
+        0.9114665948143301,
+        1.198030985603037
+      ],
+      "dev_after_uniform_loss_by_depth": [
+        0.43299471823744073,
+        0.691567464854366,
+        0.9887204405873321,
+        1.264644368674404
+      ],
+      "path": "experiments/online-training/results/rollout_gpu_h1_reach_s0_steps2_v2.json"
+    },
+    {
+      "horizon": 1,
+      "mode": "uniform",
+      "steps": 2,
+      "update_seconds": 0.5432691440000781,
+      "pilot_seconds_including_dev": 1.23835072500151,
+      "estimated_matmul_tflops": 0.36333969408,
+      "dev_response_tokens": 129,
+      "dev_before_top1_by_depth": [
+        0.8139534966890202,
+        0.5968992409780044,
+        0.3875969093899394,
+        0.18604651751906373
+      ],
+      "dev_after_top1_by_depth": [
+        0.7519380075986996,
+        0.4728682163611863,
+        0.29457365270963937,
+        0.16279070287249808
+      ],
+      "dev_before_uniform_loss_by_depth": [
+        0.41212583697119426,
+        0.6451578934987386,
+        0.9114665948143301,
+        1.198030985603037
+      ],
+      "dev_after_uniform_loss_by_depth": [
+        0.43299471823744073,
+        0.691567464854366,
+        0.9887204405873321,
+        1.264644368674404
+      ],
+      "path": "experiments/online-training/results/rollout_gpu_h1_uniform_s0_steps2_v2.json"
+    },
+    {
+      "horizon": 2,
+      "mode": "reach",
+      "steps": 2,
+      "update_seconds": 0.6076214390013774,
+      "pilot_seconds_including_dev": 1.4024497480022546,
+      "estimated_matmul_tflops": 0.68342562816,
+      "dev_response_tokens": 129,
+      "dev_before_top1_by_depth": [
+        0.8139534966890202,
+        0.5968992409780044,
+        0.3875969093899394,
+        0.18604651751906373
+      ],
+      "dev_after_top1_by_depth": [
+        0.7596899451211442,
+        0.5813953553059305,
+        0.441860473664232,
+        0.3953488471434098
+      ],
+      "dev_before_uniform_loss_by_depth": [
+        0.41212583697119426,
+        0.6451578934987386,
+        0.9114665948143301,
+        1.198030985603037
+      ],
+      "dev_after_uniform_loss_by_depth": [
+        0.4350551369116288,
+        0.6191129869268847,
+        0.7764234575190285,
+        0.906000345252281
+      ],
+      "path": "experiments/online-training/results/rollout_gpu_h2_reach_s0_steps2_v2.json"
+    },
+    {
+      "horizon": 2,
+      "mode": "uniform",
+      "steps": 2,
+      "update_seconds": 0.5532869220005523,
+      "pilot_seconds_including_dev": 1.280097039998509,
+      "estimated_matmul_tflops": 0.68342562816,
+      "dev_response_tokens": 129,
+      "dev_before_top1_by_depth": [
+        0.8139534966890202,
+        0.5968992409780044,
+        0.3875969093899394,
+        0.18604651751906373
+      ],
+      "dev_after_top1_by_depth": [
+        0.7751938201660333,
+        0.5813953553059305,
+        0.41085271987804145,
+        0.41085271779880966
+      ],
+      "dev_before_uniform_loss_by_depth": [
+        0.41212583697119426,
+        0.6451578934987386,
+        0.9114665948143301,
+        1.198030985603037
+      ],
+      "dev_after_uniform_loss_by_depth": [
+        0.43512260729028274,
+        0.6171884989553644,
+        0.7712676423464635,
+        0.8917617543723232
+      ],
+      "path": "experiments/online-training/results/rollout_gpu_h2_uniform_s0_steps2_v2.json"
+    },
+    {
+      "horizon": 4,
+      "mode": "reach",
+      "steps": 2,
+      "update_seconds": 0.5964741220013821,
+      "pilot_seconds_including_dev": 1.4259770909993676,
+      "estimated_matmul_tflops": 1.32359749632,
+      "dev_response_tokens": 129,
+      "dev_before_top1_by_depth": [
+        0.8139534966890202,
+        0.5968992409780044,
+        0.3875969093899394,
+        0.18604651751906373
+      ],
+      "dev_after_top1_by_depth": [
+        0.8139534966890202,
+        0.5968992268854334,
+        0.38759690754173337,
+        0.3643410956674768
+      ],
+      "dev_before_uniform_loss_by_depth": [
+        0.41212583697119426,
+        0.6451578934987386,
+        0.9114665948143301,
+        1.198030985603037
+      ],
+      "dev_after_uniform_loss_by_depth": [
+        0.4279464940692103,
+        0.6804314029309176,
+        0.8534600032392399,
+        0.9956639279690824
+      ],
+      "path": "experiments/online-training/results/rollout_gpu_h4_reach_s0_steps2_v2.json"
+    },
+    {
+      "horizon": 4,
+      "mode": "uniform",
+      "steps": 2,
+      "update_seconds": 0.622703671000636,
+      "pilot_seconds_including_dev": 1.4451424440012488,
+      "estimated_matmul_tflops": 1.32359749632,
+      "dev_response_tokens": 129,
+      "dev_before_top1_by_depth": [
+        0.8139534966890202,
+        0.5968992409780044,
+        0.3875969093899394,
+        0.18604651751906373
+      ],
+      "dev_after_top1_by_depth": [
+        0.8139534966890202,
+        0.6046511727248052,
+        0.3798449621644131,
+        0.3798449635505676
+      ],
+      "dev_before_uniform_loss_by_depth": [
+        0.41212583697119426,
+        0.6451578934987386,
+        0.9114665948143301,
+        1.198030985603037
+      ],
+      "dev_after_uniform_loss_by_depth": [
+        0.42700873234475306,
+        0.6732427357703217,
+        0.8426375287447789,
+        0.9819360846696898
+      ],
+      "path": "experiments/online-training/results/rollout_gpu_h4_uniform_s0_steps2_v2.json"
+    }
+  ],
+  "caveat": "129 short dev response tokens, two updates per arm, no tau or speed measurement; reach is worse than uniform in this diagnostic.",
+  "command_template": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=1 /common/home/djk255/miniforge3/envs/cudaPy/bin/python experiments/online-training/rollout.py --horizon {1|2|4} --mode {uniform|reach} --steps 2 --dev-prompts 4 --output experiments/online-training/results/rollout_gpu_h{horizon}_{mode}_s0_steps2_v2.json",
+  "execution_context": "Executed with exec_command sandbox_permissions=require_escalated because sandbox hides NVIDIA device files; user authorized GPU execution outside sandbox. cudaPy environment supersedes stale Windows ai-tools path; no installation/download.",
+  "unit_test_command": "OMP_NUM_THREADS=1 /common/home/djk255/miniforge3/envs/cudaPy/bin/python -m unittest discover -s experiments/online-training -p test_rollout.py -v",
+  "unit_test_result": "6 tests PASS, 0.863 seconds",
+  "interpretation": "Two-step training and four short development prompts are strongly unstable diagnostics. Equal optimizer steps are not equal FLOPs across horizons. No tau, end-to-end serving speed, sealed-test performance, or novelty conclusion is supported."
+}

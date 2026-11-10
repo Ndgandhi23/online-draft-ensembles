@@ -1,0 +1,313 @@
+{
+  "reports": {
+    "mathsql": {
+      "mandatory_seconds": {
+        "output": 2.846273049926822,
+        "head1": 3.6783005019860866
+      },
+      "cost_ratio": 0.7738011204875691,
+      "paired_delta_by_request": [
+        0.0,
+        0.0,
+        0.0,
+        -0.125,
+        -0.25,
+        0.375,
+        0.0,
+        0.0,
+        -0.125,
+        0.0,
+        0.375,
+        -0.1875,
+        0.25,
+        -0.0625,
+        0.1875,
+        0.0625,
+        -0.25,
+        0.0625,
+        -0.0625,
+        -0.1875,
+        -0.125,
+        -0.1875,
+        0.0,
+        0.0,
+        0.0,
+        -0.125,
+        0.0,
+        -0.25,
+        0.1875,
+        -0.125,
+        -0.1875,
+        0.1875,
+        0.1875,
+        -0.25,
+        -0.5,
+        0.125,
+        -0.0625,
+        -0.375,
+        0.4375,
+        0.1875,
+        0.3125,
+        -0.125,
+        0.0,
+        -0.4375,
+        0.625,
+        0.1875,
+        -0.125,
+        0.1875,
+        -0.25,
+        -0.5,
+        -0.125,
+        0.25,
+        0.0625,
+        -0.125,
+        -0.1875,
+        -0.0625,
+        0.0,
+        0.5,
+        0.0,
+        -0.1875
+      ],
+      "intervals": {
+        "5": {
+          "mean": -0.013541666666666667,
+          "ci95": [
+            -0.052083333333333336,
+            0.023958333333333335
+          ],
+          "per_seed": [
+            {
+              "mean": -0.013541666666666667,
+              "ci95": [
+                -0.052083333333333336,
+                0.022916666666666665
+              ]
+            }
+          ],
+          "nseeds": 1,
+          "requests_per_seed": 60,
+          "segments": [
+            20,
+            20,
+            20
+          ],
+          "block_length": 5,
+          "bootstrap_draws": 10000,
+          "rng_seed": 20261110,
+          "caveat": "Exploratory paired percentile interval; only three seeds weakly estimate between-seed uncertainty; no serving inference."
+        },
+        "10": {
+          "mean": -0.013541666666666667,
+          "ci95": [
+            -0.04375,
+            0.017708333333333333
+          ],
+          "per_seed": [
+            {
+              "mean": -0.013541666666666667,
+              "ci95": [
+                -0.04375,
+                0.016666666666666666
+              ]
+            }
+          ],
+          "nseeds": 1,
+          "requests_per_seed": 60,
+          "segments": [
+            20,
+            20,
+            20
+          ],
+          "block_length": 10,
+          "bootstrap_draws": 10000,
+          "rng_seed": 20261110,
+          "caveat": "Exploratory paired percentile interval; only three seeds weakly estimate between-seed uncertainty; no serving inference."
+        },
+        "20": {
+          "mean": -0.013541666666666667,
+          "ci95": [
+            -0.013541666666666667,
+            -0.013541666666666667
+          ],
+          "per_seed": [
+            {
+              "mean": -0.013541666666666667,
+              "ci95": [
+                -0.013541666666666667,
+                -0.013541666666666667
+              ]
+            }
+          ],
+          "nseeds": 1,
+          "requests_per_seed": 60,
+          "segments": [
+            20,
+            20,
+            20
+          ],
+          "block_length": 20,
+          "bootstrap_draws": 10000,
+          "rng_seed": 20261110,
+          "caveat": "Exploratory paired percentile interval; only three seeds weakly estimate between-seed uncertainty; no serving inference."
+        }
+      }
+    },
+    "mathcode": {
+      "mandatory_seconds": {
+        "output": 2.9083719360387477,
+        "head1": 3.6426287150316057
+      },
+      "cost_ratio": 0.798426675778707,
+      "paired_delta_by_request": [
+        0.0,
+        0.0,
+        0.0,
+        -0.125,
+        -0.25,
+        0.375,
+        0.0,
+        0.0,
+        -0.125,
+        0.0,
+        0.375,
+        -0.1875,
+        0.25,
+        -0.0625,
+        0.1875,
+        0.0625,
+        -0.25,
+        0.0625,
+        -0.0625,
+        -0.1875,
+        0.125,
+        0.1875,
+        -0.0625,
+        -0.0625,
+        0.0,
+        -0.25,
+        0.0,
+        -0.0625,
+        0.0,
+        0.125,
+        0.0,
+        0.25,
+        0.25,
+        -0.1875,
+        0.1875,
+        0.25,
+        -0.0625,
+        0.0,
+        0.375,
+        0.0625,
+        0.125,
+        -0.125,
+        0.0,
+        -0.375,
+        0.5,
+        0.0625,
+        0.1875,
+        0.125,
+        -0.0625,
+        -0.75,
+        0.0,
+        0.1875,
+        0.0,
+        -0.4375,
+        -0.375,
+        0.0,
+        -0.25,
+        0.5,
+        0.0625,
+        -0.125
+      ],
+      "intervals": {
+        "5": {
+          "mean": 0.007291666666666667,
+          "ci95": [
+            -0.0375,
+            0.053125
+          ],
+          "per_seed": [
+            {
+              "mean": 0.007291666666666667,
+              "ci95": [
+                -0.03854166666666667,
+                0.052083333333333336
+              ]
+            }
+          ],
+          "nseeds": 1,
+          "requests_per_seed": 60,
+          "segments": [
+            20,
+            20,
+            20
+          ],
+          "block_length": 5,
+          "bootstrap_draws": 10000,
+          "rng_seed": 20261110,
+          "caveat": "Exploratory paired percentile interval; only three seeds weakly estimate between-seed uncertainty; no serving inference."
+        },
+        "10": {
+          "mean": 0.007291666666666667,
+          "ci95": [
+            -0.03125,
+            0.04583333333333333
+          ],
+          "per_seed": [
+            {
+              "mean": 0.007291666666666667,
+              "ci95": [
+                -0.03125,
+                0.046875
+              ]
+            }
+          ],
+          "nseeds": 1,
+          "requests_per_seed": 60,
+          "segments": [
+            20,
+            20,
+            20
+          ],
+          "block_length": 10,
+          "bootstrap_draws": 10000,
+          "rng_seed": 20261110,
+          "caveat": "Exploratory paired percentile interval; only three seeds weakly estimate between-seed uncertainty; no serving inference."
+        },
+        "20": {
+          "mean": 0.007291666666666667,
+          "ci95": [
+            0.007291666666666667,
+            0.007291666666666667
+          ],
+          "per_seed": [
+            {
+              "mean": 0.007291666666666667,
+              "ci95": [
+                0.007291666666666667,
+                0.007291666666666667
+              ]
+            }
+          ],
+          "nseeds": 1,
+          "requests_per_seed": 60,
+          "segments": [
+            20,
+            20,
+            20
+          ],
+          "block_length": 20,
+          "bootstrap_draws": 10000,
+          "rng_seed": 20261110,
+          "caveat": "Exploratory paired percentile interval; only three seeds weakly estimate between-seed uncertainty; no serving inference."
+        }
+      }
+    }
+  },
+  "caveats": [
+    "One selected development seed; intervals condition on this stream/selection and do not establish population uncertainty.",
+    "Schedules share math prompts; separate stream intervals must not be combined as independent replications.",
+    "Costs include initialization and all seven update-administration components; no live teacher acquisition or full serving throughput."
+  ]
+}

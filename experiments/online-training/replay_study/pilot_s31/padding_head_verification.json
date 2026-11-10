@@ -1,0 +1,17 @@
+{
+  "item": [
+    "gsm_train11",
+    805
+  ],
+  "unpad_tokens": 124,
+  "padded_tokens": 255,
+  "precision": "float32 no autocast",
+  "losses": [
+    1.6765538454055786,
+    1.6765539646148682
+  ],
+  "max_real_output_abs_diff": 5.6743621826171875e-05,
+  "relative_lora_gradient_norm_difference": 4.705905212176731e-06,
+  "tolerance": 0.001,
+  "passed": true
+}

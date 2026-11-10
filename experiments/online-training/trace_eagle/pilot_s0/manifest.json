@@ -1,0 +1,25 @@
+{
+  "kind": "two-prompt verified target-feature collector feasibility only",
+  "tokens": 32,
+  "seed": 0,
+  "prompts": [
+    "USER: Compute 17 + 28. Explain briefly. ASSISTANT:",
+    "USER: Write a SQL query to sum amount by customer_id in orders. ASSISTANT:"
+  ],
+  "source_sha256": {
+    "trace_eagle.py": "b8c22f0723843f83a2aa068d151886c16663da97e9bd08e1804b7462dbe85b72",
+    "adapter_export.py": "8c0b29a060efb86c3cdbdcc37b900a521722cd79886b83409d0aa22e6d6f04b6"
+  },
+  "upstream_commit": "4a9cf3a1f6cd4a294e6d30a4e7c77cba246d7ca5",
+  "upstream_sha256": {
+    "ea_model.py": "029a983f600e77f37338a0d9b56a2529ffbb17224c0edc0fa531ab73c813f8bb",
+    "utils.py": "9c189c18c744ad9c247ca518a6248de23c37a4a356817726d9c61c0bca68f904"
+  },
+  "dtype": "float32 target and draft",
+  "logical_device_map": "embed/layers0..15/lm cuda0; layers16..31/norm/draft cuda1",
+  "hidden_tolerance": {
+    "rtol": 0.0002,
+    "atol": 0.0002
+  },
+  "costs": "Official baseline and traced decoder separately fully synchronized; target full-forward and label comparisons validation only, separately timed; capture and materialization charged."
+}

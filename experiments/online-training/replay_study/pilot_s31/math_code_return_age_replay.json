@@ -1,0 +1,2198 @@
+{
+  "stream": "math_code_return",
+  "arm": "age_replay",
+  "rows": [
+    {
+      "step": 0,
+      "item": [
+        "gsm_train11",
+        805
+      ],
+      "preupdate": {
+        "tau_chain": 5.375,
+        "top1": 0.875,
+        "starts": [
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          117
+        ],
+        "accepted": [
+          0,
+          2,
+          3,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            805
+          ],
+          "loss": 1.6773109436035156,
+          "grad_norm": 0.8506721258163452,
+          "valid_context_tokens": 124,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 14,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.043520928997168085
+        },
+        {
+          "item": [
+            "gsm_train11",
+            805
+          ],
+          "loss": 1.6692326068878174,
+          "grad_norm": 0.8526723384857178,
+          "valid_context_tokens": 124,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 14,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.05459021299975575
+        }
+      ],
+      "replay_age": null,
+      "distinct_update_sequences": 1,
+      "seconds": 0.1471886129984341
+    },
+    {
+      "step": 1,
+      "item": [
+        "gsm_train11",
+        6
+      ],
+      "preupdate": {
+        "tau_chain": 3.25,
+        "top1": 0.875,
+        "starts": [
+          85,
+          103,
+          121,
+          139,
+          158,
+          176,
+          194,
+          213
+        ],
+        "accepted": [
+          0,
+          3,
+          4,
+          1,
+          4,
+          1,
+          3,
+          2
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            6
+          ],
+          "loss": 1.9765352010726929,
+          "grad_norm": 0.5717426538467407,
+          "valid_context_tokens": 220,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 134,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.039702915000816574
+        },
+        {
+          "item": [
+            "gsm_train11",
+            805
+          ],
+          "loss": 1.621286153793335,
+          "grad_norm": 0.9132667183876038,
+          "valid_context_tokens": 124,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 14,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.037925497999822255
+        }
+      ],
+      "replay_age": 1,
+      "distinct_update_sequences": 2,
+      "seconds": 0.12337585800196393
+    },
+    {
+      "step": 2,
+      "item": [
+        "gsm_train11",
+        853
+      ],
+      "preupdate": {
+        "tau_chain": 1.875,
+        "top1": 0.625,
+        "starts": [
+          96,
+          111,
+          126,
+          142,
+          157,
+          173,
+          188,
+          204
+        ],
+        "accepted": [
+          2,
+          0,
+          2,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            853
+          ],
+          "loss": 1.7863726615905762,
+          "grad_norm": 0.64862060546875,
+          "valid_context_tokens": 211,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 114,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03847944399967673
+        },
+        {
+          "item": [
+            "gsm_train11",
+            805
+          ],
+          "loss": 1.5785369873046875,
+          "grad_norm": 0.8263920545578003,
+          "valid_context_tokens": 124,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 14,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.04071721900254488
+        }
+      ],
+      "replay_age": 2,
+      "distinct_update_sequences": 2,
+      "seconds": 0.13912443799927132
+    },
+    {
+      "step": 3,
+      "item": [
+        "gsm_train11",
+        708
+      ],
+      "preupdate": {
+        "tau_chain": 2.5,
+        "top1": 0.75,
+        "starts": [
+          104,
+          122,
+          141,
+          160,
+          178,
+          197,
+          216,
+          235
+        ],
+        "accepted": [
+          0,
+          3,
+          1,
+          1,
+          0,
+          3,
+          3,
+          1
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            708
+          ],
+          "loss": 1.8014920949935913,
+          "grad_norm": 0.4942155182361603,
+          "valid_context_tokens": 242,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 137,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.04141369300123188
+        },
+        {
+          "item": [
+            "gsm_train11",
+            805
+          ],
+          "loss": 1.5450952053070068,
+          "grad_norm": 0.7050657272338867,
+          "valid_context_tokens": 124,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 14,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03867022299891687
+        }
+      ],
+      "replay_age": 3,
+      "distinct_update_sequences": 2,
+      "seconds": 0.12249088399767061
+    },
+    {
+      "step": 4,
+      "item": [
+        "gsm_train11",
+        202
+      ],
+      "preupdate": {
+        "tau_chain": 1.875,
+        "top1": 0.5,
+        "starts": [
+          97,
+          105,
+          113,
+          121,
+          129,
+          137,
+          145,
+          154
+        ],
+        "accepted": [
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            202
+          ],
+          "loss": 1.9307790994644165,
+          "grad_norm": 0.9814311861991882,
+          "valid_context_tokens": 161,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 63,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.040663119001692394
+        },
+        {
+          "item": [
+            "gsm_train11",
+            853
+          ],
+          "loss": 1.7701102495193481,
+          "grad_norm": 0.7911273837089539,
+          "valid_context_tokens": 211,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 114,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.04592321200107108
+        }
+      ],
+      "replay_age": 2,
+      "distinct_update_sequences": 2,
+      "seconds": 0.12668422400020063
+    },
+    {
+      "step": 5,
+      "item": [
+        "gsm_train11",
+        866
+      ],
+      "preupdate": {
+        "tau_chain": 2.375,
+        "top1": 0.5,
+        "starts": [
+          89,
+          98,
+          108,
+          118,
+          128,
+          138,
+          148,
+          158
+        ],
+        "accepted": [
+          0,
+          3,
+          0,
+          4,
+          0,
+          3,
+          0,
+          1
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            866
+          ],
+          "loss": 1.8348360061645508,
+          "grad_norm": 0.9632471799850464,
+          "valid_context_tokens": 165,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 75,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.05557353499898454
+        },
+        {
+          "item": [
+            "gsm_train11",
+            805
+          ],
+          "loss": 1.515516996383667,
+          "grad_norm": 0.8249934911727905,
+          "valid_context_tokens": 124,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 14,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.04083905700099422
+        }
+      ],
+      "replay_age": 5,
+      "distinct_update_sequences": 2,
+      "seconds": 0.14178697100214777
+    },
+    {
+      "step": 6,
+      "item": [
+        "gsm_train11",
+        293
+      ],
+      "preupdate": {
+        "tau_chain": 4.25,
+        "top1": 0.875,
+        "starts": [
+          102,
+          117,
+          133,
+          149,
+          165,
+          181,
+          197,
+          213
+        ],
+        "accepted": [
+          5,
+          0,
+          4,
+          2,
+          5,
+          4,
+          4,
+          2
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            293
+          ],
+          "loss": 1.660394310951233,
+          "grad_norm": 0.7120745182037354,
+          "valid_context_tokens": 220,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 117,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.04276679499889724
+        },
+        {
+          "item": [
+            "gsm_train11",
+            202
+          ],
+          "loss": 1.8965176343917847,
+          "grad_norm": 1.0628917217254639,
+          "valid_context_tokens": 161,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 63,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.04236901799959014
+        }
+      ],
+      "replay_age": 2,
+      "distinct_update_sequences": 2,
+      "seconds": 0.13078604800102767
+    },
+    {
+      "step": 7,
+      "item": [
+        "gsm_train11",
+        4
+      ],
+      "preupdate": {
+        "tau_chain": 3.5,
+        "top1": 0.75,
+        "starts": [
+          89,
+          100,
+          111,
+          123,
+          134,
+          146,
+          157,
+          169
+        ],
+        "accepted": [
+          0,
+          3,
+          4,
+          3,
+          1,
+          3,
+          6,
+          0
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            4
+          ],
+          "loss": 1.7246885299682617,
+          "grad_norm": 0.9208889007568359,
+          "valid_context_tokens": 176,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 86,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.04381692800234305
+        },
+        {
+          "item": [
+            "gsm_train11",
+            853
+          ],
+          "loss": 1.738591194152832,
+          "grad_norm": 0.8043676018714905,
+          "valid_context_tokens": 211,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 114,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03865785200105165
+        }
+      ],
+      "replay_age": 5,
+      "distinct_update_sequences": 2,
+      "seconds": 0.12694449199989322
+    },
+    {
+      "step": 8,
+      "item": [
+        "gsm_train11",
+        458
+      ],
+      "preupdate": {
+        "tau_chain": 3.75,
+        "top1": 0.75,
+        "starts": [
+          95,
+          107,
+          119,
+          131,
+          143,
+          155,
+          167,
+          179
+        ],
+        "accepted": [
+          0,
+          4,
+          1,
+          0,
+          6,
+          3,
+          2,
+          6
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            458
+          ],
+          "loss": 1.9097201824188232,
+          "grad_norm": 1.597399353981018,
+          "valid_context_tokens": 186,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 90,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.04899950099934358
+        },
+        {
+          "item": [
+            "gsm_train11",
+            866
+          ],
+          "loss": 1.8057982921600342,
+          "grad_norm": 1.0613062381744385,
+          "valid_context_tokens": 165,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 75,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.044373182998242555
+        }
+      ],
+      "replay_age": 3,
+      "distinct_update_sequences": 2,
+      "seconds": 0.14231574599762098
+    },
+    {
+      "step": 9,
+      "item": [
+        "gsm_train11",
+        751
+      ],
+      "preupdate": {
+        "tau_chain": 3.25,
+        "top1": 0.875,
+        "starts": [
+          120,
+          132,
+          145,
+          157,
+          170,
+          182,
+          195,
+          208
+        ],
+        "accepted": [
+          1,
+          0,
+          1,
+          1,
+          4,
+          3,
+          2,
+          6
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            751
+          ],
+          "loss": 1.898303747177124,
+          "grad_norm": 1.2609128952026367,
+          "valid_context_tokens": 215,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 94,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.04194491100133746
+        },
+        {
+          "item": [
+            "gsm_train11",
+            458
+          ],
+          "loss": 1.8908478021621704,
+          "grad_norm": 1.5948110818862915,
+          "valid_context_tokens": 186,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 90,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.040671678998478455
+        }
+      ],
+      "replay_age": 1,
+      "distinct_update_sequences": 2,
+      "seconds": 0.1237031359996763
+    },
+    {
+      "step": 10,
+      "item": [
+        "code_train11",
+        436
+      ],
+      "preupdate": {
+        "tau_chain": 5.0,
+        "top1": 0.875,
+        "starts": [
+          49,
+          76,
+          104,
+          132,
+          159,
+          187,
+          215,
+          243
+        ],
+        "accepted": [
+          6,
+          2,
+          6,
+          2,
+          4,
+          6,
+          6,
+          0
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "code_train11",
+            436
+          ],
+          "loss": 1.3973010778427124,
+          "grad_norm": 0.39003610610961914,
+          "valid_context_tokens": 250,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 200,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.04643851900254958
+        },
+        {
+          "item": [
+            "gsm_train11",
+            853
+          ],
+          "loss": 1.709609866142273,
+          "grad_norm": 0.7613388895988464,
+          "valid_context_tokens": 211,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 114,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.05953915799909737
+        }
+      ],
+      "replay_age": 8,
+      "distinct_update_sequences": 2,
+      "seconds": 0.1613828449990251
+    },
+    {
+      "step": 11,
+      "item": [
+        "code_train11",
+        766
+      ],
+      "preupdate": {
+        "tau_chain": 3.0,
+        "top1": 0.75,
+        "starts": [
+          54,
+          81,
+          109,
+          137,
+          164,
+          192,
+          220,
+          248
+        ],
+        "accepted": [
+          1,
+          0,
+          3,
+          6,
+          3,
+          2,
+          1,
+          0
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "code_train11",
+            766
+          ],
+          "loss": 1.3756085634231567,
+          "grad_norm": 0.4506145417690277,
+          "valid_context_tokens": 255,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 200,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.04706130599879543
+        },
+        {
+          "item": [
+            "gsm_train11",
+            866
+          ],
+          "loss": 1.7767302989959717,
+          "grad_norm": 1.026332139968872,
+          "valid_context_tokens": 165,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 75,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.038670492998789996
+        }
+      ],
+      "replay_age": 6,
+      "distinct_update_sequences": 2,
+      "seconds": 0.1404550389997894
+    },
+    {
+      "step": 12,
+      "item": [
+        "code_train11",
+        133
+      ],
+      "preupdate": {
+        "tau_chain": 2.125,
+        "top1": 0.75,
+        "starts": [
+          51,
+          78,
+          106,
+          134,
+          161,
+          189,
+          217,
+          245
+        ],
+        "accepted": [
+          1,
+          1,
+          0,
+          3,
+          1,
+          2,
+          0,
+          1
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "code_train11",
+            133
+          ],
+          "loss": 1.80719792842865,
+          "grad_norm": 0.4992032051086426,
+          "valid_context_tokens": 252,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 200,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.044222974000149406
+        },
+        {
+          "item": [
+            "gsm_train11",
+            293
+          ],
+          "loss": 1.6371711492538452,
+          "grad_norm": 0.7819252014160156,
+          "valid_context_tokens": 220,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 117,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.05451781400188338
+        }
+      ],
+      "replay_age": 6,
+      "distinct_update_sequences": 2,
+      "seconds": 0.14486654899883433
+    },
+    {
+      "step": 13,
+      "item": [
+        "code_train11",
+        636
+      ],
+      "preupdate": {
+        "tau_chain": 2.875,
+        "top1": 0.75,
+        "starts": [
+          54,
+          81,
+          109,
+          137,
+          164,
+          192,
+          220,
+          248
+        ],
+        "accepted": [
+          0,
+          0,
+          1,
+          4,
+          1,
+          2,
+          1,
+          6
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "code_train11",
+            636
+          ],
+          "loss": 1.590363621711731,
+          "grad_norm": 0.4529861509799957,
+          "valid_context_tokens": 255,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 200,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.039982812999369344
+        },
+        {
+          "item": [
+            "gsm_train11",
+            751
+          ],
+          "loss": 1.8543051481246948,
+          "grad_norm": 1.1689389944076538,
+          "valid_context_tokens": 215,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 94,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.053868967999733286
+        }
+      ],
+      "replay_age": 4,
+      "distinct_update_sequences": 2,
+      "seconds": 0.13417220300107147
+    },
+    {
+      "step": 14,
+      "item": [
+        "code_train11",
+        882
+      ],
+      "preupdate": {
+        "tau_chain": 4.25,
+        "top1": 1.0,
+        "starts": [
+          59,
+          83,
+          107,
+          131,
+          155,
+          179,
+          203,
+          227
+        ],
+        "accepted": [
+          6,
+          6,
+          3,
+          2,
+          4,
+          2,
+          1,
+          2
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "code_train11",
+            882
+          ],
+          "loss": 1.5502808094024658,
+          "grad_norm": 0.4470016062259674,
+          "valid_context_tokens": 234,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 174,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.051885721000871854
+        },
+        {
+          "item": [
+            "gsm_train11",
+            866
+          ],
+          "loss": 1.7487781047821045,
+          "grad_norm": 0.9519363045692444,
+          "valid_context_tokens": 165,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 75,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.051233775997388875
+        }
+      ],
+      "replay_age": 9,
+      "distinct_update_sequences": 2,
+      "seconds": 0.1513528249997762
+    },
+    {
+      "step": 15,
+      "item": [
+        "code_train11",
+        839
+      ],
+      "preupdate": {
+        "tau_chain": 4.375,
+        "top1": 1.0,
+        "starts": [
+          53,
+          80,
+          108,
+          136,
+          163,
+          191,
+          219,
+          247
+        ],
+        "accepted": [
+          1,
+          1,
+          4,
+          5,
+          3,
+          3,
+          4,
+          6
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "code_train11",
+            839
+          ],
+          "loss": 1.4235215187072754,
+          "grad_norm": 0.4580553472042084,
+          "valid_context_tokens": 254,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 200,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.05166133300008369
+        },
+        {
+          "item": [
+            "gsm_train11",
+            751
+          ],
+          "loss": 1.8313868045806885,
+          "grad_norm": 1.100892424583435,
+          "valid_context_tokens": 215,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 94,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03757047000181046
+        }
+      ],
+      "replay_age": 6,
+      "distinct_update_sequences": 2,
+      "seconds": 0.1419507890022942
+    },
+    {
+      "step": 16,
+      "item": [
+        "code_train11",
+        368
+      ],
+      "preupdate": {
+        "tau_chain": 3.75,
+        "top1": 0.875,
+        "starts": [
+          56,
+          76,
+          97,
+          117,
+          138,
+          158,
+          179,
+          200
+        ],
+        "accepted": [
+          1,
+          1,
+          6,
+          2,
+          3,
+          6,
+          3,
+          0
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "code_train11",
+            368
+          ],
+          "loss": 1.5607835054397583,
+          "grad_norm": 0.5665866136550903,
+          "valid_context_tokens": 207,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 150,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03892126999926404
+        },
+        {
+          "item": [
+            "code_train11",
+            839
+          ],
+          "loss": 1.4179697036743164,
+          "grad_norm": 0.42454373836517334,
+          "valid_context_tokens": 254,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 200,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03846300499935751
+        }
+      ],
+      "replay_age": 1,
+      "distinct_update_sequences": 2,
+      "seconds": 0.11775339700034237
+    },
+    {
+      "step": 17,
+      "item": [
+        "code_train11",
+        7
+      ],
+      "preupdate": {
+        "tau_chain": 4.375,
+        "top1": 0.875,
+        "starts": [
+          52,
+          79,
+          107,
+          135,
+          162,
+          190,
+          218,
+          246
+        ],
+        "accepted": [
+          6,
+          3,
+          6,
+          2,
+          5,
+          0,
+          4,
+          1
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "code_train11",
+            7
+          ],
+          "loss": 1.4844692945480347,
+          "grad_norm": 0.3820052444934845,
+          "valid_context_tokens": 253,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 200,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03953444699800457
+        },
+        {
+          "item": [
+            "code_train11",
+            436
+          ],
+          "loss": 1.3863112926483154,
+          "grad_norm": 0.32746806740760803,
+          "valid_context_tokens": 250,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 200,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.038284356000076514
+        }
+      ],
+      "replay_age": 7,
+      "distinct_update_sequences": 2,
+      "seconds": 0.11774183699890273
+    },
+    {
+      "step": 18,
+      "item": [
+        "code_train11",
+        425
+      ],
+      "preupdate": {
+        "tau_chain": 3.125,
+        "top1": 1.0,
+        "starts": [
+          48,
+          75,
+          103,
+          131,
+          158,
+          186,
+          214,
+          242
+        ],
+        "accepted": [
+          3,
+          3,
+          6,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "code_train11",
+            425
+          ],
+          "loss": 1.7158706188201904,
+          "grad_norm": 0.4857736825942993,
+          "valid_context_tokens": 249,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 200,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03992016399934073
+        },
+        {
+          "item": [
+            "gsm_train11",
+            4
+          ],
+          "loss": 1.7015650272369385,
+          "grad_norm": 0.9511808753013611,
+          "valid_context_tokens": 176,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 86,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.038342503998137545
+        }
+      ],
+      "replay_age": 11,
+      "distinct_update_sequences": 2,
+      "seconds": 0.11890268700153683
+    },
+    {
+      "step": 19,
+      "item": [
+        "code_train11",
+        51
+      ],
+      "preupdate": {
+        "tau_chain": 3.25,
+        "top1": 0.75,
+        "starts": [
+          52,
+          70,
+          89,
+          108,
+          126,
+          145,
+          164,
+          183
+        ],
+        "accepted": [
+          1,
+          5,
+          0,
+          1,
+          0,
+          6,
+          3,
+          2
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "code_train11",
+            51
+          ],
+          "loss": 1.8556175231933594,
+          "grad_norm": 0.624588131904602,
+          "valid_context_tokens": 190,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 137,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03914428099960787
+        },
+        {
+          "item": [
+            "gsm_train11",
+            853
+          ],
+          "loss": 1.6771330833435059,
+          "grad_norm": 0.7397189140319824,
+          "valid_context_tokens": 211,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 114,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03812598600052297
+        }
+      ],
+      "replay_age": 17,
+      "distinct_update_sequences": 2,
+      "seconds": 0.11509201499939081
+    },
+    {
+      "step": 20,
+      "item": [
+        "gsm_train11",
+        811
+      ],
+      "preupdate": {
+        "tau_chain": 2.625,
+        "top1": 0.875,
+        "starts": [
+          94,
+          115,
+          136,
+          157,
+          179,
+          200,
+          221,
+          243
+        ],
+        "accepted": [
+          1,
+          0,
+          4,
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            811
+          ],
+          "loss": 1.871930718421936,
+          "grad_norm": 1.1447941064834595,
+          "valid_context_tokens": 250,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 155,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03915615900041303
+        },
+        {
+          "item": [
+            "code_train11",
+            368
+          ],
+          "loss": 1.546024203300476,
+          "grad_norm": 0.46268951892852783,
+          "valid_context_tokens": 207,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 150,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03814675600006012
+        }
+      ],
+      "replay_age": 4,
+      "distinct_update_sequences": 2,
+      "seconds": 0.1177535960014211
+    },
+    {
+      "step": 21,
+      "item": [
+        "gsm_train11",
+        636
+      ],
+      "preupdate": {
+        "tau_chain": 3.0,
+        "top1": 0.625,
+        "starts": [
+          128,
+          133,
+          138,
+          143,
+          148,
+          153,
+          158,
+          163
+        ],
+        "accepted": [
+          0,
+          4,
+          5,
+          2,
+          0,
+          0,
+          2,
+          3
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            636
+          ],
+          "loss": 2.014162302017212,
+          "grad_norm": 1.9580121040344238,
+          "valid_context_tokens": 170,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 41,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03826167700026417
+        },
+        {
+          "item": [
+            "code_train11",
+            766
+          ],
+          "loss": 1.3603477478027344,
+          "grad_norm": 0.29912757873535156,
+          "valid_context_tokens": 255,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 200,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03795764800088364
+        }
+      ],
+      "replay_age": 10,
+      "distinct_update_sequences": 2,
+      "seconds": 0.11443814899757854
+    },
+    {
+      "step": 22,
+      "item": [
+        "gsm_train11",
+        160
+      ],
+      "preupdate": {
+        "tau_chain": 3.625,
+        "top1": 0.875,
+        "starts": [
+          94,
+          100,
+          107,
+          114,
+          121,
+          128,
+          135,
+          142
+        ],
+        "accepted": [
+          0,
+          1,
+          5,
+          4,
+          1,
+          6,
+          2,
+          2
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            160
+          ],
+          "loss": 1.8515336513519287,
+          "grad_norm": 2.1333413124084473,
+          "valid_context_tokens": 149,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 54,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03851728399968124
+        },
+        {
+          "item": [
+            "code_train11",
+            51
+          ],
+          "loss": 1.8393161296844482,
+          "grad_norm": 0.5451673269271851,
+          "valid_context_tokens": 190,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 137,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03780060799908824
+        }
+      ],
+      "replay_age": 3,
+      "distinct_update_sequences": 2,
+      "seconds": 0.11469874699832872
+    },
+    {
+      "step": 23,
+      "item": [
+        "gsm_train11",
+        426
+      ],
+      "preupdate": {
+        "tau_chain": 2.125,
+        "top1": 0.625,
+        "starts": [
+          76,
+          79,
+          82,
+          85,
+          89,
+          92,
+          95,
+          99
+        ],
+        "accepted": [
+          0,
+          2,
+          0,
+          2,
+          0,
+          1,
+          3,
+          1
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            426
+          ],
+          "loss": 2.237487316131592,
+          "grad_norm": 2.3076703548431396,
+          "valid_context_tokens": 106,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 29,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03844947400284582
+        },
+        {
+          "item": [
+            "code_train11",
+            368
+          ],
+          "loss": 1.5337998867034912,
+          "grad_norm": 0.4540817439556122,
+          "valid_context_tokens": 207,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 150,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03846854400035227
+        }
+      ],
+      "replay_age": 7,
+      "distinct_update_sequences": 2,
+      "seconds": 0.11115904200050863
+    },
+    {
+      "step": 24,
+      "item": [
+        "gsm_train11",
+        679
+      ],
+      "preupdate": {
+        "tau_chain": 2.375,
+        "top1": 0.625,
+        "starts": [
+          134,
+          137,
+          141,
+          145,
+          148,
+          152,
+          156,
+          160
+        ],
+        "accepted": [
+          1,
+          0,
+          5,
+          1,
+          0,
+          0,
+          2,
+          2
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            679
+          ],
+          "loss": 2.0998141765594482,
+          "grad_norm": 1.854057788848877,
+          "valid_context_tokens": 167,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 32,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03800564799894346
+        },
+        {
+          "item": [
+            "code_train11",
+            51
+          ],
+          "loss": 1.825698733329773,
+          "grad_norm": 0.533190131187439,
+          "valid_context_tokens": 190,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 137,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.037783917996421224
+        }
+      ],
+      "replay_age": 5,
+      "distinct_update_sequences": 2,
+      "seconds": 0.11413852099940414
+    },
+    {
+      "step": 25,
+      "item": [
+        "gsm_train11",
+        341
+      ],
+      "preupdate": {
+        "tau_chain": 3.0,
+        "top1": 0.75,
+        "starts": [
+          80,
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          116
+        ],
+        "accepted": [
+          0,
+          6,
+          2,
+          1,
+          1,
+          0,
+          3,
+          3
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            341
+          ],
+          "loss": 2.0997273921966553,
+          "grad_norm": 1.7593235969543457,
+          "valid_context_tokens": 123,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 42,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03825341600168031
+        },
+        {
+          "item": [
+            "code_train11",
+            368
+          ],
+          "loss": 1.5225392580032349,
+          "grad_norm": 0.4795956015586853,
+          "valid_context_tokens": 207,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 150,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.047068584000953706
+        }
+      ],
+      "replay_age": 9,
+      "distinct_update_sequences": 2,
+      "seconds": 0.12117512300028466
+    },
+    {
+      "step": 26,
+      "item": [
+        "gsm_train11",
+        284
+      ],
+      "preupdate": {
+        "tau_chain": 2.875,
+        "top1": 0.625,
+        "starts": [
+          75,
+          98,
+          122,
+          146,
+          169,
+          193,
+          217,
+          241
+        ],
+        "accepted": [
+          0,
+          0,
+          3,
+          2,
+          6,
+          0,
+          3,
+          1
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            284
+          ],
+          "loss": 1.9628009796142578,
+          "grad_norm": 1.0528768301010132,
+          "valid_context_tokens": 248,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 172,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.0389728810005181
+        },
+        {
+          "item": [
+            "gsm_train11",
+            636
+          ],
+          "loss": 1.9588656425476074,
+          "grad_norm": 1.4865186214447021,
+          "valid_context_tokens": 170,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 41,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.037860707998333964
+        }
+      ],
+      "replay_age": 5,
+      "distinct_update_sequences": 2,
+      "seconds": 0.12763064799946733
+    },
+    {
+      "step": 27,
+      "item": [
+        "gsm_train11",
+        762
+      ],
+      "preupdate": {
+        "tau_chain": 3.5,
+        "top1": 0.75,
+        "starts": [
+          76,
+          83,
+          90,
+          97,
+          104,
+          111,
+          118,
+          125
+        ],
+        "accepted": [
+          0,
+          4,
+          5,
+          4,
+          0,
+          1,
+          4,
+          2
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            762
+          ],
+          "loss": 1.8281607627868652,
+          "grad_norm": 1.3023077249526978,
+          "valid_context_tokens": 132,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 55,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03976662500281236
+        },
+        {
+          "item": [
+            "gsm_train11",
+            426
+          ],
+          "loss": 2.1731247901916504,
+          "grad_norm": 2.1249239444732666,
+          "valid_context_tokens": 106,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 29,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.037956297001073835
+        }
+      ],
+      "replay_age": 4,
+      "distinct_update_sequences": 2,
+      "seconds": 0.11498745400240296
+    },
+    {
+      "step": 28,
+      "item": [
+        "gsm_train11",
+        530
+      ],
+      "preupdate": {
+        "tau_chain": 3.625,
+        "top1": 0.875,
+        "starts": [
+          97,
+          114,
+          131,
+          148,
+          165,
+          182,
+          199,
+          216
+        ],
+        "accepted": [
+          4,
+          1,
+          0,
+          5,
+          1,
+          2,
+          2,
+          6
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            530
+          ],
+          "loss": 1.8186005353927612,
+          "grad_norm": 0.9840254783630371,
+          "valid_context_tokens": 223,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 125,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03834595499938587
+        },
+        {
+          "item": [
+            "gsm_train11",
+            762
+          ],
+          "loss": 1.8155845403671265,
+          "grad_norm": 1.2525914907455444,
+          "valid_context_tokens": 132,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 55,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.0388400920019194
+        }
+      ],
+      "replay_age": 1,
+      "distinct_update_sequences": 2,
+      "seconds": 0.11612589800279238
+    },
+    {
+      "step": 29,
+      "item": [
+        "gsm_train11",
+        291
+      ],
+      "preupdate": {
+        "tau_chain": 2.375,
+        "top1": 0.375,
+        "starts": [
+          85,
+          92,
+          99,
+          107,
+          114,
+          122,
+          129,
+          137
+        ],
+        "accepted": [
+          0,
+          0,
+          0,
+          1,
+          4,
+          0,
+          0,
+          6
+        ],
+        "nstarts": 8
+      },
+      "updates": [
+        {
+          "item": [
+            "gsm_train11",
+            291
+          ],
+          "loss": 1.8053154945373535,
+          "grad_norm": 1.1479392051696777,
+          "valid_context_tokens": 144,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 58,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.03872127199792885
+        },
+        {
+          "item": [
+            "gsm_train11",
+            762
+          ],
+          "loss": 1.8000565767288208,
+          "grad_norm": 1.1769341230392456,
+          "valid_context_tokens": 132,
+          "padded_context_tokens": 255,
+          "recursive_context_tokens": 765,
+          "response_tokens": 55,
+          "estimated_matmul_flops": 1550843904000,
+          "update_seconds": 0.037939037996693514
+        }
+      ],
+      "replay_age": 2,
+      "distinct_update_sequences": 2,
+      "seconds": 0.1138658130003023
+    }
+  ],
+  "final_dev": [
+    {
+      "item": [
+        "math_dev11",
+        122
+      ],
+      "score": {
+        "tau_chain": 4.0,
+        "top1": 1.0,
+        "starts": [
+          75,
+          76,
+          77,
+          78
+        ],
+        "accepted": [
+          2,
+          1,
+          5,
+          4
+        ],
+        "nstarts": 4
+      }
+    },
+    {
+      "item": [
+        "math_dev11",
+        70
+      ],
+      "score": {
+        "tau_chain": 3.625,
+        "top1": 0.75,
+        "starts": [
+          93,
+          112,
+          132,
+          152,
+          172,
+          192,
+          212,
+          232
+        ],
+        "accepted": [
+          0,
+          1,
+          2,
+          6,
+          2,
+          4,
+          0,
+          6
+        ],
+        "nstarts": 8
+      }
+    },
+    {
+      "item": [
+        "math_dev11",
+        38
+      ],
+      "score": {
+        "tau_chain": 3.375,
+        "top1": 0.75,
+        "starts": [
+          72,
+          77,
+          83,
+          88,
+          94,
+          99,
+          105,
+          111
+        ],
+        "accepted": [
+          0,
+          4,
+          0,
+          1,
+          5,
+          3,
+          3,
+          3
+        ],
+        "nstarts": 8
+      }
+    },
+    {
+      "item": [
+        "math_dev11",
+        106
+      ],
+      "score": {
+        "tau_chain": 2.875,
+        "top1": 0.625,
+        "starts": [
+          101,
+          105,
+          109,
+          113,
+          117,
+          121,
+          125,
+          129
+        ],
+        "accepted": [
+          0,
+          6,
+          0,
+          3,
+          0,
+          2,
+          3,
+          1
+        ],
+        "nstarts": 8
+      }
+    },
+    {
+      "item": [
+        "code_dev11",
+        129
+      ],
+      "score": {
+        "tau_chain": 4.75,
+        "top1": 0.875,
+        "starts": [
+          53,
+          80,
+          108,
+          136,
+          163,
+          191,
+          219,
+          247
+        ],
+        "accepted": [
+          0,
+          3,
+          6,
+          6,
+          6,
+          1,
+          5,
+          3
+        ],
+        "nstarts": 8
+      }
+    },
+    {
+      "item": [
+        "code_dev11",
+        112
+      ],
+      "score": {
+        "tau_chain": 5.375,
+        "top1": 0.75,
+        "starts": [
+          53,
+          80,
+          108,
+          136,
+          163,
+          191,
+          219,
+          247
+        ],
+        "accepted": [
+          6,
+          6,
+          5,
+          6,
+          6,
+          6,
+          0,
+          0
+        ],
+        "nstarts": 8
+      }
+    },
+    {
+      "item": [
+        "code_dev11",
+        104
+      ],
+      "score": {
+        "tau_chain": 2.625,
+        "top1": 0.875,
+        "starts": [
+          51,
+          78,
+          106,
+          134,
+          161,
+          189,
+          217,
+          245
+        ],
+        "accepted": [
+          3,
+          1,
+          2,
+          2,
+          1,
+          1,
+          0,
+          3
+        ],
+        "nstarts": 8
+      }
+    },
+    {
+      "item": [
+        "code_dev11",
+        116
+      ],
+      "score": {
+        "tau_chain": 2.75,
+        "top1": 0.875,
+        "starts": [
+          64,
+          89,
+          114,
+          139,
+          164,
+          189,
+          214,
+          240
+        ],
+        "accepted": [
+          1,
+          6,
+          1,
+          2,
+          2,
+          0,
+          1,
+          1
+        ],
+        "nstarts": 8
+      }
+    }
+  ]
+}

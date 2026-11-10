@@ -1,0 +1,13 @@
+{
+  "source_sha256": {
+    "experiments/MoEficationSetUp/code/e3_views.py": "f3f6d9cea281425357de01c230fb14a6b0a8202b9e8913c9a4b6f6f560fa43e5",
+    "experiments/MoEficationSetUp/code/e6_sim.py": "89bff74c8da988b6adbe8e63da82f025b56a5265d3448fd8c9bd4484ac421506",
+    "experiments/MoEficationSetUp/code/e11_lora.py": "e8cd696bd504401618e203f0b070a6fae9515f5bbbe17f6171de49239cc49640",
+    "experiments/MoEficationSetUp/code/moe.py": "e67a0f03753b54f077c9986c9fb7ecc85828cf0f6b9be4cd25952e7cbf31d09c",
+    "experiments/online-training/results/optimizer_study/PREREG.md": "8b2ef12c6146557c38c0293d53428c6a7a6ff38c1d20f54e09951c19f0be8cc7",
+    "experiments/online-training/test_optimizer_study.py": "8db57b7bb2de0c3854c0253ec8da6dc9c94477496bf03047aa4969bb99e2c345"
+  },
+  "unit_test_command": "OMP_NUM_THREADS=1 /common/home/djk255/miniforge3/envs/cudaPy/bin/python -m unittest discover -s experiments/online-training -p test_optimizer_study.py -v",
+  "unit_test_result": "3 PASS in1.505 seconds",
+  "actual_execution_scope": "GPU0 via require_escalated, existing cache only; no downloads. Total execution125.772 seconds."
+}

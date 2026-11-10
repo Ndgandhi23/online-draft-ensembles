@@ -1,0 +1,647 @@
+{
+  "manifest": {
+    "kind": "two-prompt verified target-feature collector feasibility only",
+    "tokens": 32,
+    "seed": 0,
+    "prompts": [
+      "USER: Compute 17 + 28. Explain briefly. ASSISTANT:",
+      "USER: Write a SQL query to sum amount by customer_id in orders. ASSISTANT:"
+    ],
+    "source_sha256": {
+      "trace_eagle.py": "b8c22f0723843f83a2aa068d151886c16663da97e9bd08e1804b7462dbe85b72",
+      "adapter_export.py": "8c0b29a060efb86c3cdbdcc37b900a521722cd79886b83409d0aa22e6d6f04b6"
+    },
+    "upstream_commit": "4a9cf3a1f6cd4a294e6d30a4e7c77cba246d7ca5",
+    "upstream_sha256": {
+      "ea_model.py": "029a983f600e77f37338a0d9b56a2529ffbb17224c0edc0fa531ab73c813f8bb",
+      "utils.py": "9c189c18c744ad9c247ca518a6248de23c37a4a356817726d9c61c0bca68f904"
+    },
+    "dtype": "float32 target and draft",
+    "logical_device_map": "embed/layers0..15/lm cuda0; layers16..31/norm/draft cuda1",
+    "hidden_tolerance": {
+      "rtol": 0.0002,
+      "atol": 0.0002
+    },
+    "costs": "Official baseline and traced decoder separately fully synchronized; target full-forward and label comparisons validation only, separately timed; capture and materialization charged."
+  },
+  "setup_seconds": 25.46592667400182,
+  "devices": [
+    "NVIDIA RTX A5000",
+    "NVIDIA RTX A5000"
+  ],
+  "strict_cuda_determinism": true,
+  "rows": [
+    {
+      "prompt_index": 0,
+      "prompt": "USER: Compute 17 + 28. Explain briefly. ASSISTANT:",
+      "prompt_tokens": 23,
+      "raw_response_tokens": 33,
+      "useful_response_tokens": 32,
+      "raw_token_ids": [
+        1763,
+        10272,
+        29871,
+        29896,
+        29955,
+        718,
+        29871,
+        29906,
+        29947,
+        29892,
+        591,
+        3763,
+        788,
+        278,
+        13340,
+        4208,
+        29901,
+        13,
+        13,
+        29896,
+        718,
+        29871,
+        29955,
+        353,
+        29871,
+        29947,
+        13,
+        29947,
+        718,
+        29871,
+        29906,
+        353,
+        29871
+      ],
+      "useful_token_ids": [
+        1763,
+        10272,
+        29871,
+        29896,
+        29955,
+        718,
+        29871,
+        29906,
+        29947,
+        29892,
+        591,
+        3763,
+        788,
+        278,
+        13340,
+        4208,
+        29901,
+        13,
+        13,
+        29896,
+        718,
+        29871,
+        29955,
+        353,
+        29871,
+        29947,
+        13,
+        29947,
+        718,
+        29871,
+        29906,
+        353
+      ],
+      "raw_output_equal_official": true,
+      "hidden_allclose": true,
+      "max_hidden_abs_difference": 0.00013440847396850586,
+      "greedy_labels_exact": true,
+      "label_count": 32,
+      "available_through_required_Lminus2": true,
+      "all_normalized_positions_available": true,
+      "trace_feature_bytes": 917504,
+      "cycles": [
+        {
+          "cycle": 0,
+          "previous_length": 23,
+          "accepted_draft_tokens": 3,
+          "emitted_tokens": 4,
+          "output_positions": [
+            23,
+            24,
+            25,
+            26
+          ],
+          "tree_nodes": [
+            0,
+            2,
+            8,
+            20
+          ]
+        },
+        {
+          "cycle": 1,
+          "previous_length": 27,
+          "accepted_draft_tokens": 5,
+          "emitted_tokens": 6,
+          "output_positions": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ],
+          "tree_nodes": [
+            0,
+            1,
+            5,
+            13,
+            21,
+            24
+          ]
+        },
+        {
+          "cycle": 2,
+          "previous_length": 33,
+          "accepted_draft_tokens": 2,
+          "emitted_tokens": 3,
+          "output_positions": [
+            33,
+            34,
+            35
+          ],
+          "tree_nodes": [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "cycle": 3,
+          "previous_length": 36,
+          "accepted_draft_tokens": 0,
+          "emitted_tokens": 1,
+          "output_positions": [
+            36
+          ],
+          "tree_nodes": [
+            0
+          ]
+        },
+        {
+          "cycle": 4,
+          "previous_length": 37,
+          "accepted_draft_tokens": 1,
+          "emitted_tokens": 2,
+          "output_positions": [
+            37,
+            38
+          ],
+          "tree_nodes": [
+            0,
+            4
+          ]
+        },
+        {
+          "cycle": 5,
+          "previous_length": 39,
+          "accepted_draft_tokens": 3,
+          "emitted_tokens": 4,
+          "output_positions": [
+            39,
+            40,
+            41,
+            42
+          ],
+          "tree_nodes": [
+            0,
+            2,
+            8,
+            20
+          ]
+        },
+        {
+          "cycle": 6,
+          "previous_length": 43,
+          "accepted_draft_tokens": 3,
+          "emitted_tokens": 4,
+          "output_positions": [
+            43,
+            44,
+            45,
+            46
+          ],
+          "tree_nodes": [
+            0,
+            1,
+            7,
+            19
+          ]
+        },
+        {
+          "cycle": 7,
+          "previous_length": 47,
+          "accepted_draft_tokens": 2,
+          "emitted_tokens": 3,
+          "output_positions": [
+            47,
+            48,
+            49
+          ],
+          "tree_nodes": [
+            0,
+            1,
+            5
+          ]
+        },
+        {
+          "cycle": 8,
+          "previous_length": 50,
+          "accepted_draft_tokens": 2,
+          "emitted_tokens": 3,
+          "output_positions": [
+            50,
+            51,
+            52
+          ],
+          "tree_nodes": [
+            0,
+            1,
+            5
+          ]
+        },
+        {
+          "cycle": 9,
+          "previous_length": 53,
+          "accepted_draft_tokens": 2,
+          "emitted_tokens": 3,
+          "output_positions": [
+            53,
+            54,
+            55
+          ],
+          "tree_nodes": [
+            0,
+            1,
+            5
+          ]
+        }
+      ],
+      "pending_correction_not_output": [
+        [
+          29896
+        ]
+      ],
+      "zero_draft_extension_cycles": 1,
+      "warmup_seconds": 1.6484400629997253,
+      "official_decoder_seconds": 0.8273373599986371,
+      "traced_decoder_seconds": 0.8405226680006308,
+      "capture_host_seconds": 0.01528530900759506,
+      "capture_cuda_event_ms": 12.115327899809927,
+      "training_materialization_seconds": 0.0003386169992154464,
+      "diagnostic_full_teacher_forward_seconds": 0.07665155099675758,
+      "diagnostic_label_check_seconds": 0.0014267580008890945,
+      "training_mask_positions": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "stop_reason": "token_cap",
+      "useful_stop": "token_cap",
+      "artifact_copy_and_save_seconds": 0.004910777999612037
+    },
+    {
+      "prompt_index": 1,
+      "prompt": "USER: Write a SQL query to sum amount by customer_id in orders. ASSISTANT:",
+      "prompt_tokens": 23,
+      "raw_response_tokens": 35,
+      "useful_response_tokens": 32,
+      "raw_token_ids": [
+        17090,
+        366,
+        505,
+        263,
+        1591,
+        4257,
+        421,
+        20488,
+        29952,
+        411,
+        4341,
+        421,
+        15539,
+        29918,
+        333,
+        1673,
+        421,
+        14506,
+        1673,
+        322,
+        421,
+        2098,
+        29918,
+        1256,
+        1673,
+        366,
+        508,
+        671,
+        278,
+        1494,
+        3758,
+        2346,
+        304,
+        2533,
+        278
+      ],
+      "useful_token_ids": [
+        17090,
+        366,
+        505,
+        263,
+        1591,
+        4257,
+        421,
+        20488,
+        29952,
+        411,
+        4341,
+        421,
+        15539,
+        29918,
+        333,
+        1673,
+        421,
+        14506,
+        1673,
+        322,
+        421,
+        2098,
+        29918,
+        1256,
+        1673,
+        366,
+        508,
+        671,
+        278,
+        1494,
+        3758,
+        2346
+      ],
+      "raw_output_equal_official": true,
+      "hidden_allclose": true,
+      "max_hidden_abs_difference": 7.62939453125e-05,
+      "greedy_labels_exact": true,
+      "label_count": 32,
+      "available_through_required_Lminus2": true,
+      "all_normalized_positions_available": true,
+      "trace_feature_bytes": 950272,
+      "cycles": [
+        {
+          "cycle": 0,
+          "previous_length": 23,
+          "accepted_draft_tokens": 1,
+          "emitted_tokens": 2,
+          "output_positions": [
+            23,
+            24
+          ],
+          "tree_nodes": [
+            0,
+            1
+          ]
+        },
+        {
+          "cycle": 1,
+          "previous_length": 25,
+          "accepted_draft_tokens": 2,
+          "emitted_tokens": 3,
+          "output_positions": [
+            25,
+            26,
+            27
+          ],
+          "tree_nodes": [
+            0,
+            1,
+            5
+          ]
+        },
+        {
+          "cycle": 2,
+          "previous_length": 28,
+          "accepted_draft_tokens": 5,
+          "emitted_tokens": 6,
+          "output_positions": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "tree_nodes": [
+            0,
+            1,
+            5,
+            13,
+            21,
+            24
+          ]
+        },
+        {
+          "cycle": 3,
+          "previous_length": 34,
+          "accepted_draft_tokens": 5,
+          "emitted_tokens": 6,
+          "output_positions": [
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "tree_nodes": [
+            0,
+            1,
+            5,
+            13,
+            21,
+            24
+          ]
+        },
+        {
+          "cycle": 4,
+          "previous_length": 40,
+          "accepted_draft_tokens": 4,
+          "emitted_tokens": 5,
+          "output_positions": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "tree_nodes": [
+            0,
+            1,
+            5,
+            13,
+            22
+          ]
+        },
+        {
+          "cycle": 5,
+          "previous_length": 45,
+          "accepted_draft_tokens": 3,
+          "emitted_tokens": 4,
+          "output_positions": [
+            45,
+            46,
+            47,
+            48
+          ],
+          "tree_nodes": [
+            0,
+            1,
+            5,
+            15
+          ]
+        },
+        {
+          "cycle": 6,
+          "previous_length": 49,
+          "accepted_draft_tokens": 0,
+          "emitted_tokens": 1,
+          "output_positions": [
+            49
+          ],
+          "tree_nodes": [
+            0
+          ]
+        },
+        {
+          "cycle": 7,
+          "previous_length": 50,
+          "accepted_draft_tokens": 2,
+          "emitted_tokens": 3,
+          "output_positions": [
+            50,
+            51,
+            52
+          ],
+          "tree_nodes": [
+            0,
+            2,
+            9
+          ]
+        },
+        {
+          "cycle": 8,
+          "previous_length": 53,
+          "accepted_draft_tokens": 4,
+          "emitted_tokens": 5,
+          "output_positions": [
+            53,
+            54,
+            55,
+            56,
+            57
+          ],
+          "tree_nodes": [
+            0,
+            1,
+            5,
+            13,
+            23
+          ]
+        }
+      ],
+      "pending_correction_not_output": [
+        [
+          421
+        ]
+      ],
+      "zero_draft_extension_cycles": 1,
+      "warmup_seconds": 0.7551492619968485,
+      "official_decoder_seconds": 0.7528138720008428,
+      "traced_decoder_seconds": 0.7560247860019444,
+      "capture_host_seconds": 0.0029802049975842237,
+      "capture_cuda_event_ms": 2.3323199870064855,
+      "training_materialization_seconds": 0.00020172900258330628,
+      "diagnostic_full_teacher_forward_seconds": 0.07475137400251697,
+      "diagnostic_label_check_seconds": 0.001204410000354983,
+      "training_mask_positions": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "stop_reason": "token_cap",
+      "useful_stop": "token_cap",
+      "artifact_copy_and_save_seconds": 0.0048874280000745784
+    }
+  ],
+  "output_equivalence": true,
+  "hidden_allclose": true,
+  "greedy_labels_exact": true,
+  "caveats": [
+    "Two synthetic development prompts,32 useful tokens; feasibility only.",
+    "Capture copies/gathers,provenance synchronization and materialization are charged; not free.",
+    "Baseline/traced timing single ordered pair,not a speed comparison.",
+    "Full teacher forward is validation only and never supplies collected/training features.",
+    "No online training update,live speedup or sealed evaluation in this collector test."
+  ]
+}

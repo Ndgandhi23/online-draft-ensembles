@@ -1,0 +1,6709 @@
+{
+  "label": "return_mix1.0_lr0.0003_repeat0",
+  "recipe": "mix1.0",
+  "coefficients": [
+    0.55,
+    0.55
+  ],
+  "lr": 0.0003,
+  "stream": "return",
+  "seed": 0,
+  "repeat": 0,
+  "rows": [
+    {
+      "request": 0,
+      "item": [
+        "gsm_train11",
+        223
+      ],
+      "preupdate": {
+        "chain_tau": 2.625,
+        "depth1_accuracy": 0.6875,
+        "start_count": 16,
+        "start_positions": [
+          107,
+          119,
+          132,
+          145,
+          158,
+          171,
+          184,
+          197,
+          210,
+          223,
+          236,
+          249,
+          262,
+          275,
+          288,
+          301
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.625,
+        "depth1_accuracy": 0.6875,
+        "start_count": 16,
+        "start_positions": [
+          107,
+          119,
+          132,
+          145,
+          158,
+          171,
+          184,
+          197,
+          210,
+          223,
+          236,
+          249,
+          262,
+          275,
+          288,
+          301
+        ]
+      },
+      "dev": {
+        "math": [
+          {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "chain_tau": 1.9375,
+            "depth1_accuracy": 0.5,
+            "start_count": 16,
+            "start_positions": [
+              99,
+              106,
+              113,
+              120,
+              127,
+              135,
+              142,
+              149,
+              156,
+              163,
+              171,
+              178,
+              185,
+              192,
+              199,
+              207
+            ]
+          },
+          {
+            "item": [
+              "math_dev11",
+              1
+            ],
+            "chain_tau": 2.875,
+            "depth1_accuracy": 0.75,
+            "start_count": 16,
+            "start_positions": [
+              82,
+              89,
+              97,
+              104,
+              112,
+              119,
+              127,
+              134,
+              142,
+              149,
+              157,
+              164,
+              172,
+              179,
+              187,
+              195
+            ]
+          }
+        ],
+        "code": [
+          {
+            "item": [
+              "code_dev11",
+              0
+            ],
+            "chain_tau": 4.3125,
+            "depth1_accuracy": 0.875,
+            "start_count": 16,
+            "start_positions": [
+              69,
+              81,
+              94,
+              107,
+              120,
+              133,
+              146,
+              159,
+              172,
+              185,
+              198,
+              211,
+              224,
+              237,
+              250,
+              263
+            ]
+          },
+          {
+            "item": [
+              "code_dev11",
+              1
+            ],
+            "chain_tau": 3.875,
+            "depth1_accuracy": 0.875,
+            "start_count": 16,
+            "start_positions": [
+              73,
+              85,
+              98,
+              111,
+              124,
+              137,
+              150,
+              163,
+              176,
+              189,
+              202,
+              215,
+              228,
+              241,
+              254,
+              267
+            ]
+          }
+        ]
+      },
+      "losses": [
+        3.625854730606079,
+        3.4968371391296387
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4603547155857086,
+            0.5215113759040833,
+            0.5535186529159546
+          ],
+          "soft_ce_by_depth": [
+            1.4090946912765503,
+            1.6871743202209473,
+            1.9608088731765747
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4601633846759796,
+            0.5207659006118774,
+            0.5521807670593262
+          ],
+          "soft_ce_by_depth": [
+            1.3806124925613403,
+            1.6040786504745483,
+            1.840084195137024
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        2.2449440956115723,
+        2.430500030517578
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 308,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1848,
+      "estimated_train_matmul_flops": 2433582006272,
+      "update_seconds": 0.11258081200139713,
+      "target_preparation_seconds": 0.003715022001415491,
+      "scoring_seconds": 0.20103020400347305,
+      "total_seconds": 0.31978243900084635
+    },
+    {
+      "request": 1,
+      "item": [
+        "gsm_train11",
+        322
+      ],
+      "preupdate": {
+        "chain_tau": 3.5,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          100,
+          107,
+          114,
+          122,
+          129,
+          136,
+          144,
+          151,
+          158,
+          166,
+          173,
+          180,
+          188,
+          195,
+          202,
+          210
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.5,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          100,
+          107,
+          114,
+          122,
+          129,
+          136,
+          144,
+          151,
+          158,
+          166,
+          173,
+          180,
+          188,
+          195,
+          202,
+          210
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.4171462059020996,
+        2.304858922958374
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.390362024307251,
+            0.45322635769844055,
+            0.4885885417461395
+          ],
+          "soft_ce_by_depth": [
+            0.7400962114334106,
+            1.050301194190979,
+            1.272236943244934
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.3905932605266571,
+            0.45365971326828003,
+            0.48932722210884094
+          ],
+          "soft_ce_by_depth": [
+            0.7156036496162415,
+            0.9740346074104309,
+            1.167433738708496
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        2.3686070442199707,
+        2.358078718185425
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 217,
+      "response_tokens": 116,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1302,
+      "estimated_train_matmul_flops": 1629682147328,
+      "update_seconds": 0.09504074399956153,
+      "target_preparation_seconds": 0.002607670998258982,
+      "scoring_seconds": 0.037147890998312505,
+      "total_seconds": 0.13759371299966006
+    },
+    {
+      "request": 2,
+      "item": [
+        "gsm_train11",
+        864
+      ],
+      "preupdate": {
+        "chain_tau": 3.1875,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          104,
+          113,
+          123,
+          133,
+          143,
+          153,
+          162,
+          172,
+          182,
+          192,
+          202,
+          211,
+          221,
+          231,
+          241,
+          251
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.1875,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          104,
+          113,
+          123,
+          133,
+          143,
+          153,
+          162,
+          172,
+          182,
+          192,
+          202,
+          211,
+          221,
+          231,
+          241,
+          251
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.0489344596862793,
+        1.9840261936187744
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.3605630099773407,
+            0.42213618755340576,
+            0.46283289790153503
+          ],
+          "soft_ce_by_depth": [
+            0.6586339473724365,
+            0.8400545716285706,
+            0.9811148047447205
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.3609122335910797,
+            0.4235917627811432,
+            0.46558231115341187
+          ],
+          "soft_ce_by_depth": [
+            0.6419234871864319,
+            0.7942163944244385,
+            0.9210939407348633
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.226781129837036,
+        2.9762632846832275
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 258,
+      "response_tokens": 153,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1548,
+      "estimated_train_matmul_flops": 1988995203072,
+      "update_seconds": 0.10493081000458915,
+      "target_preparation_seconds": 0.002830718000041088,
+      "scoring_seconds": 0.039703820999420714,
+      "total_seconds": 0.14957601300193346
+    },
+    {
+      "request": 3,
+      "item": [
+        "gsm_train11",
+        366
+      ],
+      "preupdate": {
+        "chain_tau": 3.3125,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          108,
+          117,
+          126,
+          136,
+          145,
+          155,
+          164,
+          173,
+          183,
+          192,
+          202,
+          211,
+          220,
+          230,
+          239,
+          249
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.5,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          108,
+          117,
+          126,
+          136,
+          145,
+          155,
+          164,
+          173,
+          183,
+          192,
+          202,
+          211,
+          220,
+          230,
+          239,
+          249
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.431644916534424,
+        2.3527631759643555
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.42291367053985596,
+            0.49138572812080383,
+            0.5382775664329529
+          ],
+          "soft_ce_by_depth": [
+            0.6511370539665222,
+            0.9796443581581116,
+            1.337814211845398
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.42287760972976685,
+            0.4908834993839264,
+            0.5366348028182983
+          ],
+          "soft_ce_by_depth": [
+            0.6381236910820007,
+            0.9504985213279724,
+            1.2387334108352661
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        4.25087833404541,
+        3.576615571975708
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 256,
+      "response_tokens": 147,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1536,
+      "estimated_train_matmul_flops": 1957171298304,
+      "update_seconds": 0.1002844449976692,
+      "target_preparation_seconds": 0.0028694079992419574,
+      "scoring_seconds": 0.03740764800022589,
+      "total_seconds": 0.1428903829983028
+    },
+    {
+      "request": 4,
+      "item": [
+        "gsm_train11",
+        504
+      ],
+      "preupdate": {
+        "chain_tau": 3.25,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.5,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140
+        ]
+      },
+      "dev": null,
+      "losses": [
+        1.8522533178329468,
+        1.7848896980285645
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.34497448801994324,
+            0.3964531719684601,
+            0.43371590971946716
+          ],
+          "soft_ce_by_depth": [
+            0.6306270956993103,
+            0.6962293982505798,
+            0.8657331466674805
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.34474703669548035,
+            0.3952994644641876,
+            0.43114790320396423
+          ],
+          "soft_ce_by_depth": [
+            0.6204530000686646,
+            0.6589803099632263,
+            0.7946262359619141
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.869992256164551,
+        3.122222423553467
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 147,
+      "response_tokens": 21,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 882,
+      "estimated_train_matmul_flops": 907750760448,
+      "update_seconds": 0.09181259700199007,
+      "target_preparation_seconds": 0.0024361620016861707,
+      "scoring_seconds": 0.03546755199931795,
+      "total_seconds": 0.13151156800086028
+    },
+    {
+      "request": 5,
+      "item": [
+        "gsm_train11",
+        880
+      ],
+      "preupdate": {
+        "chain_tau": 3.8125,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          113,
+          125,
+          138,
+          151,
+          164,
+          177,
+          190,
+          203,
+          216,
+          229,
+          242,
+          255,
+          268,
+          281,
+          294,
+          307
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.3125,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          113,
+          125,
+          138,
+          151,
+          164,
+          177,
+          190,
+          203,
+          216,
+          229,
+          242,
+          255,
+          268,
+          281,
+          294,
+          307
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.4647300243377686,
+        2.388827323913574
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4076882004737854,
+            0.48874419927597046,
+            0.5352821946144104
+          ],
+          "soft_ce_by_depth": [
+            0.6334814429283142,
+            1.0699511766433716,
+            1.3461799621582031
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.40734580159187317,
+            0.48745641112327576,
+            0.5329532027244568
+          ],
+          "soft_ce_by_depth": [
+            0.623342752456665,
+            1.0261709690093994,
+            1.2660534381866455
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        4.062474727630615,
+        3.3738629817962646
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 314,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1884,
+      "estimated_train_matmul_flops": 2467712024576,
+      "update_seconds": 0.10693384499609238,
+      "target_preparation_seconds": 0.0031184670006041415,
+      "scoring_seconds": 0.04006568799741217,
+      "total_seconds": 0.15257180000116932
+    },
+    {
+      "request": 6,
+      "item": [
+        "gsm_train11",
+        668
+      ],
+      "preupdate": {
+        "chain_tau": 2.625,
+        "depth1_accuracy": 0.4375,
+        "start_count": 16,
+        "start_positions": [
+          142,
+          153,
+          164,
+          176,
+          187,
+          199,
+          210,
+          222,
+          233,
+          245,
+          256,
+          268,
+          279,
+          291,
+          302,
+          314
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.75,
+        "depth1_accuracy": 0.5625,
+        "start_count": 16,
+        "start_positions": [
+          142,
+          153,
+          164,
+          176,
+          187,
+          199,
+          210,
+          222,
+          233,
+          245,
+          256,
+          268,
+          279,
+          291,
+          302,
+          314
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.4437108039855957,
+        2.370750904083252
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.41460153460502625,
+            0.4927522838115692,
+            0.5401378870010376
+          ],
+          "soft_ce_by_depth": [
+            0.640891432762146,
+            1.0504710674285889,
+            1.3042560815811157
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4137931168079376,
+            0.49010732769966125,
+            0.5356612801551819
+          ],
+          "soft_ce_by_depth": [
+            0.6328124403953552,
+            1.0090028047561646,
+            1.2290791273117065
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.731266736984253,
+        2.9887101650238037
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 321,
+      "response_tokens": 178,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1926,
+      "estimated_train_matmul_flops": 2432557195264,
+      "update_seconds": 0.10644464799770503,
+      "target_preparation_seconds": 0.002971386998979142,
+      "scoring_seconds": 0.042299720997107215,
+      "total_seconds": 0.15425866700024926
+    },
+    {
+      "request": 7,
+      "item": [
+        "gsm_train11",
+        771
+      ],
+      "preupdate": {
+        "chain_tau": 4.4375,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          148,
+          160,
+          173,
+          186,
+          199,
+          212,
+          225,
+          238,
+          251,
+          264,
+          277,
+          290,
+          303,
+          316,
+          329,
+          342
+        ]
+      },
+      "frozen": {
+        "chain_tau": 4.4375,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          148,
+          160,
+          173,
+          186,
+          199,
+          212,
+          225,
+          238,
+          251,
+          264,
+          277,
+          290,
+          303,
+          316,
+          329,
+          342
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.1958465576171875,
+        2.1483311653137207
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.3891511857509613,
+            0.4586622416973114,
+            0.49560850858688354
+          ],
+          "soft_ce_by_depth": [
+            0.6023997068405151,
+            0.9161561131477356,
+            1.1304707527160645
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.38883331418037415,
+            0.45787420868873596,
+            0.4942368268966675
+          ],
+          "soft_ce_by_depth": [
+            0.5962554216384888,
+            0.8839746713638306,
+            1.0848820209503174
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        2.452619791030884,
+        2.3875551223754883
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 349,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 2094,
+      "estimated_train_matmul_flops": 2666803798016,
+      "update_seconds": 0.10714794300292851,
+      "target_preparation_seconds": 0.003062787000089884,
+      "scoring_seconds": 0.04260255899862386,
+      "total_seconds": 0.15536047899877303
+    },
+    {
+      "request": 8,
+      "item": [
+        "gsm_train11",
+        231
+      ],
+      "preupdate": {
+        "chain_tau": 3.0625,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          108,
+          116,
+          125,
+          133,
+          142,
+          150,
+          159,
+          167,
+          176,
+          184,
+          193,
+          201,
+          210,
+          218,
+          227,
+          236
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.9375,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          108,
+          116,
+          125,
+          133,
+          142,
+          150,
+          159,
+          167,
+          176,
+          184,
+          193,
+          201,
+          210,
+          218,
+          227,
+          236
+        ]
+      },
+      "dev": null,
+      "losses": [
+        3.578176975250244,
+        3.505425453186035
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.44543135166168213,
+            0.5228207111358643,
+            0.5669594407081604
+          ],
+          "soft_ce_by_depth": [
+            1.2061570882797241,
+            1.6714520454406738,
+            2.0929555892944336
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.44514861702919006,
+            0.5218788981437683,
+            0.5652575492858887
+          ],
+          "soft_ce_by_depth": [
+            1.195054054260254,
+            1.6289982795715332,
+            2.0171635150909424
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.8929221630096436,
+        3.720876932144165
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 243,
+      "response_tokens": 134,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1458,
+      "estimated_train_matmul_flops": 1838920589312,
+      "update_seconds": 0.09937409099802608,
+      "target_preparation_seconds": 0.0028338289994280785,
+      "scoring_seconds": 0.037462737000169,
+      "total_seconds": 0.14153883300241432
+    },
+    {
+      "request": 9,
+      "item": [
+        "gsm_train11",
+        528
+      ],
+      "preupdate": {
+        "chain_tau": 2.8125,
+        "depth1_accuracy": 0.5625,
+        "start_count": 16,
+        "start_positions": [
+          73,
+          80,
+          87,
+          94,
+          102,
+          109,
+          116,
+          123,
+          131,
+          138,
+          145,
+          152,
+          160,
+          167,
+          174,
+          182
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.8125,
+        "depth1_accuracy": 0.5625,
+        "start_count": 16,
+        "start_positions": [
+          73,
+          80,
+          87,
+          94,
+          102,
+          109,
+          116,
+          123,
+          131,
+          138,
+          145,
+          152,
+          160,
+          167,
+          174,
+          182
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.5776915550231934,
+        2.5289571285247803
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4399433135986328,
+            0.5054939389228821,
+            0.5403451323509216
+          ],
+          "soft_ce_by_depth": [
+            0.8910688757896423,
+            1.0653008222579956,
+            1.24455988407135
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4395076334476471,
+            0.5045986175537109,
+            0.5390860438346863
+          ],
+          "soft_ce_by_depth": [
+            0.8825466632843018,
+            1.0383566617965698,
+            1.1940079927444458
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.0038628578186035,
+        2.850689172744751
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 189,
+      "response_tokens": 115,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1134,
+      "estimated_train_matmul_flops": 1467000856576,
+      "update_seconds": 0.09348028499880456,
+      "target_preparation_seconds": 0.002599499999632826,
+      "scoring_seconds": 0.03590241900019464,
+      "total_seconds": 0.13362629300172557
+    },
+    {
+      "request": 10,
+      "item": [
+        "gsm_train11",
+        87
+      ],
+      "preupdate": {
+        "chain_tau": 3.4375,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          127,
+          139,
+          152,
+          165,
+          178,
+          191,
+          204,
+          217,
+          230,
+          243,
+          256,
+          269,
+          282,
+          295,
+          308,
+          321
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.5,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          127,
+          139,
+          152,
+          165,
+          178,
+          191,
+          204,
+          217,
+          230,
+          243,
+          256,
+          269,
+          282,
+          295,
+          308,
+          321
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.491058349609375,
+        2.439420223236084
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.41411757469177246,
+            0.48600953817367554,
+            0.5306529402732849
+          ],
+          "soft_ce_by_depth": [
+            0.7772448658943176,
+            0.9899044036865234,
+            1.3312677145004272
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4139672815799713,
+            0.4854740500450134,
+            0.5295876860618591
+          ],
+          "soft_ce_by_depth": [
+            0.7649152874946594,
+            0.9587812423706055,
+            1.2825841903686523
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.213783025741577,
+        3.0825812816619873
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 328,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1968,
+      "estimated_train_matmul_flops": 2547348733952,
+      "update_seconds": 0.10698696399776964,
+      "target_preparation_seconds": 0.003082417002588045,
+      "scoring_seconds": 0.04240743099944666,
+      "total_seconds": 0.15471694400184788
+    },
+    {
+      "request": 11,
+      "item": [
+        "gsm_train11",
+        391
+      ],
+      "preupdate": {
+        "chain_tau": 3.9375,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          93,
+          105,
+          118,
+          131,
+          144,
+          157,
+          170,
+          183,
+          196,
+          209,
+          222,
+          235,
+          248,
+          261,
+          274,
+          287
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.8125,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          93,
+          105,
+          118,
+          131,
+          144,
+          157,
+          170,
+          183,
+          196,
+          209,
+          222,
+          235,
+          248,
+          261,
+          274,
+          287
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.39115571975708,
+        2.3591208457946777
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.3997460901737213,
+            0.46865302324295044,
+            0.5120466947555542
+          ],
+          "soft_ce_by_depth": [
+            0.71495121717453,
+            1.0118141174316406,
+            1.2403446435928345
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.399698942899704,
+            0.4684606194496155,
+            0.511755108833313
+          ],
+          "soft_ce_by_depth": [
+            0.7083414793014526,
+            0.9893845915794373,
+            1.211669683456421
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        2.6381304264068604,
+        2.4977195262908936
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 294,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1764,
+      "estimated_train_matmul_flops": 2353945296896,
+      "update_seconds": 0.1092455770012748,
+      "target_preparation_seconds": 0.0030756460000702646,
+      "scoring_seconds": 0.039896949001558824,
+      "total_seconds": 0.15432602700093412
+    },
+    {
+      "request": 12,
+      "item": [
+        "gsm_train11",
+        582
+      ],
+      "preupdate": {
+        "chain_tau": 3.5625,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          68,
+          75,
+          83,
+          91,
+          99,
+          107,
+          115,
+          123,
+          131,
+          139,
+          147,
+          155,
+          163,
+          171,
+          179,
+          187
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.6875,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          68,
+          75,
+          83,
+          91,
+          99,
+          107,
+          115,
+          123,
+          131,
+          139,
+          147,
+          155,
+          163,
+          171,
+          179,
+          187
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.705068588256836,
+        2.6469247341156006
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.45122846961021423,
+            0.5233258008956909,
+            0.5587745308876038
+          ],
+          "soft_ce_by_depth": [
+            0.649623453617096,
+            1.188828468322754,
+            1.546525478363037
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4512147605419159,
+            0.5228487253189087,
+            0.557842493057251
+          ],
+          "soft_ce_by_depth": [
+            0.6451809406280518,
+            1.1512964963912964,
+            1.484207034111023
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        4.087538242340088,
+        3.722160577774048
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 194,
+      "response_tokens": 125,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1164,
+      "estimated_train_matmul_flops": 1529521258496,
+      "update_seconds": 0.0947892359981779,
+      "target_preparation_seconds": 0.002622239997435827,
+      "scoring_seconds": 0.03695352100112359,
+      "total_seconds": 0.1360117540025385
+    },
+    {
+      "request": 13,
+      "item": [
+        "gsm_train11",
+        237
+      ],
+      "preupdate": {
+        "chain_tau": 3.4375,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          85,
+          90,
+          96,
+          101,
+          107,
+          113,
+          118,
+          124,
+          129,
+          135,
+          141,
+          146,
+          152,
+          157,
+          163,
+          169
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.5,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          85,
+          90,
+          96,
+          101,
+          107,
+          113,
+          118,
+          124,
+          129,
+          135,
+          141,
+          146,
+          152,
+          157,
+          163,
+          169
+        ]
+      },
+      "dev": null,
+      "losses": [
+        3.076350212097168,
+        3.004615306854248
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.48071229457855225,
+            0.557314395904541,
+            0.5954447388648987
+          ],
+          "soft_ce_by_depth": [
+            0.6884334683418274,
+            1.4027893543243408,
+            1.8686695098876953
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.48078402876853943,
+            0.5571591854095459,
+            0.5953350067138672
+          ],
+          "soft_ce_by_depth": [
+            0.6817509531974792,
+            1.356602430343628,
+            1.7913053035736084
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        4.828261852264404,
+        4.603365898132324
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 176,
+      "response_tokens": 90,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1056,
+      "estimated_train_matmul_flops": 1307855683584,
+      "update_seconds": 0.09280782000132604,
+      "target_preparation_seconds": 0.0025614200021664146,
+      "scoring_seconds": 0.03568943099890021,
+      "total_seconds": 0.13255862100049853
+    },
+    {
+      "request": 14,
+      "item": [
+        "gsm_train11",
+        524
+      ],
+      "preupdate": {
+        "chain_tau": 4.0625,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          82,
+          85,
+          89,
+          93,
+          97,
+          101,
+          104,
+          108,
+          112,
+          116,
+          120,
+          123,
+          127,
+          131,
+          135,
+          139
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.6875,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          82,
+          85,
+          89,
+          93,
+          97,
+          101,
+          104,
+          108,
+          112,
+          116,
+          120,
+          123,
+          127,
+          131,
+          135,
+          139
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.7477540969848633,
+        2.6994216442108154
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.44520172476768494,
+            0.5111274719238281,
+            0.5438530445098877
+          ],
+          "soft_ce_by_depth": [
+            0.8681016564369202,
+            1.204614281654358,
+            1.4230183362960815
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4451426863670349,
+            0.5107550024986267,
+            0.5434442758560181
+          ],
+          "soft_ce_by_depth": [
+            0.8563438653945923,
+            1.170735478401184,
+            1.3816180229187012
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        4.057738304138184,
+        4.023179054260254
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 146,
+      "response_tokens": 63,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 876,
+      "estimated_train_matmul_flops": 1045193048064,
+      "update_seconds": 0.09268266200160724,
+      "target_preparation_seconds": 0.0024749809999775607,
+      "scoring_seconds": 0.03552256200055126,
+      "total_seconds": 0.13210633500057156
+    },
+    {
+      "request": 15,
+      "item": [
+        "gsm_train11",
+        644
+      ],
+      "preupdate": {
+        "chain_tau": 2.9375,
+        "depth1_accuracy": 0.625,
+        "start_count": 16,
+        "start_positions": [
+          96,
+          101,
+          106,
+          111,
+          116,
+          121,
+          126,
+          131,
+          136,
+          141,
+          146,
+          151,
+          156,
+          161,
+          166,
+          172
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.875,
+        "depth1_accuracy": 0.625,
+        "start_count": 16,
+        "start_positions": [
+          96,
+          101,
+          106,
+          111,
+          116,
+          121,
+          126,
+          131,
+          136,
+          141,
+          146,
+          151,
+          156,
+          161,
+          166,
+          172
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.9322266578674316,
+        2.877603054046631
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4489135444164276,
+            0.5159763693809509,
+            0.5544098019599915
+          ],
+          "soft_ce_by_depth": [
+            1.0938966274261475,
+            1.2604146003723145,
+            1.4577105045318604
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.44892701506614685,
+            0.5158147811889648,
+            0.5542083978652954
+          ],
+          "soft_ce_by_depth": [
+            1.0785167217254639,
+            1.2283401489257812,
+            1.4061986207962036
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.854884386062622,
+        3.679636240005493
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 179,
+      "response_tokens": 82,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1074,
+      "estimated_train_matmul_flops": 1297657716736,
+      "update_seconds": 0.09315282700117677,
+      "target_preparation_seconds": 0.0025557209992257413,
+      "scoring_seconds": 0.03576633100237814,
+      "total_seconds": 0.13305261699861148
+    },
+    {
+      "request": 16,
+      "item": [
+        "gsm_train11",
+        497
+      ],
+      "preupdate": {
+        "chain_tau": 2.5,
+        "depth1_accuracy": 0.5625,
+        "start_count": 16,
+        "start_positions": [
+          82,
+          92,
+          102,
+          112,
+          122,
+          132,
+          142,
+          152,
+          162,
+          172,
+          182,
+          192,
+          202,
+          212,
+          222,
+          233
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.375,
+        "depth1_accuracy": 0.5625,
+        "start_count": 16,
+        "start_positions": [
+          82,
+          92,
+          102,
+          112,
+          122,
+          132,
+          142,
+          152,
+          162,
+          172,
+          182,
+          192,
+          202,
+          212,
+          222,
+          233
+        ]
+      },
+      "dev": null,
+      "losses": [
+        3.7234320640563965,
+        3.651683807373047
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4916102886199951,
+            0.5681372880935669,
+            0.6086060404777527
+          ],
+          "soft_ce_by_depth": [
+            1.1082788705825806,
+            1.832479476928711,
+            2.160764694213867
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4916189908981323,
+            0.5679515600204468,
+            0.6083958745002747
+          ],
+          "soft_ce_by_depth": [
+            1.094006061553955,
+            1.782514214515686,
+            2.094938039779663
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        4.497242450714111,
+        4.203592300415039
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 240,
+      "response_tokens": 157,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1440,
+      "estimated_train_matmul_flops": 1900236636160,
+      "update_seconds": 0.09954983099669334,
+      "target_preparation_seconds": 0.0028345880018605385,
+      "scoring_seconds": 0.03716209099729895,
+      "total_seconds": 0.14135679500031983
+    },
+    {
+      "request": 17,
+      "item": [
+        "gsm_train11",
+        766
+      ],
+      "preupdate": {
+        "chain_tau": 2.9375,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          155,
+          164,
+          174,
+          184,
+          194,
+          204,
+          213,
+          223,
+          233,
+          243,
+          253,
+          262,
+          272,
+          282,
+          292,
+          302
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.8125,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          155,
+          164,
+          174,
+          184,
+          194,
+          204,
+          213,
+          223,
+          233,
+          243,
+          253,
+          262,
+          272,
+          282,
+          292,
+          302
+        ]
+      },
+      "dev": null,
+      "losses": [
+        3.9875614643096924,
+        3.8973441123962402
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.47594401240348816,
+            0.542107880115509,
+            0.5765875577926636
+          ],
+          "soft_ce_by_depth": [
+            1.4600871801376343,
+            1.9593461751937866,
+            2.2360384464263916
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.47605177760124207,
+            0.542032778263092,
+            0.5765171647071838
+          ],
+          "soft_ce_by_depth": [
+            1.4448637962341309,
+            1.8850891590118408,
+            2.161525249481201
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        5.189302921295166,
+        4.662903785705566
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 309,
+      "response_tokens": 153,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1854,
+      "estimated_train_matmul_flops": 2279100358656,
+      "update_seconds": 0.15055505500276922,
+      "target_preparation_seconds": 0.002902637999795843,
+      "scoring_seconds": 0.04296070500276983,
+      "total_seconds": 0.19941336600095383
+    },
+    {
+      "request": 18,
+      "item": [
+        "gsm_train11",
+        527
+      ],
+      "preupdate": {
+        "chain_tau": 3.5,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          101,
+          113,
+          126,
+          139,
+          152,
+          165,
+          178,
+          191,
+          204,
+          217,
+          230,
+          243,
+          256,
+          269,
+          282,
+          295
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.125,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          101,
+          113,
+          126,
+          139,
+          152,
+          165,
+          178,
+          191,
+          204,
+          217,
+          230,
+          243,
+          256,
+          269,
+          282,
+          295
+        ]
+      },
+      "dev": null,
+      "losses": [
+        3.0840096473693848,
+        3.053394317626953
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4349433481693268,
+            0.5075523853302002,
+            0.5463897585868835
+          ],
+          "soft_ce_by_depth": [
+            0.8949880003929138,
+            1.434489369392395,
+            1.7889275550842285
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4352411925792694,
+            0.508027970790863,
+            0.5473011136054993
+          ],
+          "soft_ce_by_depth": [
+            0.8862225413322449,
+            1.4132925271987915,
+            1.7615405321121216
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        4.391077995300293,
+        4.313295364379883
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 302,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1812,
+      "estimated_train_matmul_flops": 2399451987968,
+      "update_seconds": 0.1222100289996888,
+      "target_preparation_seconds": 0.0029967980008223094,
+      "scoring_seconds": 0.04945666700223228,
+      "total_seconds": 0.18184452999776113
+    },
+    {
+      "request": 19,
+      "item": [
+        "gsm_train11",
+        394
+      ],
+      "preupdate": {
+        "chain_tau": 3.875,
+        "depth1_accuracy": 0.9375,
+        "start_count": 16,
+        "start_positions": [
+          105,
+          117,
+          129,
+          141,
+          154,
+          166,
+          178,
+          190,
+          203,
+          215,
+          227,
+          239,
+          252,
+          264,
+          276,
+          289
+        ]
+      },
+      "frozen": {
+        "chain_tau": 4.0625,
+        "depth1_accuracy": 0.9375,
+        "start_count": 16,
+        "start_positions": [
+          105,
+          117,
+          129,
+          141,
+          154,
+          166,
+          178,
+          190,
+          203,
+          215,
+          227,
+          239,
+          252,
+          264,
+          276,
+          289
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.798414468765259,
+        2.7478556632995605
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4611647129058838,
+            0.5384497046470642,
+            0.5831170082092285
+          ],
+          "soft_ce_by_depth": [
+            0.7116698026657104,
+            1.2150609493255615,
+            1.5785640478134155
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.46113917231559753,
+            0.5381842851638794,
+            0.5830143690109253
+          ],
+          "soft_ce_by_depth": [
+            0.7052713632583618,
+            1.1822879314422607,
+            1.5262037515640259
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        4.0687994956970215,
+        3.6819710731506348
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 296,
+      "response_tokens": 190,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1776,
+      "estimated_train_matmul_flops": 2331243249664,
+      "update_seconds": 0.1199894370038237,
+      "target_preparation_seconds": 0.010083344001031946,
+      "scoring_seconds": 0.040389164998487104,
+      "total_seconds": 0.17317816500144545
+    },
+    {
+      "request": 20,
+      "item": [
+        "code_train11",
+        223
+      ],
+      "preupdate": {
+        "chain_tau": 3.125,
+        "depth1_accuracy": 0.5,
+        "start_count": 16,
+        "start_positions": [
+          60,
+          68,
+          77,
+          85,
+          94,
+          103,
+          111,
+          120,
+          128,
+          137,
+          146,
+          154,
+          163,
+          171,
+          180,
+          189
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.1875,
+        "depth1_accuracy": 0.5,
+        "start_count": 16,
+        "start_positions": [
+          60,
+          68,
+          77,
+          85,
+          94,
+          103,
+          111,
+          120,
+          128,
+          137,
+          146,
+          154,
+          163,
+          171,
+          180,
+          189
+        ]
+      },
+      "dev": {
+        "math": [
+          {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "chain_tau": 1.875,
+            "depth1_accuracy": 0.5625,
+            "start_count": 16,
+            "start_positions": [
+              99,
+              106,
+              113,
+              120,
+              127,
+              135,
+              142,
+              149,
+              156,
+              163,
+              171,
+              178,
+              185,
+              192,
+              199,
+              207
+            ]
+          },
+          {
+            "item": [
+              "math_dev11",
+              1
+            ],
+            "chain_tau": 2.75,
+            "depth1_accuracy": 0.6875,
+            "start_count": 16,
+            "start_positions": [
+              82,
+              89,
+              97,
+              104,
+              112,
+              119,
+              127,
+              134,
+              142,
+              149,
+              157,
+              164,
+              172,
+              179,
+              187,
+              195
+            ]
+          }
+        ],
+        "code": [
+          {
+            "item": [
+              "code_dev11",
+              0
+            ],
+            "chain_tau": 4.25,
+            "depth1_accuracy": 0.875,
+            "start_count": 16,
+            "start_positions": [
+              69,
+              81,
+              94,
+              107,
+              120,
+              133,
+              146,
+              159,
+              172,
+              185,
+              198,
+              211,
+              224,
+              237,
+              250,
+              263
+            ]
+          },
+          {
+            "item": [
+              "code_dev11",
+              1
+            ],
+            "chain_tau": 3.9375,
+            "depth1_accuracy": 0.8125,
+            "start_count": 16,
+            "start_positions": [
+              73,
+              85,
+              98,
+              111,
+              124,
+              137,
+              150,
+              163,
+              176,
+              189,
+              202,
+              215,
+              228,
+              241,
+              254,
+              267
+            ]
+          }
+        ]
+      },
+      "losses": [
+        2.4661970138549805,
+        2.424236536026001
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.39141467213630676,
+            0.4465045928955078,
+            0.4749121069908142
+          ],
+          "soft_ce_by_depth": [
+            0.7443211674690247,
+            1.1309494972229004,
+            1.2958927154541016
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.39117753505706787,
+            0.44580715894699097,
+            0.4739292860031128
+          ],
+          "soft_ce_by_depth": [
+            0.735933244228363,
+            1.1041948795318604,
+            1.2566605806350708
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        2.463963270187378,
+        2.2370872497558594
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 196,
+      "response_tokens": 135,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1176,
+      "estimated_train_matmul_flops": 1574976651264,
+      "update_seconds": 0.11553870900024776,
+      "target_preparation_seconds": 0.010327763000532286,
+      "scoring_seconds": 0.20970683899940923,
+      "total_seconds": 0.3380103320014314
+    },
+    {
+      "request": 21,
+      "item": [
+        "code_train11",
+        498
+      ],
+      "preupdate": {
+        "chain_tau": 5.25,
+        "depth1_accuracy": 1.0,
+        "start_count": 16,
+        "start_positions": [
+          63,
+          73,
+          83,
+          93,
+          103,
+          113,
+          123,
+          133,
+          143,
+          153,
+          163,
+          173,
+          183,
+          193,
+          203,
+          214
+        ]
+      },
+      "frozen": {
+        "chain_tau": 5.25,
+        "depth1_accuracy": 1.0,
+        "start_count": 16,
+        "start_positions": [
+          63,
+          73,
+          83,
+          93,
+          103,
+          113,
+          123,
+          133,
+          143,
+          153,
+          163,
+          173,
+          183,
+          193,
+          203,
+          214
+        ]
+      },
+      "dev": null,
+      "losses": [
+        1.5970052480697632,
+        1.5663871765136719
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.37721341848373413,
+            0.4316110908985138,
+            0.4612553119659424
+          ],
+          "soft_ce_by_depth": [
+            0.3313276469707489,
+            0.5513200759887695,
+            0.7509180903434753
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.3769446313381195,
+            0.43069911003112793,
+            0.45981720089912415
+          ],
+          "soft_ce_by_depth": [
+            0.3281494081020355,
+            0.5358840823173523,
+            0.7164821624755859
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        1.6045191287994385,
+        1.4331207275390625
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 221,
+      "response_tokens": 157,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1326,
+      "estimated_train_matmul_flops": 1792158244864,
+      "update_seconds": 0.10116092699536239,
+      "target_preparation_seconds": 0.002837239000655245,
+      "scoring_seconds": 0.03689182200105279,
+      "total_seconds": 0.14361294700211147
+    },
+    {
+      "request": 22,
+      "item": [
+        "code_train11",
+        339
+      ],
+      "preupdate": {
+        "chain_tau": 3.875,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          80,
+          92,
+          105,
+          118,
+          131,
+          144,
+          157,
+          170,
+          183,
+          196,
+          209,
+          222,
+          235,
+          248,
+          261,
+          274
+        ]
+      },
+      "frozen": {
+        "chain_tau": 4.1875,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          80,
+          92,
+          105,
+          118,
+          131,
+          144,
+          157,
+          170,
+          183,
+          196,
+          209,
+          222,
+          235,
+          248,
+          261,
+          274
+        ]
+      },
+      "dev": null,
+      "losses": [
+        1.9543377161026,
+        1.9222421646118164
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.3762665390968323,
+            0.4315057396888733,
+            0.4605981409549713
+          ],
+          "soft_ce_by_depth": [
+            0.571416974067688,
+            0.765518307685852,
+            0.9480356574058533
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.3761192858219147,
+            0.4311760663986206,
+            0.4600229263305664
+          ],
+          "soft_ce_by_depth": [
+            0.5659142732620239,
+            0.7442689538002014,
+            0.9174840450286865
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        1.8973733186721802,
+        1.83780837059021
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 281,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1686,
+      "estimated_train_matmul_flops": 2279996923904,
+      "update_seconds": 0.09938755099938135,
+      "target_preparation_seconds": 0.0030313770002976526,
+      "scoring_seconds": 0.04072638299840037,
+      "total_seconds": 0.14566395200017723
+    },
+    {
+      "request": 23,
+      "item": [
+        "code_train11",
+        366
+      ],
+      "preupdate": {
+        "chain_tau": 4.4375,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          58,
+          70,
+          83,
+          96,
+          109,
+          122,
+          135,
+          148,
+          161,
+          174,
+          187,
+          200,
+          213,
+          226,
+          239,
+          252
+        ]
+      },
+      "frozen": {
+        "chain_tau": 4.4375,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          58,
+          70,
+          83,
+          96,
+          109,
+          122,
+          135,
+          148,
+          161,
+          174,
+          187,
+          200,
+          213,
+          226,
+          239,
+          252
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.2901737689971924,
+        2.2553536891937256
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.43822744488716125,
+            0.4812258183956146,
+            0.5045126080513
+          ],
+          "soft_ce_by_depth": [
+            0.6342733502388,
+            0.9552232027053833,
+            1.1504899263381958
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.438069611787796,
+            0.48078542947769165,
+            0.5036923885345459
+          ],
+          "soft_ce_by_depth": [
+            0.6267163157463074,
+            0.933862030506134,
+            1.117517113685608
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        1.9602738618850708,
+        1.7906620502471924
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 259,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1554,
+      "estimated_train_matmul_flops": 2154853523456,
+      "update_seconds": 0.09831034899980295,
+      "target_preparation_seconds": 0.0029795279988320544,
+      "scoring_seconds": 0.039814018997276435,
+      "total_seconds": 0.1428922129998682
+    },
+    {
+      "request": 24,
+      "item": [
+        "code_train11",
+        561
+      ],
+      "preupdate": {
+        "chain_tau": 3.75,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          46,
+          58,
+          71,
+          84,
+          97,
+          110,
+          123,
+          136,
+          149,
+          162,
+          175,
+          188,
+          201,
+          214,
+          227,
+          240
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.75,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          46,
+          58,
+          71,
+          84,
+          97,
+          110,
+          123,
+          136,
+          149,
+          162,
+          175,
+          188,
+          201,
+          214,
+          227,
+          240
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.571420192718506,
+        2.5358469486236572
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4749854803085327,
+            0.5152095556259155,
+            0.5356747508049011
+          ],
+          "soft_ce_by_depth": [
+            0.8150330781936646,
+            1.0707285404205322,
+            1.2636780738830566
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4748535752296448,
+            0.515036404132843,
+            0.5353971123695374
+          ],
+          "soft_ce_by_depth": [
+            0.8045169115066528,
+            1.049443006515503,
+            1.2313839197158813
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        2.1527113914489746,
+        2.132572889328003
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 247,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1482,
+      "estimated_train_matmul_flops": 2086593486848,
+      "update_seconds": 0.09551599000042188,
+      "target_preparation_seconds": 0.003001007997227134,
+      "scoring_seconds": 0.037320989002182614,
+      "total_seconds": 0.13781522199860774
+    },
+    {
+      "request": 25,
+      "item": [
+        "code_train11",
+        880
+      ],
+      "preupdate": {
+        "chain_tau": 3.9375,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          68,
+          80,
+          93,
+          106,
+          119,
+          132,
+          145,
+          158,
+          171,
+          184,
+          197,
+          210,
+          223,
+          236,
+          249,
+          262
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.6875,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          68,
+          80,
+          93,
+          106,
+          119,
+          132,
+          145,
+          158,
+          171,
+          184,
+          197,
+          210,
+          223,
+          236,
+          249,
+          262
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.0033202171325684,
+        1.9767286777496338
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.3480836749076843,
+            0.3972444534301758,
+            0.42661237716674805
+          ],
+          "soft_ce_by_depth": [
+            0.618476927280426,
+            0.8582577109336853,
+            0.9937251210212708
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.3480781614780426,
+            0.39712730050086975,
+            0.4265294075012207
+          ],
+          "soft_ce_by_depth": [
+            0.6131989359855652,
+            0.8395939469337463,
+            0.9695245027542114
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        1.9564242362976074,
+        1.9373117685317993
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 269,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1614,
+      "estimated_train_matmul_flops": 2211736887296,
+      "update_seconds": 0.10628507899673423,
+      "target_preparation_seconds": 0.003077035999012878,
+      "scoring_seconds": 0.04002887900060159,
+      "total_seconds": 0.15129227999932482
+    },
+    {
+      "request": 26,
+      "item": [
+        "code_train11",
+        668
+      ],
+      "preupdate": {
+        "chain_tau": 4.3125,
+        "depth1_accuracy": 1.0,
+        "start_count": 16,
+        "start_positions": [
+          58,
+          70,
+          83,
+          96,
+          109,
+          122,
+          135,
+          148,
+          161,
+          174,
+          187,
+          200,
+          213,
+          226,
+          239,
+          252
+        ]
+      },
+      "frozen": {
+        "chain_tau": 4.5,
+        "depth1_accuracy": 1.0,
+        "start_count": 16,
+        "start_positions": [
+          58,
+          70,
+          83,
+          96,
+          109,
+          122,
+          135,
+          148,
+          161,
+          174,
+          187,
+          200,
+          213,
+          226,
+          239,
+          252
+        ]
+      },
+      "dev": null,
+      "losses": [
+        1.7718713283538818,
+        1.7482669353485107
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.3916773200035095,
+            0.4377521872520447,
+            0.46345970034599304
+          ],
+          "soft_ce_by_depth": [
+            0.4674215614795685,
+            0.6689559817314148,
+            0.7923173308372498
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.3916318416595459,
+            0.4375607967376709,
+            0.4631806015968323
+          ],
+          "soft_ce_by_depth": [
+            0.4644528925418854,
+            0.6529370546340942,
+            0.7689040303230286
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        1.5949819087982178,
+        1.5514378547668457
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 259,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1554,
+      "estimated_train_matmul_flops": 2154853523456,
+      "update_seconds": 0.1343151080000098,
+      "target_preparation_seconds": 0.012797654002497438,
+      "scoring_seconds": 0.03991829900041921,
+      "total_seconds": 0.18908804500097176
+    },
+    {
+      "request": 27,
+      "item": [
+        "code_train11",
+        572
+      ],
+      "preupdate": {
+        "chain_tau": 2.8125,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          49,
+          57,
+          66,
+          75,
+          83,
+          92,
+          101,
+          109,
+          118,
+          127,
+          135,
+          144,
+          153,
+          161,
+          170,
+          179
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.75,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          49,
+          57,
+          66,
+          75,
+          83,
+          92,
+          101,
+          109,
+          118,
+          127,
+          135,
+          144,
+          153,
+          161,
+          170,
+          179
+        ]
+      },
+      "dev": null,
+      "losses": [
+        3.432905435562134,
+        3.3755686283111572
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4958564043045044,
+            0.5425754189491272,
+            0.5715442299842834
+          ],
+          "soft_ce_by_depth": [
+            1.3359601497650146,
+            1.5357017517089844,
+            1.7600082159042358
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.49564865231513977,
+            0.5420214533805847,
+            0.5703285932540894
+          ],
+          "soft_ce_by_depth": [
+            1.324022889137268,
+            1.4970885515213013,
+            1.7082875967025757
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.9982247352600098,
+        3.668088674545288
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 186,
+      "response_tokens": 136,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1116,
+      "estimated_train_matmul_flops": 1521501159424,
+      "update_seconds": 0.10700669399739127,
+      "target_preparation_seconds": 0.0028272379968257155,
+      "scoring_seconds": 0.038912317002541386,
+      "total_seconds": 0.15041276600095443
+    },
+    {
+      "request": 28,
+      "item": [
+        "code_train11",
+        231
+      ],
+      "preupdate": {
+        "chain_tau": 3.375,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          80,
+          85,
+          90,
+          95,
+          100,
+          106,
+          111,
+          116,
+          121,
+          126,
+          132,
+          137,
+          142,
+          147,
+          152,
+          158
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.0625,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          80,
+          85,
+          90,
+          95,
+          100,
+          106,
+          111,
+          116,
+          121,
+          126,
+          132,
+          137,
+          142,
+          147,
+          152,
+          158
+        ]
+      },
+      "dev": null,
+      "losses": [
+        3.1654818058013916,
+        3.1027355194091797
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.5108376145362854,
+            0.5720254778862,
+            0.6047961115837097
+          ],
+          "soft_ce_by_depth": [
+            0.8297590017318726,
+            1.3679749965667725,
+            1.8700283765792847
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.5107383131980896,
+            0.571760892868042,
+            0.604092538356781
+          ],
+          "soft_ce_by_depth": [
+            0.8191668391227722,
+            1.333440899848938,
+            1.8021377325057983
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        5.701896667480469,
+        5.470736503601074
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 165,
+      "response_tokens": 84,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 990,
+      "estimated_train_matmul_flops": 1224836751360,
+      "update_seconds": 0.11255758200059063,
+      "target_preparation_seconds": 0.0037553420006588567,
+      "scoring_seconds": 0.040524545001972,
+      "total_seconds": 0.15871104399775504
+    },
+    {
+      "request": 29,
+      "item": [
+        "code_train11",
+        528
+      ],
+      "preupdate": {
+        "chain_tau": 3.3125,
+        "depth1_accuracy": 0.9375,
+        "start_count": 16,
+        "start_positions": [
+          98,
+          110,
+          123,
+          136,
+          149,
+          162,
+          175,
+          188,
+          201,
+          214,
+          227,
+          240,
+          253,
+          266,
+          279,
+          292
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.1875,
+        "depth1_accuracy": 0.9375,
+        "start_count": 16,
+        "start_positions": [
+          98,
+          110,
+          123,
+          136,
+          149,
+          162,
+          175,
+          188,
+          201,
+          214,
+          227,
+          240,
+          253,
+          266,
+          279,
+          292
+        ]
+      },
+      "dev": null,
+      "losses": [
+        3.4078962802886963,
+        3.3612418174743652
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4642302989959717,
+            0.5240474939346313,
+            0.555450975894928
+          ],
+          "soft_ce_by_depth": [
+            1.1928669214248657,
+            1.6029349565505981,
+            1.856643795967102
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.464159220457077,
+            0.5237372517585754,
+            0.5548633933067322
+          ],
+          "soft_ce_by_depth": [
+            1.1809841394424438,
+            1.5763424634933472,
+            1.8112620115280151
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.270724296569824,
+        3.1062588691711426
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 299,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1794,
+      "estimated_train_matmul_flops": 2382386978816,
+      "update_seconds": 0.10076871099954587,
+      "target_preparation_seconds": 0.003109526998741785,
+      "scoring_seconds": 0.039932958999997936,
+      "total_seconds": 0.14587212100013858
+    },
+    {
+      "request": 30,
+      "item": [
+        "code_train11",
+        87
+      ],
+      "preupdate": {
+        "chain_tau": 4.75,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          60,
+          72,
+          85,
+          98,
+          111,
+          124,
+          137,
+          150,
+          163,
+          176,
+          189,
+          202,
+          215,
+          228,
+          241,
+          254
+        ]
+      },
+      "frozen": {
+        "chain_tau": 4.75,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          60,
+          72,
+          85,
+          98,
+          111,
+          124,
+          137,
+          150,
+          163,
+          176,
+          189,
+          202,
+          215,
+          228,
+          241,
+          254
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.3722028732299805,
+        2.324286937713623
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.42176973819732666,
+            0.47115156054496765,
+            0.4961088001728058
+          ],
+          "soft_ce_by_depth": [
+            0.5958874225616455,
+            1.0395437479019165,
+            1.288635015487671
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4218193590641022,
+            0.4709884226322174,
+            0.495787650346756
+          ],
+          "soft_ce_by_depth": [
+            0.5889231562614441,
+            1.003957748413086,
+            1.2445000410079956
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.9932258129119873,
+        3.7007839679718018
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 261,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1566,
+      "estimated_train_matmul_flops": 2166230196224,
+      "update_seconds": 0.09839862900116714,
+      "target_preparation_seconds": 0.0030403870005102362,
+      "scoring_seconds": 0.03985703899888904,
+      "total_seconds": 0.14311655100027565
+    },
+    {
+      "request": 31,
+      "item": [
+        "code_train11",
+        646
+      ],
+      "preupdate": {
+        "chain_tau": 4.3125,
+        "depth1_accuracy": 0.9375,
+        "start_count": 16,
+        "start_positions": [
+          51,
+          63,
+          76,
+          89,
+          102,
+          115,
+          128,
+          141,
+          154,
+          167,
+          180,
+          193,
+          206,
+          219,
+          232,
+          245
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.6875,
+        "depth1_accuracy": 0.9375,
+        "start_count": 16,
+        "start_positions": [
+          51,
+          63,
+          76,
+          89,
+          102,
+          115,
+          128,
+          141,
+          154,
+          167,
+          180,
+          193,
+          206,
+          219,
+          232,
+          245
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.56400203704834,
+        2.512704372406006
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4152565598487854,
+            0.4636475741863251,
+            0.49031251668930054
+          ],
+          "soft_ce_by_depth": [
+            0.706036388874054,
+            1.1553106307983398,
+            1.431257724761963
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4153231084346771,
+            0.4636084735393524,
+            0.4901268780231476
+          ],
+          "soft_ce_by_depth": [
+            0.69399094581604,
+            1.118877649307251,
+            1.3866260051727295
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.4542653560638428,
+        3.2479560375213623
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 252,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1512,
+      "estimated_train_matmul_flops": 2115035168768,
+      "update_seconds": 0.1285492120005074,
+      "target_preparation_seconds": 0.003039056999114109,
+      "scoring_seconds": 0.04659517899926868,
+      "total_seconds": 0.18540815300002578
+    },
+    {
+      "request": 32,
+      "item": [
+        "code_train11",
+        582
+      ],
+      "preupdate": {
+        "chain_tau": 3.9375,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          92,
+          104,
+          117,
+          130,
+          143,
+          156,
+          169,
+          182,
+          195,
+          208,
+          221,
+          234,
+          247,
+          260,
+          273,
+          286
+        ]
+      },
+      "frozen": {
+        "chain_tau": 4.1875,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          92,
+          104,
+          117,
+          130,
+          143,
+          156,
+          169,
+          182,
+          195,
+          208,
+          221,
+          234,
+          247,
+          260,
+          273,
+          286
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.244896650314331,
+        2.2024447917938232
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.43223655223846436,
+            0.4813728630542755,
+            0.5105434060096741
+          ],
+          "soft_ce_by_depth": [
+            0.5184698700904846,
+            0.9516893625259399,
+            1.1873180866241455
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4323205351829529,
+            0.4813377261161804,
+            0.5105820298194885
+          ],
+          "soft_ce_by_depth": [
+            0.514344334602356,
+            0.9195014238357544,
+            1.1463589668273926
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.919187307357788,
+        3.5745315551757812
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 293,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1758,
+      "estimated_train_matmul_flops": 2348256960512,
+      "update_seconds": 0.09848808700189693,
+      "target_preparation_seconds": 0.004255988002114464,
+      "scoring_seconds": 0.04109804000108852,
+      "total_seconds": 0.14599339900087216
+    },
+    {
+      "request": 33,
+      "item": [
+        "code_train11",
+        237
+      ],
+      "preupdate": {
+        "chain_tau": 4.75,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          53,
+          65,
+          78,
+          91,
+          104,
+          117,
+          130,
+          143,
+          156,
+          169,
+          182,
+          195,
+          208,
+          221,
+          234,
+          247
+        ]
+      },
+      "frozen": {
+        "chain_tau": 4.75,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          53,
+          65,
+          78,
+          91,
+          104,
+          117,
+          130,
+          143,
+          156,
+          169,
+          182,
+          195,
+          208,
+          221,
+          234,
+          247
+        ]
+      },
+      "dev": null,
+      "losses": [
+        1.5550075769424438,
+        1.5294997692108154
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4208538830280304,
+            0.46564653515815735,
+            0.491168737411499
+          ],
+          "soft_ce_by_depth": [
+            0.3817375600337982,
+            0.4680335521697998,
+            0.5998462438583374
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.42085614800453186,
+            0.4655177891254425,
+            0.49078741669654846
+          ],
+          "soft_ce_by_depth": [
+            0.3777330815792084,
+            0.4555051326751709,
+            0.5705088973045349
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        1.8571498394012451,
+        1.5907760858535767
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 254,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1524,
+      "estimated_train_matmul_flops": 2126411841536,
+      "update_seconds": 0.0915481899974111,
+      "target_preparation_seconds": 0.003014056997926673,
+      "scoring_seconds": 0.03745263699966017,
+      "total_seconds": 0.1337682710000081
+    },
+    {
+      "request": 34,
+      "item": [
+        "code_train11",
+        524
+      ],
+      "preupdate": {
+        "chain_tau": 4.125,
+        "depth1_accuracy": 1.0,
+        "start_count": 16,
+        "start_positions": [
+          74,
+          86,
+          99,
+          112,
+          125,
+          138,
+          151,
+          164,
+          177,
+          190,
+          203,
+          216,
+          229,
+          242,
+          255,
+          268
+        ]
+      },
+      "frozen": {
+        "chain_tau": 4.75,
+        "depth1_accuracy": 1.0,
+        "start_count": 16,
+        "start_positions": [
+          74,
+          86,
+          99,
+          112,
+          125,
+          138,
+          151,
+          164,
+          177,
+          190,
+          203,
+          216,
+          229,
+          242,
+          255,
+          268
+        ]
+      },
+      "dev": null,
+      "losses": [
+        1.671694278717041,
+        1.6419322490692139
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.36637863516807556,
+            0.4132503867149353,
+            0.4424605071544647
+          ],
+          "soft_ce_by_depth": [
+            0.3478493392467499,
+            0.6393503546714783,
+            0.8301547765731812
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.3662925660610199,
+            0.4129007160663605,
+            0.4417835474014282
+          ],
+          "soft_ce_by_depth": [
+            0.34611472487449646,
+            0.6204527616500854,
+            0.7977871298789978
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        2.3710954189300537,
+        2.170941114425659
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 275,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1650,
+      "estimated_train_matmul_flops": 2245866905600,
+      "update_seconds": 0.09943128099985188,
+      "target_preparation_seconds": 0.0030573169970011804,
+      "scoring_seconds": 0.03966935100106639,
+      "total_seconds": 0.14401024400285678
+    },
+    {
+      "request": 35,
+      "item": [
+        "code_train11",
+        644
+      ],
+      "preupdate": {
+        "chain_tau": 4.4375,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          52,
+          57,
+          63,
+          69,
+          75,
+          81,
+          87,
+          93,
+          98,
+          104,
+          110,
+          116,
+          122,
+          128,
+          134,
+          140
+        ]
+      },
+      "frozen": {
+        "chain_tau": 4.8125,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          52,
+          57,
+          63,
+          69,
+          75,
+          81,
+          87,
+          93,
+          98,
+          104,
+          110,
+          116,
+          122,
+          128,
+          134,
+          140
+        ]
+      },
+      "dev": null,
+      "losses": [
+        1.974497675895691,
+        1.929731011390686
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.3542184829711914,
+            0.4016200006008148,
+            0.4342315196990967
+          ],
+          "soft_ce_by_depth": [
+            0.647260308265686,
+            0.7461182475090027,
+            1.0065473318099976
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.35391879081726074,
+            0.40089553594589233,
+            0.4330754280090332
+          ],
+          "soft_ce_by_depth": [
+            0.634138822555542,
+            0.7228307127952576,
+            0.9637424945831299
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        2.8902618885040283,
+        2.5863852500915527
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 147,
+      "response_tokens": 94,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 882,
+      "estimated_train_matmul_flops": 1156525416448,
+      "update_seconds": 0.08358104999933857,
+      "target_preparation_seconds": 0.002568199997767806,
+      "scoring_seconds": 0.035604772001534,
+      "total_seconds": 0.1230869419996452
+    },
+    {
+      "request": 36,
+      "item": [
+        "code_train11",
+        497
+      ],
+      "preupdate": {
+        "chain_tau": 4.0,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          49,
+          61,
+          74,
+          87,
+          100,
+          113,
+          126,
+          139,
+          152,
+          165,
+          178,
+          191,
+          204,
+          217,
+          230,
+          243
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.9375,
+        "depth1_accuracy": 0.6875,
+        "start_count": 16,
+        "start_positions": [
+          49,
+          61,
+          74,
+          87,
+          100,
+          113,
+          126,
+          139,
+          152,
+          165,
+          178,
+          191,
+          204,
+          217,
+          230,
+          243
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.3216190338134766,
+        2.2824959754943848
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.41208094358444214,
+            0.46342238783836365,
+            0.4918074607849121
+          ],
+          "soft_ce_by_depth": [
+            0.6805312037467957,
+            1.0115641355514526,
+            1.1617192029953003
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.41200193762779236,
+            0.4631172716617584,
+            0.49137189984321594
+          ],
+          "soft_ce_by_depth": [
+            0.672289252281189,
+            0.9840260744094849,
+            1.1271862983703613
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        2.4739561080932617,
+        2.3780019283294678
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 250,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1500,
+      "estimated_train_matmul_flops": 2103658496000,
+      "update_seconds": 0.09124112199788215,
+      "target_preparation_seconds": 0.0029531069994845893,
+      "scoring_seconds": 0.037361798000347335,
+      "total_seconds": 0.13328490600179066
+    },
+    {
+      "request": 37,
+      "item": [
+        "code_train11",
+        621
+      ],
+      "preupdate": {
+        "chain_tau": 3.375,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          70,
+          82,
+          95,
+          108,
+          121,
+          134,
+          147,
+          160,
+          173,
+          186,
+          199,
+          212,
+          225,
+          238,
+          251,
+          264
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.375,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          70,
+          82,
+          95,
+          108,
+          121,
+          134,
+          147,
+          160,
+          173,
+          186,
+          199,
+          212,
+          225,
+          238,
+          251,
+          264
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.1758601665496826,
+        2.1390793323516846
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4056246876716614,
+            0.4660428762435913,
+            0.5001582503318787
+          ],
+          "soft_ce_by_depth": [
+            0.6397546529769897,
+            0.8761833906173706,
+            1.068345308303833
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4055230915546417,
+            0.46579447388648987,
+            0.4996124804019928
+          ],
+          "soft_ce_by_depth": [
+            0.631813645362854,
+            0.8550918102264404,
+            1.0313996076583862
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        1.9993932247161865,
+        1.8824281692504883
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 271,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1626,
+      "estimated_train_matmul_flops": 2223113560064,
+      "update_seconds": 0.11360916400008136,
+      "target_preparation_seconds": 0.0030185169998731,
+      "scoring_seconds": 0.03977325999949244,
+      "total_seconds": 0.15817853800035664
+    },
+    {
+      "request": 38,
+      "item": [
+        "code_train11",
+        316
+      ],
+      "preupdate": {
+        "chain_tau": 3.9375,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          66,
+          70,
+          75,
+          80,
+          85,
+          90,
+          94,
+          99,
+          104,
+          109,
+          114,
+          118,
+          123,
+          128,
+          133,
+          138
+        ]
+      },
+      "frozen": {
+        "chain_tau": 4.1875,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          66,
+          70,
+          75,
+          80,
+          85,
+          90,
+          94,
+          99,
+          104,
+          109,
+          114,
+          118,
+          123,
+          128,
+          133,
+          138
+        ]
+      },
+      "dev": null,
+      "losses": [
+        1.733378291130066,
+        1.6958907842636108
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.41585326194763184,
+            0.47108861804008484,
+            0.49701741337776184
+          ],
+          "soft_ce_by_depth": [
+            0.3906502425670624,
+            0.5940753221511841,
+            0.7829118371009827
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4157509505748749,
+            0.4707716107368469,
+            0.49652600288391113
+          ],
+          "soft_ce_by_depth": [
+            0.38644933700561523,
+            0.5716561675071716,
+            0.7422836422920227
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        2.8271701335906982,
+        2.5235772132873535
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 145,
+      "response_tokens": 78,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 870,
+      "estimated_train_matmul_flops": 1090622791680,
+      "update_seconds": 0.0944390780023241,
+      "target_preparation_seconds": 0.0025868699995044153,
+      "scoring_seconds": 0.03579901000193786,
+      "total_seconds": 0.13426240800254163
+    },
+    {
+      "request": 39,
+      "item": [
+        "code_train11",
+        394
+      ],
+      "preupdate": {
+        "chain_tau": 4.4375,
+        "depth1_accuracy": 1.0,
+        "start_count": 16,
+        "start_positions": [
+          49,
+          58,
+          68,
+          78,
+          87,
+          97,
+          107,
+          117,
+          126,
+          136,
+          146,
+          156,
+          165,
+          175,
+          185,
+          195
+        ]
+      },
+      "frozen": {
+        "chain_tau": 4.5,
+        "depth1_accuracy": 1.0,
+        "start_count": 16,
+        "start_positions": [
+          49,
+          58,
+          68,
+          78,
+          87,
+          97,
+          107,
+          117,
+          126,
+          136,
+          146,
+          156,
+          165,
+          175,
+          185,
+          195
+        ]
+      },
+      "dev": null,
+      "losses": [
+        1.901710867881775,
+        1.864488959312439
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.43158596754074097,
+            0.4773259460926056,
+            0.5026232004165649
+          ],
+          "soft_ce_by_depth": [
+            0.5640128254890442,
+            0.7030647993087769,
+            0.7790432572364807
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.43139582872390747,
+            0.47696641087532043,
+            0.5021759867668152
+          ],
+          "soft_ce_by_depth": [
+            0.5516060590744019,
+            0.6804501414299011,
+            0.7473852634429932
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        2.2507009506225586,
+        2.1062393188476562
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 202,
+      "response_tokens": 152,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1212,
+      "estimated_train_matmul_flops": 1667040493568,
+      "update_seconds": 0.09608683499754989,
+      "target_preparation_seconds": 0.0029120380022504833,
+      "scoring_seconds": 0.04898455999864382,
+      "total_seconds": 0.15112511099869153
+    },
+    {
+      "request": 40,
+      "item": [
+        "gsm_train11",
+        145
+      ],
+      "preupdate": {
+        "chain_tau": 3.3125,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          135,
+          147,
+          160,
+          173,
+          186,
+          199,
+          212,
+          225,
+          238,
+          251,
+          264,
+          277,
+          290,
+          303,
+          316,
+          329
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.1875,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          135,
+          147,
+          160,
+          173,
+          186,
+          199,
+          212,
+          225,
+          238,
+          251,
+          264,
+          277,
+          290,
+          303,
+          316,
+          329
+        ]
+      },
+      "dev": {
+        "math": [
+          {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "chain_tau": 1.875,
+            "depth1_accuracy": 0.4375,
+            "start_count": 16,
+            "start_positions": [
+              99,
+              106,
+              113,
+              120,
+              127,
+              135,
+              142,
+              149,
+              156,
+              163,
+              171,
+              178,
+              185,
+              192,
+              199,
+              207
+            ]
+          },
+          {
+            "item": [
+              "math_dev11",
+              1
+            ],
+            "chain_tau": 2.75,
+            "depth1_accuracy": 0.6875,
+            "start_count": 16,
+            "start_positions": [
+              82,
+              89,
+              97,
+              104,
+              112,
+              119,
+              127,
+              134,
+              142,
+              149,
+              157,
+              164,
+              172,
+              179,
+              187,
+              195
+            ]
+          }
+        ],
+        "code": [
+          {
+            "item": [
+              "code_dev11",
+              0
+            ],
+            "chain_tau": 4.375,
+            "depth1_accuracy": 0.875,
+            "start_count": 16,
+            "start_positions": [
+              69,
+              81,
+              94,
+              107,
+              120,
+              133,
+              146,
+              159,
+              172,
+              185,
+              198,
+              211,
+              224,
+              237,
+              250,
+              263
+            ]
+          },
+          {
+            "item": [
+              "code_dev11",
+              1
+            ],
+            "chain_tau": 3.875,
+            "depth1_accuracy": 0.875,
+            "start_count": 16,
+            "start_positions": [
+              73,
+              85,
+              98,
+              111,
+              124,
+              137,
+              150,
+              163,
+              176,
+              189,
+              202,
+              215,
+              228,
+              241,
+              254,
+              267
+            ]
+          }
+        ]
+      },
+      "losses": [
+        2.987997531890869,
+        2.9309208393096924
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.43905073404312134,
+            0.5094020962715149,
+            0.5485480427742004
+          ],
+          "soft_ce_by_depth": [
+            1.0223383903503418,
+            1.2964494228363037,
+            1.6169337034225464
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4388483464717865,
+            0.5089542269706726,
+            0.5479224920272827
+          ],
+          "soft_ce_by_depth": [
+            1.0090599060058594,
+            1.2577110528945923,
+            1.5664507150650024
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.533647298812866,
+        3.2634947299957275
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 336,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 2016,
+      "estimated_train_matmul_flops": 2592855425024,
+      "update_seconds": 0.10065132100135088,
+      "target_preparation_seconds": 0.0030812570003035944,
+      "scoring_seconds": 0.19889303099989775,
+      "total_seconds": 0.3049017119992641
+    },
+    {
+      "request": 41,
+      "item": [
+        "gsm_train11",
+        400
+      ],
+      "preupdate": {
+        "chain_tau": 3.3125,
+        "depth1_accuracy": 0.6875,
+        "start_count": 16,
+        "start_positions": [
+          103,
+          114,
+          126,
+          138,
+          150,
+          162,
+          174,
+          186,
+          197,
+          209,
+          221,
+          233,
+          245,
+          257,
+          269,
+          281
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.5,
+        "depth1_accuracy": 0.6875,
+        "start_count": 16,
+        "start_positions": [
+          103,
+          114,
+          126,
+          138,
+          150,
+          162,
+          174,
+          186,
+          197,
+          209,
+          221,
+          233,
+          245,
+          257,
+          269,
+          281
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.5253963470458984,
+        2.479641914367676
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4199919104576111,
+            0.48695358633995056,
+            0.5284997224807739
+          ],
+          "soft_ce_by_depth": [
+            0.7920820713043213,
+            1.0713876485824585,
+            1.2927143573760986
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.41985613107681274,
+            0.48637259006500244,
+            0.5273198485374451
+          ],
+          "soft_ce_by_depth": [
+            0.782792329788208,
+            1.045065999031067,
+            1.2470329999923706
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        2.4972984790802,
+        2.2458600997924805
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 288,
+      "response_tokens": 184,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1728,
+      "estimated_train_matmul_flops": 2265289326592,
+      "update_seconds": 0.10061146099906182,
+      "target_preparation_seconds": 0.0029338780004763976,
+      "scoring_seconds": 0.03982399000233272,
+      "total_seconds": 0.14512418599770172
+    },
+    {
+      "request": 42,
+      "item": [
+        "gsm_train11",
+        825
+      ],
+      "preupdate": {
+        "chain_tau": 2.75,
+        "depth1_accuracy": 0.6875,
+        "start_count": 16,
+        "start_positions": [
+          69,
+          79,
+          90,
+          101,
+          112,
+          123,
+          134,
+          145,
+          156,
+          167,
+          178,
+          189,
+          200,
+          211,
+          222,
+          233
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.75,
+        "depth1_accuracy": 0.6875,
+        "start_count": 16,
+        "start_positions": [
+          69,
+          79,
+          90,
+          101,
+          112,
+          123,
+          134,
+          145,
+          156,
+          167,
+          178,
+          189,
+          200,
+          211,
+          222,
+          233
+        ]
+      },
+      "dev": null,
+      "losses": [
+        3.303889036178589,
+        3.241751194000244
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.48619645833969116,
+            0.553863525390625,
+            0.5919751524925232
+          ],
+          "soft_ce_by_depth": [
+            1.1286704540252686,
+            1.4902324676513672,
+            1.7561328411102295
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4860992431640625,
+            0.5534535050392151,
+            0.5913606882095337
+          ],
+          "soft_ce_by_depth": [
+            1.1128360033035278,
+            1.4486292600631714,
+            1.701714277267456
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        4.20294189453125,
+        3.7952661514282227
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 240,
+      "response_tokens": 170,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1440,
+      "estimated_train_matmul_flops": 1944538972160,
+      "update_seconds": 0.09193900799800758,
+      "target_preparation_seconds": 0.0028385990008246154,
+      "scoring_seconds": 0.03730548800012912,
+      "total_seconds": 0.13360122299854993
+    },
+    {
+      "request": 43,
+      "item": [
+        "gsm_train11",
+        594
+      ],
+      "preupdate": {
+        "chain_tau": 3.5,
+        "depth1_accuracy": 0.9375,
+        "start_count": 16,
+        "start_positions": [
+          70,
+          71,
+          73,
+          75,
+          77,
+          79,
+          80,
+          82,
+          84,
+          86,
+          88,
+          89,
+          91,
+          93,
+          95,
+          97
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.3125,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          70,
+          71,
+          73,
+          75,
+          77,
+          79,
+          80,
+          82,
+          84,
+          86,
+          88,
+          89,
+          91,
+          93,
+          95,
+          97
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.8033556938171387,
+        2.634772300720215
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.5251061320304871,
+            0.5881440043449402,
+            0.6189295649528503
+          ],
+          "soft_ce_by_depth": [
+            0.48294487595558167,
+            1.2432669401168823,
+            1.6386183500289917
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.5248934626579285,
+            0.5872950553894043,
+            0.6172680854797363
+          ],
+          "soft_ce_by_depth": [
+            0.4728028476238251,
+            1.1579020023345947,
+            1.4303337335586548
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        8.32997989654541,
+        7.187555313110352
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 104,
+      "response_tokens": 33,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 624,
+      "estimated_train_matmul_flops": 704046759936,
+      "update_seconds": 0.08137098799852538,
+      "target_preparation_seconds": 0.0024091310006042477,
+      "scoring_seconds": 0.03231020599923795,
+      "total_seconds": 0.11728669600051944
+    },
+    {
+      "request": 44,
+      "item": [
+        "gsm_train11",
+        338
+      ],
+      "preupdate": {
+        "chain_tau": 3.75,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          140,
+          148,
+          156,
+          165,
+          173,
+          182,
+          190,
+          198,
+          207,
+          215,
+          224,
+          232,
+          240,
+          249,
+          257,
+          266
+        ]
+      },
+      "frozen": {
+        "chain_tau": 4.4375,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          140,
+          148,
+          156,
+          165,
+          173,
+          182,
+          190,
+          198,
+          207,
+          215,
+          224,
+          232,
+          240,
+          249,
+          257,
+          266
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.0268826484680176,
+        1.9743397235870361
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.41071969270706177,
+            0.489523708820343,
+            0.5382162928581238
+          ],
+          "soft_ce_by_depth": [
+            0.3171115219593048,
+            0.7261073589324951,
+            1.2035623788833618
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4104505181312561,
+            0.48871690034866333,
+            0.5369153022766113
+          ],
+          "soft_ce_by_depth": [
+            0.3084046244621277,
+            0.7000990509986877,
+            1.1451219320297241
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.9528818130493164,
+        3.7026824951171875
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 273,
+      "response_tokens": 132,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1638,
+      "estimated_train_matmul_flops": 2002754936832,
+      "update_seconds": 0.09960554899589624,
+      "target_preparation_seconds": 0.0028435989988793153,
+      "scoring_seconds": 0.03972172000067076,
+      "total_seconds": 0.14388933499867562
+    },
+    {
+      "request": 45,
+      "item": [
+        "gsm_train11",
+        493
+      ],
+      "preupdate": {
+        "chain_tau": 2.875,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          79,
+          91,
+          103,
+          116,
+          128,
+          141,
+          153,
+          165,
+          178,
+          190,
+          203,
+          215,
+          227,
+          240,
+          252,
+          265
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.75,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          79,
+          91,
+          103,
+          116,
+          128,
+          141,
+          153,
+          165,
+          178,
+          190,
+          203,
+          215,
+          227,
+          240,
+          252,
+          265
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.946889877319336,
+        2.9140372276306152
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.428838849067688,
+            0.49027594923973083,
+            0.527830958366394
+          ],
+          "soft_ce_by_depth": [
+            0.9836031794548035,
+            1.3605527877807617,
+            1.5668796300888062
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4288146197795868,
+            0.4901512563228607,
+            0.5277414321899414
+          ],
+          "soft_ce_by_depth": [
+            0.977785587310791,
+            1.3383636474609375,
+            1.5353931188583374
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        2.843230962753296,
+        2.712252140045166
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 272,
+      "response_tokens": 192,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1632,
+      "estimated_train_matmul_flops": 2201538920448,
+      "update_seconds": 0.0991914119986177,
+      "target_preparation_seconds": 0.002985988001455553,
+      "scoring_seconds": 0.03979345900006592,
+      "total_seconds": 0.14473578899924178
+    },
+    {
+      "request": 46,
+      "item": [
+        "gsm_train11",
+        795
+      ],
+      "preupdate": {
+        "chain_tau": 3.3125,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          103,
+          108,
+          114,
+          120,
+          126,
+          132,
+          138,
+          144,
+          149,
+          155,
+          161,
+          167,
+          173,
+          179,
+          185,
+          191
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.8125,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          103,
+          108,
+          114,
+          120,
+          126,
+          132,
+          138,
+          144,
+          149,
+          155,
+          161,
+          167,
+          173,
+          179,
+          185,
+          191
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.9051520824432373,
+        2.8269715309143066
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4275325834751129,
+            0.4974633753299713,
+            0.5376364588737488
+          ],
+          "soft_ce_by_depth": [
+            0.8169518709182739,
+            1.3526967763900757,
+            1.6498135328292847
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.42749476432800293,
+            0.4973599314689636,
+            0.5374525785446167
+          ],
+          "soft_ce_by_depth": [
+            0.8069848418235779,
+            1.294806957244873,
+            1.5758488178253174
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        6.411383152008057,
+        5.987312316894531
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 198,
+      "response_tokens": 94,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1188,
+      "estimated_train_matmul_flops": 1446630572032,
+      "update_seconds": 0.11314969700106303,
+      "target_preparation_seconds": 0.002558170999691356,
+      "scoring_seconds": 0.03705817100126296,
+      "total_seconds": 0.15427313699910883
+    },
+    {
+      "request": 47,
+      "item": [
+        "gsm_train11",
+        662
+      ],
+      "preupdate": {
+        "chain_tau": 3.1875,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          71,
+          72,
+          74,
+          75,
+          77,
+          79,
+          80,
+          82,
+          83,
+          85,
+          87,
+          88,
+          90,
+          91,
+          93,
+          95
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.875,
+        "depth1_accuracy": 0.6875,
+        "start_count": 16,
+        "start_positions": [
+          71,
+          72,
+          74,
+          75,
+          77,
+          79,
+          80,
+          82,
+          83,
+          85,
+          87,
+          88,
+          90,
+          91,
+          93,
+          95
+        ]
+      },
+      "dev": null,
+      "losses": [
+        3.1641268730163574,
+        3.052903652191162
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4584300220012665,
+            0.5468440055847168,
+            0.5845654010772705
+          ],
+          "soft_ce_by_depth": [
+            0.9770627617835999,
+            1.4428589344024658,
+            1.7431964874267578
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.45833632349967957,
+            0.5461938977241516,
+            0.5840359926223755
+          ],
+          "soft_ce_by_depth": [
+            0.958434522151947,
+            1.3765383958816528,
+            1.6271946430206299
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        7.739981174468994,
+        7.250573635101318
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 102,
+      "response_tokens": 30,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 612,
+      "estimated_train_matmul_flops": 682446471168,
+      "update_seconds": 0.11005113999999594,
+      "target_preparation_seconds": 0.002425061997200828,
+      "scoring_seconds": 0.04312187500181608,
+      "total_seconds": 0.15716356600023573
+    },
+    {
+      "request": 48,
+      "item": [
+        "gsm_train11",
+        138
+      ],
+      "preupdate": {
+        "chain_tau": 3.0625,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          122,
+          134,
+          147,
+          160,
+          173,
+          186,
+          199,
+          212,
+          225,
+          238,
+          251,
+          264,
+          277,
+          290,
+          303,
+          316
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.875,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          122,
+          134,
+          147,
+          160,
+          173,
+          186,
+          199,
+          212,
+          225,
+          238,
+          251,
+          264,
+          277,
+          290,
+          303,
+          316
+        ]
+      },
+      "dev": null,
+      "losses": [
+        3.485441207885742,
+        3.4347739219665527
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4608413577079773,
+            0.5263130068778992,
+            0.5674885511398315
+          ],
+          "soft_ce_by_depth": [
+            1.1205615997314453,
+            1.66970694065094,
+            1.9922541379928589
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.46084901690483093,
+            0.5263139605522156,
+            0.5676249861717224
+          ],
+          "soft_ce_by_depth": [
+            1.1098495721817017,
+            1.635862946510315,
+            1.9445427656173706
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        4.12264347076416,
+        4.013287544250488
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 323,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1938,
+      "estimated_train_matmul_flops": 2518907052032,
+      "update_seconds": 0.12125316599849612,
+      "target_preparation_seconds": 0.003072126000915887,
+      "scoring_seconds": 0.04646297999715898,
+      "total_seconds": 0.17332807400089223
+    },
+    {
+      "request": 49,
+      "item": [
+        "gsm_train11",
+        179
+      ],
+      "preupdate": {
+        "chain_tau": 3.25,
+        "depth1_accuracy": 0.5625,
+        "start_count": 16,
+        "start_positions": [
+          171,
+          183,
+          196,
+          209,
+          222,
+          235,
+          248,
+          261,
+          274,
+          287,
+          300,
+          313,
+          326,
+          339,
+          352,
+          365
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.875,
+        "depth1_accuracy": 0.5,
+        "start_count": 16,
+        "start_positions": [
+          171,
+          183,
+          196,
+          209,
+          222,
+          235,
+          248,
+          261,
+          274,
+          287,
+          300,
+          313,
+          326,
+          339,
+          352,
+          365
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.590761184692383,
+        2.5318267345428467
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4234071969985962,
+            0.49904516339302063,
+            0.5469263195991516
+          ],
+          "soft_ce_by_depth": [
+            0.7253713011741638,
+            1.1141891479492188,
+            1.4015357494354248
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4234022796154022,
+            0.49890437722206116,
+            0.546880304813385
+          ],
+          "soft_ce_by_depth": [
+            0.7158768177032471,
+            1.0745378732681274,
+            1.343719720840454
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.3126049041748047,
+        2.937978506088257
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 372,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 2232,
+      "estimated_train_matmul_flops": 2797635534848,
+      "update_seconds": 0.12789836599768023,
+      "target_preparation_seconds": 0.003109066001343308,
+      "scoring_seconds": 0.048597673998301616,
+      "total_seconds": 0.19167852499958826
+    },
+    {
+      "request": 50,
+      "item": [
+        "gsm_train11",
+        550
+      ],
+      "preupdate": {
+        "chain_tau": 2.5,
+        "depth1_accuracy": 0.5625,
+        "start_count": 16,
+        "start_positions": [
+          90,
+          98,
+          106,
+          114,
+          122,
+          130,
+          138,
+          146,
+          154,
+          162,
+          170,
+          178,
+          186,
+          194,
+          202,
+          211
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.5,
+        "depth1_accuracy": 0.5625,
+        "start_count": 16,
+        "start_positions": [
+          90,
+          98,
+          106,
+          114,
+          122,
+          130,
+          138,
+          146,
+          154,
+          162,
+          170,
+          178,
+          186,
+          194,
+          202,
+          211
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.5857343673706055,
+        2.5060906410217285
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.40633031725883484,
+            0.4838298261165619,
+            0.530312716960907
+          ],
+          "soft_ce_by_depth": [
+            0.6806800961494446,
+            1.0960466861724854,
+            1.5041357278823853
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.40593838691711426,
+            0.4823963940143585,
+            0.5278545022010803
+          ],
+          "soft_ce_by_depth": [
+            0.6693538427352905,
+            1.054473638534546,
+            1.4165112972259521
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        5.370763301849365,
+        4.471627712249756
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 218,
+      "response_tokens": 127,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1308,
+      "estimated_train_matmul_flops": 1672857075712,
+      "update_seconds": 0.1105516269999498,
+      "target_preparation_seconds": 0.002661990001797676,
+      "scoring_seconds": 0.03711634999854141,
+      "total_seconds": 0.16060613000081503
+    },
+    {
+      "request": 51,
+      "item": [
+        "gsm_train11",
+        886
+      ],
+      "preupdate": {
+        "chain_tau": 3.3125,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          160,
+          167,
+          174,
+          181,
+          188,
+          196,
+          203,
+          210,
+          217,
+          224,
+          232,
+          239,
+          246,
+          253,
+          260,
+          268
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.3125,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          160,
+          167,
+          174,
+          181,
+          188,
+          196,
+          203,
+          210,
+          217,
+          224,
+          232,
+          239,
+          246,
+          253,
+          260,
+          268
+        ]
+      },
+      "dev": null,
+      "losses": [
+        3.3256263732910156,
+        3.232966184616089
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4199073016643524,
+            0.5000714659690857,
+            0.545410692691803
+          ],
+          "soft_ce_by_depth": [
+            1.0073224306106567,
+            1.5612913370132446,
+            2.012589931488037
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4198150634765625,
+            0.49910932779312134,
+            0.5440006852149963
+          ],
+          "soft_ce_by_depth": [
+            0.9930631518363953,
+            1.4966466426849365,
+            1.925485372543335
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        5.960871696472168,
+        5.24819803237915
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 275,
+      "response_tokens": 114,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1650,
+      "estimated_train_matmul_flops": 1952789913600,
+      "update_seconds": 0.12774424699819065,
+      "target_preparation_seconds": 0.00263050099965767,
+      "scoring_seconds": 0.046477019001031294,
+      "total_seconds": 0.17885648200172
+    },
+    {
+      "request": 52,
+      "item": [
+        "gsm_train11",
+        859
+      ],
+      "preupdate": {
+        "chain_tau": 3.75,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          87,
+          99,
+          112,
+          125,
+          138,
+          151,
+          164,
+          177,
+          190,
+          203,
+          216,
+          229,
+          242,
+          255,
+          268,
+          281
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.5625,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          87,
+          99,
+          112,
+          125,
+          138,
+          151,
+          164,
+          177,
+          190,
+          203,
+          216,
+          229,
+          242,
+          255,
+          268,
+          281
+        ]
+      },
+      "dev": null,
+      "losses": [
+        3.08677339553833,
+        3.057800531387329
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4558699429035187,
+            0.5251721739768982,
+            0.5656284689903259
+          ],
+          "soft_ce_by_depth": [
+            1.0656057596206665,
+            1.3852185010910034,
+            1.6148204803466797
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.45592108368873596,
+            0.5250663757324219,
+            0.5651156306266785
+          ],
+          "soft_ce_by_depth": [
+            1.0594760179519653,
+            1.3691961765289307,
+            1.5848619937896729
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.41839861869812,
+        3.2359039783477783
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 288,
+      "response_tokens": 200,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1728,
+      "estimated_train_matmul_flops": 2319815278592,
+      "update_seconds": 0.1313218200011761,
+      "target_preparation_seconds": 0.003091367001616163,
+      "scoring_seconds": 0.04064294300042093,
+      "total_seconds": 0.17710845399778918
+    },
+    {
+      "request": 53,
+      "item": [
+        "gsm_train11",
+        238
+      ],
+      "preupdate": {
+        "chain_tau": 2.9375,
+        "depth1_accuracy": 0.6875,
+        "start_count": 16,
+        "start_positions": [
+          77,
+          84,
+          91,
+          98,
+          106,
+          113,
+          120,
+          127,
+          135,
+          142,
+          149,
+          156,
+          164,
+          171,
+          178,
+          186
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.5,
+        "depth1_accuracy": 0.6875,
+        "start_count": 16,
+        "start_positions": [
+          77,
+          84,
+          91,
+          98,
+          106,
+          113,
+          120,
+          127,
+          135,
+          142,
+          149,
+          156,
+          164,
+          171,
+          178,
+          186
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.544995069503784,
+        2.495521306991577
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.41177287697792053,
+            0.4954455494880676,
+            0.5405804514884949
+          ],
+          "soft_ce_by_depth": [
+            0.6754286885261536,
+            1.0693163871765137,
+            1.4347196817398071
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4116286039352417,
+            0.49491268396377563,
+            0.5396215319633484
+          ],
+          "soft_ce_by_depth": [
+            0.6701423525810242,
+            1.035566806793213,
+            1.3854395151138306
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        3.882652997970581,
+        3.6947922706604004
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 193,
+      "response_tokens": 115,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1158,
+      "estimated_train_matmul_flops": 1489754202112,
+      "update_seconds": 0.127453630000673,
+      "target_preparation_seconds": 0.0027931789991271216,
+      "scoring_seconds": 0.04658520000157296,
+      "total_seconds": 0.17871295300210477
+    },
+    {
+      "request": 54,
+      "item": [
+        "gsm_train11",
+        206
+      ],
+      "preupdate": {
+        "chain_tau": 2.75,
+        "depth1_accuracy": 0.6875,
+        "start_count": 16,
+        "start_positions": [
+          94,
+          99,
+          104,
+          109,
+          114,
+          119,
+          124,
+          129,
+          134,
+          139,
+          144,
+          149,
+          154,
+          159,
+          164,
+          169
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.5625,
+        "depth1_accuracy": 0.625,
+        "start_count": 16,
+        "start_positions": [
+          94,
+          99,
+          104,
+          109,
+          114,
+          119,
+          124,
+          129,
+          134,
+          139,
+          144,
+          149,
+          154,
+          159,
+          164,
+          169
+        ]
+      },
+      "dev": null,
+      "losses": [
+        3.066868305206299,
+        2.989274740219116
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4812608063220978,
+            0.5578969120979309,
+            0.6024945378303528
+          ],
+          "soft_ce_by_depth": [
+            0.844158411026001,
+            1.3579908609390259,
+            1.7323224544525146
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4811343550682068,
+            0.5573882460594177,
+            0.6016642451286316
+          ],
+          "soft_ce_by_depth": [
+            0.8281529545783997,
+            1.3070249557495117,
+            1.659679651260376
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        5.949103832244873,
+        5.3809590339660645
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 176,
+      "response_tokens": 81,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1056,
+      "estimated_train_matmul_flops": 1277184835584,
+      "update_seconds": 0.1151466529991012,
+      "target_preparation_seconds": 0.00255874100184883,
+      "scoring_seconds": 0.03582937899773242,
+      "total_seconds": 0.16571615100110648
+    },
+    {
+      "request": 55,
+      "item": [
+        "gsm_train11",
+        404
+      ],
+      "preupdate": {
+        "chain_tau": 3.0,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          125,
+          133,
+          142,
+          151,
+          160,
+          169,
+          177,
+          186,
+          195,
+          204,
+          213,
+          221,
+          230,
+          239,
+          248,
+          257
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.0,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          125,
+          133,
+          142,
+          151,
+          160,
+          169,
+          177,
+          186,
+          195,
+          204,
+          213,
+          221,
+          230,
+          239,
+          248,
+          257
+        ]
+      },
+      "dev": null,
+      "losses": [
+        3.2397401332855225,
+        3.178776741027832
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.47840428352355957,
+            0.550864040851593,
+            0.5897327661514282
+          ],
+          "soft_ce_by_depth": [
+            0.8402121067047119,
+            1.5747601985931396,
+            1.856463074684143
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4781752824783325,
+            0.5502212047576904,
+            0.5886934399604797
+          ],
+          "soft_ce_by_depth": [
+            0.8282448649406433,
+            1.5316914319992065,
+            1.802567720413208
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        5.499358654022217,
+        5.1791181564331055
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 264,
+      "response_tokens": 138,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1584,
+      "estimated_train_matmul_flops": 1972007141376,
+      "update_seconds": 0.1233843700028956,
+      "target_preparation_seconds": 0.002848067997547332,
+      "scoring_seconds": 0.040002737998293014,
+      "total_seconds": 0.1685713089973433
+    },
+    {
+      "request": 56,
+      "item": [
+        "gsm_train11",
+        110
+      ],
+      "preupdate": {
+        "chain_tau": 2.3125,
+        "depth1_accuracy": 0.625,
+        "start_count": 16,
+        "start_positions": [
+          93,
+          97,
+          101,
+          105,
+          109,
+          114,
+          118,
+          122,
+          126,
+          130,
+          135,
+          139,
+          143,
+          147,
+          151,
+          156
+        ]
+      },
+      "frozen": {
+        "chain_tau": 2.0625,
+        "depth1_accuracy": 0.625,
+        "start_count": 16,
+        "start_positions": [
+          93,
+          97,
+          101,
+          105,
+          109,
+          114,
+          118,
+          122,
+          126,
+          130,
+          135,
+          139,
+          143,
+          147,
+          151,
+          156
+        ]
+      },
+      "dev": null,
+      "losses": [
+        4.197037696838379,
+        4.086208820343018
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.5241782665252686,
+            0.5948107838630676,
+            0.6266372203826904
+          ],
+          "soft_ce_by_depth": [
+            1.2139087915420532,
+            2.1513559818267822,
+            2.5200860500335693
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.5236402750015259,
+            0.5933923721313477,
+            0.6243553161621094
+          ],
+          "soft_ce_by_depth": [
+            1.1898653507232666,
+            2.0728516578674316,
+            2.4253652095794678
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        7.658490180969238,
+        6.711379051208496
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 163,
+      "response_tokens": 69,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 978,
+      "estimated_train_matmul_flops": 1162341998592,
+      "update_seconds": 0.09664982100002817,
+      "target_preparation_seconds": 0.002539941000577528,
+      "scoring_seconds": 0.0355702230008319,
+      "total_seconds": 0.13655597099932493
+    },
+    {
+      "request": 57,
+      "item": [
+        "gsm_train11",
+        207
+      ],
+      "preupdate": {
+        "chain_tau": 3.3125,
+        "depth1_accuracy": 0.9375,
+        "start_count": 16,
+        "start_positions": [
+          81,
+          87,
+          93,
+          100,
+          106,
+          112,
+          119,
+          125,
+          131,
+          138,
+          144,
+          150,
+          157,
+          163,
+          169,
+          176
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.3125,
+        "depth1_accuracy": 0.9375,
+        "start_count": 16,
+        "start_positions": [
+          81,
+          87,
+          93,
+          100,
+          106,
+          112,
+          119,
+          125,
+          131,
+          138,
+          144,
+          150,
+          157,
+          163,
+          169,
+          176
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.4110360145568848,
+        2.3287367820739746
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.43562746047973633,
+            0.5047926902770996,
+            0.5444232821464539
+          ],
+          "soft_ce_by_depth": [
+            0.590499997138977,
+            0.9667482376098633,
+            1.3416098356246948
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.4351121485233307,
+            0.5033315420150757,
+            0.5420567393302917
+          ],
+          "soft_ce_by_depth": [
+            0.5779209136962891,
+            0.914544403553009,
+            1.2611013650894165
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        5.63476037979126,
+        4.8822245597839355
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 183,
+      "response_tokens": 101,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1098,
+      "estimated_train_matmul_flops": 1385160630272,
+      "update_seconds": 0.09735306699803914,
+      "target_preparation_seconds": 0.002583760000561597,
+      "scoring_seconds": 0.035746591001952766,
+      "total_seconds": 0.13732176499979687
+    },
+    {
+      "request": 58,
+      "item": [
+        "gsm_train11",
+        615
+      ],
+      "preupdate": {
+        "chain_tau": 4.125,
+        "depth1_accuracy": 0.9375,
+        "start_count": 16,
+        "start_positions": [
+          100,
+          106,
+          113,
+          120,
+          127,
+          134,
+          141,
+          148,
+          155,
+          162,
+          169,
+          176,
+          183,
+          190,
+          197,
+          204
+        ]
+      },
+      "frozen": {
+        "chain_tau": 4.125,
+        "depth1_accuracy": 0.9375,
+        "start_count": 16,
+        "start_positions": [
+          100,
+          106,
+          113,
+          120,
+          127,
+          134,
+          141,
+          148,
+          155,
+          162,
+          169,
+          176,
+          183,
+          190,
+          197,
+          204
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.5081043243408203,
+        2.4463255405426025
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.4229477345943451,
+            0.4962519705295563,
+            0.5360725522041321
+          ],
+          "soft_ce_by_depth": [
+            0.7364771962165833,
+            1.0865178108215332,
+            1.281922698020935
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.42274031043052673,
+            0.49551376700401306,
+            0.5346741080284119
+          ],
+          "soft_ce_by_depth": [
+            0.7219120264053345,
+            1.0485920906066895,
+            1.224432349205017
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        4.10244607925415,
+        3.8585987091064453
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 211,
+      "response_tokens": 110,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1266,
+      "estimated_train_matmul_flops": 1575104897024,
+      "update_seconds": 0.09834369899908779,
+      "target_preparation_seconds": 0.00267247900046641,
+      "scoring_seconds": 0.037265007998939836,
+      "total_seconds": 0.14131827399978647
+    },
+    {
+      "request": 59,
+      "item": [
+        "gsm_train11",
+        8
+      ],
+      "preupdate": {
+        "chain_tau": 3.8125,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          104,
+          112,
+          121,
+          130,
+          138,
+          147,
+          156,
+          164,
+          173,
+          182,
+          190,
+          199,
+          208,
+          216,
+          225,
+          234
+        ]
+      },
+      "frozen": {
+        "chain_tau": 3.375,
+        "depth1_accuracy": 0.8125,
+        "start_count": 16,
+        "start_positions": [
+          104,
+          112,
+          121,
+          130,
+          138,
+          147,
+          156,
+          164,
+          173,
+          182,
+          190,
+          199,
+          208,
+          216,
+          225,
+          234
+        ]
+      },
+      "dev": null,
+      "losses": [
+        2.520503520965576,
+        2.4636218547821045
+      ],
+      "raw_components": [
+        {
+          "feature_by_depth": [
+            0.42486661672592163,
+            0.5004149675369263,
+            0.5459469556808472
+          ],
+          "soft_ce_by_depth": [
+            0.6278345584869385,
+            1.0269180536270142,
+            1.4567523002624512
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        },
+        {
+          "feature_by_depth": [
+            0.42461514472961426,
+            0.4993171691894531,
+            0.543766975402832
+          ],
+          "soft_ce_by_depth": [
+            0.6263160705566406,
+            0.9967368841171265,
+            1.388560175895691
+          ],
+          "feature_coefficient": 0.55,
+          "soft_ce_coefficient": 0.55
+        }
+      ],
+      "gradient_norms": [
+        4.558187961578369,
+        3.7968637943267822
+      ],
+      "clipped_updates": 2,
+      "context_tokens": 241,
+      "response_tokens": 136,
+      "optimizer_updates": 2,
+      "recursive_context_tokens": 1446,
+      "estimated_train_matmul_flops": 1834359660544,
+      "update_seconds": 0.10650729699773365,
+      "target_preparation_seconds": 0.0028405090015439782,
+      "scoring_seconds": 0.03721150999990641,
+      "total_seconds": 0.14855824999904144
+    }
+  ],
+  "initial_dev": {
+    "math": [
+      {
+        "item": [
+          "math_dev11",
+          0
+        ],
+        "chain_tau": 1.9375,
+        "depth1_accuracy": 0.5,
+        "start_count": 16,
+        "start_positions": [
+          99,
+          106,
+          113,
+          120,
+          127,
+          135,
+          142,
+          149,
+          156,
+          163,
+          171,
+          178,
+          185,
+          192,
+          199,
+          207
+        ]
+      },
+      {
+        "item": [
+          "math_dev11",
+          1
+        ],
+        "chain_tau": 2.875,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          82,
+          89,
+          97,
+          104,
+          112,
+          119,
+          127,
+          134,
+          142,
+          149,
+          157,
+          164,
+          172,
+          179,
+          187,
+          195
+        ]
+      }
+    ],
+    "code": [
+      {
+        "item": [
+          "code_dev11",
+          0
+        ],
+        "chain_tau": 4.3125,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          69,
+          81,
+          94,
+          107,
+          120,
+          133,
+          146,
+          159,
+          172,
+          185,
+          198,
+          211,
+          224,
+          237,
+          250,
+          263
+        ]
+      },
+      {
+        "item": [
+          "code_dev11",
+          1
+        ],
+        "chain_tau": 3.875,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          73,
+          85,
+          98,
+          111,
+          124,
+          137,
+          150,
+          163,
+          176,
+          189,
+          202,
+          215,
+          228,
+          241,
+          254,
+          267
+        ]
+      }
+    ]
+  },
+  "final_dev": {
+    "math": [
+      {
+        "item": [
+          "math_dev11",
+          0
+        ],
+        "chain_tau": 1.875,
+        "depth1_accuracy": 0.5,
+        "start_count": 16,
+        "start_positions": [
+          99,
+          106,
+          113,
+          120,
+          127,
+          135,
+          142,
+          149,
+          156,
+          163,
+          171,
+          178,
+          185,
+          192,
+          199,
+          207
+        ]
+      },
+      {
+        "item": [
+          "math_dev11",
+          1
+        ],
+        "chain_tau": 3.125,
+        "depth1_accuracy": 0.75,
+        "start_count": 16,
+        "start_positions": [
+          82,
+          89,
+          97,
+          104,
+          112,
+          119,
+          127,
+          134,
+          142,
+          149,
+          157,
+          164,
+          172,
+          179,
+          187,
+          195
+        ]
+      }
+    ],
+    "code": [
+      {
+        "item": [
+          "code_dev11",
+          0
+        ],
+        "chain_tau": 4.3125,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          69,
+          81,
+          94,
+          107,
+          120,
+          133,
+          146,
+          159,
+          172,
+          185,
+          198,
+          211,
+          224,
+          237,
+          250,
+          263
+        ]
+      },
+      {
+        "item": [
+          "code_dev11",
+          1
+        ],
+        "chain_tau": 3.875,
+        "depth1_accuracy": 0.875,
+        "start_count": 16,
+        "start_positions": [
+          73,
+          85,
+          98,
+          111,
+          124,
+          137,
+          150,
+          163,
+          176,
+          189,
+          202,
+          215,
+          228,
+          241,
+          254,
+          267
+        ]
+      }
+    ]
+  },
+  "arm_seconds": 9.831558423000388,
+  "mean_prequential_tau": 3.519791666666667,
+  "mean_frozen_tau": 3.4770833333333333,
+  "caveats": [
+    "Bounded-start greedy chain tau on cached train/development trajectories, no sealed tests or live serving.",
+    "Loss coefficients sum1.1 but gradient scales differ; symmetric LR tuning required.",
+    "Raw omitted components are null to preserve genuine feature-only/token-only compute."
+  ]
+}

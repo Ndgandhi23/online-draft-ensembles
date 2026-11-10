@@ -1,0 +1,133 @@
+{
+  "config": {
+    "output_dir": "experiments/online-training/results/output_study/budget_interface_probe_v1",
+    "requests": 60,
+    "output_steps": "2",
+    "output_lrs": "3e-4",
+    "head_steps": "1,2",
+    "head_lr": 0.0003,
+    "smoke_requests": 3,
+    "seed": 0,
+    "max_length": 512,
+    "starts": 16,
+    "dev_every": 20
+  },
+  "command": [
+    "/common/home/djk255/miniforge3/envs/cudaPy/bin/python",
+    "experiments/online-training/run_output_budget_study.py",
+    "--output-dir",
+    "experiments/online-training/results/output_study/budget_interface_probe_v1",
+    "--requests",
+    "60",
+    "--smoke-requests",
+    "3",
+    "--output-steps",
+    "2",
+    "--output-lrs",
+    "3e-4",
+    "--head-steps",
+    "1,2",
+    "--head-lr",
+    "3e-4",
+    "--seed",
+    "0",
+    "--max-length",
+    "512",
+    "--starts",
+    "16",
+    "--dev-every",
+    "20"
+  ],
+  "checkpoint": "T1k12/e9_T1_12k.pt",
+  "checkpoint_sha256": "4a70173b56fc0cbac91d3f14387f333261051e5d7c3fb8b387d54d8263b4164e",
+  "source_sha256": {
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/run_output_budget_study.py": "e01bc9f1b94ef7b85c563b0eb7e50bc421deb3aa4871d8f717f3b36baa8b4ca3",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/output_study.py": "fe76e035100772565ed8b1311eb5bf46032b203202c741cde9d1f9898b3ec2c0",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/loss_study.py": "25e4acf0f61147aee0eef3ad23c1a80b32f52efbfb543993928ce1ecffad84dc",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/optimizer_study.py": "7048ee54a7cbd0b5fcde2d3fefb880d8fa7f8344c145d7e404b9115b48480b1c",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/rollout.py": "41e9ee06b4d9a584accee0b794376ab24b8efe752aa893bdfb33e5cf7334b12c",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/e3_views.py": "f3f6d9cea281425357de01c230fb14a6b0a8202b9e8913c9a4b6f6f560fa43e5",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/e6_sim.py": "89bff74c8da988b6adbe8e63da82f025b56a5265d3448fd8c9bd4484ac421506",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/e11_lora.py": "e8cd696bd504401618e203f0b070a6fae9515f5bbbe17f6171de49239cc49640",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/moe.py": "e67a0f03753b54f077c9986c9fb7ecc85828cf0f6b9be4cd25952e7cbf31d09c"
+  },
+  "streams": {
+    "mathsql": [
+      [
+        "gsm_train11",
+        223
+      ],
+      [
+        "gsm_train11",
+        322
+      ],
+      [
+        "gsm_train11",
+        864
+      ]
+    ],
+    "mathcode": [
+      [
+        "gsm_train11",
+        223
+      ],
+      [
+        "gsm_train11",
+        322
+      ],
+      [
+        "gsm_train11",
+        864
+      ]
+    ]
+  },
+  "dev": {
+    "math": [
+      [
+        "math_dev11",
+        0
+      ],
+      [
+        "math_dev11",
+        1
+      ]
+    ],
+    "sql": [
+      [
+        "sql_dev11",
+        0
+      ],
+      [
+        "sql_dev11",
+        1
+      ]
+    ],
+    "code": [
+      [
+        "code_dev11",
+        0
+      ],
+      [
+        "code_dev11",
+        1
+      ]
+    ]
+  },
+  "train_prompt_hashes": {
+    "gsm_train11:223": "ed55b22b689a3523bd8d90eafa1772004f38be5246f8a006621802916c56bc40",
+    "gsm_train11:322": "7116831de73b8ef5790bca80fb30f1626b451d30cf6e5e881f2eb76b7877719c",
+    "gsm_train11:864": "e63f465cbd00aff711fda601b31ca21c843949501fe63e39785dac42c2bce64b"
+  },
+  "dev_prompt_hashes": [
+    "0c9d1f82b0e24df22fee51cc9db5df16c52be430bdaf67362d61a27a2b072459",
+    "11a81a6513a60b36533ed5fb5698b241a81cd15d4f337c5ca1390458db077be4",
+    "143cd98a2b2db3715e206a8cc03d6059707c6d65a3567dbfc5a3e514d20fce70",
+    "2195bdc3cd8912427695f4d0b6c17dc4a9f6832bfeacc73f3ff42f87a48bd72d",
+    "7a0c8e15f650e17b29338b9cae740ffa46f13a18d15c9eb34da92a7e66bbfeb8",
+    "e0bb0be39f4f931bc18eed642d3353203a43e12a90afb960b38bef66d0e3e51f"
+  ],
+  "torch_version": "2.12.0",
+  "gpu": "NVIDIA RTX A5000",
+  "deterministic_algorithms": true,
+  "cublas_workspace": ":4096:8"
+}

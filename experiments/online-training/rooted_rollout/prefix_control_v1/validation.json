@@ -1,0 +1,12 @@
+[
+  {
+    "stream": "mathsql",
+    "all_three_request_full_baseline_scores_losses_gradients_exact": true,
+    "final_weights_bitwise_equal": true
+  },
+  {
+    "stream": "mathcode",
+    "all_three_request_full_baseline_scores_losses_gradients_exact": true,
+    "final_weights_bitwise_equal": true
+  }
+]

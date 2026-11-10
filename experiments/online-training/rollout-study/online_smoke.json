@@ -1,0 +1,435 @@
+{
+  "config": {
+    "output": "experiments/online-training/online_smoke.json",
+    "segment": 1,
+    "budget": 16,
+    "horizon": 2,
+    "max_length": 256,
+    "seed": 19
+  },
+  "device": "NVIDIA RTX A5000",
+  "checkpoint": "T1k12/e9_T1_12k.pt",
+  "train_stream": [
+    [
+      "gsm_train11",
+      0
+    ],
+    [
+      "code_train11",
+      1
+    ],
+    [
+      "gsm_train11",
+      3
+    ]
+  ],
+  "dev_items": [
+    [
+      "math_dev11",
+      0
+    ],
+    [
+      "code_dev11",
+      3
+    ]
+  ],
+  "results": [
+    {
+      "policy": "uniform_mixture",
+      "replay_config": {
+        "recent_capacity": 64,
+        "reservoir_capacity": 256,
+        "recent_fraction": 0.5,
+        "age_scale": null,
+        "max_version_lag": null,
+        "seed": 19
+      },
+      "initial_dev": [
+        {
+          "item": [
+            "math_dev11",
+            0
+          ],
+          "response_tokens": 114,
+          "loss": 1.3417600393295288,
+          "teacher_greedy_top1": 0.5789473652839661
+        },
+        {
+          "item": [
+            "code_dev11",
+            3
+          ],
+          "response_tokens": 103,
+          "loss": 1.107981562614441,
+          "teacher_greedy_top1": 0.6601941585540771
+        }
+      ],
+      "final_dev": [
+        {
+          "item": [
+            "math_dev11",
+            0
+          ],
+          "response_tokens": 114,
+          "loss": 1.341465950012207,
+          "teacher_greedy_top1": 0.5877193212509155
+        },
+        {
+          "item": [
+            "code_dev11",
+            3
+          ],
+          "response_tokens": 103,
+          "loss": 1.1079411506652832,
+          "teacher_greedy_top1": 0.6699029207229614
+        }
+      ],
+      "rows": [
+        {
+          "step": 0,
+          "item": [
+            "gsm_train11",
+            0
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              0
+            ],
+            "response_tokens": 100,
+            "loss": 1.0522270202636719,
+            "teacher_greedy_top1": 0.75
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3417600393295288,
+            "teacher_greedy_top1": 0.5789473652839661
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 0,
+            "shortfall": 16,
+            "unique_tokens": 0,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 0.0,
+            "recent_draws": 0,
+            "reservoir_draws": 0,
+            "eligible_recent": 0,
+            "eligible_reservoir": 0,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 16,
+          "train_context_tokens": 229,
+          "recursive_context_tokens": 458,
+          "source_sequences": 1,
+          "train_loss": 0.9310917258262634,
+          "grad_norm": 0.33501195907592773,
+          "update_seconds": 0.5187015330011491,
+          "total_seconds": 0.6362616760015953
+        },
+        {
+          "step": 1,
+          "item": [
+            "code_train11",
+            1
+          ],
+          "preupdate_stream": {
+            "item": [
+              "code_train11",
+              1
+            ],
+            "response_tokens": 50,
+            "loss": 1.0830219984054565,
+            "teacher_greedy_top1": 0.7999999523162842
+          },
+          "preupdate_dev": {
+            "item": [
+              "code_dev11",
+              3
+            ],
+            "response_tokens": 103,
+            "loss": 1.108284831047058,
+            "teacher_greedy_top1": 0.6699029207229614
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 13,
+            "duplicate_tokens": 3,
+            "effective_sample_count": 10.666666666666666,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 100,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 346,
+          "recursive_context_tokens": 692,
+          "source_sequences": 2,
+          "train_loss": 1.0747186541557312,
+          "grad_norm": 0.4020322859287262,
+          "update_seconds": 0.06035344200063264,
+          "total_seconds": 0.2066755980013113
+        },
+        {
+          "step": 2,
+          "item": [
+            "gsm_train11",
+            3
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              3
+            ],
+            "response_tokens": 98,
+            "loss": 1.1062711477279663,
+            "teacher_greedy_top1": 0.6530612111091614
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3415570259094238,
+            "teacher_greedy_top1": 0.5701754689216614
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 16,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 16.0,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 150,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 528,
+          "recursive_context_tokens": 1056,
+          "source_sequences": 3,
+          "train_loss": 1.0697676539421082,
+          "grad_norm": 0.3429904878139496,
+          "update_seconds": 0.06850569600283052,
+          "total_seconds": 0.20077654299893766
+        }
+      ],
+      "optimizer_steps": 3
+    },
+    {
+      "policy": "age_mixture",
+      "replay_config": {
+        "recent_capacity": 64,
+        "reservoir_capacity": 256,
+        "recent_fraction": 0.5,
+        "age_scale": 1.5,
+        "max_version_lag": null,
+        "seed": 19
+      },
+      "initial_dev": [
+        {
+          "item": [
+            "math_dev11",
+            0
+          ],
+          "response_tokens": 114,
+          "loss": 1.3417600393295288,
+          "teacher_greedy_top1": 0.5789473652839661
+        },
+        {
+          "item": [
+            "code_dev11",
+            3
+          ],
+          "response_tokens": 103,
+          "loss": 1.107981562614441,
+          "teacher_greedy_top1": 0.6601941585540771
+        }
+      ],
+      "final_dev": [
+        {
+          "item": [
+            "math_dev11",
+            0
+          ],
+          "response_tokens": 114,
+          "loss": 1.3414627313613892,
+          "teacher_greedy_top1": 0.5789473652839661
+        },
+        {
+          "item": [
+            "code_dev11",
+            3
+          ],
+          "response_tokens": 103,
+          "loss": 1.1077128648757935,
+          "teacher_greedy_top1": 0.6699029207229614
+        }
+      ],
+      "rows": [
+        {
+          "step": 0,
+          "item": [
+            "gsm_train11",
+            0
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              0
+            ],
+            "response_tokens": 100,
+            "loss": 1.0522270202636719,
+            "teacher_greedy_top1": 0.75
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3417600393295288,
+            "teacher_greedy_top1": 0.5789473652839661
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 0,
+            "shortfall": 16,
+            "unique_tokens": 0,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 0.0,
+            "recent_draws": 0,
+            "reservoir_draws": 0,
+            "eligible_recent": 0,
+            "eligible_reservoir": 0,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 16,
+          "train_context_tokens": 229,
+          "recursive_context_tokens": 458,
+          "source_sequences": 1,
+          "train_loss": 0.9310917258262634,
+          "grad_norm": 0.33501195907592773,
+          "update_seconds": 0.030893014001776464,
+          "total_seconds": 0.080093708998902
+        },
+        {
+          "step": 1,
+          "item": [
+            "code_train11",
+            1
+          ],
+          "preupdate_stream": {
+            "item": [
+              "code_train11",
+              1
+            ],
+            "response_tokens": 50,
+            "loss": 1.0830219984054565,
+            "teacher_greedy_top1": 0.7999999523162842
+          },
+          "preupdate_dev": {
+            "item": [
+              "code_dev11",
+              3
+            ],
+            "response_tokens": 103,
+            "loss": 1.108284831047058,
+            "teacher_greedy_top1": 0.6699029207229614
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 13,
+            "duplicate_tokens": 3,
+            "effective_sample_count": 10.666666666666666,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 100,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 346,
+          "recursive_context_tokens": 692,
+          "source_sequences": 2,
+          "train_loss": 1.0747186541557312,
+          "grad_norm": 0.4020322859287262,
+          "update_seconds": 0.07991306099938811,
+          "total_seconds": 0.1172465249983361
+        },
+        {
+          "step": 2,
+          "item": [
+            "gsm_train11",
+            3
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              3
+            ],
+            "response_tokens": 98,
+            "loss": 1.1062711477279663,
+            "teacher_greedy_top1": 0.6530612111091614
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3415570259094238,
+            "teacher_greedy_top1": 0.5701754689216614
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 16,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 16.0,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 150,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 528,
+          "recursive_context_tokens": 1056,
+          "source_sequences": 3,
+          "train_loss": 1.0824216306209564,
+          "grad_norm": 0.4191557765007019,
+          "update_seconds": 0.10948279700096464,
+          "total_seconds": 0.17106459799833829
+        }
+      ],
+      "optimizer_steps": 3
+    }
+  ],
+  "caveats": [
+    "Single seed bounded integration diagnostic.",
+    "Cached frozen teacher anchors; current draft features regenerated every update.",
+    "Teacher-forced tokens and parallel recursive-feature TTT; not live speculative generation.",
+    "Equal selected loss-token budgets and steps; context tokens, FLOPs and wall time differ.",
+    "Dev diagnostics only; no sealed test, tau, throughput, or speedup measurement."
+  ]
+}

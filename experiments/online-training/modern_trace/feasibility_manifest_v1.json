@@ -1,0 +1,246 @@
+{
+  "source_path": "/tmp/online-angelslim-upstream",
+  "source_commit": "dd0a81aba80298c5b042c2e3fe5398d6cd724459",
+  "models": [
+    {
+      "role": "target",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "local_dir": "/tmp/online-modern-pair/target",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "name": ".gitattributes",
+          "size": 1570,
+          "sha256": null
+        },
+        {
+          "name": "LICENSE",
+          "size": 11343,
+          "sha256": null
+        },
+        {
+          "name": "README.md",
+          "size": 13963,
+          "sha256": null
+        },
+        {
+          "name": "config.json",
+          "size": 726,
+          "sha256": null
+        },
+        {
+          "name": "generation_config.json",
+          "size": 239,
+          "sha256": null
+        },
+        {
+          "name": "merges.txt",
+          "size": 1671853,
+          "sha256": null
+        },
+        {
+          "name": "model-00001-of-00002.safetensors",
+          "size": 3441185608,
+          "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5"
+        },
+        {
+          "name": "model-00002-of-00002.safetensors",
+          "size": 622329984,
+          "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+        },
+        {
+          "name": "model.safetensors.index.json",
+          "size": 25605,
+          "sha256": null
+        },
+        {
+          "name": "tokenizer.json",
+          "size": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "size": 9732,
+          "sha256": null
+        },
+        {
+          "name": "vocab.json",
+          "size": 2776833,
+          "sha256": null
+        }
+      ],
+      "local_files": {
+        "model-00001-of-00002.safetensors": {
+          "size": 3441185608,
+          "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+          "remote_lfs_verified": true
+        },
+        "vocab.json": {
+          "size": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "remote_lfs_verified": false
+        },
+        "tokenizer.json": {
+          "size": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "remote_lfs_verified": true
+        },
+        "model.safetensors.index.json": {
+          "size": 25605,
+          "sha256": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+          "remote_lfs_verified": false
+        },
+        "model-00002-of-00002.safetensors": {
+          "size": 622329984,
+          "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+          "remote_lfs_verified": true
+        },
+        "merges.txt": {
+          "size": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "remote_lfs_verified": false
+        },
+        "tokenizer_config.json": {
+          "size": 9732,
+          "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+          "remote_lfs_verified": false
+        },
+        "generation_config.json": {
+          "size": 239,
+          "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+          "remote_lfs_verified": false
+        },
+        "LICENSE": {
+          "size": 11343,
+          "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+          "remote_lfs_verified": false
+        },
+        "README.md": {
+          "size": 13963,
+          "sha256": "257e52c419dac2258852643f18af6c974f21f8c6c1b6f371b6cca6201cf29091",
+          "remote_lfs_verified": false
+        },
+        "config.json": {
+          "size": 726,
+          "sha256": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+          "remote_lfs_verified": false
+        }
+      }
+    },
+    {
+      "role": "draft",
+      "model_id": "AngelSlim/Qwen3-1.7B_eagle3",
+      "revision": "94441b48acc5804677ae12259617c83323b543a9",
+      "local_dir": "/tmp/online-modern-pair/draft",
+      "license": null,
+      "files": [
+        {
+          "name": ".gitattributes",
+          "size": 1519,
+          "sha256": null
+        },
+        {
+          "name": "License_AngelSlim_model_and_dataset.txt",
+          "size": 42641,
+          "sha256": null
+        },
+        {
+          "name": "README.md",
+          "size": 42865,
+          "sha256": null
+        },
+        {
+          "name": "config.json",
+          "size": 761,
+          "sha256": null
+        },
+        {
+          "name": "pytorch_model.bin",
+          "size": 274132734,
+          "sha256": "3646118e83bd0e2e277b367006ba8f80c0d28f1e5237e3f85450539851c6075c"
+        }
+      ],
+      "local_files": {
+        "pytorch_model.bin": {
+          "size": 274132734,
+          "sha256": "3646118e83bd0e2e277b367006ba8f80c0d28f1e5237e3f85450539851c6075c",
+          "remote_lfs_verified": true
+        },
+        "License_AngelSlim_model_and_dataset.txt": {
+          "size": 42641,
+          "sha256": "56581f961cc0a0dbed65db6e5cc84246131e658c3b8a94c7eeabc263c06fdfe8",
+          "remote_lfs_verified": false
+        },
+        "README.md": {
+          "size": 42865,
+          "sha256": "2877efa40d2dec7f2ad04461126ae1e2543eb85705b492426f2a5eba37fd077c",
+          "remote_lfs_verified": false
+        },
+        "config.json": {
+          "size": 761,
+          "sha256": "74d26acecc2cf849453a880da516d6221f2dbbef33e21074954fc7bfe07bd8bd",
+          "remote_lfs_verified": false
+        }
+      }
+    }
+  ],
+  "parent_manifest_sha256": "a9796350aa542a85bde9d58b6b71cf9f5f5b3bf1b67924b3c79d6dcd8ac64aef",
+  "local_source_sha256": {
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_trace/feasibility.py": "0478c5109a4b95b1ebc99f4d9abd71dd1ff3f453ca06e533edb4aff54186a49e",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_trace/trace_buffer.py": "2c91dce835b9ab47706fc7cd13b6e919acdabacb6d79e38b09a45f68fc765115",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_trace/capture_generator.py": "3d8bcc8b1393f1b31724fa2eb741228a33e08345ebf24f18498ed143789e88cc",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_trace/compact_objective.py": "06c5e719b4b5d36dd8514b487adc6a9b1d8a75bf39f34012c3114f3e4e6ead99",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_trace/test_trace.py": "03a60f76c1230601adb9d944e53430dfa921f4542e4cc0162a00ecd93a56c29e",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_trace/prepare_manifest.py": "7ba47dd7f4fedac797538fa066dba8a4c862ab8db4c3c3545de707951d56dc05",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/import_official.py": "52911c25fa26962d0b9e7dcc68da9721429b596f558354107fb972cc618351b8",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/training_interface.py": "b85c31a33feace0bd95448ba209665bab64a9776f1553cf67c2de8a3896c4a81",
+    "/tmp/online-angelslim-upstream/angelslim/compressor/speculative/inference/models/eagle3/eagle3_model.py": "0e7832de0c94efdcc91c3153a0161d7b32380479ab8be3c33ca0e0b930857e95",
+    "/tmp/online-angelslim-upstream/angelslim/compressor/speculative/utils/util.py": "989711fcb2918d10e650115ef6e675bb7b0381618278a145c36a4fa4753a66e1"
+  },
+  "prompts": [
+    {
+      "id": "modern_math",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is 17 plus 28? Explain briefly."
+        }
+      ]
+    },
+    {
+      "id": "modern_code",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a Python function that returns the square of an integer."
+        }
+      ]
+    }
+  ],
+  "chat_template": {
+    "add_generation_prompt": true,
+    "enable_thinking": false,
+    "add_special_tokens": false
+  },
+  "useful_cap": 64,
+  "max_length": 512,
+  "tree": {
+    "total_token": 60,
+    "depth": 7,
+    "top_k": 10,
+    "threshold": 1.0
+  },
+  "gpu_physical_index": 6,
+  "purpose": "Collector and compact objective feasibility ONLY. No optimization/efficacy; original teacher reference diagnostic only.",
+  "diagnostics": {
+    "rtol": 0.0002,
+    "atol": 0.0002,
+    "relaxation": "none; stop/report on failure"
+  },
+  "training_data": "Only official prefill/committed verifier tree aux and logits. Temporary full captured logits solely same-data dense objective parity.",
+  "commands": {
+    "test": "PYTHONPATH=/tmp/online-eagle-deps OMP_NUM_THREADS=1 /common/home/djk255/miniforge3/envs/cudaPy/bin/python -m unittest discover -s experiments/online-training/modern_trace -p test_trace.py -v",
+    "run": "CUDA_VISIBLE_DEVICES=6 PYTHONPATH=/tmp/online-eagle-deps OMP_NUM_THREADS=1 /common/home/djk255/miniforge3/envs/cudaPy/bin/python experiments/online-training/modern_trace/feasibility.py --manifest experiments/online-training/modern_trace/feasibility_manifest_v1.json --output-dir experiments/online-training/modern_trace/feasibility_v1"
+  }
+}

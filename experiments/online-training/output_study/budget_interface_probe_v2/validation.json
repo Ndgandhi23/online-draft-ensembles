@@ -1,0 +1,30 @@
+[
+  {
+    "stream": "mathsql",
+    "mode": "lowrank",
+    "three_request_prior_control_exact": true,
+    "persisted_cost_sum_correct": true,
+    "cached_model_version_correct": true
+  },
+  {
+    "stream": "mathsql",
+    "mode": "head",
+    "three_request_prior_control_exact": true,
+    "persisted_cost_sum_correct": true,
+    "cached_model_version_correct": true
+  },
+  {
+    "stream": "mathcode",
+    "mode": "lowrank",
+    "three_request_prior_control_exact": true,
+    "persisted_cost_sum_correct": true,
+    "cached_model_version_correct": true
+  },
+  {
+    "stream": "mathcode",
+    "mode": "head",
+    "three_request_prior_control_exact": true,
+    "persisted_cost_sum_correct": true,
+    "cached_model_version_correct": true
+  }
+]
