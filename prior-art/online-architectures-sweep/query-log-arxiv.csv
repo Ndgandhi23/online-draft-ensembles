@@ -1,0 +1,133 @@
+topic,query,hits,new_in_scope,new_unique_papers_returned
+T3,"abs:""speculative decoding"" AND abs:""on-policy""",71,6,50
+T3,"abs:""speculative decoding"" AND abs:""self-distillation""",10,0,9
+T3,"abs:""draft model"" AND abs:""on-policy distillation""",4,0,1
+T3,"abs:""speculative decoding"" AND abs:""test-time training""",1,0,1
+T3,"abs:""draft"" AND abs:""rejected tokens"" AND abs:""speculative""",12,0,12
+T3,"abs:""speculative decoding"" AND abs:""verification feedback""",4,1,1
+T3,"abs:""drafter"" AND abs:""on-policy""",23,2,9
+T3,"abs:""speculative decoding"" AND abs:""online distillation""",4,1,3
+T3,"abs:""draft model"" AND abs:""online learning""",4,1,3
+T3,"abs:""speculative decoding"" AND abs:""knowledge distillation"" AND abs:""online""",3,1,2
+T3,"abs:""draft"" AND abs:""self-improving"" AND abs:""speculative""",2,0,2
+T3,"abs:""speculative decoding"" AND abs:""continual""",87,1,35
+T3,"abs:""speculative decoding"" AND abs:""acceptance feedback""",1,0,1
+T3,"abs:speculator AND abs:""test-time""",33,0,28
+T3,abs:speculator AND abs:online AND abs:adapt,34,3,20
+T3,"abs:""draft model"" AND abs:""test-time"" AND abs:adapt",4,0,0
+T3,"abs:""speculative decoding"" AND abs:""preference pairs""",1,0,0
+T3,"abs:""draft"" AND abs:""accepted and rejected"" AND abs:""training""",11,0,7
+T3,"abs:""speculative decoding"" AND abs:""reinforcement learning"" AND abs:""draft model""",12,1,5
+T3,abs:drafter AND abs:adaptation AND abs:speculative,46,0,25
+T3,"abs:""draft model"" AND abs:""distribution shift"" AND abs:speculative",2,0,1
+T3,"abs:""speculative decoding"" AND abs:""self-evolving""",0,0,0
+T3,"abs:""speculative decoding"" AND abs:""serving"" AND abs:""retrain""",5,0,4
+T3,"abs:""draft"" AND abs:""deployment distribution""",1,0,0
+T3,"abs:""speculative decoding"" AND abs:""user feedback""",0,0,0
+T3,"abs:""speculative decoding"" AND abs:""lifelong""",0,0,0
+T3,"ti:""speculative decoding"" AND abs:online",28,0,8
+T3,"abs:""speculative"" AND abs:""draft"" AND abs:""online training""",3,0,1
+T3,"abs:""speculative decoding"" AND abs:""policy gradient"" AND abs:draft",2,0,0
+T3,"abs:""draft"" AND abs:""reverse KL"" AND abs:""speculative""",1,0,0
+T3,"abs:""speculative decoding"" AND abs:""distillation"" AND abs:""rollouts""",5,0,0
+T3,"abs:""draft head"" AND abs:online",1,0,0
+T3,"abs:""EAGLE"" AND abs:""online"" AND abs:""speculative""",7,0,0
+T3,"abs:""MTP"" AND abs:""speculative"" AND abs:""online""",4,1,1
+T3,"abs:""multi-token prediction"" AND abs:""reinforcement learning"" AND abs:""speculative""",3,0,1
+T3,"abs:""speculative decoding"" AND abs:""on-the-fly"" AND abs:draft",11,0,9
+T3,"abs:""speculative decoding"" AND abs:""self-training""",0,0,0
+T3,"abs:""speculative decoding"" AND abs:""domain adaptation""",1,0,0
+T3,"abs:""speculative decoding"" AND abs:""personalized""",7,0,7
+T3,"abs:""speculative decoding"" AND abs:""incremental""",6,0,3
+T3,"abs:""speculative decoding"" AND abs:""training-aware""",1,0,0
+T4,"abs:""speculative decoding"" AND abs:""multiple draft models""",2,0,0
+T4,"abs:""speculative decoding"" AND abs:ensemble AND abs:draft",5,0,2
+T4,"abs:""speculative decoding"" AND abs:""mixture of drafters""",0,0,0
+T4,"abs:""speculative"" AND abs:""multiple drafters""",1,0,1
+T4,"abs:""speculative decoding"" AND abs:""draft selection""",6,0,5
+T4,"abs:""speculative decoding"" AND abs:""specialized drafts""",2,0,2
+T4,"abs:""speculative decoding"" AND abs:""heterogeneous drafters""",1,0,0
+T4,"abs:""speculative decoding"" AND abs:""multiple drafts"" AND abs:online",4,0,0
+T4,"abs:""speculative decoding"" AND abs:""router"" AND abs:""drafter""",2,0,0
+T4,"abs:""speculative decoding"" AND abs:""expert drafters""",2,0,0
+T4,"abs:""speculative decoding"" AND abs:bandit",8,0,0
+T4,"abs:""draft models"" AND abs:""online"" AND abs:""speculative""",21,0,0
+T4,"abs:""speculative decoding"" AND abs:""multi-draft""",6,0,3
+T4,abs:speculators AND abs:routing,90,0,40
+T4,"abs:""speculative decoding"" AND abs:ensemble",6,0,1
+T4,"abs:""draft pool"" AND abs:speculative",0,0,0
+T4,"abs:""speculative decoding"" AND abs:""mixture-of-experts"" AND abs:""draft heads""",0,0,0
+T4,"abs:""speculative decoding"" AND abs:""domain-specific drafters""",0,0,0
+T4,"abs:""speculative decoding"" AND abs:""query distribution""",2,0,1
+T4,"abs:""speculative decoding"" AND abs:""hedge""",1,0,1
+T4,"abs:""speculative"" AND abs:""draft ensemble""",0,0,0
+T4,"abs:""speculative decoding"" AND abs:""specialists""",3,0,0
+T4,"abs:""speculative decoding"" AND abs:""mixture"" AND abs:""online""",3,0,1
+T4,"abs:""speculative decoding"" AND abs:""multiple drafters""",1,0,0
+T4,"abs:""draft heads"" AND abs:""speculative"" AND abs:""multiple""",3,0,3
+T4,"abs:""speculative decoding"" AND abs:""drafter selection""",3,0,1
+T1,"abs:""speculative decoding"" AND abs:""evolving workloads""",1,0,0
+T1,"abs:""speculative decoding"" AND abs:""live traffic""",1,0,0
+T1,"abs:""speculative decoding"" AND abs:""workload shift""",2,0,1
+T1,"abs:""speculator"" AND abs:""serving"" AND abs:""training""",66,0,35
+T1,"abs:""speculative decoding"" AND abs:""production traffic""",1,0,1
+T1,"abs:""draft"" AND abs:""inference logs"" AND abs:speculative",0,0,0
+T1,"abs:""speculative decoding"" AND abs:""distribution shift""",4,0,0
+T1,"abs:""speculative decoding"" AND abs:""serving"" AND abs:""online adaptation""",1,0,0
+T1,"abs:""draft model"" AND abs:""continuously"" AND abs:""speculative""",36,0,13
+T1,"abs:""speculative decoding"" AND abs:""idle""",18,0,11
+T1,"abs:""speculative decoding"" AND abs:""training-serving""",1,0,0
+T1,"abs:""speculative decoding"" AND abs:""self-improving""",2,0,1
+T1,"abs:""adaptive speculative training""",0,0,0
+T1,"abs:""speculative decoding"" AND abs:""agentic"" AND abs:""online""",6,0,1
+T1,"abs:""draft"" AND abs:""speculative"" AND abs:""fine-tuning during""",0,0,0
+T1,"abs:""speculative decoding"" AND abs:""edge"" AND abs:""online learning""",0,0,0
+T1,"abs:""speculative decoding"" AND abs:""federated""",3,0,1
+T1,"abs:""speculative decoding"" AND abs:""on-device"" AND abs:""adapt""",22,0,10
+T1,"abs:""evolving target"" AND abs:""draft""",3,0,0
+T1,"abs:""speculative decoding"" AND abs:""target model updates""",0,0,0
+T1,"abs:""speculative decoding"" AND abs:""model updates""",1,0,0
+T1,"abs:""draft"" AND abs:""stale"" AND abs:""speculative""",4,0,2
+T1,"abs:""speculative decoding"" AND abs:""fine-tuned target""",1,0,1
+T1,ti:online AND ti:speculative,5,0,0
+T1,ti:adaptive AND ti:drafter,4,0,1
+T1,ti:evolving AND ti:speculative,3,0,0
+T1,ti:drafter AND ti:training AND ti:online,0,0,0
+T1,"ti:speculative AND ti:""self-improving""",2,0,0
+T1,"ti:draft AND ti:""continual""",3,0,2
+T2,"abs:""speculative decoding"" AND abs:GRPO",7,0,1
+T2,"abs:""speculative decoding"" AND abs:RLVR",3,0,1
+T2,"abs:""speculative"" AND abs:""rollout"" AND abs:""draft model""",13,0,3
+T2,"abs:""rollout acceleration"" AND abs:draft",1,0,0
+T2,"abs:""speculative rollouts""",3,0,1
+T2,"abs:""speculative decoding"" AND abs:""asynchronous RL""",2,0,0
+T2,"abs:""draft"" AND abs:""co-training"" AND abs:""speculative""",3,0,0
+T2,"abs:""speculative decoding"" AND abs:""RL training""",7,0,0
+T2,"abs:""speculative decoding"" AND abs:""post-training"" AND abs:draft",13,0,0
+T2,"abs:""draft"" AND abs:""policy"" AND abs:""speculative"" AND abs:""evolving""",2,0,0
+T2,"abs:""speculative decoding"" AND abs:""long-tail"" AND abs:rollout",6,0,1
+T2,"abs:""speculative decoding"" AND abs:""PPO""",3,0,1
+T2,"abs:""rollout"" AND abs:""drafter"" AND abs:""online""",2,0,0
+T2,"abs:""speculative decoding"" AND abs:""on-policy distillation"" AND abs:""rollout""",4,0,0
+T2,ti:speculative AND ti:RL,9,0,1
+T2,ti:speculative AND ti:reinforcement,12,0,4
+T2,ti:rollout AND ti:speculative,8,0,0
+T2,ti:rollouts AND ti:draft,1,0,0
+T2,"abs:""multi-token prediction"" AND abs:""rollout""",4,0,3
+T2,"abs:""DFlash"" AND abs:""reinforcement learning""",1,0,0
+T2,"abs:""EAGLE"" AND abs:""reinforcement learning"" AND abs:""rollout""",0,0,0
+T2,"abs:""speculative decoding"" AND abs:""agentic RL""",2,0,0
+T2,"abs:""draft"" AND abs:""policy drift""",0,0,0
+T2,"abs:""speculative decoding"" AND abs:""policy model"" AND abs:""draft""",0,0,0
+T2,"abs:""speculative decoding"" AND abs:""reasoning"" AND abs:""online draft""",2,0,0
+T2,"abs:""online draft""",5,0,0
+T2,"abs:""draft learning""",1,0,0
+ALL,"abs:""speculative decoding"" (bulk to 2025-12, local keyword screen)",817,0,2
+ALL,"abs:speculative AND abs:draft (bulk to 2025-06, local keyword screen)",638,0,0
+ALL,"abs:drafter (bulk, local keyword screen)",201,0,0
+T3,"abs:""speculative decoding"" AND abs:""replay buffer""",1,0,0
+T3,"abs:""draft"" AND abs:""catastrophic forgetting"" AND abs:speculative",0,0,0
+T3,"abs:""speculative decoding"" AND abs:""LoRA"" AND abs:""online""",2,0,0
+T3,"abs:""self-speculative"" AND abs:""online""",5,0,0
+T3,"abs:""Medusa"" AND abs:""online""",1,0,0
+T3,"abs:""acceptance rate"" AND abs:""degrades"" AND abs:""draft""",15,0,0

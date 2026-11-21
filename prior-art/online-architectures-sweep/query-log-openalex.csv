@@ -1,0 +1,46 @@
+topic,query,hits,new_in_scope
+T0,filter=doi:<11 known arXiv DOIs> (known-item lookup),9,0
+T0,title.search:online speculative decoding,7,1
+T0,title.search:ReSpec,33,0
+T0,title.search:OmniDraft,1,0
+T2,title.search:FastGRPO,0,0
+T2,title_and_abstract.search:speculative decoding reinforcement learning rollout (2023+),18,5
+T2,title.search:concurrency-aware speculative decoding,0,0
+T2,title.search:optimizing speculative decoding reinforcement learning systems (ReSpec title),0,0
+T2,title_and_abstract.search:online draft learning (2023+),797,0
+T2,cites:OSD W4387596095 (no term filter),5,0
+T2,"cites:{DAS,SpecActor,TLT,DVI,OmniDraft,OnlineSPEC,TIDE,Aurora,ODCT,Draft-OPD}",1,0
+T2,"cites:{Leviathan,Chen,EAGLE,Medusa,DistillSpec,EAGLE-2,SpecInfer},ta.search:reinforcement learning OR rollout OR GRPO OR RLHF",6,0
+T2,"ta.search:(""speculative decoding"" OR ""speculative sampling"" OR drafter OR ""draft model"") AND (GRPO OR RLVR OR RLHF OR ""policy optimization"" OR ""post-training"") (2023+)",208,2
+T2,"ta.search:(speculative OR drafter OR ""draft head"" OR ""multi-token prediction"" OR EAGLE) AND (""evolving policy"" OR ""policy drift"" OR ""evolving target"" OR ""changing policy"" OR ""rollout acceleration"" OR ""draft staleness"" OR ""stale draft"") (2023+)",50,0
+T2,"search=ReSpec speculative decoding reinforcement learning (2025+, relevance)",29,0
+T2,search=FastGRPO concurrency-aware speculative decoding online draft learning (relevance),12,0
+T2,"ta.search:(""multi-token prediction"" OR MTP OR ""draft model"" OR drafter OR EAGLE) AND (""reinforcement learning"" OR RL) AND speculative AND (online OR co-train OR co-training OR continuously OR on-policy) (2023+)",31,0
+T2,"ta.search:speculative AND (""asynchronous RL"" OR ""agentic RL"" OR ""on-policy distillation"" OR ""RL training"") (2023+)",23,1
+T2,"ta.search:(""draft model"" OR drafter OR ""draft head"") AND (""policy model"" OR ""actor model"" OR ""target model updates"" OR ""weight updates"" OR ""model updates"") AND speculative (2023+)",8,0
+T2,"search=speculative decoding draft model aligned with policy during GRPO training rollouts (2025+, relevance top 25)",112,0
+T3,"ta.search:(speculative OR drafter OR ""draft model"" OR ""draft head"") AND (""verification feedback"" OR ""rejected tokens"" OR ""rejection feedback"" OR ""learn from rejections"" OR ""verifier feedback"" OR ""acceptance feedback"" OR ""verification signals"") (2023+)",39,1
+T3,"ta.search:(speculative OR drafter OR ""draft model"") AND (""test-time training"" OR ""test-time adaptation"" OR self-distillation OR self-improving OR self-evolving OR self-evolution) (2023+)",75,0
+T3,"ta.search:(speculative OR drafter OR ""draft model"" OR speculator) AND (""on-policy"" OR ""online distillation"" OR ""online knowledge distillation"" OR ""online training"" OR ""online adaptation"" OR ""online alignment"" OR ""online update"") (2023+) [noisy: policy docs]",13287,1
+T3,"ta.search:""speculative decoding"" AND (""on-policy"" OR ""training-aware"" OR co-evolve OR co-evolving OR ""jointly trained"" OR ""joint training"" OR ""learns from"" OR ""feedback loop"") (2023+)",110,0
+T3,"ta.search:(""self-speculative"" OR ""early exit"" OR ""layer skip"" OR ""draft head(s)"" OR Medusa OR EAGLE OR speculator) AND (""on the fly"" OR ""during inference"" OR ""at test time"" OR ""during serving"" ...) AND (fine-tune OR LoRA OR update OR adapt OR trained) (2023+)",148,1
+T3,"ta.search:(speculator(s) OR drafter OR ""draft model"") AND (""continuously adapt(s)"" OR ""adapt(s) the draft"" OR ""update(s) the draft"" OR ""draft adaptation"" OR ""drafter adaptation"" OR ""adaptive drafter"") (2023+)",102,0
+T3,"search=speculative decoding draft model online distillation during inference long generation (2024+, relevance top 30)",515,0
+T4,"ta.search:(speculative OR drafter OR ""draft model"" OR ""draft heads"") AND (""multiple drafters"" OR ""multiple draft"" OR ""ensemble of draft"" OR ""draft ensemble"" OR ""ensemble drafting"" OR ""mixture of drafters"" OR multi-drafter OR ""several drafters"" OR ""pool of drafters"") (2023+)",298,0
+T4,"ta.search:(speculative OR drafter OR ""draft model"" OR ""draft heads"") AND (ensemble OR ""mixture of experts"" OR ""multiple heads"" OR router OR routing) AND (online OR ""on the fly"" OR continual OR test-time OR serving) AND (train* OR update*) (2023+)",101,0
+T4,"ta.search:(""speculative decoding"" OR ""speculative sampling"" OR drafter OR drafts) AND (""dynamic regret"" OR ""online learning"" OR ""online gradient descent"" OR ""regret minimization"" OR no-regret OR ""online convex"") (2023+)",223,0
+T1,"ta.search:(speculative OR drafter OR ""draft model"" OR speculator) AND (""distribution shift"" OR ""domain shift"" OR ""query distribution"" OR ""user queries"" OR ""serving logs"" OR ""production traffic"" OR ""live traffic"" OR ""workload shift"" OR ""traffic shift"") (2023+)",108,0
+T1,"ta.search:(speculative OR drafter OR ""draft model"" OR speculator) AND (continual OR incremental OR lifelong OR periodic OR retrain*) AND (serving OR deployment OR inference) (2023+)",485,1
+T1,"ta.search:(speculative OR drafter OR ""draft model"" OR speculator OR ""draft head"") AND (""training-serving"" OR ""serving system"" OR ""inference logs"" OR ""data flywheel"" OR ""collected during"" OR byproduct OR ""idle GPU"" OR ""idle cycles"" OR ""spare compute"") (2023+)",371,0
+T1,"search=online speculative decoding continually update draft model from user query traffic serving (2024+, relevance top 30)",31,0
+T1,"ta.search:(""speculative decoding"" OR drafter OR ""draft model"") AND (federated OR personalized OR on-device OR ""edge device"") AND (adapt* OR fine-tun* OR online) (2023+)",937,0
+T1,"ta.search:(""speculative decoding"" OR ""speculative sampling"") AND (LoRA OR adapter OR parameter-efficient) AND (online OR real-time OR runtime OR test-time OR deployment) (2023+)",20,0
+ALL,"hop: cites:{20 in-scope W ids} (forward citations, no term filter)",6,0
+ALL,"hop: openalex:{20 in-scope} select=referenced_works (backward refs; only TLT has 4 refs, rest 0)",20,0
+ALL,hop: related_works of 20 in-scope items (16 fetched),16,0
+T2,"ta.search:(""acceptance rate(s)"" OR ""acceptance length"") AND (degrade* OR decline* OR drops) AND (RL OR ""reinforcement learning"" OR fine-tun* OR ""policy updates"") (2023+)",17,0
+T3,"ta.search:(""draft model"" OR drafter OR ""draft head"" OR speculator) AND (DPO OR ""preference pairs"" OR ""preference optimization"" OR contrastive OR ""accepted and rejected"") (2023+)",4923,0
+T2,"ta.search:(speculative OR drafter OR ""draft head"" OR ""draft model"") AND (co-training OR co-trained OR co-train OR ""trained alongside"" OR ""in-flight"" ...) (2023+) [noisy: flight]",503,0
+T3,"ta.search:(""speculative decoding"" OR drafter) AND (vision-language OR multimodal OR LVLM OR VLM OR ""diffusion language"" OR dLLM) AND (online OR adaptive OR test-time) AND (training OR distillation OR update) (2024+)",82,0
+T1,"ta.search:""speculative decoding"" AND (online OR adaptive) AND (distill*) AND (draft OR drafter) (2023-2025)",7,0
+T1,ta.search:speculative AND (draft OR drafter OR drafts) AND (evolve OR evolving OR evolves) AND (online OR serving OR inference OR feedback) (2023+),23,0

@@ -1,0 +1,18 @@
+arxiv_id,title,year,topic,included,reason,draft_architecture_from_abstract,source_query_or_hop
+s2:2db06db957aa9798c7f74056d8842cc968799f24,MTP-RL: Acceleration of Reinforcement Learning Rollouts with Policy-Aligned Multi-Token Prediction,2026,T2,yes,"already in merged.md (no arXiv ID); S2 has it as ACL Findings 2026, DOI 10.18653/v1/2026.findings-acl.1871, no abstract; 32 refs, 1 citer",parameter-sharing MTP (per citing paper),S2 title match; cites 2510.26475
+2610.07780,APEX: Speculate smarter not deeper,2026,T4,no,borderline: controller learned online from verifier feedback routes among fixed EAGLE-3 / n-gram / draft model and sets depth; drafts themselves not trained,EAGLE-3 + n-gram + draft model (fixed),cites 2510.05421
+2610.11750,Where Draft Trees Lose Target Mass: Exit-Guided Speculative Decoding,2026,T3,no,borderline: ExitTrain trains the draft on inference-time trees with target-flow feedback; abstract reads as offline training; check full text,tree drafter (DDTree baseline),cites 2310.07177; cites 2605.29343
+2609.09338,Osprey: Target-agnostic Pre-training Makes Stronger Drafters,2026,T1,no,targets workload shift by drafter pretraining; offline,target-agnostic pretrained drafter,cites 2503.07807; cites 2507.02659
+s2:598291ebed8ecdaf42aa91aa46afa862e5c1c9df,SPEC-RL: Accelerating On-Policy RL via Speculative Rollouts,2025,T2,no,reuses previous-epoch rollouts as drafts; training-free (per citing papers; S2 has no abstract),rollout reuse (nonparametric),ref of 2605.14978; ref of 2609.07108
+2508.10123,Nested-ReFT: Efficient RL for LLM Fine-Tuning via Off-Policy Rollouts,2025,T2,no,layer-skipped target as behavior model; no draft training,layer-skip self-draft,cites 2509.21792
+s2:ec3e633777367826e9f8e4300c09dc5bb3dd5315,A Unified Framework for Speculative Decoding with Multiple Drafters as a Bandit,2025,T4,no,bandit selection among fixed drafters (no abstract in S2; known MetaSD line),multiple fixed drafters,cites 2310.07177
+s2:5f03c9af903f17ac838ef003b301bb5298c881ef,Time-Division Online Speculative Inference for Cost-Effective IIoT,2024,T1,no,"""online"" refers to request scheduling across devices; no draft training",device small models,cites 2310.07177
+2606.20591,Delay-Adaptive Speculation Control for Low-Latency Edge-Cloud LLM Inference,2026,T1,no,online draft-length control only,fixed draft,cites 2310.07177
+2610.29013,Target Regeneration Shrinks the Gains of Draft-Training Objectives,2026,T3,no,offline objective comparison (relevant critique of distillation gains),block drafter,cites 2503.07807
+2610.30644,Speculative Acceptance Does Not Decay with Position,2026,T3,no,diagnostic with fixed independent drafts; no training,independent draft models,cites 2605.09329; cites 2605.29343
+2604.12374,Nemotron 3 Super,2026,T2,no,MTP layers trained in pretraining; abstract does not say MTP updated during RL; check if needed,MTP layers,ref of 2604.26779; ref of 2609.16648
+2505.07608,MiMo: Unlocking the Reasoning Potential of Language Model,2025,T2,no,MTP trained in pretraining; abstract does not say MTP updated during RL,MTP,ref of 2609.16648; ref of MTP-RL
+2508.15044,Reward-Shifted Speculative Sampling,2025,T3,no,draft aligned offline for test-time alignment; not online,aligned small draft,cites 2503.07807
+2608.18183,Accelerating Visual On-Policy Distillation with Batched Speculative Jacobi Rollouts,2026,T2,no,SD (Jacobi; no draft model) used inside OPD rollouts; nothing trained as a draft,none (Jacobi),cites 2604.26779
+2608.22788,TailSieve: Partial-Rollout-Guided Tail Routing for LLM Rollouts,2026,T2,no,rollout routing; no draft,none,cites 2606.12370
+2410.06916,SWIFT: On-the-Fly Self-Speculative Decoding,2024,T1,no,"on-the-fly layer-skip selection, training-free",layer-skip,cites 2310.07177
