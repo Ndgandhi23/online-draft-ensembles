@@ -1,0 +1,48 @@
+{
+ "args": {
+  "run_dir": "/scratch/ndg53/onlinespec-rashomon/online_set/set_g_mixed4",
+  "start_ckpt": "/scratch/ndg53/onlinespec-rashomon/ckpts/vicuna/eagle_official",
+  "config": "/scratch/ndg53/onlinespec-rashomon/ckpts/vicuna/eagle_official",
+  "base_model_path": "/scratch/ndg53/onlinespec-rashomon/PTM/vicuna-7b-v1.3",
+  "prompts": "/scratch/ndg53/onlinespec-rashomon/online_set/mixed4_chunks/probe.jsonl",
+  "out": "/scratch/ndg53/onlinespec-rashomon/typical/raw/set_g_mixed4_probe_eps0.25_smoke.jsonl",
+  "heads": "start,h1,h2,h3,h1",
+  "n": 3,
+  "max_new": 512,
+  "verify": "typical",
+  "temp": 0.7,
+  "eps": 0.25,
+  "alpha": 0.5
+ },
+ "setting": {
+  "verify": "typical",
+  "temp": 0.7,
+  "eps": 0.25,
+  "alpha": 0.5
+ },
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "torch": "2.11.0+cu128",
+ "transformers": "4.53.1",
+ "python": "3.12.14",
+ "host": "gpuk006.amarel.rutgers.edu",
+ "prompts_md5": "922c225715aa02c02740af143d12efec",
+ "heads": {
+  "start": {
+   "path": "/scratch/ndg53/onlinespec-rashomon/ckpts/vicuna/eagle_official/pytorch_model.bin",
+   "md5": "7473930cefa481585ed4da8da27acf59"
+  },
+  "h1": {
+   "path": "/scratch/ndg53/onlinespec-rashomon/online_set/set_g_mixed4/h1_final.bin",
+   "md5": "7c50c7531a6b4a4570fe997bb4fd3a8b"
+  },
+  "h2": {
+   "path": "/scratch/ndg53/onlinespec-rashomon/online_set/set_g_mixed4/h2_final.bin",
+   "md5": "331bd5ba1f75f9d671e144b88e99daba"
+  },
+  "h3": {
+   "path": "/scratch/ndg53/onlinespec-rashomon/online_set/set_g_mixed4/h3_final.bin",
+   "md5": "e1945fb902c96a520adce34347916d9a"
+  }
+ },
+ "started": "Fri Nov 20 15:22:00 2026"
+}

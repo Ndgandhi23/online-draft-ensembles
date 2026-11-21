@@ -11,3 +11,9 @@ experiments/offline-repro/NOTES.md
 
 # probe dumps are large; only rounds.jsonl and result tables are tracked
 experiments/online-set/results/*/probe/
+
+# typical-acceptance per-token decode dumps are ~590M; scores and meta are tracked, dumps stay local and on Amarel scratch
+experiments/typical-acceptance/results/raw/*.jsonl
+!experiments/typical-acceptance/results/raw/*.scores.jsonl
+experiments/typical-acceptance/results/smoke/*.jsonl
+!experiments/typical-acceptance/results/smoke/*.scores.jsonl
