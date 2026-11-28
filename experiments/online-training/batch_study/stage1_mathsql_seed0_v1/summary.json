@@ -1,0 +1,505 @@
+{
+  "rows": [
+    {
+      "batch_size": 12,
+      "stream": "alternating",
+      "lr": 0.0003,
+      "gain": 0.0031249999999998224,
+      "prequential_tau": 3.5416666666666665,
+      "frozen_tau": 3.5385416666666667,
+      "optimizer_commits": 5,
+      "mean_gradient_delay_requests": 5.5,
+      "clip_frequency": 0.0,
+      "training_seconds": 3.6075876290160522,
+      "commit_seconds": 0.008023705002415227,
+      "scoring_seconds": 2.9763243310044345,
+      "arm_seconds": 6.999378803000582,
+      "context_tokens": 14126,
+      "response_tokens": 8771,
+      "estimated_train_matmul_tflops": 56.271575048192,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.53125,
+        "sql": 4.1875
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/alternating_batch12_lr0.0003_repeat0.json"
+    },
+    {
+      "batch_size": 12,
+      "stream": "alternating",
+      "lr": 0.001,
+      "gain": 0.033333333333333215,
+      "prequential_tau": 3.571875,
+      "frozen_tau": 3.5385416666666667,
+      "optimizer_commits": 5,
+      "mean_gradient_delay_requests": 5.5,
+      "clip_frequency": 0.0,
+      "training_seconds": 3.6179949829966063,
+      "commit_seconds": 0.009277186003600946,
+      "scoring_seconds": 2.902407546996983,
+      "arm_seconds": 6.9147593609995965,
+      "context_tokens": 14126,
+      "response_tokens": 8771,
+      "estimated_train_matmul_tflops": 56.271575048192,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.5,
+        "sql": 4.40625
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/alternating_batch12_lr0.001_repeat0.json"
+    },
+    {
+      "batch_size": 1,
+      "stream": "alternating",
+      "lr": 0.0003,
+      "gain": 0.06354166666666661,
+      "prequential_tau": 3.6020833333333333,
+      "frozen_tau": 3.5385416666666667,
+      "optimizer_commits": 60,
+      "mean_gradient_delay_requests": 0.0,
+      "clip_frequency": 0.6833333333333333,
+      "training_seconds": 3.4848192679928616,
+      "commit_seconds": 0.07992167600241373,
+      "scoring_seconds": 2.834096583985229,
+      "arm_seconds": 6.689664149998862,
+      "context_tokens": 14126,
+      "response_tokens": 8771,
+      "estimated_train_matmul_tflops": 56.271575048192,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.59375,
+        "sql": 4.1875
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/alternating_batch1_lr0.0003_repeat0.json"
+    },
+    {
+      "batch_size": 1,
+      "stream": "alternating",
+      "lr": 0.001,
+      "gain": 0.048958333333333215,
+      "prequential_tau": 3.5875,
+      "frozen_tau": 3.5385416666666667,
+      "optimizer_commits": 60,
+      "mean_gradient_delay_requests": 0.0,
+      "clip_frequency": 0.9333333333333333,
+      "training_seconds": 3.335330891990452,
+      "commit_seconds": 0.0812234169934527,
+      "scoring_seconds": 2.7879944809974404,
+      "arm_seconds": 6.486099005000142,
+      "context_tokens": 14126,
+      "response_tokens": 8771,
+      "estimated_train_matmul_tflops": 56.271575048192,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.5,
+        "sql": 4.0625
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/alternating_batch1_lr0.001_repeat0.json"
+    },
+    {
+      "batch_size": 4,
+      "stream": "alternating",
+      "lr": 0.0003,
+      "gain": 0.010416666666666519,
+      "prequential_tau": 3.548958333333333,
+      "frozen_tau": 3.5385416666666667,
+      "optimizer_commits": 15,
+      "mean_gradient_delay_requests": 1.5,
+      "clip_frequency": 0.06666666666666667,
+      "training_seconds": 4.455830731996684,
+      "commit_seconds": 0.02165226199213066,
+      "scoring_seconds": 3.27278054198905,
+      "arm_seconds": 8.166148880998662,
+      "context_tokens": 14126,
+      "response_tokens": 8771,
+      "estimated_train_matmul_tflops": 56.271575048192,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.5,
+        "sql": 4.1875
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/alternating_batch4_lr0.0003_repeat0.json"
+    },
+    {
+      "batch_size": 4,
+      "stream": "alternating",
+      "lr": 0.001,
+      "gain": 0.027083333333333126,
+      "prequential_tau": 3.565625,
+      "frozen_tau": 3.5385416666666667,
+      "optimizer_commits": 15,
+      "mean_gradient_delay_requests": 1.5,
+      "clip_frequency": 0.3333333333333333,
+      "training_seconds": 4.440462815029605,
+      "commit_seconds": 0.020781653001904488,
+      "scoring_seconds": 3.044094952994783,
+      "arm_seconds": 7.943406671998673,
+      "context_tokens": 14126,
+      "response_tokens": 8771,
+      "estimated_train_matmul_tflops": 56.271575048192,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.65625,
+        "sql": 4.0
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/alternating_batch4_lr0.001_repeat0.json"
+    },
+    {
+      "batch_size": 12,
+      "stream": "return",
+      "lr": 0.0003,
+      "gain": 0.03125,
+      "prequential_tau": 3.388541666666667,
+      "frozen_tau": 3.357291666666667,
+      "optimizer_commits": 5,
+      "mean_gradient_delay_requests": 5.5,
+      "clip_frequency": 0.0,
+      "training_seconds": 2.939115020002646,
+      "commit_seconds": 0.006969785001274431,
+      "scoring_seconds": 2.717325535009877,
+      "arm_seconds": 5.977828907998628,
+      "context_tokens": 14090,
+      "response_tokens": 8428,
+      "estimated_train_matmul_tflops": 55.53977724928,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.46875,
+        "sql": 4.3125
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/return_batch12_lr0.0003_repeat0.json"
+    },
+    {
+      "batch_size": 12,
+      "stream": "return",
+      "lr": 0.001,
+      "gain": 0.018749999999999822,
+      "prequential_tau": 3.3760416666666666,
+      "frozen_tau": 3.357291666666667,
+      "optimizer_commits": 5,
+      "mean_gradient_delay_requests": 5.5,
+      "clip_frequency": 0.2,
+      "training_seconds": 3.3542570220233756,
+      "commit_seconds": 0.007759998999972595,
+      "scoring_seconds": 2.831904883001698,
+      "arm_seconds": 6.592051282001194,
+      "context_tokens": 14090,
+      "response_tokens": 8428,
+      "estimated_train_matmul_tflops": 55.53977724928,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.59375,
+        "sql": 4.15625
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/return_batch12_lr0.001_repeat0.json"
+    },
+    {
+      "batch_size": 1,
+      "stream": "return",
+      "lr": 0.0003,
+      "gain": 0.06770833333333304,
+      "prequential_tau": 3.425,
+      "frozen_tau": 3.357291666666667,
+      "optimizer_commits": 60,
+      "mean_gradient_delay_requests": 0.0,
+      "clip_frequency": 0.6333333333333333,
+      "training_seconds": 4.096910366020893,
+      "commit_seconds": 0.20541329800835229,
+      "scoring_seconds": 2.8873765359967365,
+      "arm_seconds": 7.419670806000795,
+      "context_tokens": 14090,
+      "response_tokens": 8428,
+      "estimated_train_matmul_tflops": 55.53977724928,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.59375,
+        "sql": 4.34375
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/return_batch1_lr0.0003_repeat0.json"
+    },
+    {
+      "batch_size": 1,
+      "stream": "return",
+      "lr": 0.001,
+      "gain": 0.020833333333333037,
+      "prequential_tau": 3.378125,
+      "frozen_tau": 3.357291666666667,
+      "optimizer_commits": 60,
+      "mean_gradient_delay_requests": 0.0,
+      "clip_frequency": 0.9333333333333333,
+      "training_seconds": 3.5901937329872453,
+      "commit_seconds": 0.08279570498416433,
+      "scoring_seconds": 2.873185997006658,
+      "arm_seconds": 6.849209292999149,
+      "context_tokens": 14090,
+      "response_tokens": 8428,
+      "estimated_train_matmul_tflops": 55.53977724928,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.4375,
+        "sql": 4.25
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/return_batch1_lr0.001_repeat0.json"
+    },
+    {
+      "batch_size": 4,
+      "stream": "return",
+      "lr": 0.0003,
+      "gain": 0.030208333333333393,
+      "prequential_tau": 3.3875,
+      "frozen_tau": 3.357291666666667,
+      "optimizer_commits": 15,
+      "mean_gradient_delay_requests": 1.5,
+      "clip_frequency": 0.2,
+      "training_seconds": 3.3464579389983555,
+      "commit_seconds": 0.029341304001718527,
+      "scoring_seconds": 2.7655748459983442,
+      "arm_seconds": 6.528820985000493,
+      "context_tokens": 14090,
+      "response_tokens": 8428,
+      "estimated_train_matmul_tflops": 55.53977724928,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.5,
+        "sql": 4.15625
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/return_batch4_lr0.0003_repeat0.json"
+    },
+    {
+      "batch_size": 4,
+      "stream": "return",
+      "lr": 0.001,
+      "gain": 0.04062499999999991,
+      "prequential_tau": 3.3979166666666667,
+      "frozen_tau": 3.357291666666667,
+      "optimizer_commits": 15,
+      "mean_gradient_delay_requests": 1.5,
+      "clip_frequency": 0.4,
+      "training_seconds": 3.144952575039497,
+      "commit_seconds": 0.02091192500665784,
+      "scoring_seconds": 2.749725727997429,
+      "arm_seconds": 6.268806001997291,
+      "context_tokens": 14090,
+      "response_tokens": 8428,
+      "estimated_train_matmul_tflops": 55.53977724928,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.5625,
+        "sql": 4.03125
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/return_batch4_lr0.001_repeat0.json"
+    }
+  ],
+  "tuned_per_stream": [
+    {
+      "batch_size": 1,
+      "stream": "return",
+      "lr": 0.0003,
+      "gain": 0.06770833333333304,
+      "prequential_tau": 3.425,
+      "frozen_tau": 3.357291666666667,
+      "optimizer_commits": 60,
+      "mean_gradient_delay_requests": 0.0,
+      "clip_frequency": 0.6333333333333333,
+      "training_seconds": 4.096910366020893,
+      "commit_seconds": 0.20541329800835229,
+      "scoring_seconds": 2.8873765359967365,
+      "arm_seconds": 7.419670806000795,
+      "context_tokens": 14090,
+      "response_tokens": 8428,
+      "estimated_train_matmul_tflops": 55.53977724928,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.59375,
+        "sql": 4.34375
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/return_batch1_lr0.0003_repeat0.json",
+      "delta_tuned_batch1": 0.0
+    },
+    {
+      "batch_size": 4,
+      "stream": "return",
+      "lr": 0.001,
+      "gain": 0.04062499999999991,
+      "prequential_tau": 3.3979166666666667,
+      "frozen_tau": 3.357291666666667,
+      "optimizer_commits": 15,
+      "mean_gradient_delay_requests": 1.5,
+      "clip_frequency": 0.4,
+      "training_seconds": 3.144952575039497,
+      "commit_seconds": 0.02091192500665784,
+      "scoring_seconds": 2.749725727997429,
+      "arm_seconds": 6.268806001997291,
+      "context_tokens": 14090,
+      "response_tokens": 8428,
+      "estimated_train_matmul_tflops": 55.53977724928,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.5625,
+        "sql": 4.03125
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/return_batch4_lr0.001_repeat0.json",
+      "delta_tuned_batch1": -0.027083333333333126
+    },
+    {
+      "batch_size": 12,
+      "stream": "return",
+      "lr": 0.0003,
+      "gain": 0.03125,
+      "prequential_tau": 3.388541666666667,
+      "frozen_tau": 3.357291666666667,
+      "optimizer_commits": 5,
+      "mean_gradient_delay_requests": 5.5,
+      "clip_frequency": 0.0,
+      "training_seconds": 2.939115020002646,
+      "commit_seconds": 0.006969785001274431,
+      "scoring_seconds": 2.717325535009877,
+      "arm_seconds": 5.977828907998628,
+      "context_tokens": 14090,
+      "response_tokens": 8428,
+      "estimated_train_matmul_tflops": 55.53977724928,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.46875,
+        "sql": 4.3125
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/return_batch12_lr0.0003_repeat0.json",
+      "delta_tuned_batch1": -0.03645833333333304
+    },
+    {
+      "batch_size": 1,
+      "stream": "alternating",
+      "lr": 0.0003,
+      "gain": 0.06354166666666661,
+      "prequential_tau": 3.6020833333333333,
+      "frozen_tau": 3.5385416666666667,
+      "optimizer_commits": 60,
+      "mean_gradient_delay_requests": 0.0,
+      "clip_frequency": 0.6833333333333333,
+      "training_seconds": 3.4848192679928616,
+      "commit_seconds": 0.07992167600241373,
+      "scoring_seconds": 2.834096583985229,
+      "arm_seconds": 6.689664149998862,
+      "context_tokens": 14126,
+      "response_tokens": 8771,
+      "estimated_train_matmul_tflops": 56.271575048192,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.59375,
+        "sql": 4.1875
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/alternating_batch1_lr0.0003_repeat0.json",
+      "delta_tuned_batch1": 0.0
+    },
+    {
+      "batch_size": 4,
+      "stream": "alternating",
+      "lr": 0.001,
+      "gain": 0.027083333333333126,
+      "prequential_tau": 3.565625,
+      "frozen_tau": 3.5385416666666667,
+      "optimizer_commits": 15,
+      "mean_gradient_delay_requests": 1.5,
+      "clip_frequency": 0.3333333333333333,
+      "training_seconds": 4.440462815029605,
+      "commit_seconds": 0.020781653001904488,
+      "scoring_seconds": 3.044094952994783,
+      "arm_seconds": 7.943406671998673,
+      "context_tokens": 14126,
+      "response_tokens": 8771,
+      "estimated_train_matmul_tflops": 56.271575048192,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.65625,
+        "sql": 4.0
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/alternating_batch4_lr0.001_repeat0.json",
+      "delta_tuned_batch1": -0.03645833333333348
+    },
+    {
+      "batch_size": 12,
+      "stream": "alternating",
+      "lr": 0.001,
+      "gain": 0.033333333333333215,
+      "prequential_tau": 3.571875,
+      "frozen_tau": 3.5385416666666667,
+      "optimizer_commits": 5,
+      "mean_gradient_delay_requests": 5.5,
+      "clip_frequency": 0.0,
+      "training_seconds": 3.6179949829966063,
+      "commit_seconds": 0.009277186003600946,
+      "scoring_seconds": 2.902407546996983,
+      "arm_seconds": 6.9147593609995965,
+      "context_tokens": 14126,
+      "response_tokens": 8771,
+      "estimated_train_matmul_tflops": 56.271575048192,
+      "initial_dev": {
+        "math": 2.40625,
+        "sql": 4.0
+      },
+      "final_dev": {
+        "math": 2.5,
+        "sql": 4.40625
+      },
+      "path": "experiments/online-training/results/batch_study/stage1_mathsql_seed0_v1/alternating_batch12_lr0.001_repeat0.json",
+      "delta_tuned_batch1": -0.030208333333333393
+    }
+  ],
+  "promotion_gate_pass": false,
+  "checks": "12arms60requests each; oneforward/backward eachrequest; equal context/response/matmulwork perstream; exact60/15/5commits; correct score-beforecommit counters and delays; finite losses/gradients; matchedstarts;60JSONL lines.",
+  "limitations": [
+    "Seed0 exploratory symmetric LR tuning and fixed small dev panels.",
+    "Cachedteachertrajectories and bounded greedychainstarts; no live generation, sealed test orservingspeed.",
+    "Larger windows use same data work but fewer optimizerupdates and longer delay; no implicit learningrate compensation."
+  ]
+}

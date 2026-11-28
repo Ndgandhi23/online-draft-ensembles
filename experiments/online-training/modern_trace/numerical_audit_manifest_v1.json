@@ -1,0 +1,12 @@
+{
+  "scope": "READ_ONLY_NUMERICAL_AUDIT_BOTH_EXISTING_PROBES; no new threshold, optimizer or efficacy",
+  "source_sha256": "7d411f20e95082d694292b726e3a47b0ca3218d24cdfcffa43f6a2113c863dba",
+  "v1_manifest_sha256": "9f42d9bfc66f60f7b6be7dfb3f27d8c09675905871e8d38d9925d68b2030ab15",
+  "v1_result_sha256": "3eeecb7dba90097c3ab517bd7b829e39185a52043fb788a97048b4ff77f7e770",
+  "old_tolerance": {
+    "rtol": 0.0002,
+    "atol": 0.0002
+  },
+  "gpu_physical_index": 6,
+  "command": "CUDA_VISIBLE_DEVICES=6 PYTHONPATH=/tmp/online-eagle-deps OMP_NUM_THREADS=1 /common/home/djk255/miniforge3/envs/cudaPy/bin/python experiments/online-training/modern_trace/numerical_audit.py --output-dir experiments/online-training/modern_trace/numerical_audit_v1"
+}

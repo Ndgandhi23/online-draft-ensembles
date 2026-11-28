@@ -1,0 +1,275 @@
+{
+ "args": {
+  "tag": "AB200_SINGLERR",
+  "init": "T1k12",
+  "arms": "SINGLE+R",
+  "stream": "A",
+  "regimes_map": "{\"math\":\"gsm_train11\",\"sql\":\"spider_train11\",\"code\":\"code_train11\",\"sum\":\"sum_train11\",\"qa\":\"qa_train11\",\"ml\":\"ml_train11\",\"chat\":\"chat_train11\"}",
+  "order": "code,sum,ml,math,qa,sql,chat",
+  "seg": 200,
+  "passes": 2,
+  "total": 2800,
+  "seed": 0,
+  "batch": 200,
+  "max_requests": null,
+  "rank": 64,
+  "lr": 0.0003,
+  "steps_per_batch": 4,
+  "micro": 2048,
+  "replay_tokens": 14000,
+  "wide_mult": 4,
+  "stride": 1,
+  "kmax": 10,
+  "f": 3.0,
+  "fb_thr": 0.8,
+  "post_decay": 0.95,
+  "post_s0": 0.1,
+  "warmup": 0,
+  "restrict_stream": 400,
+  "norm_offline": 400,
+  "mt_tag": "main",
+  "eta": 10.0,
+  "hedge_k": 7,
+  "members": 3,
+  "spawn": "fl_or_bs",
+  "nov_q_spawn": 0.95,
+  "nov_q_fb": 0.9,
+  "nov_min_hist": 10,
+  "norm_splits": "gsm_train11,spider_train11,code_train11,sum_train11,qa_train11,ml_train11,chat_train11",
+  "norm_n": 300,
+  "unit_check": false,
+  "unit_n": 4
+ },
+ "arms": {
+  "SINGLE+R": {
+   "arm": "SINGLE+R",
+   "wall": 632.1189603805542,
+   "batches": [
+    {
+     "batch": 0,
+     "t_route_score": 47.16363501548767,
+     "t_update": 4.052880764007568,
+     "t_total": 51.52314043045044,
+     "n_experts": 0
+    },
+    {
+     "batch": 1,
+     "t_route_score": 46.28673458099365,
+     "t_update": 2.1927943229675293,
+     "t_total": 48.819212913513184,
+     "n_experts": 0
+    },
+    {
+     "batch": 2,
+     "t_route_score": 48.264341592788696,
+     "t_update": 1.82810378074646,
+     "t_total": 50.521992921829224,
+     "n_experts": 0
+    },
+    {
+     "batch": 3,
+     "t_route_score": 39.60821175575256,
+     "t_update": 1.7804274559020996,
+     "t_total": 41.781158447265625,
+     "n_experts": 0
+    },
+    {
+     "batch": 4,
+     "t_route_score": 26.496026039123535,
+     "t_update": 1.447892427444458,
+     "t_total": 28.27346134185791,
+     "n_experts": 0
+    },
+    {
+     "batch": 5,
+     "t_route_score": 41.630162954330444,
+     "t_update": 2.1070446968078613,
+     "t_total": 44.34251952171326,
+     "n_experts": 0
+    },
+    {
+     "batch": 6,
+     "t_route_score": 50.67398548126221,
+     "t_update": 1.7936277389526367,
+     "t_total": 52.88554120063782,
+     "n_experts": 0
+    },
+    {
+     "batch": 7,
+     "t_route_score": 48.7138397693634,
+     "t_update": 2.0598669052124023,
+     "t_total": 51.24664759635925,
+     "n_experts": 0
+    },
+    {
+     "batch": 8,
+     "t_route_score": 25.600733280181885,
+     "t_update": 1.551006555557251,
+     "t_total": 27.496580839157104,
+     "n_experts": 0
+    },
+    {
+     "batch": 9,
+     "t_route_score": 36.76465725898743,
+     "t_update": 2.024430990219116,
+     "t_total": 39.19276142120361,
+     "n_experts": 0
+    },
+    {
+     "batch": 10,
+     "t_route_score": 48.69308567047119,
+     "t_update": 1.5579688549041748,
+     "t_total": 50.72020173072815,
+     "n_experts": 0
+    },
+    {
+     "batch": 11,
+     "t_route_score": 41.25756072998047,
+     "t_update": 2.2118477821350098,
+     "t_total": 43.8536262512207,
+     "n_experts": 0
+    },
+    {
+     "batch": 12,
+     "t_route_score": 48.66558575630188,
+     "t_update": 2.295515775680542,
+     "t_total": 51.37678647041321,
+     "n_experts": 0
+    },
+    {
+     "batch": 13,
+     "t_route_score": 47.37769103050232,
+     "t_update": 2.2449355125427246,
+     "t_total": 50.06533455848694,
+     "n_experts": 0
+    }
+   ],
+   "sec_per_batch": 45.14992611748831,
+   "tau_tree": 3.8451544119122287,
+   "tau_chain": 3.2828567931129857,
+   "train_flops": 1072968990326784.0,
+   "fullinfo_flops": 0.0,
+   "flops_per_served_token": 2547258568.0498166,
+   "served_resp_tokens": 421225,
+   "spawn_events": [],
+   "n_experts_final": 1,
+   "extra": {
+    "mem_tokens": 13914
+   },
+   "segments": [
+    {
+     "seg": 0,
+     "regime": "code",
+     "pass_": 1,
+     "n": 200,
+     "tau_tree": 4.469732244625606,
+     "tau_chain": 4.009798754877243
+    },
+    {
+     "seg": 1,
+     "regime": "sum",
+     "pass_": 1,
+     "n": 200,
+     "tau_tree": 3.4516106258500203,
+     "tau_chain": 2.8634471034291233
+    },
+    {
+     "seg": 2,
+     "regime": "ml",
+     "pass_": 1,
+     "n": 200,
+     "tau_tree": 3.5008918338129775,
+     "tau_chain": 2.961217069325627
+    },
+    {
+     "seg": 3,
+     "regime": "math",
+     "pass_": 1,
+     "n": 200,
+     "tau_tree": 3.950858984461215,
+     "tau_chain": 3.302742241074759
+    },
+    {
+     "seg": 4,
+     "regime": "qa",
+     "pass_": 1,
+     "n": 200,
+     "tau_tree": 3.147180206432088,
+     "tau_chain": 2.4889631077757786
+    },
+    {
+     "seg": 5,
+     "regime": "sql",
+     "pass_": 1,
+     "n": 200,
+     "tau_tree": 4.318566789724846,
+     "tau_chain": 3.8297277970068
+    },
+    {
+     "seg": 6,
+     "regime": "chat",
+     "pass_": 1,
+     "n": 200,
+     "tau_tree": 3.968775585619282,
+     "tau_chain": 3.402514959431617
+    },
+    {
+     "seg": 7,
+     "regime": "ml",
+     "pass_": 2,
+     "n": 200,
+     "tau_tree": 3.48469916810731,
+     "tau_chain": 2.928647462070573
+    },
+    {
+     "seg": 8,
+     "regime": "qa",
+     "pass_": 2,
+     "n": 200,
+     "tau_tree": 3.2272825193644077,
+     "tau_chain": 2.5858766509239626
+    },
+    {
+     "seg": 9,
+     "regime": "math",
+     "pass_": 2,
+     "n": 200,
+     "tau_tree": 3.9544391999292414,
+     "tau_chain": 3.2816355362889893
+    },
+    {
+     "seg": 10,
+     "regime": "chat",
+     "pass_": 2,
+     "n": 200,
+     "tau_tree": 3.877826580733023,
+     "tau_chain": 3.2623284762574207
+    },
+    {
+     "seg": 11,
+     "regime": "sql",
+     "pass_": 2,
+     "n": 200,
+     "tau_tree": 4.497034533092465,
+     "tau_chain": 4.094056757277725
+    },
+    {
+     "seg": 12,
+     "regime": "code",
+     "pass_": 2,
+     "n": 200,
+     "tau_tree": 4.495556365173404,
+     "tau_chain": 4.062407006679832
+    },
+    {
+     "seg": 13,
+     "regime": "sum",
+     "pass_": 2,
+     "n": 200,
+     "tau_tree": 3.488033851533526,
+     "tau_chain": 2.88642689799379
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,315 @@
+{
+  "models": [
+    {
+      "role": "target",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "local_dir": "/tmp/online-modern-pair/target",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "name": ".gitattributes",
+          "size": 1570,
+          "sha256": null
+        },
+        {
+          "name": "LICENSE",
+          "size": 11343,
+          "sha256": null
+        },
+        {
+          "name": "README.md",
+          "size": 13963,
+          "sha256": null
+        },
+        {
+          "name": "config.json",
+          "size": 726,
+          "sha256": null
+        },
+        {
+          "name": "generation_config.json",
+          "size": 239,
+          "sha256": null
+        },
+        {
+          "name": "merges.txt",
+          "size": 1671853,
+          "sha256": null
+        },
+        {
+          "name": "model-00001-of-00002.safetensors",
+          "size": 3441185608,
+          "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5"
+        },
+        {
+          "name": "model-00002-of-00002.safetensors",
+          "size": 622329984,
+          "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+        },
+        {
+          "name": "model.safetensors.index.json",
+          "size": 25605,
+          "sha256": null
+        },
+        {
+          "name": "tokenizer.json",
+          "size": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "size": 9732,
+          "sha256": null
+        },
+        {
+          "name": "vocab.json",
+          "size": 2776833,
+          "sha256": null
+        }
+      ],
+      "local_files": {
+        "model-00001-of-00002.safetensors": {
+          "size": 3441185608,
+          "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+          "remote_lfs_verified": true
+        },
+        "vocab.json": {
+          "size": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "remote_lfs_verified": false
+        },
+        "tokenizer.json": {
+          "size": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "remote_lfs_verified": true
+        },
+        "model.safetensors.index.json": {
+          "size": 25605,
+          "sha256": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+          "remote_lfs_verified": false
+        },
+        "model-00002-of-00002.safetensors": {
+          "size": 622329984,
+          "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+          "remote_lfs_verified": true
+        },
+        "merges.txt": {
+          "size": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "remote_lfs_verified": false
+        },
+        "tokenizer_config.json": {
+          "size": 9732,
+          "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+          "remote_lfs_verified": false
+        },
+        "generation_config.json": {
+          "size": 239,
+          "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+          "remote_lfs_verified": false
+        },
+        "LICENSE": {
+          "size": 11343,
+          "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+          "remote_lfs_verified": false
+        },
+        "README.md": {
+          "size": 13963,
+          "sha256": "257e52c419dac2258852643f18af6c974f21f8c6c1b6f371b6cca6201cf29091",
+          "remote_lfs_verified": false
+        },
+        "config.json": {
+          "size": 726,
+          "sha256": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+          "remote_lfs_verified": false
+        }
+      }
+    },
+    {
+      "role": "draft",
+      "model_id": "AngelSlim/Qwen3-1.7B_eagle3",
+      "revision": "94441b48acc5804677ae12259617c83323b543a9",
+      "local_dir": "/tmp/online-modern-pair/draft",
+      "license": null,
+      "files": [
+        {
+          "name": ".gitattributes",
+          "size": 1519,
+          "sha256": null
+        },
+        {
+          "name": "License_AngelSlim_model_and_dataset.txt",
+          "size": 42641,
+          "sha256": null
+        },
+        {
+          "name": "README.md",
+          "size": 42865,
+          "sha256": null
+        },
+        {
+          "name": "config.json",
+          "size": 761,
+          "sha256": null
+        },
+        {
+          "name": "pytorch_model.bin",
+          "size": 274132734,
+          "sha256": "3646118e83bd0e2e277b367006ba8f80c0d28f1e5237e3f85450539851c6075c"
+        }
+      ],
+      "local_files": {
+        "pytorch_model.bin": {
+          "size": 274132734,
+          "sha256": "3646118e83bd0e2e277b367006ba8f80c0d28f1e5237e3f85450539851c6075c",
+          "remote_lfs_verified": true
+        },
+        "License_AngelSlim_model_and_dataset.txt": {
+          "size": 42641,
+          "sha256": "56581f961cc0a0dbed65db6e5cc84246131e658c3b8a94c7eeabc263c06fdfe8",
+          "remote_lfs_verified": false
+        },
+        "README.md": {
+          "size": 42865,
+          "sha256": "2877efa40d2dec7f2ad04461126ae1e2543eb85705b492426f2a5eba37fd077c",
+          "remote_lfs_verified": false
+        },
+        "config.json": {
+          "size": 761,
+          "sha256": "74d26acecc2cf849453a880da516d6221f2dbbef33e21074954fc7bfe07bd8bd",
+          "remote_lfs_verified": false
+        }
+      }
+    }
+  ],
+  "source_url": "https://github.com/Tencent/AngelSlim",
+  "source_commit": "dd0a81aba80298c5b042c2e3fe5398d6cd724459",
+  "source_path": "/tmp/online-angelslim-upstream",
+  "source_license": "Apache-2.0 in inference file headers",
+  "source_patches": [],
+  "namespace_bootstrap": "Bypass speculative package __init__ eager optional benchmark/train imports; inference code unmodified",
+  "source_sha256": {
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/plasticity_components/helpers.py": "1f7b476b764dc09e7b772e13671f0b480dc51799eee743f11c6f8a26c6288ae0",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/plasticity_components/run.py": "812a6093cb801d549236c9981a300bb166e78fd59b144a69b648bfb342cc7364",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/plasticity_components/test_configure.py": "58ef8cba0d7c178280244104065c6045c8f3da8fbf05c3ae2942a082460b0095",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/plasticity_components/preflight.py": "5ce40e457e2ac79ecf59828c91201525f875920dc8f57a003e5df72167574ff9",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/plasticity_components/configure.py": "aac11976fa1d8c6c4f94954211f32012a337d02563ab3bfb8986ef70c09d353f",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/plasticity_64/run.py": "14af01ea90a7dd8d61b13e0766842b52afeae3c47e6d5e9cb4c36ad77f359aa2",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/training_interface.py": "b85c31a33feace0bd95448ba209665bab64a9776f1553cf67c2de8a3896c4a81",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/import_official.py": "52911c25fa26962d0b9e7dcc68da9721429b596f558354107fb972cc618351b8",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/baseline.py": "50c02ff96a1f7b70928bfb26f8a9c5d173df43e9e5e9d6e663a4db8462ea5d17"
+  },
+  "prompts": [
+    {
+      "id": "modern_math",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is 17 plus 28? Explain briefly."
+        }
+      ]
+    },
+    {
+      "id": "modern_code",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a Python function that returns the square of an integer."
+        }
+      ]
+    }
+  ],
+  "chat_template": {
+    "add_generation_prompt": false,
+    "enable_thinking": false,
+    "tokenize": false,
+    "add_special_tokens": false,
+    "rationale": "Matches pinned official AngelSlim PyTorch benchmark process_conversation_turn"
+  },
+  "tokens": 64,
+  "dtype": "float32",
+  "max_length": 512,
+  "tree": {
+    "total_token": 60,
+    "depth": 7,
+    "top_k": 10,
+    "threshold": 1.0
+  },
+  "purpose": "Frozen EAGLE3 correctness/load feasibility; no adaptation or performance claim",
+  "runner_sha256": {
+    "baseline.py": "50c02ff96a1f7b70928bfb26f8a9c5d173df43e9e5e9d6e663a4db8462ea5d17",
+    "import_official.py": "52911c25fa26962d0b9e7dcc68da9721429b596f558354107fb972cc618351b8"
+  },
+  "kind": "modern_parameter_components_development",
+  "prompt_plan": "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/plasticity_64/locked_prompts.json",
+  "prompt_plan_sha256": "7d40d4181751dbd7c69887d8bd06192282cd96f99596c346d75646913c0c9821",
+  "template": {
+    "add_generation_prompt": true,
+    "enable_thinking": false
+  },
+  "objective": "Officialtoken-onlyconditional32kT3/.8depth/fullBT+knownresponseguard",
+  "compatibility": "Trainingparameter-freeRoPEhonorsdeployedconfig1e6;officialsourceunchanged",
+  "warmups": [
+    {
+      "user_content": "What is 12 plus 19?"
+    },
+    {
+      "user_content": "What is the cost of seven notebooks at three dollars each?"
+    },
+    {
+      "user_content": "Write SQL to count rows of table employees."
+    },
+    {
+      "user_content": "For orders(customer_id, amount), write SQL for each customer total."
+    }
+  ],
+  "setup_scope": "Adaptive model construction/copy/adapters/Adam andinitialdeploymentcharged once;fourwarmupsandexperimentalrestoreexcludedandrecorded",
+  "primary": "Useful tokens/(adaptive-onlysetup+initialdeployment+inputprep+serve+freshteachercollection+update+deployment)",
+  "diagnostics": "Serialreferencesonce,labelandimmutabilitychecks,optionalendcheckpointpersistenceexcludedandrecorded; nofuture-referenceinput tolearner",
+  "checkpoint_storage": "/tmp/online-modern-plasticity64-checkpoints/<runname>_<manifestSHA12>; trainableweights only,nooverwrite,SHA256/bytesrecorded; research-onlypersistenceexcludedprimary",
+  "proxy": "Usefulemittedtokens/actualverificationcalls(laststep+1==acceptedlistlength),notchain-tau;overshootnotusefulbutfullytimed",
+  "trainable": {
+    "lora": "all8rank8;embedding/norm/32kLMfrozen",
+    "full": "allfc/midlayer/norm/32kLM;embedding/mappingfrozen;independentstorage"
+  },
+  "promotion": {
+    "quality_overall_ratio_min": 0.99,
+    "quality_domain_ratio_min": 0.98,
+    "charged_tps_ratio_to_full_and_lora_min": 1.02,
+    "must_pass_both_timing_replicas": true
+  },
+  "target_immutable_proof": "Alltargetrequires_gradFalse+underlyingstoragealiasguard+perrequestLMequality+fullparameterfingerprintinitial/end eacharm; diagnostic hashingtimed separately",
+  "previous_manifest": "manifest_v1 preparedbutnotlaunched;v2strengthensintegrity/provenancebeforeoutcomes",
+  "baseline_results": "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/plasticity_64/run_v2/results.json",
+  "probes": [
+    {
+      "user_content": "What is 17 multiplied by 23? Show the calculation."
+    },
+    {
+      "user_content": "Write a SQL query to count employees in each department from employees(department_id, salary)."
+    }
+  ],
+  "orders": [
+    [
+      "frozen",
+      "output",
+      "hybrid",
+      "body",
+      "full",
+      "lora"
+    ],
+    [
+      "lora",
+      "full",
+      "body",
+      "hybrid",
+      "output",
+      "frozen"
+    ]
+  ],
+  "reference_path": "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/plasticity_64/run_v2/serial_references.json",
+  "replica_interpretation": "same seed and consumed prompts; timing replicas, not independent samples",
+  "preflight_results": "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/plasticity_components/preflight_results_v1.json",
+  "reference_sha256": "56ea89ebd71371d07c77afc22e0075d233cb8fdc4946fd5730b987f676056903"
+}

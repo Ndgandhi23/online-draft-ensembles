@@ -1,0 +1,191 @@
+=== E8 report ===
+Cost model: speedup = tau/(1+F*c). c=0.03582 (0.24B/6.7B). LoRA overhead: rank-32 on gate/up/down = 1.450M MACs/token vs head 235.9M MACs/token = +0.61% -> c_eff=0.03604.
+F = sequential draft forward levels per cycle: 5 for one head/one trunk (root prefix forward + depth-1..4 internal-node levels). E8a pairs use two separate heads run serially, F = 5 + partner levels (exact count from e6_sim.partner_levels) = g=2: 5+5, g=3: 5+5. K1 control: one LoRA merged into the weights, plain head cost. K2: F=5, c_eff.
+KERNEL-LATENCY CAVEAT: the K2 estimate assumes each level is ONE batched trunk forward where nodes of expert 0 and expert 1 use their own LoRA. Both experts keep their own feature chain, so at depths >= g up to ~2x the nodes per level are processed (11 vs 25-node-budget forwards; see node-forward counts below) and the two LoRAs need either grouped/batched-LoRA kernels or two small extra matmul launches per level. At draft batch sizes the head is memory-bound, so extra nodes are nearly free, but launch overhead is NOT modeled. 'K2 serial' row = pessimistic bound where the experts run as two sequential forwards (F=10).
+Node forwards per cycle (partner, incl. root): g=2: 11, g=3: 9; primary: 11 (10 internal non-root nodes + root).
+
+Selected: eps=0.3 (val best: eps=0.1: 3.8184@step46/g3, eps=0.3: 3.8214@step371/g2), g=2
+E8a g per pair (val): T1+MCLA: g=2 3.8305, g=3 3.8292, g=1(naive) 3.8320 -> g=2; T1+MCLB: g=2 3.8297, g=3 3.8295, g=1(naive) 3.8283 -> g=2; T1+T1s: g=2 3.8325, g=3 3.8312, g=1(naive) 3.8331 -> g=2; MCLA+MCLB: g=2 3.7789, g=3 3.7661, g=1(naive) 3.7848 -> g=2
+val own-tree tau: T1 3.8287, T1s 3.8266, MCLA 3.7538, MCLB 3.7242
+
+--- training curves (val = 100-prompt sharegpt_val subset tree tau; K2: max over g in {2,3}; e0/e1 = single-expert trees) ---
+e8_K2_eps0.3: steps=371 best step=371 (epoch 2.01) g=2 val=3.8214 step0(T1)=3.8287 wall=1441s
+   epoch:sel  0.00:3.829 0.25:3.819 0.50:3.818 0.75:3.806 0.99:3.813 1.24:3.817 1.49:3.812 1.74:3.821 1.99:3.821 2.00:3.821
+   e0 tree 0.00:3.829 0.25:3.819 0.50:3.818 0.75:3.804 0.99:3.810 1.24:3.814 1.49:3.808 1.74:3.817 1.99:3.818 2.00:3.820
+   e1 tree 0.00:3.828 0.25:3.819 0.50:3.823 0.75:3.813 0.99:3.816 1.24:3.812 1.49:3.810 1.74:3.814 1.99:3.813 2.00:3.813
+   g2/g3   0.00:3.829/3.829 0.25:3.819/3.819 0.50:3.818/3.818 0.75:3.806/3.806 0.99:3.813/3.812 1.24:3.817/3.817 1.49:3.812/3.810 1.74:3.821/3.819 1.99:3.821/3.820 2.00:3.821/3.821
+   train win share expert0: overall 0.514, by unroll step [0.528, 0.501, 0.513]
+e8_K2_eps0.1: steps=371 best step=46 (epoch 0.25) g=3 val=3.8184 step0(T1)=3.8287 wall=1389s
+   epoch:sel  0.00:3.829 0.25:3.818 0.50:3.818 0.75:3.786 0.99:3.795 1.24:3.802 1.49:3.797 1.74:3.800 1.99:3.796 2.00:3.800
+   e0 tree 0.00:3.829 0.25:3.818 0.50:3.815 0.75:3.776 0.99:3.781 1.24:3.794 1.49:3.786 1.74:3.789 1.99:3.786 2.00:3.788
+   e1 tree 0.00:3.828 0.25:3.820 0.50:3.805 0.75:3.793 0.99:3.782 1.24:3.787 1.49:3.780 1.74:3.778 1.99:3.773 2.00:3.773
+   g2/g3   0.00:3.829/3.829 0.25:3.818/3.818 0.50:3.818/3.816 0.75:3.786/3.780 0.99:3.795/3.788 1.24:3.802/3.799 1.49:3.797/3.793 1.74:3.800/3.795 1.99:3.796/3.792 2.00:3.800/3.796
+   train win share expert0: overall 0.540, by unroll step [0.541, 0.541, 0.539]
+e8_K2_eps0.3_frozen: steps=371 best step=184 (epoch 0.99) g=2 val=3.8292 step0(T1)=3.8287 wall=1278s
+   epoch:sel  0.00:3.829 0.25:3.829 0.50:3.828 0.75:3.827 0.99:3.829 1.24:3.824 1.49:3.827 1.74:3.823 1.99:3.823 2.00:3.823
+   e0 tree 0.00:3.829 0.25:3.829 0.50:3.828 0.75:3.827 0.99:3.828 1.24:3.823 1.49:3.825 1.74:3.821 1.99:3.822 2.00:3.822
+   e1 tree 0.00:3.828 0.25:3.826 0.50:3.822 0.75:3.820 0.99:3.819 1.24:3.817 1.49:3.816 1.74:3.816 1.99:3.812 2.00:3.811
+   g2/g3   0.00:3.829/3.829 0.25:3.829/3.829 0.50:3.828/3.828 0.75:3.827/3.827 0.99:3.829/3.829 1.24:3.824/3.823 1.49:3.827/3.825 1.74:3.823/3.822 1.99:3.823/3.823 2.00:3.823/3.823
+   train win share expert0: overall 0.496, by unroll step [0.525, 0.473, 0.489]
+e8_K1: steps=371 best step=368 (epoch 1.99) g=1 val=3.8277 step0(T1)=3.8287 wall=388s
+   epoch:sel  0.00:3.829 0.25:3.819 0.50:3.821 0.75:3.818 0.99:3.821 1.24:3.824 1.49:3.820 1.74:3.826 1.99:3.828 2.00:3.826
+
+--- macro tau (8 eval sets), 95% paired-bootstrap CI over prompts; speedup = tau/(1+F*c) ---
+arm                                          tree tau          95% CI chain tau   F  speedup          95% CI
+B0                                              3.794  [3.773,3.815]     3.194   5    3.217  [3.200,3.236]
+T1                                              3.848  [3.827,3.872]     3.257   5    3.264  [3.246,3.284]
+T1s                                             3.855  [3.833,3.878]     3.268   5    3.269  [3.251,3.289]
+MCLA                                            3.793  [3.772,3.816]     3.177   5    3.217  [3.199,3.236]
+MCLB                                            3.732  [3.710,3.755]     3.121   5    3.165  [3.147,3.185]
+K1 control                                      3.848  [3.827,3.872]     3.262   5    3.264  [3.245,3.284]
+K2 expert0 tree                                 3.834  [3.812,3.857]     3.246   5    3.249  [3.230,3.268]
+K2 expert1 tree                                 3.841  [3.819,3.864]     3.253   5    3.254  [3.236,3.274]
+K2 gated g=2 (main, eps=0.3)                    3.839  [3.817,3.861]         -   5    3.252  [3.234,3.272]
+K2F expert0 tree                                3.845  [3.824,3.869]     3.251   5    3.258  [3.240,3.278]
+K2F expert1 tree                                3.851  [3.829,3.874]     3.262   5    3.263  [3.245,3.283]
+K2F gated g=2 (frozen trunk)                    3.848  [3.827,3.871]         -   5    3.261  [3.242,3.280]
+E8a T1+MCLA g=2                                 3.856  [3.833,3.879]         -  10    2.839  [2.822,2.856]
+E8a T1+MCLB g=2                                 3.847  [3.825,3.871]         -  10    2.832  [2.817,2.850]
+E8a T1+T1s g=2                                  3.853  [3.831,3.877]         -  10    2.837  [2.821,2.854]
+E8a MCLA+MCLB g=2                               3.819  [3.798,3.842]         -  10    2.812  [2.796,2.829]
+K2 main if experts run serially (F=10)          3.839                         -  10    2.822
+
+--- per-set tree tau ---
+set                             B0                      T1                     T1s                    MCLA                    MCLB              K1 control         K2 expert0 tree         K2 expert1 tree  K2 gated g=2 (main, ep        K2F expert0 tree        K2F expert1 tree  K2F gated g=2 (frozen          E8a T1+MCLA g=2         E8a T1+MCLB g=2          E8a T1+T1s g=2       E8a MCLA+MCLB g=2
+mtbench                      3.711                   3.753                   3.774                   3.686                   3.666                   3.755                   3.741                   3.744                   3.743                   3.752                   3.753                   3.754                   3.760                   3.755                   3.759                   3.711
+humaneval                    4.283                   4.355                   4.369                   4.283                   4.249                   4.365                   4.357                   4.352                   4.359                   4.352                   4.362                   4.354                   4.359                   4.354                   4.359                   4.311
+alpaca                       3.664                   3.692                   3.693                   3.637                   3.606                   3.691                   3.675                   3.689                   3.679                   3.690                   3.690                   3.692                   3.694                   3.691                   3.694                   3.659
+cnndm                        3.396                   3.438                   3.440                   3.435                   3.293                   3.434                   3.413                   3.437                   3.420                   3.437                   3.444                   3.441                   3.446                   3.437                   3.442                   3.454
+nq                           3.054                   3.102                   3.099                   3.043                   3.012                   3.099                   3.085                   3.099                   3.090                   3.100                   3.101                   3.104                   3.108                   3.101                   3.105                   3.078
+gsm_test                     3.883                   3.931                   3.936                   3.906                   3.778                   3.936                   3.922                   3.924                   3.928                   3.929                   3.936                   3.932                   3.946                   3.926                   3.940                   3.925
+spider                       4.149                   4.211                   4.215                   4.140                   4.084                   4.193                   4.177                   4.182                   4.182                   4.201                   4.212                   4.204                   4.217                   4.210                   4.213                   4.165
+mbpp                         4.207                   4.305                   4.314                   4.216                   4.170                   4.311                   4.302                   4.298                   4.306                   4.302                   4.306                   4.305                   4.314                   4.304                   4.312                   4.248
+MACRO                        3.794                   3.848                   3.855                   3.793                   3.732                   3.848                   3.834                   3.841                   3.839                   3.845                   3.851                   3.848                   3.856                   3.847                   3.853                   3.819
+
+--- per-set chain tau (single drafts) ---
+set                       B0                T1               T1s              MCLA              MCLB        K1 control   K2 expert0 tree   K2 expert1 tree  K2F expert0 tree  K2F expert1 tree
+mtbench                3.088             3.129             3.153             3.027             3.031             3.142             3.126             3.129             3.128             3.131
+humaneval              3.784             3.873             3.895             3.774             3.716             3.908             3.890             3.886             3.872             3.891
+alpaca                 3.028             3.049             3.057             2.978             2.953             3.051             3.034             3.049             3.042             3.046
+cnndm                  2.800             2.843             2.845             2.845             2.690             2.841             2.815             2.854             2.835             2.852
+nq                     2.381             2.426             2.421             2.366             2.349             2.429             2.421             2.433             2.424             2.418
+gsm_test               3.223             3.292             3.291             3.249             3.121             3.297             3.288             3.284             3.285             3.294
+spider                 3.609             3.676             3.699             3.561             3.517             3.654             3.632             3.638             3.658             3.684
+mbpp                   3.639             3.773             3.783             3.621             3.587             3.775             3.763             3.752             3.765             3.784
+MACRO                  3.194             3.257             3.268             3.177             3.121             3.262             3.246             3.253             3.251             3.262
+
+--- per-depth union gain (E6b method, points) and top-1 disagreement (%), conditioned on both chains correct through d-1; macro over 8 sets ---
+Pair E8c experts
+ d=1 union gain -0.03 [-0.09,+0.01]   top-1 disagreement 5.26% [5.13,5.38]
+ d=2 union gain -0.01 [-0.07,+0.05]   top-1 disagreement 7.64% [7.47,7.80]
+ d=3 union gain +0.02 [-0.06,+0.09]   top-1 disagreement 8.80% [8.60,9.02]
+ d=4 union gain +0.06 [-0.05,+0.16]   top-1 disagreement 9.65% [9.37,9.94]
+ d=5 union gain +0.03 [-0.13,+0.19]   top-1 disagreement 10.37% [10.01,10.72]
+Pair MCL-A/B (E7)
+ d=1 union gain +0.50 [+0.42,+0.58]   top-1 disagreement 15.56% [15.32,15.79]
+ d=2 union gain +0.91 [+0.80,+1.01]   top-1 disagreement 22.48% [22.16,22.81]
+ d=3 union gain +1.14 [+1.00,+1.28]   top-1 disagreement 24.90% [24.49,25.29]
+ d=4 union gain +1.11 [+0.91,+1.31]   top-1 disagreement 25.75% [25.20,26.29]
+ d=5 union gain +1.12 [+0.84,+1.39]   top-1 disagreement 26.35% [25.59,27.08]
+Pair T1/T1s (seeds)
+ d=1 union gain -0.02 [-0.06,+0.01]   top-1 disagreement 4.37% [4.26,4.47]
+ d=2 union gain -0.04 [-0.11,+0.02]   top-1 disagreement 7.87% [7.71,8.03]
+ d=3 union gain -0.03 [-0.12,+0.07]   top-1 disagreement 9.77% [9.56,9.98]
+ d=4 union gain -0.00 [-0.14,+0.13]   top-1 disagreement 11.13% [10.84,11.43]
+ d=5 union gain +0.07 [-0.09,+0.21]   top-1 disagreement 11.86% [11.48,12.26]
+Pair E8c frozen-trunk experts
+ d=1 union gain -0.04 [-0.09,-0.00]   top-1 disagreement 3.90% [3.80,3.99]
+ d=2 union gain -0.05 [-0.11,+0.02]   top-1 disagreement 5.81% [5.66,5.95]
+ d=3 union gain -0.02 [-0.10,+0.06]   top-1 disagreement 6.72% [6.54,6.90]
+ d=4 union gain -0.00 [-0.11,+0.09]   top-1 disagreement 7.41% [7.18,7.65]
+ d=5 union gain +0.03 [-0.13,+0.17]   top-1 disagreement 7.78% [7.48,8.08]
+
+--- win shares at evaluation (share of positions where expert/head A has lower unrolled loss; ties to A), unroll steps 1/2/3, pooled over 8 eval sets ---
+E8c K2 expert0  : by step [0.572, 0.542, 0.56] overall 0.558 (less-used share 0.442)
+E7 MCL-A        : by step [0.475, 0.473, 0.475] overall 0.474 (less-used share 0.474)
+E8c per set winA by step: mtbench [0.554, 0.532, 0.557]; humaneval [0.566, 0.534, 0.552]; alpaca [0.545, 0.536, 0.552]; cnndm [0.568, 0.506, 0.527]; nq [0.524, 0.522, 0.542]; gsm_test [0.604, 0.531, 0.54]; spider [0.579, 0.559, 0.578]; mbpp [0.579, 0.563, 0.585]
+E8c mean unrolled loss expert0 / expert1 (pooled): [np.float64(0.5236), np.float64(0.6332), np.float64(0.7006)] / [np.float64(0.524), np.float64(0.6342), np.float64(0.7028)]
+
+=== Hypothesis verdicts ===
+H8.1 [val-selected best pair] E8a T1+T1s g=2: tau 3.853, minus T1 +0.005 [+0.004,+0.005] (rule >= +0.03, CI>0) -> FAIL   speedup 2.837 vs T1 3.264
+H8.1 [eval-best pair (optimistic)] E8a T1+MCLA g=2: tau 3.856, minus T1 +0.007 [+0.006,+0.008] (rule >= +0.03, CI>0) -> FAIL   speedup 2.839 vs T1 3.264
+   E8a T1+MCLA g=2: tau 3.856  minus T1 +0.007 [+0.006,+0.008];  minus partner-free primary own tree: +0.007 [+0.006,+0.008]; F=10 speedup 2.839
+   E8a T1+MCLB g=2: tau 3.847  minus T1 -0.001 [-0.002,-0.000];  minus partner-free primary own tree: -0.001 [-0.002,-0.000]; F=10 speedup 2.832
+   E8a T1+T1s g=2: tau 3.853  minus T1 +0.005 [+0.004,+0.005];  minus partner-free primary own tree: +0.005 [+0.004,+0.005]; F=10 speedup 2.837
+   E8a MCLA+MCLB g=2: tau 3.819  minus T1 -0.030 [-0.033,-0.026];  minus partner-free primary own tree: +0.026 [+0.024,+0.028]; F=10 speedup 2.812
+H8.2: top-1 disagreement at d=3: E8c experts 8.80% vs T1/T1s 9.77% (ratio 0.90, need >=2) -> fail; [E7 MCL-A/B 24.90%]; less-used expert win share 0.442 (need >=0.20) -> ok => FAIL
+H8.3 (main): K2 gated tau 3.839; minus T1 -0.010 [-0.013,-0.006]; minus K1 control -0.010 [-0.012,-0.007]; vs max (T1) -0.010 [-0.013,-0.006] (need >=+0.05, CI>0) -> fail
+      speedup K2 3.252 vs T1 3.264: ratio 0.9965 (CI of relative change [-0.44%,-0.26%]); need >= +1% -> fail => FAIL
+      other: K2 expert0 tree minus T1 -0.014 [-0.018,-0.011]; K1 control minus T1 -0.000 [-0.004,+0.003]; K2 gated minus K2 expert0 tree +0.005 [+0.004,+0.005]; K2 e1 tree minus T1 -0.008 [-0.012,-0.004]
+      frozen-trunk ablation: tau 3.848; minus T1 -0.000 [-0.002,+0.002]; minus K2 main +0.010 [+0.006,+0.013]; speedup 3.261
+
+H8.4: gain over T1 (tree tau) per set; entropy-Q4 = top quartile of meta 'ent' at the start position, per set
+[K2 gated g=2 (main, eps=0.3)]
+set                              all                        Q4                      Q1-3
+mtbench       -0.009 [-0.022,+0.005]      -0.031 [-0.055,-0.005]      -0.002 [-0.018,+0.015]  
+humaneval     +0.004 [-0.005,+0.015]      +0.005 [-0.010,+0.021]      +0.004 [-0.007,+0.015]  
+alpaca        -0.013 [-0.024,-0.002]      -0.015 [-0.034,+0.004]      -0.012 [-0.024,-0.000]  
+cnndm         -0.018 [-0.026,-0.011]      -0.025 [-0.038,-0.012]      -0.016 [-0.025,-0.007]  
+nq            -0.011 [-0.024,+0.000]      -0.008 [-0.024,+0.008]      -0.013 [-0.027,+0.001]  
+gsm_test      -0.002 [-0.011,+0.007]      +0.002 [-0.013,+0.017]      -0.003 [-0.013,+0.006]  
+spider        -0.029 [-0.037,-0.021]      -0.035 [-0.049,-0.021]      -0.027 [-0.036,-0.019]  
+mbpp          +0.000 [-0.006,+0.006]      +0.005 [-0.006,+0.017]      -0.002 [-0.008,+0.005]  
+MACRO         -0.010 [-0.013,-0.006]      -0.013 [-0.019,-0.007]      -0.009 [-0.013,-0.005]  
+   Q4 gain - Q1-3 gain = -0.004 [-0.011,+0.003];  OOD(cnndm,nq,mtbench) gain -0.013 vs code(humaneval,mbpp,spider) -0.008: diff -0.005 [-0.013,+0.003]
+H8.4 verdict (K2 main; needs both differences > 0 with CI > 0): FAIL
+[K2F gated g=2 (frozen trunk)]
+set                              all                        Q4                      Q1-3
+mtbench       +0.001 [-0.006,+0.009]      -0.001 [-0.015,+0.014]      +0.002 [-0.007,+0.010]  
+humaneval     -0.001 [-0.005,+0.004]      -0.003 [-0.011,+0.005]      +0.000 [-0.006,+0.006]  
+alpaca        -0.000 [-0.006,+0.006]      +0.001 [-0.011,+0.013]      -0.000 [-0.007,+0.006]  
+cnndm         +0.003 [-0.002,+0.008]      +0.001 [-0.007,+0.009]      +0.004 [-0.002,+0.009]  
+nq            +0.002 [-0.004,+0.008]      -0.000 [-0.012,+0.011]      +0.002 [-0.005,+0.010]  
+gsm_test      +0.001 [-0.003,+0.005]      +0.001 [-0.007,+0.009]      +0.001 [-0.003,+0.006]  
+spider        -0.008 [-0.012,-0.003]      -0.013 [-0.021,-0.004]      -0.006 [-0.011,-0.001]  
+mbpp          -0.001 [-0.004,+0.003]      +0.011 [+0.004,+0.018]      -0.005 [-0.009,-0.001]  
+MACRO         -0.000 [-0.002,+0.002]      -0.000 [-0.004,+0.003]      -0.000 [-0.002,+0.002]  
+   Q4 gain - Q1-3 gain = -0.000 [-0.004,+0.004];  OOD(cnndm,nq,mtbench) gain +0.002 vs code(humaneval,mbpp,spider) -0.003: diff +0.005 [+0.001,+0.010]
+[K1 control]
+set                              all                        Q4                      Q1-3
+mtbench       +0.002 [-0.011,+0.016]      -0.030 [-0.056,-0.002]      +0.013 [-0.002,+0.028]  
+humaneval     +0.010 [+0.002,+0.019]      +0.011 [-0.003,+0.026]      +0.010 [+0.001,+0.020]  
+alpaca        -0.001 [-0.011,+0.009]      -0.004 [-0.020,+0.013]      -0.000 [-0.012,+0.012]  
+cnndm         -0.004 [-0.011,+0.003]      -0.011 [-0.022,+0.001]      -0.002 [-0.010,+0.006]  
+nq            -0.003 [-0.014,+0.009]      +0.001 [-0.015,+0.019]      -0.004 [-0.018,+0.008]  
+gsm_test      +0.006 [-0.003,+0.014]      +0.007 [-0.008,+0.021]      +0.005 [-0.004,+0.015]  
+spider        -0.019 [-0.026,-0.011]      -0.037 [-0.052,-0.023]      -0.012 [-0.021,-0.004]  
+mbpp          +0.006 [-0.000,+0.012]      +0.005 [-0.006,+0.016]      +0.006 [-0.001,+0.013]  
+MACRO         -0.000 [-0.004,+0.003]      -0.007 [-0.013,-0.001]      +0.002 [-0.002,+0.006]  
+   Q4 gain - Q1-3 gain = -0.009 [-0.016,-0.003];  OOD(cnndm,nq,mtbench) gain -0.002 vs code(humaneval,mbpp,spider) -0.001: diff -0.001 [-0.008,+0.007]
+
+--- macro paired tree-tau differences (95% CI) ---
+T1                                           - B0   : +0.055 [+0.051,+0.059]
+K1 control                                   - T1   : -0.000 [-0.004,+0.003]
+K2 gated g=2 (main, eps=0.3)                 - T1   : -0.010 [-0.013,-0.006]
+K2 gated g=2 (main, eps=0.3)                 - B0   : +0.045 [+0.040,+0.050]
+K2 expert0 tree                              - T1   : -0.014 [-0.018,-0.011]
+K2 expert1 tree                              - T1   : -0.008 [-0.012,-0.004]
+E8a T1+MCLA g=2                              - T1   : +0.007 [+0.006,+0.008]
+E8a T1+MCLB g=2                              - T1   : -0.001 [-0.002,-0.000]
+E8a T1+T1s g=2                               - T1   : +0.005 [+0.004,+0.005]
+E8a MCLA+MCLB g=2                            - T1   : -0.030 [-0.033,-0.026]
+
+--- wall times ---
+train e8_K2_eps0.3: 1441s
+train e8_K2_eps0.1: 1389s
+train e8_K2_eps0.3_frozen: 1278s
+train e8_K1: 388s
+simulate e8_sim_K1.log: 391s over 8 sets
+simulate e8_sim_K2.0.log: 829s over 8 sets
+simulate e8_sim_K2.1.log: 532s over 8 sets
+simulate e8_sim_K2F.0.log: 396s over 8 sets
+simulate e8_sim_K2F.1.log: 393s over 8 sets
+simulate e8_sim_MIX_K2F_g2.log: 526s over 8 sets
+simulate e8_sim_MIX_K2_g2.log: 1105s over 8 sets
+simulate e8_sim_MIX_MCLA_MCLB_g2.log: 783s over 8 sets
+simulate e8_sim_MIX_T1_MCLA_g2.log: 650s over 6 sets
+simulate e8_sim_MIX_T1_MCLA_g2_fill.log: 212s over 2 sets
+simulate e8_sim_MIX_T1_MCLB_g2.log: 644s over 6 sets
+simulate e8_sim_MIX_T1_MCLB_g2_fill.log: 212s over 2 sets
+simulate e8_sim_MIX_T1_T1s_g2.log: 808s over 7 sets
+simulate e8_sim_MIX_T1_T1s_g2_fill.log: 130s over 1 sets

@@ -1,0 +1,115 @@
+=== E7 report ===
+Setup: TTT unroll U=3 (HASS-style parallel, backprop through unroll), full head from B0, frozen embed+lm_head; ShareGPT train (exact seqs, 2983), bs ~8k padded tokens, constant lr after 3% warmup, 2 epochs, E3 uniform feature noise on step 1.
+Eval: E6 exact simulator, mc_sim_7b_63 tree, all response positions; macro over 8 sets; paired bootstrap over prompts, 2000 resamples, 95% CI.
+
+--- training curves: val tau on fixed 100-prompt sharegpt_val subset (seed 0). T1 arms: chain tau; MCL2: MIX(A,B) tree tau (selection metric) with single-head chain taus ---
+e7_MCL2_lr1e-05_s0: steps=371 (185/epoch)  metric=tree  best step=322 (epoch 1.74) val=3.7848  B0(step0)=3.7538  wall=917s  ckpt=['e7_MCLA_lr1e-05.pt', 'e7_MCLB_lr1e-05.pt']
+   epoch: 0.00:3.754 0.25:3.725 0.50:3.731 0.75:3.741 0.99:3.752 1.24:3.774 1.49:3.772 1.74:3.785 1.99:3.768 2.00:3.767
+   chainA : 0.00:3.138 0.25:3.023 0.50:3.011 0.75:3.028 0.99:3.039 1.24:3.088 1.49:3.083 1.74:3.105 1.99:3.072 2.00:3.070
+   chainB : 0.00:3.138 0.25:3.040 0.50:3.054 0.75:3.033 0.99:3.052 1.24:3.090 1.49:3.100 1.74:3.097 1.99:3.113 2.00:3.113
+   train win share head A: overall 0.439, by unroll step [0.454, 0.435, 0.427]
+e7_MCL2_lr3e-05_s0: steps=371 (185/epoch)  metric=tree  best step=0 (epoch 0.00) val=3.7538  B0(step0)=3.7538  wall=899s  ckpt=['e7_MCLA_lr3e-05.pt', 'e7_MCLB_lr3e-05.pt']
+   epoch: 0.00:3.754 0.25:3.628 0.50:3.638 0.75:3.658 0.99:3.660 1.24:3.683 1.49:3.686 1.74:3.686 1.99:3.681 2.00:3.681
+   chainA : 0.00:3.138 0.25:2.891 0.50:2.889 0.75:2.933 0.99:2.929 1.24:2.981 1.49:2.992 1.74:2.985 1.99:2.961 2.00:2.952
+   chainB : 0.00:3.138 0.25:2.943 0.50:2.984 0.75:2.968 0.99:2.982 1.24:3.006 1.49:2.978 1.74:3.023 1.99:3.004 2.00:3.014
+   train win share head A: overall 0.384, by unroll step [0.364, 0.388, 0.399]
+e7_T1_lr1e-05_s0: steps=371 (185/epoch)  metric=chain  best step=322 (epoch 1.74) val=3.2196  B0(step0)=3.1384  wall=373s  ckpt=['e7_T1_lr1e-05.pt']
+   epoch: 0.00:3.138 0.25:3.149 0.50:3.166 0.75:3.170 0.99:3.177 1.24:3.207 1.49:3.201 1.74:3.220 1.99:3.209 2.00:3.214
+e7_T1_lr1e-05_s1: steps=368 (184/epoch)  metric=chain  best step=368 (epoch 2.00) val=3.2218  B0(step0)=3.1384  wall=297s  ckpt=['e7_T1s_lr1e-05.pt']
+   epoch: 0.00:3.138 0.25:3.167 0.50:3.170 0.75:3.160 1.00:3.197 1.25:3.195 1.50:3.204 1.75:3.199 2.00:3.222
+e7_T1_lr3e-05_s0: steps=371 (185/epoch)  metric=chain  best step=0 (epoch 0.00) val=3.1384  B0(step0)=3.1384  wall=372s  ckpt=['e7_T1_lr3e-05.pt']
+   epoch: 0.00:3.138 0.25:3.045 0.50:3.061 0.75:3.072 0.99:3.085 1.24:3.095 1.49:3.071 1.74:3.126 1.99:3.088 2.00:3.089
+
+--- mean tau per set: chain / tree ---
+set           B0 chain   B0 tree   T1 chain   T1 tree  T1s chain  T1s tree MCLA chain MCLA tree MCLB chain MCLB tree       T1_T1s tree    MCLA_MCLB tree        B0_T1 tree
+mtbench          3.088     3.711      3.129     3.753      3.153     3.774      3.027     3.686      3.031     3.666             3.759             3.722             3.735
+humaneval        3.784     4.283      3.873     4.355      3.895     4.369      3.774     4.283      3.716     4.249             4.360             4.318             4.313
+alpaca           3.028     3.664      3.049     3.692      3.057     3.693      2.978     3.637      2.953     3.606             3.696             3.667             3.681
+cnndm            2.800     3.396      2.843     3.438      2.845     3.440      2.845     3.435      2.690     3.293             3.443             3.457             3.422
+nq               2.381     3.054      2.426     3.102      2.421     3.099      2.366     3.043      2.349     3.012             3.107             3.089             3.078
+gsm_test         3.223     3.883      3.292     3.931      3.291     3.936      3.249     3.906      3.121     3.778             3.940             3.932             3.905
+spider           3.609     4.149      3.676     4.211      3.699     4.215      3.561     4.140      3.517     4.084             4.213             4.169             4.176
+mbpp             3.639     4.207      3.773     4.305      3.783     4.314      3.621     4.216      3.587     4.170             4.312             4.255             4.246
+sharegpt_val      3.131     3.748      3.200     3.807      3.199     3.805      3.093     3.731      3.085     3.712             3.812             3.766             3.774
+MACRO(8)         3.194     3.794      3.257     3.848      3.268     3.855      3.177     3.793      3.121     3.732             3.854             3.826             3.820
+macro tree tau 95% CIs (bootstrap): B0 [3.773,3.815]; T1 [3.827,3.872]; T1s [3.833,3.878]; MCLA [3.772,3.816]; MCLB [3.710,3.755]; MIX_T1_T1s [3.831,3.877]; MIX_MCLA_MCLB [3.805,3.849]; MIX_B0_T1 [3.799,3.842]
+macro chain tau 95% CIs: B0 [3.169,3.221]; T1 [3.232,3.286]; T1s [3.241,3.297]; MCLA [3.152,3.204]; MCLB [3.096,3.147]
+(MIX chains are not defined in the E6 simulator; chain tau reported for single drafts only.)
+
+--- speedup estimate tau/(1+F*c), c=0.036 (0.24B/6.7B). F=5 draft forwards/cycle (tree depth 5), MIX doubles to F=10 (serial). Column F=5* for MIX = if second draft were free/parallel ---
+B0             tau=3.794  speedup(F=5)=3.217
+T1             tau=3.848  speedup(F=5)=3.264
+T1s            tau=3.855  speedup(F=5)=3.269
+MCLA           tau=3.793  speedup(F=5)=3.217
+MCLB           tau=3.732  speedup(F=5)=3.165
+MIX_T1_T1s     tau=3.854  speedup(F=10)=2.837   [F=5*: 3.268]
+MIX_MCLA_MCLB  tau=3.826  speedup(F=10)=2.817   [F=5*: 3.245]
+MIX_B0_T1      tau=3.820  speedup(F=10)=2.812   [F=5*: 3.239]
+
+--- per-depth conditional acceptance, chain, top-1 (macro over 8 sets): P(depth d correct | 1..d-1 correct) ---
+B0   : d1=0.769 d2=0.696 d3=0.667 d4=0.652 d5=0.650 d6=0.651
+T1   : d1=0.772 d2=0.705 d3=0.679 d4=0.668 d5=0.666 d6=0.663
+T1s  : d1=0.772 d2=0.706 d3=0.681 d4=0.670 d5=0.667 d6=0.664
+MCLA : d1=0.760 d2=0.694 d3=0.669 d4=0.660 d5=0.659 d6=0.658
+MCLB : d1=0.762 d2=0.685 d3=0.655 d4=0.640 d5=0.633 d6=0.631
+
+--- per-depth union gain (E6b method): filled union@2 minus max(top-2 A, top-2 B), points; conditioned on both chains correct through d-1; macro over 8 sets ---
+Pair (T1, T1s)
+ d=1 union gain -0.02 [-0.06,+0.01] pts   top-1 disagreement 4.37% [4.26,4.47]
+ d=2 union gain -0.04 [-0.11,+0.02] pts   top-1 disagreement 7.87% [7.71,8.03]
+ d=3 union gain -0.03 [-0.12,+0.07] pts   top-1 disagreement 9.77% [9.56,9.98]
+ d=4 union gain -0.00 [-0.14,+0.13] pts   top-1 disagreement 11.13% [10.84,11.43]
+ d=5 union gain +0.07 [-0.09,+0.21] pts   top-1 disagreement 11.86% [11.48,12.26]
+Pair (MCLA, MCLB)
+ d=1 union gain +0.50 [+0.42,+0.58] pts   top-1 disagreement 15.56% [15.32,15.79]
+ d=2 union gain +0.91 [+0.80,+1.01] pts   top-1 disagreement 22.48% [22.16,22.81]
+ d=3 union gain +1.14 [+1.00,+1.28] pts   top-1 disagreement 24.90% [24.49,25.29]
+ d=4 union gain +1.11 [+0.91,+1.31] pts   top-1 disagreement 25.75% [25.20,26.29]
+ d=5 union gain +1.12 [+0.84,+1.39] pts   top-1 disagreement 26.35% [25.59,27.08]
+
+--- MCL win shares at evaluation (share of positions where head A has lower unrolled loss than head B; ties to A), by unroll step 1/2/3 ---
+mtbench      winA by step [0.468, 0.462, 0.461]   mean loss A [0.5581, 0.6837, 0.7567]  B [0.5573, 0.6819, 0.7572]  n=12240
+humaneval    winA by step [0.462, 0.456, 0.458]   mean loss A [0.5002, 0.598, 0.6583]  B [0.4987, 0.5999, 0.6654]  n=32121
+alpaca       winA by step [0.439, 0.441, 0.448]   mean loss A [0.5535, 0.6765, 0.7487]  B [0.5503, 0.673, 0.7463]  n=24744
+cnndm        winA by step [0.553, 0.551, 0.558]   mean loss A [0.5994, 0.754, 0.8578]  B [0.6073, 0.77, 0.881]  n=31043
+nq           winA by step [0.487, 0.483, 0.478]   mean loss A [0.7177, 0.8565, 0.9326]  B [0.7224, 0.8604, 0.9366]  n=18655
+gsm_test     winA by step [0.528, 0.509, 0.504]   mean loss A [0.5213, 0.6536, 0.7391]  B [0.5231, 0.6583, 0.747]  n=39075
+spider       winA by step [0.463, 0.46, 0.451]   mean loss A [0.4848, 0.5948, 0.6638]  B [0.4854, 0.5969, 0.6695]  n=45637
+mbpp         winA by step [0.437, 0.446, 0.457]   mean loss A [0.4822, 0.5776, 0.6339]  B [0.4785, 0.5757, 0.638]  n=72767
+sharegpt_val winA by step [0.456, 0.457, 0.462]   mean loss A [0.5545, 0.6716, 0.74]  B [0.5532, 0.6725, 0.744]  n=51565
+pooled over 8 eval sets: winA by step [0.475, 0.473, 0.475], overall 0.474 (less-used head share 0.474)
+
+=== Hypothesis verdicts ===
+H7.1 (gate): T1 tree - B0 tree = +0.055 [+0.051,+0.059]  (rule >= +0.05 and CI lower > 0) -> PASS
+      (chain) T1 - B0 = +0.063 [+0.057,+0.070];  T1s - B0 tree = +0.062 [+0.057,+0.066]; T1s - B0 chain = +0.074 [+0.067,+0.081]
+      MIX(B0,T1) - B0 tree = +0.026 [+0.024,+0.028];  MIX(B0,T1) - T1 tree = -0.029 [-0.033,-0.025]  [extra]
+H7.2: top-1 disagreement at d=3: MCL pair 24.90% vs seed pair 9.77% (ratio 2.55; need >= 2) -> ok;  less-used head win share at eval = 0.474 (need >= 0.20) -> ok  => PASS
+H7.3 (main): best single among T1/MCLA/MCLB = T1 (3.848). MIX(MCLA,MCLB) tree 3.826; minus T1 = -0.022 [-0.026,-0.019] (need >= +0.05, CI>0);
+      minus T1 = -0.022 [-0.026,-0.019]; minus MCLA = +0.033 [+0.031,+0.035]; minus MCLB = +0.094 [+0.088,+0.100];  minus MIX(T1,T1s) = -0.027 [-0.031,-0.024] (CI>0 needed) -> FAIL
+      MIX(T1,T1s) - T1 = +0.005 [+0.004,+0.006] (seed-ensemble gain, reference)
+H7.4: speedup MIX(MCL) F=10: 2.817 vs best single (F=5) 3.264: diff -0.447 [-0.451,-0.443]; vs B0 3.217: diff -0.400 [-0.405,-0.396] -> FAIL (requires H7.3 pass, diff>0 with CI>0)
+
+--- macro paired tree-tau differences (95% CI) ---
+T1             - B0   : +0.055 [+0.051,+0.059]
+T1s            - B0   : +0.062 [+0.057,+0.066]
+MCLA           - B0   : -0.000 [-0.006,+0.005]
+MCLB           - B0   : -0.061 [-0.067,-0.056]
+T1             - T1s  : -0.007 [-0.010,-0.003]
+MCLA           - MCLB : +0.061 [+0.054,+0.068]
+MIX_T1_T1s     - B0   : +0.060 [+0.056,+0.064]
+MIX_MCLA_MCLB  - B0   : +0.033 [+0.028,+0.037]
+MIX_MCLA_MCLB  - T1   : -0.022 [-0.026,-0.019]
+
+--- wall times ---
+train e7_MCL2_lr1e-05_s0: 917s
+train e7_MCL2_lr3e-05_s0: 899s
+train e7_T1_lr1e-05_s0: 373s
+train e7_T1_lr1e-05_s1: 297s
+train e7_T1_lr3e-05_s0: 372s
+simulate e7_sim_MCLA.log: 460s over 9 sets
+simulate e7_sim_MCLB.log: 457s over 9 sets
+simulate e7_sim_MIX_B0_T1.log: 610s over 9 sets
+simulate e7_sim_MIX_MCLA_MCLB.log: 609s over 9 sets
+simulate e7_sim_MIX_T1_T1s.log: 629s over 9 sets
+simulate e7_sim_T1.log: 447s over 9 sets
+simulate e7_sim_T1s.log: 462s over 9 sets

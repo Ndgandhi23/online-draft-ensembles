@@ -1,0 +1,34 @@
+{
+  "item": [
+    "gsm_train11",
+    0
+  ],
+  "gpu": "NVIDIA RTX A5000",
+  "checks": [
+    {
+      "mode": "bias",
+      "parameters": 32000,
+      "zero_ids_exact_match": true,
+      "teacher_weight_and_targets_exact_after_update": true,
+      "head_gradients_none": true,
+      "finite_update": true,
+      "loss": 1.5871957540512085,
+      "gradient_norm": 0.3193417489528656,
+      "starts": 16,
+      "initial_chain_tau": 2.625
+    },
+    {
+      "mode": "lowrank",
+      "parameters": 144384,
+      "zero_ids_exact_match": true,
+      "teacher_weight_and_targets_exact_after_update": true,
+      "head_gradients_none": true,
+      "finite_update": true,
+      "loss": 1.5871957540512085,
+      "gradient_norm": 0.49276846647262573,
+      "starts": 16,
+      "initial_chain_tau": 2.625
+    }
+  ],
+  "scope": "Read-only baseline comparison plus one tiny interface update per temporary adapter; no research stage launched."
+}

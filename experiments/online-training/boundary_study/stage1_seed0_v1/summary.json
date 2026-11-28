@@ -1,0 +1,1010 @@
+{
+  "rows": [
+    {
+      "recipe": "hard",
+      "stream": "mathcode",
+      "lr": 0.0001,
+      "gain": 0.021949402491251657,
+      "prequential_tau": 3.567116073767344,
+      "frozen_tau": 3.5451666712760925,
+      "mandatory_seconds": 3.6138424559940177,
+      "teacher_seconds": 0.15953895697384723,
+      "forward_seconds": 1.140669699983846,
+      "loss_seconds": 0.6019089230103418,
+      "backward_seconds": 1.026300566009013,
+      "merge_seconds": 0.5861415150066023,
+      "loss_positions": 26958,
+      "clip_frequency": 0.7666666666666667,
+      "teacher_argmax_cached_token_agreement": 0.9959937608403882,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8178277221907758,
+          0.7333630063659545,
+          0.6790563007611462
+        ],
+        "active_zero_margin_fraction": [
+          0.17894502443126917,
+          0.2626307573473761,
+          0.31626975058766377
+        ],
+        "active_unit_margin_fraction": [
+          0.2531715971180386,
+          0.3536612500154492,
+          0.4138660113897855
+        ],
+        "exact_tie_fraction": [
+          0.007010905727055508,
+          0.008012463778475845,
+          0.008680169047906352
+        ]
+      },
+      "arm_seconds": 6.163678590000927,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathcode_hard_lr0.0001.json"
+    },
+    {
+      "recipe": "hard",
+      "stream": "mathcode",
+      "lr": 0.0003,
+      "gain": 0.03994642496108991,
+      "prequential_tau": 3.5851130962371824,
+      "frozen_tau": 3.5451666712760925,
+      "mandatory_seconds": 3.611695753021195,
+      "teacher_seconds": 0.15953549099140218,
+      "forward_seconds": 1.1405366280087037,
+      "loss_seconds": 0.6020803749925108,
+      "backward_seconds": 1.0227558510050585,
+      "merge_seconds": 0.5860447220111382,
+      "loss_positions": 26958,
+      "clip_frequency": 0.6333333333333333,
+      "teacher_argmax_cached_token_agreement": 0.9959937608403882,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8169374514695348,
+          0.7363676784857328,
+          0.6783885983603053
+        ],
+        "active_zero_margin_fraction": [
+          0.17950144558547998,
+          0.25962608297070044,
+          0.31604718173993557
+        ],
+        "active_unit_margin_fraction": [
+          0.25250389236412096,
+          0.35332739541890384,
+          0.412196748535736
+        ],
+        "exact_tie_fraction": [
+          0.006565768909546296,
+          0.008568884824640384,
+          0.009236590164547113
+        ]
+      },
+      "arm_seconds": 6.154247996000777,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathcode_hard_lr0.0003.json"
+    },
+    {
+      "recipe": "hinge0",
+      "stream": "mathcode",
+      "lr": 0.0001,
+      "gain": -0.0028363108634947842,
+      "prequential_tau": 3.5423303604125977,
+      "frozen_tau": 3.5451666712760925,
+      "mandatory_seconds": 3.9373632529968745,
+      "teacher_seconds": 0.15975460202025715,
+      "forward_seconds": 1.3912343139963923,
+      "loss_seconds": 0.5811022639973089,
+      "backward_seconds": 1.120743252991815,
+      "merge_seconds": 0.5861135820014169,
+      "loss_positions": 26958,
+      "clip_frequency": 0.9333333333333333,
+      "teacher_argmax_cached_token_agreement": 0.9959937608403882,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8161584600265642,
+          0.7326952991627809,
+          0.6729356706666437
+        ],
+        "active_zero_margin_fraction": [
+          0.18072557160802868,
+          0.26307589338954324,
+          0.3220565282546304
+        ],
+        "active_unit_margin_fraction": [
+          0.25506342821289163,
+          0.3659025131744052,
+          0.43044735861897815
+        ],
+        "exact_tie_fraction": [
+          0.008012463716705508,
+          0.009236590094744559,
+          0.010572000824046838
+        ]
+      },
+      "arm_seconds": 6.49617664499965,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathcode_hinge0_lr0.0001.json"
+    },
+    {
+      "recipe": "hinge0",
+      "stream": "mathcode",
+      "lr": 0.0003,
+      "gain": 0.019041665395100882,
+      "prequential_tau": 3.5642083366711934,
+      "frozen_tau": 3.5451666712760925,
+      "mandatory_seconds": 3.6848479909458547,
+      "teacher_seconds": 0.15932126197003527,
+      "forward_seconds": 1.1458138419911847,
+      "loss_seconds": 0.5796647710012621,
+      "backward_seconds": 1.117359089977981,
+      "merge_seconds": 0.5864144840124936,
+      "loss_positions": 26958,
+      "clip_frequency": 0.85,
+      "teacher_argmax_cached_token_agreement": 0.9959937608403882,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8143779136092897,
+          0.7308034676036138,
+          0.6684843001229286
+        ],
+        "active_zero_margin_fraction": [
+          0.1817271293665581,
+          0.2644113053748251,
+          0.3270643205594809
+        ],
+        "active_unit_margin_fraction": [
+          0.25906966004960924,
+          0.37180057611592543,
+          0.4399065190945679
+        ],
+        "exact_tie_fraction": [
+          0.007567326913706107,
+          0.010238148130411387,
+          0.007789895304219809
+        ]
+      },
+      "arm_seconds": 6.2448297970004205,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathcode_hinge0_lr0.0003.json"
+    },
+    {
+      "recipe": "hinge1",
+      "stream": "mathcode",
+      "lr": 0.0001,
+      "gain": 0.00281844933827724,
+      "prequential_tau": 3.5479851206143698,
+      "frozen_tau": 3.5451666712760925,
+      "mandatory_seconds": 3.6891565340083616,
+      "teacher_seconds": 0.15981466200901195,
+      "forward_seconds": 1.1432821350026643,
+      "loss_seconds": 0.5801626709799166,
+      "backward_seconds": 1.1215505290092551,
+      "merge_seconds": 0.5860275529921637,
+      "loss_positions": 26958,
+      "clip_frequency": 0.9666666666666667,
+      "teacher_argmax_cached_token_agreement": 0.9959937608403882,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.816047176794992,
+          0.7324727290381893,
+          0.6746049368869693
+        ],
+        "active_zero_margin_fraction": [
+          0.18050300392440186,
+          0.263298461248946,
+          0.32083240243438993
+        ],
+        "active_unit_margin_fraction": [
+          0.25361673368090065,
+          0.3601157356865311,
+          0.42488314792590126
+        ],
+        "exact_tie_fraction": [
+          0.007233474169493603,
+          0.008457600635213369,
+          0.008680169120403584
+        ]
+      },
+      "arm_seconds": 6.238840418001928,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathcode_hinge1_lr0.0001.json"
+    },
+    {
+      "recipe": "hinge1",
+      "stream": "mathcode",
+      "lr": 0.0003,
+      "gain": 0.04299702246983861,
+      "prequential_tau": 3.588163693745931,
+      "frozen_tau": 3.5451666712760925,
+      "mandatory_seconds": 3.687167334024707,
+      "teacher_seconds": 0.159988109007827,
+      "forward_seconds": 1.1449989070060838,
+      "loss_seconds": 0.5799983589931799,
+      "backward_seconds": 1.1188714489981066,
+      "merge_seconds": 0.5859780370119552,
+      "loss_positions": 26958,
+      "clip_frequency": 0.9,
+      "teacher_argmax_cached_token_agreement": 0.9959937608403882,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8152681850402679,
+          0.7340307101995357,
+          0.6747162197935218
+        ],
+        "active_zero_margin_fraction": [
+          0.180169150705874,
+          0.2609614949261336,
+          0.321388824978226
+        ],
+        "active_unit_margin_fraction": [
+          0.2559537019571482,
+          0.3642332485111896,
+          0.42799910674965674
+        ],
+        "exact_tie_fraction": [
+          0.007122189995664635,
+          0.0103494324242054,
+          0.007567326900906382
+        ]
+      },
+      "arm_seconds": 6.2401655159992515,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathcode_hinge1_lr0.0003.json"
+    },
+    {
+      "recipe": "soft",
+      "stream": "mathcode",
+      "lr": 0.0001,
+      "gain": 0.011678568522135446,
+      "prequential_tau": 3.556845239798228,
+      "frozen_tau": 3.5451666712760925,
+      "mandatory_seconds": 3.645215981963702,
+      "teacher_seconds": 0.16615132699735113,
+      "forward_seconds": 1.136959878000198,
+      "loss_seconds": 0.6248469279962592,
+      "backward_seconds": 1.033521240002301,
+      "merge_seconds": 0.5859619809853029,
+      "loss_positions": 26958,
+      "clip_frequency": 0.7,
+      "teacher_argmax_cached_token_agreement": 0.9959937608403882,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8179390054289811,
+          0.7339194246132285,
+          0.6786111651153043
+        ],
+        "active_zero_margin_fraction": [
+          0.17905630851187262,
+          0.26129534702533314,
+          0.3166036017084875
+        ],
+        "active_unit_margin_fraction": [
+          0.2532828821670683,
+          0.3544402396608614,
+          0.4158691262369057
+        ],
+        "exact_tie_fraction": [
+          0.006231916222906649,
+          0.009570442835018686,
+          0.008346316368936176
+        ]
+      },
+      "arm_seconds": 5.964011026000662,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathcode_soft_lr0.0001.json"
+    },
+    {
+      "recipe": "soft",
+      "stream": "mathcode",
+      "lr": 0.0003,
+      "gain": 0.06434225638707458,
+      "prequential_tau": 3.609508927663167,
+      "frozen_tau": 3.5451666712760925,
+      "mandatory_seconds": 3.6456296689902956,
+      "teacher_seconds": 0.16621838599894545,
+      "forward_seconds": 1.138532644006773,
+      "loss_seconds": 0.6251128209914896,
+      "backward_seconds": 1.0309330610034522,
+      "merge_seconds": 0.5860743529883621,
+      "loss_positions": 26958,
+      "clip_frequency": 0.55,
+      "teacher_argmax_cached_token_agreement": 0.9959937608403882,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.817271303008241,
+          0.7363676810328265,
+          0.6770531873169174
+        ],
+        "active_zero_margin_fraction": [
+          0.17916759271684585,
+          0.25895837755845197,
+          0.3182728669139555
+        ],
+        "active_unit_margin_fraction": [
+          0.2538393043228706,
+          0.3557756483893126,
+          0.41486757022121185
+        ],
+        "exact_tie_fraction": [
+          0.006677053100579755,
+          0.007678611096862812,
+          0.00823503222008481
+        ]
+      },
+      "arm_seconds": 6.189058515999932,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathcode_soft_lr0.0003.json"
+    },
+    {
+      "recipe": "hard",
+      "stream": "mathsql",
+      "lr": 0.0001,
+      "gain": 0.05294543504714966,
+      "prequential_tau": 3.494466272989909,
+      "frozen_tau": 3.4415208379427593,
+      "mandatory_seconds": 3.6043683989882993,
+      "teacher_seconds": 0.15726497898504022,
+      "forward_seconds": 1.1176460129936459,
+      "loss_seconds": 0.6322281850152649,
+      "backward_seconds": 1.0141275740061246,
+      "merge_seconds": 0.5860308179908316,
+      "loss_positions": 25284,
+      "clip_frequency": 0.9,
+      "teacher_argmax_cached_token_agreement": 0.9958471681164179,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8073089677729084,
+          0.7191504515569584,
+          0.6632653055354549
+        ],
+        "active_zero_margin_fraction": [
+          0.18889416198634712,
+          0.2764594210157066,
+          0.33234456373713683
+        ],
+        "active_unit_margin_fraction": [
+          0.2667299471601073,
+          0.36912672074028086,
+          0.4315377297149516
+        ],
+        "exact_tie_fraction": [
+          0.007593735099366128,
+          0.009136212573587403,
+          0.008780256210601795
+        ]
+      },
+      "arm_seconds": 5.882878552998591,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathsql_hard_lr0.0001.json"
+    },
+    {
+      "recipe": "hard",
+      "stream": "mathsql",
+      "lr": 0.0003,
+      "gain": 0.06982638835906974,
+      "prequential_tau": 3.511347226301829,
+      "frozen_tau": 3.4415208379427593,
+      "mandatory_seconds": 3.5659502720045566,
+      "teacher_seconds": 0.15728779501660028,
+      "forward_seconds": 1.118222472989146,
+      "loss_seconds": 0.592109541004902,
+      "backward_seconds": 1.0146240569883958,
+      "merge_seconds": 0.5861385960088228,
+      "loss_positions": 25284,
+      "clip_frequency": 0.8166666666666667,
+      "teacher_argmax_cached_token_agreement": 0.9958471681164179,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8065970561687675,
+          0.7210488842316697,
+          0.6652823904954431
+        ],
+        "active_zero_margin_fraction": [
+          0.18901281501951098,
+          0.27361177016839944,
+          0.32961556561004796
+        ],
+        "active_unit_margin_fraction": [
+          0.2642382529635366,
+          0.3654485059681949,
+          0.4251305175017818
+        ],
+        "exact_tie_fraction": [
+          0.007475082980783583,
+          0.009848125197287732,
+          0.009136212610716543
+        ]
+      },
+      "arm_seconds": 5.842525149000721,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathsql_hard_lr0.0003.json"
+    },
+    {
+      "recipe": "hinge0",
+      "stream": "mathsql",
+      "lr": 0.0001,
+      "gain": 0.026451388994852554,
+      "prequential_tau": 3.467972226937612,
+      "frozen_tau": 3.4415208379427593,
+      "mandatory_seconds": 3.6360285240225494,
+      "teacher_seconds": 0.15676364001410548,
+      "forward_seconds": 1.1158382299981895,
+      "loss_seconds": 0.5704443660033576,
+      "backward_seconds": 1.1096820220118389,
+      "merge_seconds": 0.5859273509995546,
+      "loss_positions": 25284,
+      "clip_frequency": 0.9833333333333333,
+      "teacher_argmax_cached_token_agreement": 0.9958471681164179,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8045799669053354,
+          0.7163027974882565,
+          0.6561461746034941
+        ],
+        "active_zero_margin_fraction": [
+          0.19126720356701474,
+          0.27871380996986284,
+          0.3393450382925432
+        ],
+        "active_unit_margin_fraction": [
+          0.26993355278047726,
+          0.3850261021226885,
+          0.45265780640903047
+        ],
+        "exact_tie_fraction": [
+          0.008186995667084083,
+          0.009373516712349225,
+          0.00949216896458562
+        ]
+      },
+      "arm_seconds": 5.914541674999782,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathsql_hinge0_lr0.0001.json"
+    },
+    {
+      "recipe": "hinge0",
+      "stream": "mathsql",
+      "lr": 0.0003,
+      "gain": 0.020895830790201853,
+      "prequential_tau": 3.462416668732961,
+      "frozen_tau": 3.4415208379427593,
+      "mandatory_seconds": 3.634862737966614,
+      "teacher_seconds": 0.156886377993942,
+      "forward_seconds": 1.114321364009811,
+      "loss_seconds": 0.570369959990785,
+      "backward_seconds": 1.1098136969922052,
+      "merge_seconds": 0.5858655289957824,
+      "loss_positions": 25284,
+      "clip_frequency": 0.9666666666666667,
+      "teacher_argmax_cached_token_agreement": 0.9958471681164179,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8054105326441379,
+          0.7173706686957844,
+          0.6548410013890912
+        ],
+        "active_zero_margin_fraction": [
+          0.19055529111774402,
+          0.2784765069056912,
+          0.33981964795699493
+        ],
+        "active_unit_margin_fraction": [
+          0.27242524766482107,
+          0.3900094898333609,
+          0.45835310750957853
+        ],
+        "exact_tie_fraction": [
+          0.008305647813623985,
+          0.008898908337527345,
+          0.008898908366092473
+        ]
+      },
+      "arm_seconds": 5.918510343999515,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathsql_hinge0_lr0.0003.json"
+    },
+    {
+      "recipe": "hinge1",
+      "stream": "mathsql",
+      "lr": 0.0001,
+      "gain": 0.026051584879557055,
+      "prequential_tau": 3.4675724228223164,
+      "frozen_tau": 3.4415208379427593,
+      "mandatory_seconds": 3.741011201062065,
+      "teacher_seconds": 0.1571351180136844,
+      "forward_seconds": 1.1148429460008629,
+      "loss_seconds": 0.5704246569985116,
+      "backward_seconds": 1.2151612729976478,
+      "merge_seconds": 0.5858546900090005,
+      "loss_positions": 25284,
+      "clip_frequency": 1.0,
+      "teacher_argmax_cached_token_agreement": 0.9958471681164179,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8064784013410287,
+          0.7189131489171199,
+          0.658875176054525
+        ],
+        "active_zero_margin_fraction": [
+          0.18948742229001722,
+          0.2768153757870013,
+          0.3368533431376871
+        ],
+        "active_unit_margin_fraction": [
+          0.2677978153071332,
+          0.37790697492485825,
+          0.44530137533018754
+        ],
+        "exact_tie_fraction": [
+          0.00747508301818898,
+          0.0094921689378438,
+          0.008780256277732604
+        ]
+      },
+      "arm_seconds": 6.011406115001591,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathsql_hinge1_lr0.0001.json"
+    },
+    {
+      "recipe": "hinge1",
+      "stream": "mathsql",
+      "lr": 0.0003,
+      "gain": 0.06791963974634774,
+      "prequential_tau": 3.509440477689107,
+      "frozen_tau": 3.4415208379427593,
+      "mandatory_seconds": 3.637369297994155,
+      "teacher_seconds": 0.15713671698904363,
+      "forward_seconds": 1.1142908289984916,
+      "loss_seconds": 0.5709065050068602,
+      "backward_seconds": 1.1110838320055336,
+      "merge_seconds": 0.5859115020030004,
+      "loss_positions": 25284,
+      "clip_frequency": 1.0,
+      "teacher_argmax_cached_token_agreement": 0.9958471681164179,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8054105341505201,
+          0.7230659681060725,
+          0.6607736098749354
+        ],
+        "active_zero_margin_fraction": [
+          0.1909112477596402,
+          0.27230659614245956,
+          0.3345989552620439
+        ],
+        "active_unit_margin_fraction": [
+          0.26767916218556664,
+          0.38016136562231595,
+          0.44458946380737724
+        ],
+        "exact_tie_fraction": [
+          0.005695301332328899,
+          0.010441385897720258,
+          0.008305647796937973
+        ]
+      },
+      "arm_seconds": 5.915896049998992,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathsql_hinge1_lr0.0003.json"
+    },
+    {
+      "recipe": "soft",
+      "stream": "mathsql",
+      "lr": 0.0001,
+      "gain": 0.04595139026641837,
+      "prequential_tau": 3.4874722282091777,
+      "frozen_tau": 3.4415208379427593,
+      "mandatory_seconds": 3.969675143023778,
+      "teacher_seconds": 0.27518662299917196,
+      "forward_seconds": 1.1186041709879646,
+      "loss_seconds": 0.6538690960187523,
+      "backward_seconds": 1.1091644079933758,
+      "merge_seconds": 0.586232730995107,
+      "loss_positions": 25284,
+      "clip_frequency": 0.8166666666666667,
+      "teacher_argmax_cached_token_agreement": 0.9958471681164179,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8080208779060281,
+          0.7186758413267295,
+          0.6623160886287859
+        ],
+        "active_zero_margin_fraction": [
+          0.18877550847050445,
+          0.2764594209025511,
+          0.33281917192703125
+        ],
+        "active_unit_margin_fraction": [
+          0.2655434262115326,
+          0.37102515418586374,
+          0.4354532529473107
+        ],
+        "exact_tie_fraction": [
+          0.006881822441630755,
+          0.00996677733415859,
+          0.007593735107764386
+        ]
+      },
+      "arm_seconds": 6.239068312002928,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathsql_soft_lr0.0001.json"
+    },
+    {
+      "recipe": "soft",
+      "stream": "mathsql",
+      "lr": 0.0003,
+      "gain": 0.08148313363393145,
+      "prequential_tau": 3.5230039715766908,
+      "frozen_tau": 3.4415208379427593,
+      "mandatory_seconds": 3.6055315150224487,
+      "teacher_seconds": 0.16307443999903626,
+      "forward_seconds": 1.1093661559971224,
+      "loss_seconds": 0.6155522310109518,
+      "backward_seconds": 1.0298892059836362,
+      "merge_seconds": 0.585929416003637,
+      "loss_positions": 25284,
+      "clip_frequency": 0.6333333333333333,
+      "teacher_argmax_cached_token_agreement": 0.9958471681164179,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8071903176623382,
+          0.7231846217173901,
+          0.66457047601291
+        ],
+        "active_zero_margin_fraction": [
+          0.1884195535241723,
+          0.273374466752385,
+          0.33020882827407044
+        ],
+        "active_unit_margin_fraction": [
+          0.2658993826607109,
+          0.3699572831905024,
+          0.42750356035014436
+        ],
+        "exact_tie_fraction": [
+          0.008068343506012984,
+          0.006881822496274681,
+          0.00818699572045722
+        ]
+      },
+      "arm_seconds": 5.872417784998106,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathsql_soft_lr0.0003.json"
+    }
+  ],
+  "tuned_per_stream": [
+    {
+      "recipe": "soft",
+      "stream": "mathsql",
+      "lr": 0.0003,
+      "gain": 0.08148313363393145,
+      "prequential_tau": 3.5230039715766908,
+      "frozen_tau": 3.4415208379427593,
+      "mandatory_seconds": 3.6055315150224487,
+      "teacher_seconds": 0.16307443999903626,
+      "forward_seconds": 1.1093661559971224,
+      "loss_seconds": 0.6155522310109518,
+      "backward_seconds": 1.0298892059836362,
+      "merge_seconds": 0.585929416003637,
+      "loss_positions": 25284,
+      "clip_frequency": 0.6333333333333333,
+      "teacher_argmax_cached_token_agreement": 0.9958471681164179,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8071903176623382,
+          0.7231846217173901,
+          0.66457047601291
+        ],
+        "active_zero_margin_fraction": [
+          0.1884195535241723,
+          0.273374466752385,
+          0.33020882827407044
+        ],
+        "active_unit_margin_fraction": [
+          0.2658993826607109,
+          0.3699572831905024,
+          0.42750356035014436
+        ],
+        "exact_tie_fraction": [
+          0.008068343506012984,
+          0.006881822496274681,
+          0.00818699572045722
+        ]
+      },
+      "arm_seconds": 5.872417784998106,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathsql_soft_lr0.0003.json",
+      "delta_tuned_soft": 0.0,
+      "mandatory_cost_ratio_vs_tuned_soft": 1.0
+    },
+    {
+      "recipe": "hard",
+      "stream": "mathsql",
+      "lr": 0.0003,
+      "gain": 0.06982638835906974,
+      "prequential_tau": 3.511347226301829,
+      "frozen_tau": 3.4415208379427593,
+      "mandatory_seconds": 3.5659502720045566,
+      "teacher_seconds": 0.15728779501660028,
+      "forward_seconds": 1.118222472989146,
+      "loss_seconds": 0.592109541004902,
+      "backward_seconds": 1.0146240569883958,
+      "merge_seconds": 0.5861385960088228,
+      "loss_positions": 25284,
+      "clip_frequency": 0.8166666666666667,
+      "teacher_argmax_cached_token_agreement": 0.9958471681164179,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8065970561687675,
+          0.7210488842316697,
+          0.6652823904954431
+        ],
+        "active_zero_margin_fraction": [
+          0.18901281501951098,
+          0.27361177016839944,
+          0.32961556561004796
+        ],
+        "active_unit_margin_fraction": [
+          0.2642382529635366,
+          0.3654485059681949,
+          0.4251305175017818
+        ],
+        "exact_tie_fraction": [
+          0.007475082980783583,
+          0.009848125197287732,
+          0.009136212610716543
+        ]
+      },
+      "arm_seconds": 5.842525149000721,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathsql_hard_lr0.0003.json",
+      "delta_tuned_soft": -0.011656745274861713,
+      "mandatory_cost_ratio_vs_tuned_soft": 0.9890220782004049
+    },
+    {
+      "recipe": "hinge1",
+      "stream": "mathsql",
+      "lr": 0.0003,
+      "gain": 0.06791963974634774,
+      "prequential_tau": 3.509440477689107,
+      "frozen_tau": 3.4415208379427593,
+      "mandatory_seconds": 3.637369297994155,
+      "teacher_seconds": 0.15713671698904363,
+      "forward_seconds": 1.1142908289984916,
+      "loss_seconds": 0.5709065050068602,
+      "backward_seconds": 1.1110838320055336,
+      "merge_seconds": 0.5859115020030004,
+      "loss_positions": 25284,
+      "clip_frequency": 1.0,
+      "teacher_argmax_cached_token_agreement": 0.9958471681164179,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8054105341505201,
+          0.7230659681060725,
+          0.6607736098749354
+        ],
+        "active_zero_margin_fraction": [
+          0.1909112477596402,
+          0.27230659614245956,
+          0.3345989552620439
+        ],
+        "active_unit_margin_fraction": [
+          0.26767916218556664,
+          0.38016136562231595,
+          0.44458946380737724
+        ],
+        "exact_tie_fraction": [
+          0.005695301332328899,
+          0.010441385897720258,
+          0.008305647796937973
+        ]
+      },
+      "arm_seconds": 5.915896049998992,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathsql_hinge1_lr0.0003.json",
+      "delta_tuned_soft": -0.01356349388758371,
+      "mandatory_cost_ratio_vs_tuned_soft": 1.0088302606256676
+    },
+    {
+      "recipe": "hinge0",
+      "stream": "mathsql",
+      "lr": 0.0001,
+      "gain": 0.026451388994852554,
+      "prequential_tau": 3.467972226937612,
+      "frozen_tau": 3.4415208379427593,
+      "mandatory_seconds": 3.6360285240225494,
+      "teacher_seconds": 0.15676364001410548,
+      "forward_seconds": 1.1158382299981895,
+      "loss_seconds": 0.5704443660033576,
+      "backward_seconds": 1.1096820220118389,
+      "merge_seconds": 0.5859273509995546,
+      "loss_positions": 25284,
+      "clip_frequency": 0.9833333333333333,
+      "teacher_argmax_cached_token_agreement": 0.9958471681164179,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8045799669053354,
+          0.7163027974882565,
+          0.6561461746034941
+        ],
+        "active_zero_margin_fraction": [
+          0.19126720356701474,
+          0.27871380996986284,
+          0.3393450382925432
+        ],
+        "active_unit_margin_fraction": [
+          0.26993355278047726,
+          0.3850261021226885,
+          0.45265780640903047
+        ],
+        "exact_tie_fraction": [
+          0.008186995667084083,
+          0.009373516712349225,
+          0.00949216896458562
+        ]
+      },
+      "arm_seconds": 5.914541674999782,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathsql_hinge0_lr0.0001.json",
+      "delta_tuned_soft": -0.055031744639078894,
+      "mandatory_cost_ratio_vs_tuned_soft": 1.0084583947950627
+    },
+    {
+      "recipe": "soft",
+      "stream": "mathcode",
+      "lr": 0.0003,
+      "gain": 0.06434225638707458,
+      "prequential_tau": 3.609508927663167,
+      "frozen_tau": 3.5451666712760925,
+      "mandatory_seconds": 3.6456296689902956,
+      "teacher_seconds": 0.16621838599894545,
+      "forward_seconds": 1.138532644006773,
+      "loss_seconds": 0.6251128209914896,
+      "backward_seconds": 1.0309330610034522,
+      "merge_seconds": 0.5860743529883621,
+      "loss_positions": 26958,
+      "clip_frequency": 0.55,
+      "teacher_argmax_cached_token_agreement": 0.9959937608403882,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.817271303008241,
+          0.7363676810328265,
+          0.6770531873169174
+        ],
+        "active_zero_margin_fraction": [
+          0.17916759271684585,
+          0.25895837755845197,
+          0.3182728669139555
+        ],
+        "active_unit_margin_fraction": [
+          0.2538393043228706,
+          0.3557756483893126,
+          0.41486757022121185
+        ],
+        "exact_tie_fraction": [
+          0.006677053100579755,
+          0.007678611096862812,
+          0.00823503222008481
+        ]
+      },
+      "arm_seconds": 6.189058515999932,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathcode_soft_lr0.0003.json",
+      "delta_tuned_soft": 0.0,
+      "mandatory_cost_ratio_vs_tuned_soft": 1.0
+    },
+    {
+      "recipe": "hard",
+      "stream": "mathcode",
+      "lr": 0.0003,
+      "gain": 0.03994642496108991,
+      "prequential_tau": 3.5851130962371824,
+      "frozen_tau": 3.5451666712760925,
+      "mandatory_seconds": 3.611695753021195,
+      "teacher_seconds": 0.15953549099140218,
+      "forward_seconds": 1.1405366280087037,
+      "loss_seconds": 0.6020803749925108,
+      "backward_seconds": 1.0227558510050585,
+      "merge_seconds": 0.5860447220111382,
+      "loss_positions": 26958,
+      "clip_frequency": 0.6333333333333333,
+      "teacher_argmax_cached_token_agreement": 0.9959937608403882,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8169374514695348,
+          0.7363676784857328,
+          0.6783885983603053
+        ],
+        "active_zero_margin_fraction": [
+          0.17950144558547998,
+          0.25962608297070044,
+          0.31604718173993557
+        ],
+        "active_unit_margin_fraction": [
+          0.25250389236412096,
+          0.35332739541890384,
+          0.412196748535736
+        ],
+        "exact_tie_fraction": [
+          0.006565768909546296,
+          0.008568884824640384,
+          0.009236590164547113
+        ]
+      },
+      "arm_seconds": 6.154247996000777,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathcode_hard_lr0.0003.json",
+      "delta_tuned_soft": -0.02439583142598467,
+      "mandatory_cost_ratio_vs_tuned_soft": 0.9906918916483091
+    },
+    {
+      "recipe": "hinge1",
+      "stream": "mathcode",
+      "lr": 0.0003,
+      "gain": 0.04299702246983861,
+      "prequential_tau": 3.588163693745931,
+      "frozen_tau": 3.5451666712760925,
+      "mandatory_seconds": 3.687167334024707,
+      "teacher_seconds": 0.159988109007827,
+      "forward_seconds": 1.1449989070060838,
+      "loss_seconds": 0.5799983589931799,
+      "backward_seconds": 1.1188714489981066,
+      "merge_seconds": 0.5859780370119552,
+      "loss_positions": 26958,
+      "clip_frequency": 0.9,
+      "teacher_argmax_cached_token_agreement": 0.9959937608403882,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8152681850402679,
+          0.7340307101995357,
+          0.6747162197935218
+        ],
+        "active_zero_margin_fraction": [
+          0.180169150705874,
+          0.2609614949261336,
+          0.321388824978226
+        ],
+        "active_unit_margin_fraction": [
+          0.2559537019571482,
+          0.3642332485111896,
+          0.42799910674965674
+        ],
+        "exact_tie_fraction": [
+          0.007122189995664635,
+          0.0103494324242054,
+          0.007567326900906382
+        ]
+      },
+      "arm_seconds": 6.2401655159992515,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathcode_hinge1_lr0.0003.json",
+      "delta_tuned_soft": -0.021345233917235973,
+      "mandatory_cost_ratio_vs_tuned_soft": 1.011393824608059
+    },
+    {
+      "recipe": "hinge0",
+      "stream": "mathcode",
+      "lr": 0.0003,
+      "gain": 0.019041665395100882,
+      "prequential_tau": 3.5642083366711934,
+      "frozen_tau": 3.5451666712760925,
+      "mandatory_seconds": 3.6848479909458547,
+      "teacher_seconds": 0.15932126197003527,
+      "forward_seconds": 1.1458138419911847,
+      "loss_seconds": 0.5796647710012621,
+      "backward_seconds": 1.117359089977981,
+      "merge_seconds": 0.5864144840124936,
+      "loss_positions": 26958,
+      "clip_frequency": 0.85,
+      "teacher_argmax_cached_token_agreement": 0.9959937608403882,
+      "training_token_metrics_by_depth": {
+        "greedy_teacher_argmax_agreement": [
+          0.8143779136092897,
+          0.7308034676036138,
+          0.6684843001229286
+        ],
+        "active_zero_margin_fraction": [
+          0.1817271293665581,
+          0.2644113053748251,
+          0.3270643205594809
+        ],
+        "active_unit_margin_fraction": [
+          0.25906966004960924,
+          0.37180057611592543,
+          0.4399065190945679
+        ],
+        "exact_tie_fraction": [
+          0.007567326913706107,
+          0.010238148130411387,
+          0.007789895304219809
+        ]
+      },
+      "arm_seconds": 6.2448297970004205,
+      "path": "experiments/online-training/results/boundary_study/stage1_seed0_v1/mathcode_hinge0_lr0.0003.json",
+      "delta_tuned_soft": -0.0453005909919737,
+      "mandatory_cost_ratio_vs_tuned_soft": 1.010757626395558
+    }
+  ],
+  "promotion_gate_pass": false,
+  "total_execution_seconds": 108.424069956,
+  "checks": "16arms60requests, finite losses/gradients, teacherimmutable, allpositionnormalization, exactmandatorycostsums,60JSONLlines, finalstateSHAverified;softprefixtrace/finalweightsbitwisepriorbaseline.",
+  "interpretation": "Conventionaldecision-boundarysurrogates allunderperformtunedsoftCE onbothstreams;gatefail/drop. Noexactacceptance,novelty,tree/liveclaim."
+}

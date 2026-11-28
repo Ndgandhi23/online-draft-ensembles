@@ -1,0 +1,322 @@
+{
+  "kind": "offline checkpoint transfer diagnostic",
+  "tokens": 64,
+  "repeats": 6,
+  "prompts": [
+    {
+      "id": "math_rates",
+      "prompt": "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions. USER: A train travels 180 kilometers in 3 hours. At the same speed, how far does it travel in 5 hours? Explain. ASSISTANT:"
+    },
+    {
+      "id": "math_fraction",
+      "prompt": "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions. USER: A recipe uses 3 cups of flour for 12 muffins. How much flour is needed for 30 muffins? Explain. ASSISTANT:"
+    },
+    {
+      "id": "math_algebra",
+      "prompt": "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions. USER: Solve 3x + 7 = 31 and check the result. ASSISTANT:"
+    },
+    {
+      "id": "math_sum",
+      "prompt": "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions. USER: What is the sum of the first 20 positive integers? Show a concise derivation. ASSISTANT:"
+    },
+    {
+      "id": "code_palindrome",
+      "prompt": "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions. USER: Write a Python function that checks whether a string is a palindrome, ignoring spaces and capitalization. ASSISTANT:"
+    },
+    {
+      "id": "code_unique",
+      "prompt": "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions. USER: Write a Python function that removes duplicate elements from a list while preserving their first occurrence. ASSISTANT:"
+    },
+    {
+      "id": "code_binary",
+      "prompt": "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions. USER: Write an iterative binary search function in Python returning the index or -1. ASSISTANT:"
+    },
+    {
+      "id": "code_words",
+      "prompt": "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions. USER: Write a Python function that counts word frequencies in a string, ignoring capitalization. ASSISTANT:"
+    }
+  ],
+  "orders": [
+    [
+      [
+        "frozen",
+        "ffn",
+        "all8"
+      ],
+      [
+        "ffn",
+        "frozen",
+        "all8"
+      ],
+      [
+        "frozen",
+        "all8",
+        "ffn"
+      ],
+      [
+        "all8",
+        "ffn",
+        "frozen"
+      ],
+      [
+        "all8",
+        "frozen",
+        "ffn"
+      ],
+      [
+        "ffn",
+        "all8",
+        "frozen"
+      ]
+    ],
+    [
+      [
+        "all8",
+        "frozen",
+        "ffn"
+      ],
+      [
+        "frozen",
+        "all8",
+        "ffn"
+      ],
+      [
+        "frozen",
+        "ffn",
+        "all8"
+      ],
+      [
+        "ffn",
+        "all8",
+        "frozen"
+      ],
+      [
+        "ffn",
+        "frozen",
+        "all8"
+      ],
+      [
+        "all8",
+        "ffn",
+        "frozen"
+      ]
+    ],
+    [
+      [
+        "all8",
+        "frozen",
+        "ffn"
+      ],
+      [
+        "frozen",
+        "all8",
+        "ffn"
+      ],
+      [
+        "frozen",
+        "ffn",
+        "all8"
+      ],
+      [
+        "ffn",
+        "all8",
+        "frozen"
+      ],
+      [
+        "all8",
+        "ffn",
+        "frozen"
+      ],
+      [
+        "ffn",
+        "frozen",
+        "all8"
+      ]
+    ],
+    [
+      [
+        "ffn",
+        "all8",
+        "frozen"
+      ],
+      [
+        "all8",
+        "frozen",
+        "ffn"
+      ],
+      [
+        "ffn",
+        "frozen",
+        "all8"
+      ],
+      [
+        "all8",
+        "ffn",
+        "frozen"
+      ],
+      [
+        "frozen",
+        "all8",
+        "ffn"
+      ],
+      [
+        "frozen",
+        "ffn",
+        "all8"
+      ]
+    ],
+    [
+      [
+        "frozen",
+        "ffn",
+        "all8"
+      ],
+      [
+        "all8",
+        "frozen",
+        "ffn"
+      ],
+      [
+        "all8",
+        "ffn",
+        "frozen"
+      ],
+      [
+        "ffn",
+        "frozen",
+        "all8"
+      ],
+      [
+        "ffn",
+        "all8",
+        "frozen"
+      ],
+      [
+        "frozen",
+        "all8",
+        "ffn"
+      ]
+    ],
+    [
+      [
+        "ffn",
+        "all8",
+        "frozen"
+      ],
+      [
+        "all8",
+        "ffn",
+        "frozen"
+      ],
+      [
+        "frozen",
+        "all8",
+        "ffn"
+      ],
+      [
+        "all8",
+        "frozen",
+        "ffn"
+      ],
+      [
+        "frozen",
+        "ffn",
+        "all8"
+      ],
+      [
+        "ffn",
+        "frozen",
+        "all8"
+      ]
+    ],
+    [
+      [
+        "all8",
+        "ffn",
+        "frozen"
+      ],
+      [
+        "frozen",
+        "ffn",
+        "all8"
+      ],
+      [
+        "all8",
+        "frozen",
+        "ffn"
+      ],
+      [
+        "ffn",
+        "frozen",
+        "all8"
+      ],
+      [
+        "frozen",
+        "all8",
+        "ffn"
+      ],
+      [
+        "ffn",
+        "all8",
+        "frozen"
+      ]
+    ],
+    [
+      [
+        "frozen",
+        "ffn",
+        "all8"
+      ],
+      [
+        "ffn",
+        "all8",
+        "frozen"
+      ],
+      [
+        "ffn",
+        "frozen",
+        "all8"
+      ],
+      [
+        "all8",
+        "ffn",
+        "frozen"
+      ],
+      [
+        "all8",
+        "frozen",
+        "ffn"
+      ],
+      [
+        "frozen",
+        "all8",
+        "ffn"
+      ]
+    ]
+  ],
+  "checkpoints": {
+    "frozen": null,
+    "all8": "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/locality_study/extension_s31/math_code_return_all8_lr0.0001_state.pt",
+    "ffn": "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/locality_study/extension_s31/math_code_return_ffn_lr0.0001_state.pt"
+  },
+  "checkpoint_sha256": {
+    "all8": "77cddb0e63f962c6c11dad11ec95d720afcd92c5aaef47d4b0ddba3fa1d52764",
+    "ffn": "63c39b0665f3c3c1565e5520326fb09e57826081fa62e96f42604b41f4f3537b"
+  },
+  "source_sha256": {
+    "live_transfer.py": "c854a951976e656a361b2ea51d1f8c5b060aedc627b519ba0769493a40775bd8",
+    "adapter_export.py": "8c0b29a060efb86c3cdbdcc37b900a521722cd79886b83409d0aa22e6d6f04b6",
+    "live_eval.py": "3b0e41b7c25ddfd5fa7b4602a02cdfb797536e62744418f9a368e82b7f37c54c"
+  },
+  "upstream_commit": "4a9cf3a1f6cd4a294e6d30a4e7c77cba246d7ca5",
+  "dtype": "float32 target and draft",
+  "gpu_map": "visible0:embedding,layers0-15,lm_head;visible1:layers16-31,norm,ea_layer",
+  "rng_seed": 20261110,
+  "training_cost_scope": "Excluded: previously trained NF4-cache checkpoints; no online net-benefit claim",
+  "caveats": [
+    "Synthetic development prompts fixed before measurement; no sealed pool.",
+    "Two schedules are not combined here; final blocked-stream seed31 checkpoints chosen prospectively.",
+    "Different target numerics than NF4 training cache; offline transfer only.",
+    "Swap/load/warmup time logged separately; all device synchronization inside generation timing."
+  ]
+}

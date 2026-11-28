@@ -1,0 +1,297 @@
+{
+  "development_only": true,
+  "timing_replicas_not_independent_seeds": true,
+  "replicas": [
+    {
+      "frozen": {
+        "tokens_per_call": 3.357377049180328,
+        "tokens_per_second": 56.44339136690316,
+        "method_seconds": 72.5682830320111,
+        "setup_seconds": 0.0,
+        "phases": {
+          "serving_seconds": 71.2805681210084,
+          "teacher_collection_seconds": 0.0,
+          "update_seconds": 0.0,
+          "deployment_seconds": 0.0
+        },
+        "domain_tokens_per_call": {
+          "math": 3.4770797962648556,
+          "sql": 3.2456418383518226
+        }
+      },
+      "full": {
+        "tokens_per_call": 4.24896265560166,
+        "tokens_per_second": 59.164710926921366,
+        "method_seconds": 69.23045740997986,
+        "setup_seconds": 3.1876706829971226,
+        "phases": {
+          "serving_seconds": 58.683795331980946,
+          "teacher_collection_seconds": 3.1929197260069486,
+          "update_seconds": 3.6929186459856282,
+          "deployment_seconds": 0.39616350800861255
+        },
+        "domain_tokens_per_call": {
+          "math": 4.442516268980477,
+          "sql": 4.071570576540755
+        }
+      },
+      "lora": {
+        "tokens_per_call": 4.0,
+        "tokens_per_second": 57.10944289620948,
+        "method_seconds": 71.721939355004,
+        "setup_seconds": 3.210390064999956,
+        "phases": {
+          "serving_seconds": 62.513631867990625,
+          "teacher_collection_seconds": 3.204273698000179,
+          "update_seconds": 2.174359306001861,
+          "deployment_seconds": 0.5303365949912404
+        },
+        "domain_tokens_per_call": {
+          "math": 4.171079429735234,
+          "sql": 3.8424015009380863
+        }
+      },
+      "body": {
+        "tokens_per_call": 4.24016563146998,
+        "tokens_per_second": 60.145190433629274,
+        "method_seconds": 68.10187099698305,
+        "setup_seconds": 3.452775134002877,
+        "phases": {
+          "serving_seconds": 58.370292948005954,
+          "teacher_collection_seconds": 3.1724267179997696,
+          "update_seconds": 2.646590430958895,
+          "deployment_seconds": 0.39504760501586134
+        },
+        "domain_tokens_per_call": {
+          "math": 4.4233261339092875,
+          "sql": 4.071570576540755
+        }
+      },
+      "output": {
+        "tokens_per_call": 3.4218880534670006,
+        "tokens_per_second": 51.33211466403668,
+        "method_seconds": 79.7941021290062,
+        "setup_seconds": 3.235862149998866,
+        "phases": {
+          "serving_seconds": 70.73765459001515,
+          "teacher_collection_seconds": 3.1529849610051315,
+          "update_seconds": 2.212593830001424,
+          "deployment_seconds": 0.3942529209962231
+        },
+        "domain_tokens_per_call": {
+          "math": 3.5555555555555554,
+          "sql": 3.2979066022544283
+        }
+      },
+      "hybrid": {
+        "tokens_per_call": 4.0,
+        "tokens_per_second": 57.63170478514528,
+        "method_seconds": 71.07199093398594,
+        "setup_seconds": 3.64725539400024,
+        "phases": {
+          "serving_seconds": 60.78259175700441,
+          "teacher_collection_seconds": 3.14291995401436,
+          "update_seconds": 2.9074067379733606,
+          "deployment_seconds": 0.5269282459994429
+        },
+        "domain_tokens_per_call": {
+          "math": 4.179591836734694,
+          "sql": 3.8352059925093633
+        }
+      }
+    },
+    {
+      "frozen": {
+        "tokens_per_call": 3.357377049180328,
+        "tokens_per_second": 54.81744297815075,
+        "method_seconds": 74.72074174697627,
+        "setup_seconds": 0.0,
+        "phases": {
+          "serving_seconds": 74.48680884499845,
+          "teacher_collection_seconds": 0.0,
+          "update_seconds": 0.0,
+          "deployment_seconds": 0.0
+        },
+        "domain_tokens_per_call": {
+          "math": 3.4770797962648556,
+          "sql": 3.2456418383518226
+        }
+      },
+      "full": {
+        "tokens_per_call": 4.24896265560166,
+        "tokens_per_second": 58.27284586243951,
+        "method_seconds": 70.29002856097213,
+        "setup_seconds": 3.2249232590002066,
+        "phases": {
+          "serving_seconds": 59.688197022995155,
+          "teacher_collection_seconds": 3.2150258379988372,
+          "update_seconds": 3.6900925939917215,
+          "deployment_seconds": 0.3959929099837609
+        },
+        "domain_tokens_per_call": {
+          "math": 4.442516268980477,
+          "sql": 4.071570576540755
+        }
+      },
+      "lora": {
+        "tokens_per_call": 4.0,
+        "tokens_per_second": 55.00991445318913,
+        "method_seconds": 74.45930503101408,
+        "setup_seconds": 5.0869299760015565,
+        "phases": {
+          "serving_seconds": 63.29031640997346,
+          "teacher_collection_seconds": 3.22800325400749,
+          "update_seconds": 2.2350524540088372,
+          "deployment_seconds": 0.5299828050046926
+        },
+        "domain_tokens_per_call": {
+          "math": 4.171079429735234,
+          "sql": 3.8424015009380863
+        }
+      },
+      "body": {
+        "tokens_per_call": 4.24016563146998,
+        "tokens_per_second": 58.48640488414818,
+        "method_seconds": 70.03336943198155,
+        "setup_seconds": 3.856212571998185,
+        "phases": {
+          "serving_seconds": 59.800917232001666,
+          "teacher_collection_seconds": 3.2223748529941076,
+          "update_seconds": 2.671291109996673,
+          "deployment_seconds": 0.39860169900930487
+        },
+        "domain_tokens_per_call": {
+          "math": 4.4233261339092875,
+          "sql": 4.071570576540755
+        }
+      },
+      "output": {
+        "tokens_per_call": 3.4218880534670006,
+        "tokens_per_second": 49.90618109296205,
+        "method_seconds": 82.07400186302038,
+        "setup_seconds": 3.2837636430012935,
+        "phases": {
+          "serving_seconds": 72.8558458430125,
+          "teacher_collection_seconds": 3.2236022780016356,
+          "update_seconds": 2.231925298994611,
+          "deployment_seconds": 0.3958218379993923
+        },
+        "domain_tokens_per_call": {
+          "math": 3.5555555555555554,
+          "sql": 3.2979066022544283
+        }
+      },
+      "hybrid": {
+        "tokens_per_call": 4.0,
+        "tokens_per_second": 55.36614307639925,
+        "method_seconds": 73.98023001797264,
+        "setup_seconds": 3.191764884002623,
+        "phases": {
+          "serving_seconds": 63.97112878597909,
+          "teacher_collection_seconds": 3.2459480350007652,
+          "update_seconds": 2.9589338750120078,
+          "deployment_seconds": 0.530001586979779
+        },
+        "domain_tokens_per_call": {
+          "math": 4.179591836734694,
+          "sql": 3.8352059925093633
+        }
+      }
+    }
+  ],
+  "candidates": {
+    "body": {
+      "replicas": [
+        {
+          "quality_ratio_to_full": 0.9979296066252589,
+          "domain_quality_ratios": {
+            "math": 0.9956803455723543,
+            "sql": 1.0
+          },
+          "tps_ratios": {
+            "full": 1.0165720324049072,
+            "lora": 1.0531566652284974,
+            "frozen": 1.0655842779301308
+          },
+          "passed": false
+        },
+        {
+          "quality_ratio_to_full": 0.9979296066252589,
+          "domain_quality_ratios": {
+            "math": 0.9956803455723543,
+            "sql": 1.0
+          },
+          "tps_ratios": {
+            "full": 1.0036648119471083,
+            "lora": 1.0631975247646928,
+            "frozen": 1.0669305554339668
+          },
+          "passed": false
+        }
+      ],
+      "promoted": false
+    },
+    "output": {
+      "replicas": [
+        {
+          "quality_ratio_to_full": 0.8053467000835421,
+          "domain_quality_ratios": {
+            "math": 0.8003472222222221,
+            "sql": 0.8099838969404187
+          },
+          "tps_ratios": {
+            "full": 0.8676137153351549,
+            "lora": 0.8988376012934937,
+            "frozen": 0.9094441956961575
+          },
+          "passed": false
+        },
+        {
+          "quality_ratio_to_full": 0.8053467000835421,
+          "domain_quality_ratios": {
+            "math": 0.8003472222222221,
+            "sql": 0.8099838969404187
+          },
+          "tps_ratios": {
+            "full": 0.8564225816390014,
+            "lora": 0.9072215724936253,
+            "frozen": 0.9104069504455682
+          },
+          "passed": false
+        }
+      ],
+      "promoted": false
+    },
+    "hybrid": {
+      "replicas": [
+        {
+          "quality_ratio_to_full": 0.94140625,
+          "domain_quality_ratios": {
+            "math": 0.9408163265306123,
+            "sql": 0.9419475655430712
+          },
+          "tps_ratios": {
+            "full": 0.9740891805645833,
+            "lora": 1.0091449305482625,
+            "frozen": 1.021053189566829
+          },
+          "passed": false
+        },
+        {
+          "quality_ratio_to_full": 0.94140625,
+          "domain_quality_ratios": {
+            "math": 0.9408163265306123,
+            "sql": 0.9419475655430712
+          },
+          "tps_ratios": {
+            "full": 0.9501190864626398,
+            "lora": 1.006475716727632,
+            "frozen": 1.0100095894379313
+          },
+          "passed": false
+        }
+      ],
+      "promoted": false
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "prompts": [
+    {
+      "id": "math_rates",
+      "tokens": 384,
+      "seconds": {
+        "frozen": 8.664457989998482,
+        "all8": 8.655593144001614,
+        "ffn": 8.663406326002587
+      }
+    },
+    {
+      "id": "math_fraction",
+      "tokens": 384,
+      "seconds": {
+        "frozen": 9.032396479000454,
+        "all8": 9.033023253003194,
+        "ffn": 9.032372361001762
+      }
+    },
+    {
+      "id": "math_algebra",
+      "tokens": 384,
+      "seconds": {
+        "frozen": 7.33827867999571,
+        "all8": 7.33913365600165,
+        "ffn": 7.337772183003835
+      }
+    },
+    {
+      "id": "math_sum",
+      "tokens": 384,
+      "seconds": {
+        "frozen": 5.990207683003973,
+        "all8": 5.997762213999522,
+        "ffn": 5.9968116780000855
+      }
+    },
+    {
+      "id": "code_palindrome",
+      "tokens": 384,
+      "seconds": {
+        "frozen": 5.561080026003765,
+        "all8": 5.589774467993266,
+        "ffn": 5.566212993002409
+      }
+    },
+    {
+      "id": "code_unique",
+      "tokens": 384,
+      "seconds": {
+        "frozen": 6.453207354003098,
+        "all8": 6.459154166997905,
+        "ffn": 6.021996285002388
+      }
+    },
+    {
+      "id": "code_binary",
+      "tokens": 384,
+      "seconds": {
+        "frozen": 6.451441274002718,
+        "all8": 6.458959039999172,
+        "ffn": 6.456029325003328
+      }
+    },
+    {
+      "id": "code_words",
+      "tokens": 384,
+      "seconds": {
+        "frozen": 6.910559579999244,
+        "all8": 6.001834578000853,
+        "ffn": 6.49229547899813
+      }
+    }
+  ],
+  "contrasts": {
+    "all8_vs_frozen": {
+      "throughput_ratio": 1.0156008082706178,
+      "paired_prompt_ci95": [
+        0.9981585188668498,
+        1.0523979671232977
+      ],
+      "prompt_ratios": {
+        "math_rates": 1.00102417544926,
+        "math_fraction": 0.9999306130422578,
+        "math_algebra": 0.9998835045052981,
+        "math_sum": 0.9987404417304315,
+        "code_palindrome": 0.9948666190105158,
+        "code_unique": 0.9990793201646755,
+        "code_binary": 0.9988360715790428,
+        "code_words": 1.1514078720745213
+      }
+    },
+    "ffn_vs_frozen": {
+      "throughput_ratio": 1.0150221172427694,
+      "paired_prompt_ci95": [
+        0.9995307631656358,
+        1.0385218872531017
+      ],
+      "prompt_ratios": {
+        "math_rates": 1.0001213915123361,
+        "math_fraction": 1.000002670173209,
+        "math_algebra": 1.0000690259903473,
+        "math_sum": 0.9988987489768372,
+        "code_palindrome": 0.9990778349651555,
+        "code_unique": 1.0716060005009682,
+        "code_binary": 0.9992893385748975,
+        "code_words": 1.064424686515602
+      }
+    },
+    "ffn_vs_all8": {
+      "throughput_ratio": 0.9994301983386229,
+      "paired_prompt_ci95": [
+        0.9739347432286075,
+        1.0241955169092283
+      ],
+      "prompt_ratios": {
+        "math_rates": 0.9990981397262273,
+        "math_fraction": 1.0000720621311232,
+        "math_algebra": 1.0001855430999844,
+        "math_sum": 1.0001585068950762,
+        "code_palindrome": 1.0042329452754462,
+        "code_unique": 1.0725935157223938,
+        "code_binary": 1.0004537951809633,
+        "code_words": 0.9244549323757884
+      }
+    }
+  },
+  "bootstrap_draws": 10000,
+  "rng_seed": 20261110,
+  "inference_only": true,
+  "caveats": [
+    "Eight fixed synthetic development prompts; descriptive prompt-cluster intervals, not population confirmation.",
+    "Six repeated measurements per prompt stay together as one cluster, not48independent prompts.",
+    "Previously trained NF4-cache checkpoints transferred to fp32two-GPUtarget; all training and swap/load/warmup costs excluded.",
+    "No net online adaptation benefit or contemporary competitiveness claim."
+  ]
+}

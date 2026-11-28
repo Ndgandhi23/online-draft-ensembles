@@ -1,0 +1,24 @@
+{
+  "seed": 31,
+  "passed": true,
+  "checks": [
+    "positiveidenticalstarts",
+    "matchingIDs",
+    "240optimizersteps",
+    "equalvalidcontexts",
+    "noexactpromptoverlapdev",
+    "noduplicatepromptwithinstream"
+  ],
+  "sha256": {
+    "alternating_all8_lr0.0001.json": "bfd6616d97d223c2e6420213bd0ef1de1e919c3857977f3f409b6b48acf6f6c2",
+    "math_code_return_all8_lr0.0001.json": "b97cc9bda409fe34ef77946dd366e71b913c5864a8c1f9967fe9c4776baf3ffa",
+    "math_code_return_frozen_lr0.json": "d10212a05311d2ebe5491927eecdad9efe081193855715b29596ffb8ebadaa9a",
+    "math_code_return_ffn_matched_lr0.0001.json": "964107f4b574f0715ba893c03bcb3bd7eac1c0659933df7f7834240bbf26c1f6",
+    "summary.json": "777200a56beebea10e30a3927ca74e7d0e3254ffd0e44597f1a9da77677a21d4",
+    "alternating_ffn_matched_lr0.0001.json": "ec8d20f5caba76a1e29bf649d8c11b38d727e8c6f973caf8db21657d013f273e",
+    "math_code_return_ffn_lr0.0001.json": "119f12362753bf3e314f9947e2b2f4e72678f6c22a1accbd88cb4b666902fa10",
+    "alternating_frozen_lr0.json": "79037320717c20717e5a3d13e8aeb4e99c1740458e09f6136923fb1a71e467bb",
+    "alternating_ffn_lr0.0001.json": "95c4b0f3f2a73e4827f99bbb53ee0a5df047d01190eeb9fdd348ee1a6ae25adc",
+    "manifest.json": "e6e2917ddbc825eeaca5df9472bae36e62b38e8d79f769c98909d2aab5f2e8aa"
+  }
+}

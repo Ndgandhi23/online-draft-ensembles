@@ -1,0 +1,37 @@
+{
+  "kind": "two-request live feasibility only",
+  "prompts": [
+    {
+      "id": "smoke_math",
+      "domain": "math",
+      "prompt": "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions. USER: A shop sells notebooks for 3 dollars each. What is the cost of 7 notebooks? Show the calculation. ASSISTANT:"
+    },
+    {
+      "id": "smoke_sql",
+      "domain": "sql",
+      "prompt": "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions. USER: Write a SQL query using table orders(customer_id, amount) to find the total amount for each customer. ASSISTANT:"
+    }
+  ],
+  "tokens": 64,
+  "seed": 0,
+  "rank": 8,
+  "lr": 0.0003,
+  "updates": 1,
+  "horizon": 3,
+  "arms": [
+    "frozen",
+    "head"
+  ],
+  "dtype": "float32 target/features/training/draft",
+  "source_sha256": {
+    "live_online.py": "e0d35beed19f3ebe49800ea65e234b6274004101a17775a6c07ef7a917eb43ef",
+    "adapter_export.py": "8c0b29a060efb86c3cdbdcc37b900a521722cd79886b83409d0aa22e6d6f04b6",
+    "live_eval.py": "3b0e41b7c25ddfd5fa7b4602a02cdfb797536e62744418f9a368e82b7f37c54c",
+    "rollout.py": "41e9ee06b4d9a584accee0b794376ab24b8efe752aa893bdfb33e5cf7334b12c"
+  },
+  "upstream_commit": "4a9cf3a1f6cd4a294e6d30a4e7c77cba246d7ca5",
+  "teacher_feature_source": "extra completed-sequence full forward, normalized last_hidden_state; charged adaptive only",
+  "mask": "j in [max(P-2,0), L-2), LM target predicts actual response token ids[j+2]",
+  "validation": "serial target reference separately timed; no reference labels enter training before serving",
+  "costs": "method=serve+teacher collection+batch/transfer+update+deployment; diagnostic reference/parity recorded separately"
+}

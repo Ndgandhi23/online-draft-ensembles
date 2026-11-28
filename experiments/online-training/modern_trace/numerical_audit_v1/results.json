@@ -1,0 +1,3942 @@
+{
+  "audit_completed": true,
+  "optimizer_steps": 0,
+  "new_threshold_adopted": false,
+  "parent_gate_decision": "PENDING",
+  "original_manifest_sha256": "9f42d9bfc66f60f7b6be7dfb3f27d8c09675905871e8d38d9925d68b2030ab15",
+  "v1_result_sha256": "3eeecb7dba90097c3ab517bd7b829e39185a52043fb788a97048b4ff77f7e770",
+  "audit_source_sha256": "7d411f20e95082d694292b726e3a47b0ca3218d24cdfcffa43f6a2113c863dba",
+  "rows": [
+    {
+      "prompt_id": "modern_math",
+      "prompt_length": 25,
+      "length": 77,
+      "raw_output_exact": true,
+      "raw_hook_all_bitwise_exact": true,
+      "raw_hook_checks": [
+        {
+          "phase": "prefill",
+          "step": null,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            25,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            25,
+            2048
+          ],
+          "selected_tree_indices": null,
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "prefill",
+          "step": null,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            25,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            25,
+            2048
+          ],
+          "selected_tree_indices": null,
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "prefill",
+          "step": null,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            25,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            25,
+            2048
+          ],
+          "selected_tree_indices": null,
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 0,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            5,
+            13
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 0,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            5,
+            13
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 0,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            5,
+            13
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 1,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3,
+            11
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 1,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3,
+            11
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 1,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3,
+            11
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 2,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            2,
+            13,
+            22
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 2,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            2,
+            13,
+            22
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 2,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            2,
+            13,
+            22
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 3,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3,
+            12
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 3,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3,
+            12
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 3,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3,
+            12
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 4,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            7,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            4,
+            13,
+            23,
+            33,
+            42
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 4,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            7,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            4,
+            13,
+            23,
+            33,
+            42
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 4,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            7,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            4,
+            13,
+            23,
+            33,
+            42
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 5,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            2,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            5
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 5,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            2,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            5
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 5,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            2,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            5
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 6,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 6,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 6,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 7,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            3,
+            14
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 7,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            3,
+            14
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 7,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            3,
+            14
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 8,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            2,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 8,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            2,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 8,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            2,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 9,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            6,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            2,
+            5,
+            18,
+            33
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 9,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            6,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            2,
+            5,
+            18,
+            33
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 9,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            6,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            2,
+            5,
+            18,
+            33
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 10,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            1,
+            2048
+          ],
+          "selected_tree_indices": [
+            0
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 10,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            1,
+            2048
+          ],
+          "selected_tree_indices": [
+            0
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 10,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            1,
+            2048
+          ],
+          "selected_tree_indices": [
+            0
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 11,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            5,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            2,
+            6,
+            15
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 11,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            5,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            2,
+            6,
+            15
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 11,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            5,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            2,
+            6,
+            15
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 12,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            6,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            4,
+            9,
+            17,
+            28
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 12,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            6,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            4,
+            9,
+            17,
+            28
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 12,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            6,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            4,
+            9,
+            17,
+            28
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 13,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            5,
+            28
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 13,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            5,
+            28
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 13,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            5,
+            28
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        }
+      ],
+      "target_forward_count": 15,
+      "verification_cycles": 14,
+      "same_v1_tensors": {
+        "tokens": true,
+        "aux": true,
+        "probabilities": true,
+        "full_argmax": true,
+        "membership": true,
+        "target_positions": true
+      },
+      "per_raw_layer": [
+        {
+          "raw_decoder_layer": 1,
+          "old_allclose": true,
+          "rtol": 0.0002,
+          "atol": 0.0002,
+          "elements": 157696,
+          "max_absolute": 4.00543212890625e-05,
+          "relative_l2": 8.938848736761429e-07,
+          "maximum_reference_absolute": 45.47216796875,
+          "reference_rms": 0.6839786767959595,
+          "maximum_per_token_relative_l2": 1.5957135701683e-06,
+          "maximum_per_token_index": 50,
+          "global_max_difference_coordinate": [
+            0,
+            0,
+            1793
+          ],
+          "global_max_difference_reference": 29.112205505371094,
+          "global_max_difference_captured": 29.112165451049805,
+          "old_gate_failure_count": 0,
+          "old_gate_failures": []
+        },
+        {
+          "raw_decoder_layer": 13,
+          "old_allclose": true,
+          "rtol": 0.0002,
+          "atol": 0.0002,
+          "elements": 157696,
+          "max_absolute": 0.013671875,
+          "relative_l2": 1.0501163387743873e-06,
+          "maximum_reference_absolute": 14614.291015625,
+          "reference_rms": 43.47700119018555,
+          "maximum_per_token_relative_l2": 6.221408966666786e-06,
+          "maximum_per_token_index": 69,
+          "global_max_difference_coordinate": [
+            0,
+            0,
+            1793
+          ],
+          "global_max_difference_reference": 14614.291015625,
+          "global_max_difference_captured": 14614.3046875,
+          "old_gate_failure_count": 0,
+          "old_gate_failures": []
+        },
+        {
+          "raw_decoder_layer": 24,
+          "old_allclose": false,
+          "rtol": 0.0002,
+          "atol": 0.0002,
+          "elements": 157696,
+          "max_absolute": 0.013671875,
+          "relative_l2": 1.2040957244607853e-06,
+          "maximum_reference_absolute": 14812.2080078125,
+          "reference_rms": 59.690120697021484,
+          "maximum_per_token_relative_l2": 2.948551809822675e-06,
+          "maximum_per_token_index": 22,
+          "global_max_difference_coordinate": [
+            0,
+            0,
+            1793
+          ],
+          "global_max_difference_reference": 14812.2080078125,
+          "global_max_difference_captured": 14812.2216796875,
+          "old_gate_failure_count": 3,
+          "old_gate_failures": [
+            {
+              "coordinate": [
+                0,
+                22,
+                1073
+              ],
+              "region": "prefill",
+              "captured": 0.2756681442260742,
+              "reference": 0.2759847640991211,
+              "absolute_difference": 0.000316619873046875,
+              "old_allowed_tolerance": 0.00025519695281982425
+            },
+            {
+              "coordinate": [
+                0,
+                22,
+                1763
+              ],
+              "region": "prefill",
+              "captured": -0.3173027038574219,
+              "reference": -0.3169670104980469,
+              "absolute_difference": 0.000335693359375,
+              "old_allowed_tolerance": 0.00026339340209960936
+            },
+            {
+              "coordinate": [
+                0,
+                52,
+                1653
+              ],
+              "region": "committed_response",
+              "captured": 0.18473529815673828,
+              "reference": 0.18449020385742188,
+              "absolute_difference": 0.00024509429931640625,
+              "old_allowed_tolerance": 0.0002368980407714844
+            }
+          ]
+        }
+      ],
+      "known_full_logits": {
+        "old_allclose": true,
+        "rtol": 0.0002,
+        "atol": 0.0002,
+        "elements": 7900672,
+        "max_absolute": 8.296966552734375e-05,
+        "relative_l2": 1.5579337286908412e-06,
+        "maximum_reference_absolute": 67.49884033203125,
+        "reference_rms": 6.950952529907227,
+        "maximum_per_token_relative_l2": 4.105563220946351e-06,
+        "maximum_per_token_index": 11,
+        "global_max_difference_coordinate": [
+          0,
+          11,
+          108190
+        ],
+        "global_max_difference_reference": -12.463860511779785,
+        "global_max_difference_captured": -12.463777542114258,
+        "old_gate_failure_count": 0,
+        "old_gate_failures": []
+      },
+      "full_argmax_labels_exact": true,
+      "full_argmax_membership_exact": true,
+      "label_disagreement_coordinates": [],
+      "captured_supported_targets": 51,
+      "reference_supported_targets": 51,
+      "known_logit_sequence_positions": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "conditional_probability_max_absolute": 8.046627044677734e-06,
+      "reference_used_to_replace_capture": false,
+      "generator_source": {
+        "original_sha256": "7204d961f0d59bcf7f4d8c68676c95aa397c5dc4abbdcb44459b3466f5c9cf08",
+        "captured_sha256": "e9c82e537252ad0848b7b638517e51bc80ce86714f9eb6b83f0dc3ee13df5b22",
+        "upstream_modified": false
+      }
+    },
+    {
+      "prompt_id": "modern_code",
+      "prompt_length": 24,
+      "length": 88,
+      "raw_output_exact": true,
+      "raw_hook_all_bitwise_exact": true,
+      "raw_hook_checks": [
+        {
+          "phase": "prefill",
+          "step": null,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            24,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            24,
+            2048
+          ],
+          "selected_tree_indices": null,
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "prefill",
+          "step": null,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            24,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            24,
+            2048
+          ],
+          "selected_tree_indices": null,
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "prefill",
+          "step": null,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            24,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            24,
+            2048
+          ],
+          "selected_tree_indices": null,
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 0,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            2,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            2
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 0,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            2,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            2
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 0,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            2,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            2
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 1,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            2,
+            4,
+            10
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 1,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            2,
+            4,
+            10
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 1,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            2,
+            4,
+            10
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 2,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            9,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3,
+            6,
+            10,
+            14,
+            20,
+            27,
+            43
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 2,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            9,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3,
+            6,
+            10,
+            14,
+            20,
+            27,
+            43
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 2,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            9,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3,
+            6,
+            10,
+            14,
+            20,
+            27,
+            43
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 3,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 3,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 3,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 4,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            5,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            4,
+            8,
+            16
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 4,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            5,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            4,
+            8,
+            16
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 4,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            5,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            4,
+            8,
+            16
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 5,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            6,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            4,
+            12,
+            23,
+            38
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 5,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            6,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            4,
+            12,
+            23,
+            38
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 5,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            6,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            4,
+            12,
+            23,
+            38
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 6,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            3,
+            9,
+            14
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 6,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            3,
+            9,
+            14
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 6,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            3,
+            9,
+            14
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 7,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            2
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 7,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            2
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 7,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            2
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 8,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            2,
+            15
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 8,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            2,
+            15
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 8,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            2,
+            15
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 9,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            5,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3,
+            9,
+            33
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 9,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            5,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3,
+            9,
+            33
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 9,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            5,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3,
+            9,
+            33
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 10,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            9,
+            30
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 10,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            9,
+            30
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 10,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            4,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            9,
+            30
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 11,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            2,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            2
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 11,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            2,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            2
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 11,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            2,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            2
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 12,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 12,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 12,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            3
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 13,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            2
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 13,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            2
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 13,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            2
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 14,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            5,
+            16
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 14,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            5,
+            16
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 14,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            3,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            5,
+            16
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 15,
+          "raw_decoder_layer": 1,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            9,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            7,
+            16,
+            24,
+            32,
+            40,
+            48,
+            57
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 15,
+          "raw_decoder_layer": 13,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            9,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            7,
+            16,
+            24,
+            32,
+            40,
+            48,
+            57
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        },
+        {
+          "phase": "committed_tree",
+          "step": 15,
+          "raw_decoder_layer": 24,
+          "raw_shape": [
+            1,
+            60,
+            2048
+          ],
+          "selected_shape": [
+            1,
+            9,
+            2048
+          ],
+          "selected_tree_indices": [
+            0,
+            1,
+            7,
+            16,
+            24,
+            32,
+            40,
+            48,
+            57
+          ],
+          "bitwise_equal": true,
+          "max_absolute": 0.0
+        }
+      ],
+      "target_forward_count": 17,
+      "verification_cycles": 16,
+      "same_v1_tensors": {
+        "tokens": true,
+        "aux": true,
+        "probabilities": true,
+        "full_argmax": true,
+        "membership": true,
+        "target_positions": true
+      },
+      "per_raw_layer": [
+        {
+          "raw_decoder_layer": 1,
+          "old_allclose": true,
+          "rtol": 0.0002,
+          "atol": 0.0002,
+          "elements": 180224,
+          "max_absolute": 4.00543212890625e-05,
+          "relative_l2": 9.027801297634142e-07,
+          "maximum_reference_absolute": 45.47216796875,
+          "reference_rms": 0.6822032928466797,
+          "maximum_per_token_relative_l2": 1.453890490665799e-06,
+          "maximum_per_token_index": 34,
+          "global_max_difference_coordinate": [
+            0,
+            0,
+            1793
+          ],
+          "global_max_difference_reference": 29.112205505371094,
+          "global_max_difference_captured": 29.112165451049805,
+          "old_gate_failure_count": 0,
+          "old_gate_failures": []
+        },
+        {
+          "raw_decoder_layer": 13,
+          "old_allclose": true,
+          "rtol": 0.0002,
+          "atol": 0.0002,
+          "elements": 180224,
+          "max_absolute": 0.013671875,
+          "relative_l2": 1.0489454780326923e-06,
+          "maximum_reference_absolute": 14614.291015625,
+          "reference_rms": 40.691009521484375,
+          "maximum_per_token_relative_l2": 3.9919586924952455e-06,
+          "maximum_per_token_index": 77,
+          "global_max_difference_coordinate": [
+            0,
+            0,
+            1793
+          ],
+          "global_max_difference_reference": 14614.291015625,
+          "global_max_difference_captured": 14614.3046875,
+          "old_gate_failure_count": 0,
+          "old_gate_failures": []
+        },
+        {
+          "raw_decoder_layer": 24,
+          "old_allclose": false,
+          "rtol": 0.0002,
+          "atol": 0.0002,
+          "elements": 180224,
+          "max_absolute": 0.013671875,
+          "relative_l2": 1.4180595826474018e-06,
+          "maximum_reference_absolute": 14812.2080078125,
+          "reference_rms": 57.08871078491211,
+          "maximum_per_token_relative_l2": 9.809389666770585e-06,
+          "maximum_per_token_index": 77,
+          "global_max_difference_coordinate": [
+            0,
+            0,
+            1793
+          ],
+          "global_max_difference_reference": 14812.2080078125,
+          "global_max_difference_captured": 14812.2216796875,
+          "old_gate_failure_count": 47,
+          "old_gate_failures": [
+            {
+              "coordinate": [
+                0,
+                21,
+                335
+              ],
+              "region": "prefill",
+              "captured": 0.49262237548828125,
+              "reference": 0.4923219680786133,
+              "absolute_difference": 0.00030040740966796875,
+              "old_allowed_tolerance": 0.00029846439361572266
+            },
+            {
+              "coordinate": [
+                0,
+                21,
+                1473
+              ],
+              "region": "prefill",
+              "captured": -0.17744731903076172,
+              "reference": -0.17720508575439453,
+              "absolute_difference": 0.0002422332763671875,
+              "old_allowed_tolerance": 0.00023544101715087891
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                59
+              ],
+              "region": "committed_response",
+              "captured": -0.4644618034362793,
+              "reference": -0.4640655517578125,
+              "absolute_difference": 0.0003962516784667969,
+              "old_allowed_tolerance": 0.0002928131103515625
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                92
+              ],
+              "region": "committed_response",
+              "captured": 2.371457576751709,
+              "reference": 2.3706326484680176,
+              "absolute_difference": 0.0008249282836914062,
+              "old_allowed_tolerance": 0.0006741265296936036
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                109
+              ],
+              "region": "committed_response",
+              "captured": -2.1820168495178223,
+              "reference": -2.1827855110168457,
+              "absolute_difference": 0.0007686614990234375,
+              "old_allowed_tolerance": 0.0006365571022033692
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                175
+              ],
+              "region": "committed_response",
+              "captured": 0.41162967681884766,
+              "reference": 0.4119548797607422,
+              "absolute_difference": 0.00032520294189453125,
+              "old_allowed_tolerance": 0.00028239097595214845
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                221
+              ],
+              "region": "committed_response",
+              "captured": 0.1824345588684082,
+              "reference": 0.18185853958129883,
+              "absolute_difference": 0.000576019287109375,
+              "old_allowed_tolerance": 0.00023637170791625977
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                273
+              ],
+              "region": "committed_response",
+              "captured": 0.7809445858001709,
+              "reference": 0.7802804708480835,
+              "absolute_difference": 0.0006641149520874023,
+              "old_allowed_tolerance": 0.0003560560941696167
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                279
+              ],
+              "region": "committed_response",
+              "captured": -0.7253007888793945,
+              "reference": -0.7248358726501465,
+              "absolute_difference": 0.0004649162292480469,
+              "old_allowed_tolerance": 0.0003449671745300293
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                324
+              ],
+              "region": "committed_response",
+              "captured": 1.1203374862670898,
+              "reference": 1.1208336353302002,
+              "absolute_difference": 0.0004961490631103516,
+              "old_allowed_tolerance": 0.0004241667270660401
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                350
+              ],
+              "region": "committed_response",
+              "captured": -0.7713241577148438,
+              "reference": -0.7718086242675781,
+              "absolute_difference": 0.000484466552734375,
+              "old_allowed_tolerance": 0.0003543617248535156
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                486
+              ],
+              "region": "committed_response",
+              "captured": -0.37861061096191406,
+              "reference": -0.37827539443969727,
+              "absolute_difference": 0.0003352165222167969,
+              "old_allowed_tolerance": 0.00027565507888793945
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                492
+              ],
+              "region": "committed_response",
+              "captured": 0.8243656158447266,
+              "reference": 0.8239049911499023,
+              "absolute_difference": 0.00046062469482421875,
+              "old_allowed_tolerance": 0.0003647809982299805
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                493
+              ],
+              "region": "committed_response",
+              "captured": 0.005313396453857422,
+              "reference": 0.00481414794921875,
+              "absolute_difference": 0.0004992485046386719,
+              "old_allowed_tolerance": 0.00020096282958984377
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                510
+              ],
+              "region": "committed_response",
+              "captured": -0.31560611724853516,
+              "reference": -0.31607913970947266,
+              "absolute_difference": 0.0004730224609375,
+              "old_allowed_tolerance": 0.00026321582794189453
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                579
+              ],
+              "region": "committed_response",
+              "captured": -0.4150257110595703,
+              "reference": -0.4153170585632324,
+              "absolute_difference": 0.0002913475036621094,
+              "old_allowed_tolerance": 0.0002830634117126465
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                585
+              ],
+              "region": "committed_response",
+              "captured": 1.0120229721069336,
+              "reference": 1.0125732421875,
+              "absolute_difference": 0.0005502700805664062,
+              "old_allowed_tolerance": 0.0004025146484375
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                718
+              ],
+              "region": "committed_response",
+              "captured": -2.3540968894958496,
+              "reference": -2.353346347808838,
+              "absolute_difference": 0.0007505416870117188,
+              "old_allowed_tolerance": 0.0006706692695617676
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                761
+              ],
+              "region": "committed_response",
+              "captured": -1.6493806838989258,
+              "reference": -1.650193214416504,
+              "absolute_difference": 0.000812530517578125,
+              "old_allowed_tolerance": 0.0005300386428833008
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                780
+              ],
+              "region": "committed_response",
+              "captured": -1.1324958801269531,
+              "reference": -1.133021354675293,
+              "absolute_difference": 0.0005254745483398438,
+              "old_allowed_tolerance": 0.0004266042709350586
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                794
+              ],
+              "region": "committed_response",
+              "captured": 1.1117627620697021,
+              "reference": 1.1112208366394043,
+              "absolute_difference": 0.0005419254302978516,
+              "old_allowed_tolerance": 0.0004222441673278809
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                854
+              ],
+              "region": "committed_response",
+              "captured": -2.6372203826904297,
+              "reference": -2.636195182800293,
+              "absolute_difference": 0.0010251998901367188,
+              "old_allowed_tolerance": 0.0007272390365600586
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                872
+              ],
+              "region": "committed_response",
+              "captured": -0.12304210662841797,
+              "reference": -0.12329769134521484,
+              "absolute_difference": 0.000255584716796875,
+              "old_allowed_tolerance": 0.000224659538269043
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                991
+              ],
+              "region": "committed_response",
+              "captured": -0.4985384941101074,
+              "reference": -0.49800825119018555,
+              "absolute_difference": 0.000530242919921875,
+              "old_allowed_tolerance": 0.0002996016502380371
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1012
+              ],
+              "region": "committed_response",
+              "captured": -3.8839638233184814,
+              "reference": -3.8850107192993164,
+              "absolute_difference": 0.001046895980834961,
+              "old_allowed_tolerance": 0.0009770021438598633
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1048
+              ],
+              "region": "committed_response",
+              "captured": -0.9817523956298828,
+              "reference": -0.9810590744018555,
+              "absolute_difference": 0.0006933212280273438,
+              "old_allowed_tolerance": 0.0003962118148803711
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1128
+              ],
+              "region": "committed_response",
+              "captured": -0.3833909034729004,
+              "reference": -0.38399410247802734,
+              "absolute_difference": 0.0006031990051269531,
+              "old_allowed_tolerance": 0.00027679882049560546
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1291
+              ],
+              "region": "committed_response",
+              "captured": 2.287440299987793,
+              "reference": 2.288135528564453,
+              "absolute_difference": 0.0006952285766601562,
+              "old_allowed_tolerance": 0.0006576271057128906
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1310
+              ],
+              "region": "committed_response",
+              "captured": 1.4198026657104492,
+              "reference": 1.4193048477172852,
+              "absolute_difference": 0.0004978179931640625,
+              "old_allowed_tolerance": 0.00048386096954345704
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1326
+              ],
+              "region": "committed_response",
+              "captured": 0.8760061264038086,
+              "reference": 0.8765678405761719,
+              "absolute_difference": 0.0005617141723632812,
+              "old_allowed_tolerance": 0.0003753135681152344
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1334
+              ],
+              "region": "committed_response",
+              "captured": 0.4824542999267578,
+              "reference": 0.4829082489013672,
+              "absolute_difference": 0.000453948974609375,
+              "old_allowed_tolerance": 0.00029658164978027345
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1349
+              ],
+              "region": "committed_response",
+              "captured": 1.500091791152954,
+              "reference": 1.4995055198669434,
+              "absolute_difference": 0.0005862712860107422,
+              "old_allowed_tolerance": 0.0004999011039733887
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1382
+              ],
+              "region": "committed_response",
+              "captured": 0.1933755874633789,
+              "reference": 0.19279193878173828,
+              "absolute_difference": 0.000583648681640625,
+              "old_allowed_tolerance": 0.00023855838775634766
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1429
+              ],
+              "region": "committed_response",
+              "captured": -2.137801170349121,
+              "reference": -2.1371564865112305,
+              "absolute_difference": 0.000644683837890625,
+              "old_allowed_tolerance": 0.0006274312973022461
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1463
+              ],
+              "region": "committed_response",
+              "captured": -2.1706724166870117,
+              "reference": -2.1698551177978516,
+              "absolute_difference": 0.0008172988891601562,
+              "old_allowed_tolerance": 0.0006339710235595703
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1464
+              ],
+              "region": "committed_response",
+              "captured": 0.35826683044433594,
+              "reference": 0.35863590240478516,
+              "absolute_difference": 0.00036907196044921875,
+              "old_allowed_tolerance": 0.00027172718048095704
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1500
+              ],
+              "region": "committed_response",
+              "captured": -0.12202167510986328,
+              "reference": -0.12179100513458252,
+              "absolute_difference": 0.00023066997528076172,
+              "old_allowed_tolerance": 0.00022435820102691652
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1502
+              ],
+              "region": "committed_response",
+              "captured": -0.34445953369140625,
+              "reference": -0.34404516220092773,
+              "absolute_difference": 0.0004143714904785156,
+              "old_allowed_tolerance": 0.0002688090324401856
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1613
+              ],
+              "region": "committed_response",
+              "captured": 0.9251189231872559,
+              "reference": 0.9259011745452881,
+              "absolute_difference": 0.0007822513580322266,
+              "old_allowed_tolerance": 0.00038518023490905764
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1614
+              ],
+              "region": "committed_response",
+              "captured": 1.0154392719268799,
+              "reference": 1.0148792266845703,
+              "absolute_difference": 0.0005600452423095703,
+              "old_allowed_tolerance": 0.00040297584533691404
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1617
+              ],
+              "region": "committed_response",
+              "captured": -0.08837652206420898,
+              "reference": -0.08872246742248535,
+              "absolute_difference": 0.0003459453582763672,
+              "old_allowed_tolerance": 0.00021774449348449708
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1729
+              ],
+              "region": "committed_response",
+              "captured": 0.5464706420898438,
+              "reference": 0.5471663475036621,
+              "absolute_difference": 0.0006957054138183594,
+              "old_allowed_tolerance": 0.0003094332695007324
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1791
+              ],
+              "region": "committed_response",
+              "captured": 1.0517659187316895,
+              "reference": 1.0511188507080078,
+              "absolute_difference": 0.0006470680236816406,
+              "old_allowed_tolerance": 0.00041022377014160157
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1894
+              ],
+              "region": "committed_response",
+              "captured": 1.3183650970458984,
+              "reference": 1.3177061080932617,
+              "absolute_difference": 0.0006589889526367188,
+              "old_allowed_tolerance": 0.0004635412216186524
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                1969
+              ],
+              "region": "committed_response",
+              "captured": 0.18574023246765137,
+              "reference": 0.1854270100593567,
+              "absolute_difference": 0.00031322240829467773,
+              "old_allowed_tolerance": 0.00023708540201187135
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                2023
+              ],
+              "region": "committed_response",
+              "captured": -2.77156400680542,
+              "reference": -2.7706375122070312,
+              "absolute_difference": 0.0009264945983886719,
+              "old_allowed_tolerance": 0.0007541275024414062
+            },
+            {
+              "coordinate": [
+                0,
+                77,
+                2025
+              ],
+              "region": "committed_response",
+              "captured": 1.8699510097503662,
+              "reference": 1.870694875717163,
+              "absolute_difference": 0.000743865966796875,
+              "old_allowed_tolerance": 0.0005741389751434327
+            }
+          ]
+        }
+      ],
+      "known_full_logits": {
+        "old_allclose": true,
+        "rtol": 0.0002,
+        "atol": 0.0002,
+        "elements": 9723904,
+        "max_absolute": 0.00029659271240234375,
+        "relative_l2": 1.6902002926144633e-06,
+        "maximum_reference_absolute": 58.40679168701172,
+        "reference_rms": 7.366494178771973,
+        "maximum_per_token_relative_l2": 8.22079528006725e-06,
+        "maximum_per_token_index": 54,
+        "global_max_difference_coordinate": [
+          0,
+          54,
+          87846
+        ],
+        "global_max_difference_reference": 8.47767448425293,
+        "global_max_difference_captured": 8.477377891540527,
+        "old_gate_failure_count": 0,
+        "old_gate_failures": []
+      },
+      "full_argmax_labels_exact": true,
+      "full_argmax_membership_exact": true,
+      "label_disagreement_coordinates": [],
+      "captured_supported_targets": 61,
+      "reference_supported_targets": 61,
+      "known_logit_sequence_positions": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "conditional_probability_max_absolute": 1.3709068298339844e-05,
+      "reference_used_to_replace_capture": false,
+      "generator_source": {
+        "original_sha256": "7204d961f0d59bcf7f4d8c68676c95aa397c5dc4abbdcb44459b3466f5c9cf08",
+        "captured_sha256": "e9c82e537252ad0848b7b638517e51bc80ce86714f9eb6b83f0dc3ee13df5b22",
+        "upstream_modified": false
+      }
+    }
+  ],
+  "gradient_effects": [
+    {
+      "prompt_id": "modern_math",
+      "state": "checkpoint_zero_B",
+      "same_capture_compact_loss_and_all_gradients_bitwise": true,
+      "loss_capture": 2.73107647895813,
+      "loss_full_reference": 2.7310779094696045,
+      "loss_absolute_difference": 1.430511474609375e-06,
+      "loss_relative_difference": 5.237900495558279e-07,
+      "compact_info": {
+        "losses": [
+          0.6489367485046387,
+          1.3043667078018188,
+          1.62288498878479
+        ],
+        "active_counts": [
+          51,
+          51,
+          51
+        ],
+        "response_known_counts": [
+          52,
+          52,
+          52
+        ],
+        "full_batch_sequence_denominator": 77,
+        "no_feature_regression": true
+      },
+      "reference_info": {
+        "losses": [
+          0.6489360928535461,
+          1.304368495941162,
+          1.622885823249817
+        ],
+        "active_counts": [
+          51,
+          51,
+          51
+        ],
+        "response_known_counts": [
+          52,
+          52,
+          52
+        ]
+      },
+      "parameters": [
+        {
+          "name": "midlayer.self_attn.q_proj.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "midlayer.self_attn.q_proj.B",
+          "max_absolute": 3.427267074584961e-07,
+          "relative_l2": 3.3049633129770263e-06,
+          "reference_norm": 1.2504023313522339,
+          "captured_norm": 1.2504017353057861,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.B",
+          "max_absolute": 3.4831464290618896e-07,
+          "relative_l2": 4.251254380441887e-06,
+          "reference_norm": 0.8098626136779785,
+          "captured_norm": 0.8098622560501099,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.B",
+          "max_absolute": 7.078051567077637e-08,
+          "relative_l2": 3.9347312592876835e-06,
+          "reference_norm": 0.22942610085010529,
+          "captured_norm": 0.22942619025707245,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.B",
+          "max_absolute": 6.426125764846802e-08,
+          "relative_l2": 4.574682411334483e-06,
+          "reference_norm": 0.3207913339138031,
+          "captured_norm": 0.32079124450683594,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.B",
+          "max_absolute": 2.989545464515686e-07,
+          "relative_l2": 4.4816891214754155e-06,
+          "reference_norm": 0.5932660698890686,
+          "captured_norm": 0.5932663083076477,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.up_proj.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "midlayer.mlp.up_proj.B",
+          "max_absolute": 2.6728957891464233e-07,
+          "relative_l2": 4.151004547033623e-06,
+          "reference_norm": 0.6789692044258118,
+          "captured_norm": 0.6789692044258118,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.down_proj.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "midlayer.mlp.down_proj.B",
+          "max_absolute": 1.4901161193847656e-07,
+          "relative_l2": 5.317704233748793e-06,
+          "reference_norm": 0.6008538603782654,
+          "captured_norm": 0.6008536219596863,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "fc.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "fc.B",
+          "max_absolute": 5.103647708892822e-07,
+          "relative_l2": 4.2776046199179765e-06,
+          "reference_norm": 3.0992627143859863,
+          "captured_norm": 3.099261999130249,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        }
+      ]
+    },
+    {
+      "prompt_id": "modern_math",
+      "state": "diagnostic_nonzero_B",
+      "same_capture_compact_loss_and_all_gradients_bitwise": true,
+      "loss_capture": 2.730736255645752,
+      "loss_full_reference": 2.73073673248291,
+      "loss_absolute_difference": 4.76837158203125e-07,
+      "loss_relative_difference": 1.7461850632116693e-07,
+      "compact_info": {
+        "losses": [
+          0.6487718820571899,
+          1.3042924404144287,
+          1.6227037906646729
+        ],
+        "active_counts": [
+          51,
+          51,
+          51
+        ],
+        "response_known_counts": [
+          52,
+          52,
+          52
+        ],
+        "full_batch_sequence_denominator": 77,
+        "no_feature_regression": true
+      },
+      "reference_info": {
+        "losses": [
+          0.6487717628479004,
+          1.3042930364608765,
+          1.6227041482925415
+        ],
+        "active_counts": [
+          51,
+          51,
+          51
+        ],
+        "response_known_counts": [
+          52,
+          52,
+          52
+        ]
+      },
+      "parameters": [
+        {
+          "name": "midlayer.self_attn.q_proj.A",
+          "max_absolute": 1.025910023599863e-09,
+          "relative_l2": 3.672010026531795e-06,
+          "reference_norm": 0.006669117137789726,
+          "captured_norm": 0.0066691115498542786,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.q_proj.B",
+          "max_absolute": 3.2782554626464844e-07,
+          "relative_l2": 3.5106703980459648e-06,
+          "reference_norm": 1.2495607137680054,
+          "captured_norm": 1.2495605945587158,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.A",
+          "max_absolute": 2.0954757928848267e-09,
+          "relative_l2": 4.831024721659004e-06,
+          "reference_norm": 0.00554569810628891,
+          "captured_norm": 0.005545697640627623,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.B",
+          "max_absolute": 4.153698682785034e-07,
+          "relative_l2": 4.385015982461997e-06,
+          "reference_norm": 0.8094372749328613,
+          "captured_norm": 0.809437096118927,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.A",
+          "max_absolute": 6.026539267622866e-10,
+          "relative_l2": 3.9651069477578356e-06,
+          "reference_norm": 0.0015818419633433223,
+          "captured_norm": 0.001581843476742506,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.B",
+          "max_absolute": 7.171183824539185e-08,
+          "relative_l2": 3.850099830315824e-06,
+          "reference_norm": 0.2292325794696808,
+          "captured_norm": 0.2292327731847763,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.A",
+          "max_absolute": 4.220055416226387e-10,
+          "relative_l2": 4.739416349665644e-06,
+          "reference_norm": 0.001657809829339385,
+          "captured_norm": 0.0016578106442466378,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.B",
+          "max_absolute": 6.146728992462158e-08,
+          "relative_l2": 4.450909646396336e-06,
+          "reference_norm": 0.3206324577331543,
+          "captured_norm": 0.3206325173377991,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.A",
+          "max_absolute": 8.87666828930378e-10,
+          "relative_l2": 5.900130575249799e-06,
+          "reference_norm": 0.0020622075535357,
+          "captured_norm": 0.002062208717688918,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.B",
+          "max_absolute": 2.2212043404579163e-07,
+          "relative_l2": 4.552355992761731e-06,
+          "reference_norm": 0.5931872129440308,
+          "captured_norm": 0.593187689781189,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.up_proj.A",
+          "max_absolute": 8.294591680169106e-10,
+          "relative_l2": 3.172463038295949e-06,
+          "reference_norm": 0.004148462787270546,
+          "captured_norm": 0.00414846558123827,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.up_proj.B",
+          "max_absolute": 3.46451997756958e-07,
+          "relative_l2": 4.209934945557628e-06,
+          "reference_norm": 0.6785858869552612,
+          "captured_norm": 0.6785862445831299,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.down_proj.A",
+          "max_absolute": 1.1496013030409813e-09,
+          "relative_l2": 4.382663276030731e-06,
+          "reference_norm": 0.0054254247806966305,
+          "captured_norm": 0.005425421055406332,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.down_proj.B",
+          "max_absolute": 1.5436671674251556e-07,
+          "relative_l2": 5.336299083506389e-06,
+          "reference_norm": 0.6007176637649536,
+          "captured_norm": 0.6007175445556641,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "fc.A",
+          "max_absolute": 2.8870999813079834e-08,
+          "relative_l2": 3.247050977187679e-06,
+          "reference_norm": 0.02606317587196827,
+          "captured_norm": 0.026063181459903717,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "fc.B",
+          "max_absolute": 5.066394805908203e-07,
+          "relative_l2": 4.291958858238141e-06,
+          "reference_norm": 3.0974740982055664,
+          "captured_norm": 3.0974745750427246,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        }
+      ]
+    },
+    {
+      "prompt_id": "modern_code",
+      "state": "checkpoint_zero_B",
+      "same_capture_compact_loss_and_all_gradients_bitwise": true,
+      "loss_capture": 2.0941925048828125,
+      "loss_full_reference": 2.0941905975341797,
+      "loss_absolute_difference": 1.9073486328125e-06,
+      "loss_relative_difference": 9.107808409680729e-07,
+      "compact_info": {
+        "losses": [
+          0.5336059331893921,
+          0.9304218292236328,
+          1.275389313697815
+        ],
+        "active_counts": [
+          61,
+          61,
+          61
+        ],
+        "response_known_counts": [
+          64,
+          64,
+          64
+        ],
+        "full_batch_sequence_denominator": 88,
+        "no_feature_regression": true
+      },
+      "reference_info": {
+        "losses": [
+          0.5336055755615234,
+          0.9304206371307373,
+          1.275388240814209
+        ],
+        "active_counts": [
+          61,
+          61,
+          61
+        ],
+        "response_known_counts": [
+          64,
+          64,
+          64
+        ]
+      },
+      "parameters": [
+        {
+          "name": "midlayer.self_attn.q_proj.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "midlayer.self_attn.q_proj.B",
+          "max_absolute": 2.123415470123291e-07,
+          "relative_l2": 3.818698454733716e-06,
+          "reference_norm": 0.7726702690124512,
+          "captured_norm": 0.772670328617096,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.B",
+          "max_absolute": 2.491287887096405e-07,
+          "relative_l2": 4.528316652599967e-06,
+          "reference_norm": 0.5389763116836548,
+          "captured_norm": 0.5389766097068787,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.B",
+          "max_absolute": 4.586763679981232e-08,
+          "relative_l2": 3.853730862566068e-06,
+          "reference_norm": 0.17611680924892426,
+          "captured_norm": 0.17611682415008545,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.B",
+          "max_absolute": 4.234607331454754e-08,
+          "relative_l2": 3.545698998981075e-06,
+          "reference_norm": 0.2861938774585724,
+          "captured_norm": 0.2861940562725067,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.B",
+          "max_absolute": 1.2852251529693604e-07,
+          "relative_l2": 4.242395668728204e-06,
+          "reference_norm": 0.452757328748703,
+          "captured_norm": 0.45275750756263733,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.up_proj.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "midlayer.mlp.up_proj.B",
+          "max_absolute": 1.6496051102876663e-07,
+          "relative_l2": 5.037126673178242e-06,
+          "reference_norm": 0.5608335137367249,
+          "captured_norm": 0.5608336329460144,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.down_proj.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "midlayer.mlp.down_proj.B",
+          "max_absolute": 6.193295121192932e-08,
+          "relative_l2": 3.2500771673483346e-06,
+          "reference_norm": 0.48325616121292114,
+          "captured_norm": 0.48325636982917786,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "fc.A",
+          "max_absolute": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 0.0,
+          "captured_norm": 0.0,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": true
+        },
+        {
+          "name": "fc.B",
+          "max_absolute": 4.023313522338867e-07,
+          "relative_l2": 4.00103438659796e-06,
+          "reference_norm": 2.572420120239258,
+          "captured_norm": 2.572420120239258,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        }
+      ]
+    },
+    {
+      "prompt_id": "modern_code",
+      "state": "diagnostic_nonzero_B",
+      "same_capture_compact_loss_and_all_gradients_bitwise": true,
+      "loss_capture": 2.094048500061035,
+      "loss_full_reference": 2.0940463542938232,
+      "loss_absolute_difference": 2.1457672119140625e-06,
+      "loss_relative_difference": 1.0246990314044524e-06,
+      "compact_info": {
+        "losses": [
+          0.5334984064102173,
+          0.9303687810897827,
+          1.2753986120224
+        ],
+        "active_counts": [
+          61,
+          61,
+          61
+        ],
+        "response_known_counts": [
+          64,
+          64,
+          64
+        ],
+        "full_batch_sequence_denominator": 88,
+        "no_feature_regression": true
+      },
+      "reference_info": {
+        "losses": [
+          0.5334980487823486,
+          0.9303677678108215,
+          1.2753971815109253
+        ],
+        "active_counts": [
+          61,
+          61,
+          61
+        ],
+        "response_known_counts": [
+          64,
+          64,
+          64
+        ]
+      },
+      "parameters": [
+        {
+          "name": "midlayer.self_attn.q_proj.A",
+          "max_absolute": 1.4260876923799515e-09,
+          "relative_l2": 3.7484177217137144e-06,
+          "reference_norm": 0.004737127106636763,
+          "captured_norm": 0.004737125709652901,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.q_proj.B",
+          "max_absolute": 2.9616057872772217e-07,
+          "relative_l2": 4.4733158100427485e-06,
+          "reference_norm": 0.7725550532341003,
+          "captured_norm": 0.7725551724433899,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.A",
+          "max_absolute": 1.4988472685217857e-09,
+          "relative_l2": 4.621929833201002e-06,
+          "reference_norm": 0.004082879051566124,
+          "captured_norm": 0.004082877188920975,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.B",
+          "max_absolute": 4.176981747150421e-07,
+          "relative_l2": 5.7516180633538574e-06,
+          "reference_norm": 0.5389561057090759,
+          "captured_norm": 0.5389566421508789,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.A",
+          "max_absolute": 7.785274647176266e-10,
+          "relative_l2": 4.205870268111995e-06,
+          "reference_norm": 0.0011512581259012222,
+          "captured_norm": 0.0011512573109939694,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.B",
+          "max_absolute": 4.353933036327362e-08,
+          "relative_l2": 4.040878333240437e-06,
+          "reference_norm": 0.17610469460487366,
+          "captured_norm": 0.17610466480255127,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.A",
+          "max_absolute": 3.41970007866621e-10,
+          "relative_l2": 4.6455041297552255e-06,
+          "reference_norm": 0.001546215731650591,
+          "captured_norm": 0.0015462167793884873,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.B",
+          "max_absolute": 4.484900273382664e-08,
+          "relative_l2": 3.775945882291983e-06,
+          "reference_norm": 0.28620776534080505,
+          "captured_norm": 0.2862079441547394,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.A",
+          "max_absolute": 1.2732925824820995e-09,
+          "relative_l2": 4.600846993819618e-06,
+          "reference_norm": 0.0020447836723178625,
+          "captured_norm": 0.002044784603640437,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.B",
+          "max_absolute": 1.5273690223693848e-07,
+          "relative_l2": 4.534612247772269e-06,
+          "reference_norm": 0.4528049826622009,
+          "captured_norm": 0.4528051018714905,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.up_proj.A",
+          "max_absolute": 1.6025296645238996e-09,
+          "relative_l2": 3.4508787219570266e-06,
+          "reference_norm": 0.003018768969923258,
+          "captured_norm": 0.003018768271431327,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.up_proj.B",
+          "max_absolute": 1.568114385008812e-07,
+          "relative_l2": 5.179152059376077e-06,
+          "reference_norm": 0.5608372092247009,
+          "captured_norm": 0.5608372688293457,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.down_proj.A",
+          "max_absolute": 1.2696546036750078e-09,
+          "relative_l2": 5.3154129504645626e-06,
+          "reference_norm": 0.0045181880705058575,
+          "captured_norm": 0.00451818760484457,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "midlayer.mlp.down_proj.B",
+          "max_absolute": 5.587935447692871e-08,
+          "relative_l2": 3.363559851274884e-06,
+          "reference_norm": 0.48320484161376953,
+          "captured_norm": 0.4832049608230591,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "fc.A",
+          "max_absolute": 2.0954757928848267e-08,
+          "relative_l2": 3.48423653631325e-06,
+          "reference_norm": 0.022551866248250008,
+          "captured_norm": 0.022551868110895157,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        },
+        {
+          "name": "fc.B",
+          "max_absolute": 4.6938657760620117e-07,
+          "relative_l2": 4.4192693092846155e-06,
+          "reference_norm": 2.572296619415283,
+          "captured_norm": 2.572296380996704,
+          "zero_reference_nonzero_captured": false,
+          "bitwise_equal": false
+        }
+      ]
+    }
+  ],
+  "reference_is_diagnostic_only": true,
+  "gpu": "NVIDIA RTX A5000",
+  "rope_correction": {
+    "shipped_training_base": 10000,
+    "deployed_config_base": 1000000,
+    "parameter_free": true
+  },
+  "original_strict_aux_gate_all_pass": false,
+  "original_strict_logit_gate_all_pass": true,
+  "raw_outputs_labels_membership_and_hooks_all_exact": true
+}

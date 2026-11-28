@@ -1,0 +1,58 @@
+{
+  "status": "PLANNING_CHECKPOINT_BEFORE_IMPLEMENTATION",
+  "scheduling": "Parent requested safe checkpoint/end to free an agent slot. No modern collector GPU run has been launched.",
+  "ownership": "Independent modern_trace files only; do not edit modern_pair or upstream files.",
+  "source": "/tmp/online-angelslim-upstream",
+  "source_commit": "dd0a81aba80298c5b042c2e3fe5398d6cd724459",
+  "target": "/tmp/online-modern-pair/target",
+  "draft": "/tmp/online-modern-pair/draft",
+  "python": "/common/home/djk255/miniforge3/envs/cudaPy/bin/python",
+  "environment": "CUDA_VISIBLE_DEVICES=6 PYTHONPATH=/tmp/online-eagle-deps HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 CUBLAS_WORKSPACE_CONFIG=:4096:8; GPU tools require authorized require_escalated.",
+  "validated_interfaces": {
+    "imports": "modern_pair/import_official.py: load_eagle3(source)",
+    "training": "modern_pair/training_interface.py: load_training_class, align_rope_to_deployed_config, add_adapters, token_ttt, shift_left, known_response_mask, conditional_teacher",
+    "rope": "Training class defaults10000; deployed checkpoint1e6. MUST call align_rope_to_deployed_config before gradient validation.",
+    "aux": "Raw decoder outputs1/13/24, HF tuple2/14/25. Custom target normally returns3rawstates; output_hidden_states=True adds final norm fourth. Collector concatenated aux width6144. Diagnostic use first3.",
+    "vocabulary": "Full151936, draft32000. actualIDs=d2t+arange32000 == t2d.nonzero sorted. Teacher full argmax determines support membership; probabilities softmax selected32k logits, NEVER gather fullsoftmax without renormalization."
+  },
+  "probes": [
+    {"id":"modern_math","messages":[{"role":"user","content":"What is 17 plus 28? Explain briefly."}]},
+    {"id":"modern_code","messages":[{"role":"user","content":"Write a Python function that returns the square of an integer."}]}
+  ],
+  "template": {"add_generation_prompt":true,"enable_thinking":false,"add_special_tokens":false},
+  "generation": {"useful_cap":64,"official_max_new_tokens":63,"max_length":512,"tree":{"total_token":60,"depth":7,"top_k":10,"threshold":1.0}},
+  "source_files_read": [
+    "angelslim/compressor/speculative/inference/models/eagle3/eagle3_model.py:eagle_generate427-590",
+    "angelslim/compressor/speculative/utils/util.py:initialize_tree93,tree_decoding142,update_inference_inputs262"
+  ],
+  "minimal_copy_plan": {
+    "approach": "Isolated copy of official eagle_generate, preserve every generation operation. Can dedent inspect.getsource into new function/namespace copied from official method globals; save original/copied text and unified diff with hashes. No upstream monkeypatch.",
+    "prefill_insertion": "Destructure initialize_tree returned orig logits and hidden_states instead of ignored underscores; callback after initialize_tree, before accept_length_list. orig[1,P,V], aux[1,P,6144].",
+    "commit_insertion": "After accept_length adjustment/accept_length_list and BEFORE update_inference_inputs. n=accept_length+1; tokens=candidates[best,:n]; aux=hidden_state_new[:,retrieve_indices[best,:n]]; logits=logits[best,:n] (already retrieved branch). Capture only selected committed root+accepted path. Pending sample_token correction is NOT committed until next cycle root.",
+    "raw_output": "Leave upstream termination/overshoot unchanged. Return original raw generation, compare exact official output; collector independently caps useful tokens/states/logits jointly at first generated EOS inclusive and64."
+  },
+  "alignment_design": {
+    "state_logit_position": "State/logits at sequence positionk correspond tokenx[k] and predict next tokenx[k+1].",
+    "prefill": "Store ALL prompt aux states/tokens. Only last prefill logits positionP-1 is needed for first response target; keep one pending full-logit vector, not all prefix logits.",
+    "commit": "When n useful committed tokens arrive at oldlengthL: finalize pending logits at L-1 predicting newtoken0, and current selected logits rows0..n-2 predicting newtokens1..n-1. Save n known response targets at positionsL-1..L+n-2. Keep last committed logit vector at L+n-1 pending (GPU clone oneV row avoids retaining whole tree tensor).",
+    "end": "Discard unknown final pending next-token target. Final sequence length=P+N, aux length=P+N, known target positions exactlyP-1..P+N-2, countN. Store only N response probability rows, fullargmax IDs, membership, plus complete prefix aux/tokens. Raw output can overshoot but collector joint cap never silently mismatches arrays.",
+    "labels": "Assert fullargmax[target_position]==tokens[target_position+1] for all known response targets. Also check all depth positions: depthd0-based draftj predicts actualtokenj+d+2 from teacher logitj+d+1."
+  },
+  "compact_objective_plan": {
+    "new_file": "modern_trace/compact_objective.py (not yet created)",
+    "inputs": "model, captured aux[1,L,6144], tokens[1,L], probabilities[1,N,32000], fullargmax[1,N], membership[1,N], target_positions[N], ordered_target_ids[32000], P, horizon3.",
+    "implementation": "Densify response probabilities/membership/known-position flags to sequence positions temporarily, zeros for unknown prefix/terminal. Assert EVERY known_response_mask target has a captured known target. Shift inputtokens/probabilities/membership/known flags left once, then between depths exactly training_interface.token_ttt. Same combine_hidden_states/encode_layers/cache_hidden and same full B*L reduction including masked zeros, depth weights0.8**depth. No feature regression.",
+    "OOV": "Validate stored membership against model.t2d[fullargmax], never conditional32k argmax. Unknown placeholders cannot become active; distinguish known count and in-support active count.",
+    "dense_parity": "Temporarily retain captured FULL logits only for2probe validation. Construct dense teacher tensor at known positions with zero placeholders elsewhere; use SAME captured aux/full logits in existing dense token_ttt. Compare compact loss and ALL LoRA gradients exactly, independently of any full-teacher diagnostic numerical differences. No optimizer.step."
+  },
+  "tests_required": [
+    "CPU fixtures: zero accepted extension still commits root; pending correction becomes target/state only next cycle; EOS inside accepted path and useful cap clip tokens/aux/logit targets jointly; cap0/no response explicit counts.",
+    "CPU compact vs dense toy model: shift at every depth, terminal excluded, missing known label raises, OOV fullargmax despite selected support distribution, ordered mapping, renormalization and full B*L denominator.",
+    "GPU6 official raw output exact copied generator; target naive useful greedy prefix equal; target forward hook count exactly1+verificationcycles, no extra collector target forwards.",
+    "GPU compact vs dense SAME captured teacher data loss/all LoRA grad parity; initial learner strict checkpoint load and RoPE correction.",
+    "Fullteacher DIAGNOSTIC ONLY: compare collected all aux and known full logits vs full teacher completion, start torch.allclose rtol2e-4/atol2e-4; record maxabs/relativeL2. STOP/report material failure, never relax silently or replace training data with reference. Consider doing independent compact/dense check before this diagnostic so a diagnostic failure does not erase indexing evidence."
+  ],
+  "accounting": "Record capture wall time, compact stored tensor bytes, temporary full-logit validation bytes, collector peak GPU memory, original/captured generation seconds, actual target forward counts. Fullteacher diagnostic forward and dense validation are separate costs and NEVER collector training data.",
+  "prior_art": "Infrastructure anticipated by Aurora/EvoSpec, not a novel method. No efficacy/optimization run authorized.",
+  "next_step": "Implement TraceBuffer with pending-logit semantics and fixtures, minimal isolated generator copy, compact objective plus toy dense parity; then manifest/source hashes and GPU6 two-probe feasibility. Parent decides integration/efficacy after validation."
+}

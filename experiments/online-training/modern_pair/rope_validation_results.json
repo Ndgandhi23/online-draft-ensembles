@@ -1,0 +1,11 @@
+{
+  "training_steps": 0,
+  "config_rope_theta": 1000000,
+  "shipped_training_rope_base": 10000,
+  "deployment_rope_base": 1000000,
+  "original_max_abs": 5.910079479217529,
+  "aligned_max_abs": 1.9073486328125e-05,
+  "aligned_relative_l2": 5.386499424275826e-07,
+  "parity_after_alignment": true,
+  "note": "Read-only local parameter-free rotary reconstruction follows deployed config; no checkpoint or official source edited."
+}

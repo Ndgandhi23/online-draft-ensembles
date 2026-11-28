@@ -1,0 +1,18 @@
+{
+  "exact_match": true,
+  "requests": 6,
+  "updates": 12,
+  "fields": [
+    "item",
+    "preupdate",
+    "frozen",
+    "dev",
+    "losses",
+    "raw_components",
+    "gradient_norms",
+    "clipped_updates",
+    "context_tokens",
+    "response_tokens"
+  ],
+  "final_dev_exact_match": true
+}

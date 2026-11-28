@@ -1,0 +1,273 @@
+{
+  "item": [
+    "gsm_train11",
+    223
+  ],
+  "length": 309,
+  "response_positions": 200,
+  "roots": [
+    107,
+    110,
+    113,
+    116,
+    119,
+    122,
+    125,
+    128,
+    132,
+    135,
+    138,
+    141,
+    144,
+    147,
+    150,
+    153,
+    157,
+    160,
+    163,
+    166,
+    169,
+    172,
+    175,
+    178,
+    182,
+    185,
+    188,
+    191,
+    194,
+    197,
+    200,
+    203,
+    207,
+    210,
+    213,
+    216,
+    219,
+    222,
+    225,
+    228,
+    232,
+    235,
+    238,
+    241,
+    244,
+    247,
+    250,
+    253,
+    257,
+    260,
+    263,
+    266,
+    269,
+    272,
+    275,
+    278,
+    282,
+    285,
+    288,
+    291,
+    294,
+    297,
+    300,
+    304
+  ],
+  "horizon": 3,
+  "zero_update_forced_teacher_path_max_absolute_by_depth": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root0_parallel_context_max_absolute_by_depth": [
+    0.0,
+    8.106231689453125e-06,
+    1.71661376953125e-05
+  ],
+  "deepest_only_gradient": {
+    "root_prediction_norm": 0.01077054999768734,
+    "depth2_prediction_norm": 0.0131619768217206,
+    "prefix_k_requires_grad": false,
+    "prefix_v_requires_grad": false,
+    "parameter_gradient_norm": 0.24398989975452423
+  },
+  "rooted_vs_parallel_by_depth": [
+    {
+      "relative_feature_l2": 0.0,
+      "max_absolute": 0.0,
+      "greedy_logit_agreement": 1.0
+    },
+    {
+      "relative_feature_l2": 0.2607172429561615,
+      "max_absolute": 9.975530624389648,
+      "greedy_logit_agreement": 0.828125
+    },
+    {
+      "relative_feature_l2": 0.3348676562309265,
+      "max_absolute": 12.529718399047852,
+      "greedy_logit_agreement": 0.796875
+    }
+  ],
+  "timings": [
+    {
+      "mode": "parallel",
+      "roots": 16,
+      "loss_pairs": 48,
+      "full_context_tokens": 308,
+      "seconds": [
+        0.0492545320012141,
+        0.04946598999958951,
+        0.04901337399860495,
+        0.048782866997498786
+      ],
+      "median_seconds": 0.049133952999909525,
+      "losses": [
+        2.2828643321990967,
+        2.2828643321990967,
+        2.2828643321990967,
+        2.2828643321990967
+      ],
+      "gradient_norms": [
+        0.9592103362083435,
+        0.9592103362083435,
+        0.9592103362083435,
+        0.9592103362083435
+      ]
+    },
+    {
+      "mode": "rooted",
+      "roots": 16,
+      "loss_pairs": 48,
+      "full_context_tokens": 308,
+      "seconds": [
+        0.045775444003083976,
+        0.045717925000644755,
+        0.04568317400116939,
+        0.04582386399852112
+      ],
+      "median_seconds": 0.045746684501864365,
+      "losses": [
+        2.1873652935028076,
+        2.1873652935028076,
+        2.1873652935028076,
+        2.1873652935028076
+      ],
+      "gradient_norms": [
+        0.714656412601471,
+        0.714656412601471,
+        0.714656412601471,
+        0.714656412601471
+      ]
+    },
+    {
+      "mode": "parallel",
+      "roots": 32,
+      "loss_pairs": 96,
+      "full_context_tokens": 308,
+      "seconds": [
+        0.04873901600149111,
+        0.048674588000722,
+        0.048596887001622235,
+        0.04861033800261794
+      ],
+      "median_seconds": 0.04864246300166997,
+      "losses": [
+        2.05826473236084,
+        2.05826473236084,
+        2.05826473236084,
+        2.05826473236084
+      ],
+      "gradient_norms": [
+        0.7137550711631775,
+        0.7137550711631775,
+        0.7137550711631775,
+        0.7137550711631775
+      ]
+    },
+    {
+      "mode": "rooted",
+      "roots": 32,
+      "loss_pairs": 96,
+      "full_context_tokens": 308,
+      "seconds": [
+        0.04563198599862517,
+        0.04525716900025145,
+        0.04570893500203965,
+        0.045556286997452844
+      ],
+      "median_seconds": 0.045594136498039006,
+      "losses": [
+        1.9653228521347046,
+        1.9653228521347046,
+        1.9653228521347046,
+        1.9653228521347046
+      ],
+      "gradient_norms": [
+        0.5562078952789307,
+        0.5562078952789307,
+        0.5562078952789307,
+        0.5562078952789307
+      ]
+    },
+    {
+      "mode": "parallel",
+      "roots": 64,
+      "loss_pairs": 192,
+      "full_context_tokens": 308,
+      "seconds": [
+        0.04912984200200299,
+        0.04925495199859142,
+        0.049313080999127124,
+        0.049042964001273504
+      ],
+      "median_seconds": 0.049192397000297206,
+      "losses": [
+        2.0527825355529785,
+        2.0527825355529785,
+        2.0527825355529785,
+        2.0527825355529785
+      ],
+      "gradient_norms": [
+        0.5478795766830444,
+        0.5478795766830444,
+        0.5478795766830444,
+        0.5478795766830444
+      ]
+    },
+    {
+      "mode": "rooted",
+      "roots": 64,
+      "loss_pairs": 192,
+      "full_context_tokens": 308,
+      "seconds": [
+        0.045920672000647755,
+        0.045897052998043364,
+        0.046123240997985704,
+        0.04623183900184813
+      ],
+      "median_seconds": 0.04602195649931673,
+      "losses": [
+        1.9739990234375,
+        1.9739990234375,
+        1.9739990234375,
+        1.9739990234375
+      ],
+      "gradient_norms": [
+        0.4222271144390106,
+        0.4222271144390106,
+        0.4222271144390106,
+        0.4222271144390106
+      ]
+    }
+  ],
+  "optimizer_updates": 0,
+  "parameters_bitwise_unchanged": true,
+  "source_sha256": {
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/validate_rooted_rollout.py": "4e2eac3afc3dfba3e8714119b8ed1e7c8be59c5b78a23f055260b74d518e0a6d",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/rooted_rollout.py": "54d11d1f60b2e00d66f72f2ca9b9c86ee26e4c822d83a6186a30263fef39cf33",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/e6_sim.py": "89bff74c8da988b6adbe8e63da82f025b56a5265d3448fd8c9bd4484ac421506"
+  },
+  "caveats": [
+    "Training-feasibility forward/backward only on consumed old training IDs; no study orqualityclaim.",
+    "Rootedteacher-forcedacceptedpath, not fullyonpolicytokenrollout. CachedprefixKV detached forlatersteps; rootretainsitsownprefixforwardgradient.",
+    "HASS alreadyalignstrainingattentioncontexts; thisisfidelity/baselinecontrol andrequiresofficialHASSmaskcomparison beforeanynewmethodclaim."
+  ]
+}

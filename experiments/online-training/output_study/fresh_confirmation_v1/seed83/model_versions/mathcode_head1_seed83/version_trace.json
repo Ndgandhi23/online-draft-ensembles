@@ -1,0 +1,607 @@
+[
+  {
+    "version": 0,
+    "parameter_sha256": "126cd1f3e1942388dc62e8604a231b581653994491ae9e8dce065e378bc22063",
+    "weights_file": "experiments/online-training/results/output_study/fresh_confirmation_v1/seed83/model_versions/mathcode_head1_seed83/version0000.pt"
+  },
+  {
+    "version": 1,
+    "parameter_sha256": "5e61bbef4a44e274a4c1a3214c020a4a9b453cf07b261700aefa0922a28fe7a8",
+    "weights_file": null
+  },
+  {
+    "version": 2,
+    "parameter_sha256": "a4fcde9a23cbd9e1949f90487fd183ac5e63ff59f74a8b3c0538e27a33065219",
+    "weights_file": null
+  },
+  {
+    "version": 3,
+    "parameter_sha256": "3989fe9d86435c222976bd2e1ee1c325442334a315876a339d9a6f8e8dc5d956",
+    "weights_file": null
+  },
+  {
+    "version": 4,
+    "parameter_sha256": "8a429f99a96fea54fdc31e8f555e55c377c7c5534410e3a2f29e392a57e21c5f",
+    "weights_file": null
+  },
+  {
+    "version": 5,
+    "parameter_sha256": "beef77630295eef46131d7f00485a5ffea98c8b0539f7a140d0b8d3c3b1e4384",
+    "weights_file": null
+  },
+  {
+    "version": 6,
+    "parameter_sha256": "cc797472bda9b3321cf91c82a4be9feb39d00534b0f45cc279a820d56edbcf61",
+    "weights_file": null
+  },
+  {
+    "version": 7,
+    "parameter_sha256": "4d1f6e01c6aa990c0a0eef50d4dfb8e32af14d6fb018fc7c56a3d781f5390eb2",
+    "weights_file": null
+  },
+  {
+    "version": 8,
+    "parameter_sha256": "c527ec5fdc87ec7c93231ca4c7a57d001b19ffc0aac95123effdcc714b4bee22",
+    "weights_file": null
+  },
+  {
+    "version": 9,
+    "parameter_sha256": "4ec1edce1ce0f9ebde073e0206ff344459003edd94e65bd9bc0ed941a019bb62",
+    "weights_file": null
+  },
+  {
+    "version": 10,
+    "parameter_sha256": "c285f8b361eb9b4e8dd4d01b0f6928c05b5d0ae7bfa555b675b89b442db9cc02",
+    "weights_file": null
+  },
+  {
+    "version": 11,
+    "parameter_sha256": "c716b7c4ad76af49ef18acf21d5f521013f1dca84a3166efd0e0bb702bb1c4b5",
+    "weights_file": null
+  },
+  {
+    "version": 12,
+    "parameter_sha256": "5abb75af3d9481fed83e1c4b3e7f3c5c590778f985ff725220d48ecda5baf895",
+    "weights_file": null
+  },
+  {
+    "version": 13,
+    "parameter_sha256": "239c1dbc8c64634bba34f896bb0952942ea33d4bb1ab4c821fcb534b7ccd0f17",
+    "weights_file": null
+  },
+  {
+    "version": 14,
+    "parameter_sha256": "d23105ee9ea6d0d283bb1e0d588ded36278155377d5257a41b7b589d9e8fe769",
+    "weights_file": null
+  },
+  {
+    "version": 15,
+    "parameter_sha256": "e5d4906a2183d0a1db6e855a2196f77ef14ecf137f49b1417dba582db4b52527",
+    "weights_file": null
+  },
+  {
+    "version": 16,
+    "parameter_sha256": "94bc59ece29236e801c8542272b8e98c3268d297e8fb95035e4bd8ec3375e7e5",
+    "weights_file": null
+  },
+  {
+    "version": 17,
+    "parameter_sha256": "4d71c9be8ec3f9411aa2779720da8a5ed6388699a2355b4aeb289e78b1acab6c",
+    "weights_file": null
+  },
+  {
+    "version": 18,
+    "parameter_sha256": "fd1f0c320492c83e6d7863ab8a1e5d1ce7c895d59b1312aa1c1534e971aa6348",
+    "weights_file": null
+  },
+  {
+    "version": 19,
+    "parameter_sha256": "4c93a66c5d84ea6e02991cc2fd97f8e6ca203229c14f301f0ec6aa54c4608494",
+    "weights_file": null
+  },
+  {
+    "version": 20,
+    "parameter_sha256": "05212e6af505694e1c7a220822eb07da8960c8e15defb5c564386dd2fabee534",
+    "weights_file": null
+  },
+  {
+    "version": 21,
+    "parameter_sha256": "25131acce0b512d35612b1bcd9c5579c22870437999f4421ebb60d6991151c1f",
+    "weights_file": null
+  },
+  {
+    "version": 22,
+    "parameter_sha256": "25ee384f5638cc85074fd16436e703aca1e38956e05f648070ff986a2e96a7c3",
+    "weights_file": null
+  },
+  {
+    "version": 23,
+    "parameter_sha256": "262263e93aeb8c26376496b3a626261b22182e5422757abac8101a7e5b1c3046",
+    "weights_file": null
+  },
+  {
+    "version": 24,
+    "parameter_sha256": "2ab4214fbb2347dc4f586798c1c77f9365a987ba165f5fa89b5942f31d15b40b",
+    "weights_file": null
+  },
+  {
+    "version": 25,
+    "parameter_sha256": "32fce766f8ef1d76e7cd321ebfeb930fa6dcdc141f02dbbdf2fbacebe2247170",
+    "weights_file": null
+  },
+  {
+    "version": 26,
+    "parameter_sha256": "9035aaaa11bfbc2062af28104a6c35630688c4d20dc709df25722559703ec2e1",
+    "weights_file": null
+  },
+  {
+    "version": 27,
+    "parameter_sha256": "1e34ce3296399fe0136e4c253538f796018a237cb1cc3d67d4e2ac96509f3ac9",
+    "weights_file": null
+  },
+  {
+    "version": 28,
+    "parameter_sha256": "ac5133e29066aefa82f3e6cd7789740e326c5f78000c953f50d35506f1212cae",
+    "weights_file": null
+  },
+  {
+    "version": 29,
+    "parameter_sha256": "867cd23c5fa7eee44c5ef0563a082fc97a2f08aeed033ce2c341f39a4504d20d",
+    "weights_file": null
+  },
+  {
+    "version": 30,
+    "parameter_sha256": "7fc2eeefe1ced826232a664d50c7927846851949a8d1729565d3ff1785282ebb",
+    "weights_file": null
+  },
+  {
+    "version": 31,
+    "parameter_sha256": "48b8abae57168571f83ba1bf93eac072d9241d8c36469825626c035df69074f1",
+    "weights_file": null
+  },
+  {
+    "version": 32,
+    "parameter_sha256": "65f650ba0db0a7819a234a0e42babb979b0bad6211dbe424d4dc83615da8b1d8",
+    "weights_file": null
+  },
+  {
+    "version": 33,
+    "parameter_sha256": "3699e632f0c98f0d49e2062254888e46225def67345dc49c0cd98a2dc4f4fc04",
+    "weights_file": null
+  },
+  {
+    "version": 34,
+    "parameter_sha256": "1bd92f0e1a59903f72a0e8f57a3bf02a3d6bc6406f610c0a67c75f7d563ff602",
+    "weights_file": null
+  },
+  {
+    "version": 35,
+    "parameter_sha256": "c09ad13056f27c33d65e3a93faec6c5c260fbc2fe3bd226ba65066596ec4bcb0",
+    "weights_file": null
+  },
+  {
+    "version": 36,
+    "parameter_sha256": "97ee17dfef93ee15f831a6984c8088e8354cbe6e57a10e337e317a1406b0add0",
+    "weights_file": null
+  },
+  {
+    "version": 37,
+    "parameter_sha256": "186cbb4be205a5830c394d2c832e1a945bc5f929876fa3ada38c4cf7bf76157a",
+    "weights_file": null
+  },
+  {
+    "version": 38,
+    "parameter_sha256": "897330b49ba71997fba41c9fc8b2f3e9b05a5e4697cd001ee77493da02bc02ff",
+    "weights_file": null
+  },
+  {
+    "version": 39,
+    "parameter_sha256": "a57f8cdca1ae02ba386c00862339a1a8278e3eb37f3ab88c89632c97076e3b52",
+    "weights_file": null
+  },
+  {
+    "version": 40,
+    "parameter_sha256": "67ed13fb0e6a93e6f3c17b69ac354d01fa7a7d13adc1ec3abf5ed0cee5dc23d7",
+    "weights_file": "experiments/online-training/results/output_study/fresh_confirmation_v1/seed83/model_versions/mathcode_head1_seed83/version0040.pt"
+  },
+  {
+    "version": 41,
+    "parameter_sha256": "ce69959c379055658ed391d5d0643a699c991c84fdda556cefd1d2d084255c4f",
+    "weights_file": null
+  },
+  {
+    "version": 42,
+    "parameter_sha256": "df60dbc202091c61206ce6cc282e37dfa166c3fce45bd2093c25c3ecacf04923",
+    "weights_file": null
+  },
+  {
+    "version": 43,
+    "parameter_sha256": "57570d1f6fea08fad408c3f9c555507d682a084bff85b70704798c206e88f356",
+    "weights_file": null
+  },
+  {
+    "version": 44,
+    "parameter_sha256": "ee3d46fd0be4eef80af0d18effb291fd1a8f69438adcb642febbacbf5eaa54d4",
+    "weights_file": null
+  },
+  {
+    "version": 45,
+    "parameter_sha256": "b5e0f4c392fd13aa59c388f9c615de33dce99d7a02473e5b0ad33bcd783af604",
+    "weights_file": null
+  },
+  {
+    "version": 46,
+    "parameter_sha256": "6a8970e89d6a3693d2bad5185bb253a22f9e289de4e18eb8ff21aaa96e5d50a4",
+    "weights_file": null
+  },
+  {
+    "version": 47,
+    "parameter_sha256": "89c28a656bb3462b25772afec962be9a86aa9422b913fbb933b3ca80b04c9e5c",
+    "weights_file": null
+  },
+  {
+    "version": 48,
+    "parameter_sha256": "39b26012fd159350998f70d9d6d91442be82587347acba6db74579c01836f9ce",
+    "weights_file": null
+  },
+  {
+    "version": 49,
+    "parameter_sha256": "d95370474a9233f945c2baadd7dda47a9672fc2ba90aa2d5731170de067c8692",
+    "weights_file": null
+  },
+  {
+    "version": 50,
+    "parameter_sha256": "de99f51385bb514322cce7dda2b2159f239462715b1b9576059a96fe727b3cda",
+    "weights_file": null
+  },
+  {
+    "version": 51,
+    "parameter_sha256": "7382e87db1be3b46e0c6d87f357643decfd1590121afa9656cf66318a07e3b52",
+    "weights_file": null
+  },
+  {
+    "version": 52,
+    "parameter_sha256": "48ed212c13b5030f1a342677bff94ec21f5a2f603e2fe846f403f67ecfbe97dd",
+    "weights_file": null
+  },
+  {
+    "version": 53,
+    "parameter_sha256": "2cec4683f5f2f82e38bf043d6e94c112792da2d1462f3a095fc2e805d582a466",
+    "weights_file": null
+  },
+  {
+    "version": 54,
+    "parameter_sha256": "beb05d47a9f81e8e7cab633e4617892444f638b66e63d7765ae84d611f49c185",
+    "weights_file": null
+  },
+  {
+    "version": 55,
+    "parameter_sha256": "37e03125e90b85c5bc148fa1d0b101604f1c5a35dc78ab9de49dc7b258514bc5",
+    "weights_file": null
+  },
+  {
+    "version": 56,
+    "parameter_sha256": "81fe8c90258d132f02bca11a74bcd710c48022f0f60d5841c2106559f8f925ef",
+    "weights_file": null
+  },
+  {
+    "version": 57,
+    "parameter_sha256": "db29f642be186d2b787cec81e9c1f62bdcaab72dca2ddf5036c93100447a6a38",
+    "weights_file": null
+  },
+  {
+    "version": 58,
+    "parameter_sha256": "9b60217f1047ce0fa7edba6f9de86de0b71fd529f0b00abc7990f43ed130faaf",
+    "weights_file": null
+  },
+  {
+    "version": 59,
+    "parameter_sha256": "e55f6882828f630dcac43e23dfb3710b0b08efbddb17cbfe8e01a7d1729c53b3",
+    "weights_file": null
+  },
+  {
+    "version": 60,
+    "parameter_sha256": "05e5c8d33584f13f2ac40191912dc39a2da3d24ee78abb6ed56902f3498089f9",
+    "weights_file": null
+  },
+  {
+    "version": 61,
+    "parameter_sha256": "6c7eaaf495ea9fbbeaf9e7c8b88980e463b3eab0df2c03877349406f25086a98",
+    "weights_file": null
+  },
+  {
+    "version": 62,
+    "parameter_sha256": "20f2a1d57c360ef6a20ed83835be0466eefca0c85b601a6596456a68f905e617",
+    "weights_file": null
+  },
+  {
+    "version": 63,
+    "parameter_sha256": "93d42480920108d972dcaca3ef9a8873f48caff7d0efe6cfc59f2cc04fb6367b",
+    "weights_file": null
+  },
+  {
+    "version": 64,
+    "parameter_sha256": "17ad790784760032166f418dee8beaa525a5ae9a2b8fe52e9367e446fbbe9d49",
+    "weights_file": null
+  },
+  {
+    "version": 65,
+    "parameter_sha256": "55ce03b04cbcb177c29770f166ba9ab747ff5b0ced881d0b35d307377bb96a8c",
+    "weights_file": null
+  },
+  {
+    "version": 66,
+    "parameter_sha256": "6848b785244920d7c79f3a31a0fb1c34f925d9a52a446c1ebc22aab8e3dd8dcf",
+    "weights_file": null
+  },
+  {
+    "version": 67,
+    "parameter_sha256": "43e0922dd9d8e45d102cf8ba96791aae50f9fe5c86fd7d2edb5b21e4b663854b",
+    "weights_file": null
+  },
+  {
+    "version": 68,
+    "parameter_sha256": "d42b3219b54d83ca701473b5fb4b1af33101aaf658910af2e4094fac7d31bc62",
+    "weights_file": null
+  },
+  {
+    "version": 69,
+    "parameter_sha256": "4319b667464123c270baabd4a670356722d422fee00763e23f00a88a92980557",
+    "weights_file": null
+  },
+  {
+    "version": 70,
+    "parameter_sha256": "947636ce31088052ec95691152fae224345a7852d24ab1e403bdcd3863c73772",
+    "weights_file": null
+  },
+  {
+    "version": 71,
+    "parameter_sha256": "4fa6fdd116cb5719ccdb95977591659960c7364f14bbe45e9457462ba13e1fa1",
+    "weights_file": null
+  },
+  {
+    "version": 72,
+    "parameter_sha256": "f153c34ae805f913a86a18707dc5f03bf25ca33227d4529f1f3ccd92078cb9fe",
+    "weights_file": null
+  },
+  {
+    "version": 73,
+    "parameter_sha256": "1e7b97d6188817646fc0adab92eed122f864544275f4339189fda9697febcd45",
+    "weights_file": null
+  },
+  {
+    "version": 74,
+    "parameter_sha256": "55be3ec4893ee42a1fbe9b2c38503e07b2ee8554e723c8283181876b1251e0da",
+    "weights_file": null
+  },
+  {
+    "version": 75,
+    "parameter_sha256": "db3e1949dec061cb3be1e715b13f97bf02cd857547d00a60650a183c80e495d3",
+    "weights_file": null
+  },
+  {
+    "version": 76,
+    "parameter_sha256": "fdb0c14fc1388a91bb88e8039990c8ca0bee5fb5b4a3bf4fe940a804a886bd99",
+    "weights_file": null
+  },
+  {
+    "version": 77,
+    "parameter_sha256": "7cd15179b14eebf4de5a060a63df62fee283d50e75c2362ff0182137d92c031a",
+    "weights_file": null
+  },
+  {
+    "version": 78,
+    "parameter_sha256": "1d413235afa7d27582950b253a45561aefec9eac468a9faf651c091b57285d4d",
+    "weights_file": null
+  },
+  {
+    "version": 79,
+    "parameter_sha256": "bf6d74dbd1dd12566eb73bd0599de6f38b5f5d34936edcef15a9403e13ab64c5",
+    "weights_file": null
+  },
+  {
+    "version": 80,
+    "parameter_sha256": "1b321ebb0529910a615ab06a8c6a693fde3806706a1364f4a2af1e213f13a53c",
+    "weights_file": "experiments/online-training/results/output_study/fresh_confirmation_v1/seed83/model_versions/mathcode_head1_seed83/version0080.pt"
+  },
+  {
+    "version": 81,
+    "parameter_sha256": "b6fc3e7098eb621c0514f730e03a7352c0e23dd8ca070528ad634a9f998e0b86",
+    "weights_file": null
+  },
+  {
+    "version": 82,
+    "parameter_sha256": "2b30b86f034460e54fccd6577804a5fa82942920b7eb1092e37c7d453c9a65d4",
+    "weights_file": null
+  },
+  {
+    "version": 83,
+    "parameter_sha256": "a71eb292a01935d4da8efa37f04e431ecd122f291d5661f67a027d5616e1ee44",
+    "weights_file": null
+  },
+  {
+    "version": 84,
+    "parameter_sha256": "b132c7a63ad90f0dd80217d94f08ebd64a975f0df9b9b4c12ce5adfba276ce9b",
+    "weights_file": null
+  },
+  {
+    "version": 85,
+    "parameter_sha256": "b116eb1405e97ee5b2ecf8a4ea7b083b770b16b182ae38474160be2903b97b71",
+    "weights_file": null
+  },
+  {
+    "version": 86,
+    "parameter_sha256": "1a95567a9419c5300a5cc41304942e75678eb16589536b2c2110514231452db5",
+    "weights_file": null
+  },
+  {
+    "version": 87,
+    "parameter_sha256": "dd15d103761610bd25a48c79d104075f3cd7b08d001ec4c1eb6bc0ca6d46ccfd",
+    "weights_file": null
+  },
+  {
+    "version": 88,
+    "parameter_sha256": "d3bd9ed1d8c9abf60e93aee3dde68563f2c3ab2c6a774cba0681f68198672cdd",
+    "weights_file": null
+  },
+  {
+    "version": 89,
+    "parameter_sha256": "4ba58bec2564fb9644995e3abc5ce244b02d7d2e77344168b4944c066ca8a256",
+    "weights_file": null
+  },
+  {
+    "version": 90,
+    "parameter_sha256": "9f6523f48ffa0144093b81e53449f2b42a6b63c79fe910357a7831ac09022df6",
+    "weights_file": null
+  },
+  {
+    "version": 91,
+    "parameter_sha256": "71acdb65d6a11117b1859b18666c6e49617dee87bfeb6ba60f8e16fd04b327bf",
+    "weights_file": null
+  },
+  {
+    "version": 92,
+    "parameter_sha256": "33f1dba84857c32d9b916d0d80edc6276b731c27db4b7a200f31a1783562479a",
+    "weights_file": null
+  },
+  {
+    "version": 93,
+    "parameter_sha256": "b59c15d502ed9a360b1aa02c1e6a579b2a7785f97c2e805e6b1b6be866683a21",
+    "weights_file": null
+  },
+  {
+    "version": 94,
+    "parameter_sha256": "963ec49a9af154c4c0338d5b9904f1d2ab1f71492611a731c1811ab9368df463",
+    "weights_file": null
+  },
+  {
+    "version": 95,
+    "parameter_sha256": "d154066514008b6dafd788211a33587bca7ea0d200c4237369cf59eff55442f6",
+    "weights_file": null
+  },
+  {
+    "version": 96,
+    "parameter_sha256": "5d815e7fbc635c6c77d31c0b605b8a4f23d45f9b9099329e997bb78164af74c4",
+    "weights_file": null
+  },
+  {
+    "version": 97,
+    "parameter_sha256": "a14aa25916a924031206fbedf2d6ea470ea1d8c0390282a3aa553fb2142f5bb9",
+    "weights_file": null
+  },
+  {
+    "version": 98,
+    "parameter_sha256": "178b8848bf3fa92923f177bdf1aa8705db452b1e0519820c5da08c6583a82871",
+    "weights_file": null
+  },
+  {
+    "version": 99,
+    "parameter_sha256": "c77a29f8c296daaf1356c4904f95b6570e928be2ee2446a670bdbc6867e6aa88",
+    "weights_file": null
+  },
+  {
+    "version": 100,
+    "parameter_sha256": "1b8cbd9e9b2eb56ee3597b6ea711748db57ec118056f959eb25e4dce075262f5",
+    "weights_file": null
+  },
+  {
+    "version": 101,
+    "parameter_sha256": "7402430345bc165bffa029044977bd7cdf1501f96db7ae5c9624667a9f603abf",
+    "weights_file": null
+  },
+  {
+    "version": 102,
+    "parameter_sha256": "b6c228b83013771e148cfee328ac50bd20ffc77a715b886247a22f39a0010ee7",
+    "weights_file": null
+  },
+  {
+    "version": 103,
+    "parameter_sha256": "11263082b1413fc8121013a89d137b7bf8df242756ce6f7d98aac665e8c9adea",
+    "weights_file": null
+  },
+  {
+    "version": 104,
+    "parameter_sha256": "14d4b553d3b97e65a4f53b612922b091d87205227f142abc7f0a6afcc4a03892",
+    "weights_file": null
+  },
+  {
+    "version": 105,
+    "parameter_sha256": "c8a3b4f4862bcdcd6819a615a2bf4eb6df64eb23a93e34895d9aacc5148ae29f",
+    "weights_file": null
+  },
+  {
+    "version": 106,
+    "parameter_sha256": "77b812da6c214bbf566c870d346d496594229fe3875eb886e75cf983d781792e",
+    "weights_file": null
+  },
+  {
+    "version": 107,
+    "parameter_sha256": "066832b6601dd4022218474968ffdb740725339530df730f0843d1681062a900",
+    "weights_file": null
+  },
+  {
+    "version": 108,
+    "parameter_sha256": "af5e96b2781e1aa879c05f570fadd7eac54553d4b0606397a56e191c83ee8729",
+    "weights_file": null
+  },
+  {
+    "version": 109,
+    "parameter_sha256": "2092d938d616ebcfd133d21b8a9d559bf504fc67a3a4fa075898a463ff80cf78",
+    "weights_file": null
+  },
+  {
+    "version": 110,
+    "parameter_sha256": "096138da96197b6798d2464bbff3ca722136858bbd9b1196d1e463e8ebe19a97",
+    "weights_file": null
+  },
+  {
+    "version": 111,
+    "parameter_sha256": "bae0df34c4bd7fa266502a22960ce6e6f596c6d3fcbdecadb50834c701b6aa38",
+    "weights_file": null
+  },
+  {
+    "version": 112,
+    "parameter_sha256": "0e6d03fbd6ba0c26387a21823f69ca576d17ec5a85f1aa71bbd89f42d32ac776",
+    "weights_file": null
+  },
+  {
+    "version": 113,
+    "parameter_sha256": "4813d6c691b781e7cedf86b0127d47575b150d195fe86da9f08926318d7383a4",
+    "weights_file": null
+  },
+  {
+    "version": 114,
+    "parameter_sha256": "062af37f410d3534709be31ea9c1acf9a7de6b9831359d78c6cfbdba269720a7",
+    "weights_file": null
+  },
+  {
+    "version": 115,
+    "parameter_sha256": "61145578b1d7bf0e1641859a2c340edf83c49b8e0aa31b51f95e08340c7f50d8",
+    "weights_file": null
+  },
+  {
+    "version": 116,
+    "parameter_sha256": "38aff740e918e586abe376ee78c7515d182db010be5e1e6504f3fc408a80c899",
+    "weights_file": null
+  },
+  {
+    "version": 117,
+    "parameter_sha256": "6e166dba4c2ed1a1370dde92693d6af99f70869f8369b99969ca73d2d0c046cf",
+    "weights_file": null
+  },
+  {
+    "version": 118,
+    "parameter_sha256": "4400168d849587a881075ec70ac3882446f4d18fd33f244c4a42c2ea20beef9b",
+    "weights_file": null
+  },
+  {
+    "version": 119,
+    "parameter_sha256": "39d1d4fa8b97ee74e5cae4f8ffed95d2c100ea6c571077eb646556784b5dd8ef",
+    "weights_file": null
+  },
+  {
+    "version": 120,
+    "parameter_sha256": "9430640cf99c56edaaeac3132a9ee501290601d01b320ef81516a66539252d2d",
+    "weights_file": "experiments/online-training/results/output_study/fresh_confirmation_v1/seed83/model_versions/mathcode_head1_seed83/version0120.pt"
+  }
+]

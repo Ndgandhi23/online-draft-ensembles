@@ -1,0 +1,863 @@
+{
+  "passed": false,
+  "optimizer_steps": 0,
+  "manifest_sha256": "9f42d9bfc66f60f7b6be7dfb3f27d8c09675905871e8d38d9925d68b2030ab15",
+  "rows": [
+    {
+      "prompt_id": "modern_math",
+      "prompt_tokens": 25,
+      "useful_tokens": 52,
+      "raw_tokens": 55,
+      "raw_output_exact": true,
+      "target_greedy_useful_prefix_exact": true,
+      "all_depth_known_label_counts": [
+        52,
+        52,
+        52
+      ],
+      "zero_accepted_extension_cycles": 1,
+      "verification_cycles": 14,
+      "original_target_forwards": 15,
+      "collector_target_forwards": 15,
+      "no_extra_collector_target_forwards": true,
+      "original_generation_seconds": 1.4458871589995397,
+      "captured_generation_seconds": 0.9049864620028529,
+      "target_greedy_diagnostic_seconds": 2.1609671660007734,
+      "capture_only_seconds": 0.04136800701235188,
+      "capture_sync_wait_seconds": 0.00037113700091140345,
+      "compact_tensor_bytes": 8805852,
+      "temporary_full_logit_bytes": 31602688,
+      "original_peak_gpu_allocated_bytes": 9198523904,
+      "collector_peak_gpu_allocated_bytes": 9200003584,
+      "compact_file": "experiments/online-training/modern_trace/feasibility_v1/modern_math_compact.pt",
+      "compact_file_sha256": "2b0cc085f2427cc33ca93cfef892d9babf380896f81f777bfb2d669d6d533397",
+      "generator_source": {
+        "original_sha256": "7204d961f0d59bcf7f4d8c68676c95aa397c5dc4abbdcb44459b3466f5c9cf08",
+        "captured_sha256": "e9c82e537252ad0848b7b638517e51bc80ce86714f9eb6b83f0dc3ee13df5b22",
+        "upstream_modified": false
+      },
+      "capture_stop_reason": "eos",
+      "captured_input_token_ids": [
+        151644,
+        872,
+        198,
+        3838,
+        374,
+        220,
+        16,
+        22,
+        5519,
+        220,
+        17,
+        23,
+        30,
+        81917,
+        26753,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198,
+        151667,
+        271,
+        151668,
+        271,
+        16,
+        22,
+        5519,
+        220,
+        17,
+        23,
+        16819,
+        220,
+        19,
+        20,
+        13,
+        2303,
+        334,
+        69769,
+        66963,
+        2303,
+        16,
+        22,
+        488,
+        220,
+        17,
+        23,
+        284,
+        320,
+        16,
+        15,
+        488,
+        220,
+        22,
+        8,
+        488,
+        320,
+        17,
+        15,
+        488,
+        220,
+        23,
+        8,
+        284,
+        220,
+        18,
+        15,
+        488,
+        220,
+        16,
+        20,
+        284,
+        220,
+        19,
+        20,
+        13,
+        151645
+      ]
+    },
+    {
+      "prompt_id": "modern_code",
+      "prompt_tokens": 24,
+      "useful_tokens": 64,
+      "raw_tokens": 70,
+      "raw_output_exact": true,
+      "target_greedy_useful_prefix_exact": true,
+      "all_depth_known_label_counts": [
+        64,
+        64,
+        64
+      ],
+      "zero_accepted_extension_cycles": 0,
+      "verification_cycles": 16,
+      "original_target_forwards": 17,
+      "collector_target_forwards": 17,
+      "no_extra_collector_target_forwards": true,
+      "original_generation_seconds": 0.9977831180003705,
+      "captured_generation_seconds": 1.0523770090003381,
+      "target_greedy_diagnostic_seconds": 3.213598454000021,
+      "capture_only_seconds": 0.036947505999705754,
+      "capture_sync_wait_seconds": 0.00038647899782517925,
+      "compact_tensor_bytes": 10612480,
+      "temporary_full_logit_bytes": 38895616,
+      "original_peak_gpu_allocated_bytes": 9274229760,
+      "collector_peak_gpu_allocated_bytes": 9275684864,
+      "compact_file": "experiments/online-training/modern_trace/feasibility_v1/modern_code_compact.pt",
+      "compact_file_sha256": "b641e2a8021914b63cfbf1e3bd07716fe749a05c98a3e98812d876735bdd76da",
+      "generator_source": {
+        "original_sha256": "7204d961f0d59bcf7f4d8c68676c95aa397c5dc4abbdcb44459b3466f5c9cf08",
+        "captured_sha256": "e9c82e537252ad0848b7b638517e51bc80ce86714f9eb6b83f0dc3ee13df5b22",
+        "upstream_modified": false
+      },
+      "capture_stop_reason": "cap",
+      "captured_input_token_ids": [
+        151644,
+        872,
+        198,
+        7985,
+        264,
+        13027,
+        729,
+        429,
+        4675,
+        279,
+        9334,
+        315,
+        458,
+        7546,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198,
+        151667,
+        271,
+        151668,
+        271,
+        8420,
+        594,
+        264,
+        4285,
+        13027,
+        729,
+        429,
+        4675,
+        279,
+        9334,
+        315,
+        458,
+        7546,
+        1447,
+        73594,
+        12669,
+        198,
+        750,
+        9334,
+        1445,
+        982,
+        262,
+        470,
+        308,
+        353,
+        308,
+        198,
+        13874,
+        19324,
+        14374,
+        13383,
+        10431,
+        510,
+        73594,
+        12669,
+        198,
+        1350,
+        86344,
+        7,
+        20,
+        593,
+        220,
+        671,
+        9258,
+        25,
+        220,
+        17,
+        20,
+        198,
+        1350,
+        86344,
+        4080,
+        18,
+        593,
+        671,
+        9258,
+        25,
+        220,
+        24,
+        198,
+        1350,
+        86344,
+        7,
+        15
+      ]
+    }
+  ],
+  "data_source": "Only official prefill plus committed verifier-tree states/logits; full-teacher passes diagnostic ONLY.",
+  "original_source_unchanged": true,
+  "full_teacher_reference_never_supplies_training_data": true,
+  "load_seconds": 12.694207521999488,
+  "gpu": "NVIDIA RTX A5000",
+  "mapping": {
+    "target_vocab": 151936,
+    "draft_vocab": 32000,
+    "ordered_columns_exact": true,
+    "d2t_is_offset_not_direct_id": true
+  },
+  "rope_correction": {
+    "shipped_training_base": 10000,
+    "deployed_config_base": 1000000,
+    "parameter_free": true
+  },
+  "compact_dense_parity": [
+    {
+      "prompt_id": "modern_math",
+      "state": "checkpoint_zero_B",
+      "loss_dense": 2.73107647895813,
+      "loss_compact": 2.73107647895813,
+      "loss_exact": true,
+      "all_lora_gradients_exact": true,
+      "gradients": [
+        {
+          "name": "midlayer.self_attn.q_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "midlayer.self_attn.q_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 1.2504017353057861
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.8098622560501099
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.22942619025707245
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.32079124450683594
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.5932663083076477
+        },
+        {
+          "name": "midlayer.mlp.up_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "midlayer.mlp.up_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.6789692044258118
+        },
+        {
+          "name": "midlayer.mlp.down_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "midlayer.mlp.down_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.6008536219596863
+        },
+        {
+          "name": "fc.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "fc.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 3.099261999130249
+        }
+      ],
+      "dense_info": {
+        "losses": [
+          0.6489367485046387,
+          1.3043667078018188,
+          1.62288498878479
+        ],
+        "active_counts": [
+          51,
+          51,
+          51
+        ],
+        "response_known_counts": [
+          52,
+          52,
+          52
+        ]
+      },
+      "compact_info": {
+        "losses": [
+          0.6489367485046387,
+          1.3043667078018188,
+          1.62288498878479
+        ],
+        "active_counts": [
+          51,
+          51,
+          51
+        ],
+        "response_known_counts": [
+          52,
+          52,
+          52
+        ],
+        "full_batch_sequence_denominator": 77,
+        "no_feature_regression": true
+      }
+    },
+    {
+      "prompt_id": "modern_math",
+      "state": "diagnostic_nonzero_B",
+      "loss_dense": 2.730736255645752,
+      "loss_compact": 2.730736255645752,
+      "loss_exact": true,
+      "all_lora_gradients_exact": true,
+      "gradients": [
+        {
+          "name": "midlayer.self_attn.q_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0066691115498542786
+        },
+        {
+          "name": "midlayer.self_attn.q_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 1.2495605945587158
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.005545697640627623
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.809437096118927
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.001581843476742506
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.2292327731847763
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0016578106442466378
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.3206325173377991
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.002062208717688918
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.593187689781189
+        },
+        {
+          "name": "midlayer.mlp.up_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.00414846558123827
+        },
+        {
+          "name": "midlayer.mlp.up_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.6785862445831299
+        },
+        {
+          "name": "midlayer.mlp.down_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.005425421055406332
+        },
+        {
+          "name": "midlayer.mlp.down_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.6007175445556641
+        },
+        {
+          "name": "fc.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.026063181459903717
+        },
+        {
+          "name": "fc.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 3.0974745750427246
+        }
+      ],
+      "dense_info": {
+        "losses": [
+          0.6487718820571899,
+          1.3042924404144287,
+          1.6227037906646729
+        ],
+        "active_counts": [
+          51,
+          51,
+          51
+        ],
+        "response_known_counts": [
+          52,
+          52,
+          52
+        ]
+      },
+      "compact_info": {
+        "losses": [
+          0.6487718820571899,
+          1.3042924404144287,
+          1.6227037906646729
+        ],
+        "active_counts": [
+          51,
+          51,
+          51
+        ],
+        "response_known_counts": [
+          52,
+          52,
+          52
+        ],
+        "full_batch_sequence_denominator": 77,
+        "no_feature_regression": true
+      }
+    },
+    {
+      "prompt_id": "modern_code",
+      "state": "checkpoint_zero_B",
+      "loss_dense": 2.0941925048828125,
+      "loss_compact": 2.0941925048828125,
+      "loss_exact": true,
+      "all_lora_gradients_exact": true,
+      "gradients": [
+        {
+          "name": "midlayer.self_attn.q_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "midlayer.self_attn.q_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.772670328617096
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.5389766097068787
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.17611682415008545
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.2861940562725067
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.45275750756263733
+        },
+        {
+          "name": "midlayer.mlp.up_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "midlayer.mlp.up_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.5608336329460144
+        },
+        {
+          "name": "midlayer.mlp.down_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "midlayer.mlp.down_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.48325636982917786
+        },
+        {
+          "name": "fc.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0
+        },
+        {
+          "name": "fc.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 2.572420120239258
+        }
+      ],
+      "dense_info": {
+        "losses": [
+          0.5336059331893921,
+          0.9304218292236328,
+          1.275389313697815
+        ],
+        "active_counts": [
+          61,
+          61,
+          61
+        ],
+        "response_known_counts": [
+          64,
+          64,
+          64
+        ]
+      },
+      "compact_info": {
+        "losses": [
+          0.5336059331893921,
+          0.9304218292236328,
+          1.275389313697815
+        ],
+        "active_counts": [
+          61,
+          61,
+          61
+        ],
+        "response_known_counts": [
+          64,
+          64,
+          64
+        ],
+        "full_batch_sequence_denominator": 88,
+        "no_feature_regression": true
+      }
+    },
+    {
+      "prompt_id": "modern_code",
+      "state": "diagnostic_nonzero_B",
+      "loss_dense": 2.094048500061035,
+      "loss_compact": 2.094048500061035,
+      "loss_exact": true,
+      "all_lora_gradients_exact": true,
+      "gradients": [
+        {
+          "name": "midlayer.self_attn.q_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.004737125709652901
+        },
+        {
+          "name": "midlayer.self_attn.q_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.7725551724433899
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.004082877188920975
+        },
+        {
+          "name": "midlayer.self_attn.k_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.5389566421508789
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0011512573109939694
+        },
+        {
+          "name": "midlayer.self_attn.v_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.17610466480255127
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.0015462167793884873
+        },
+        {
+          "name": "midlayer.self_attn.o_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.2862079441547394
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.002044784603640437
+        },
+        {
+          "name": "midlayer.mlp.gate_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.4528051018714905
+        },
+        {
+          "name": "midlayer.mlp.up_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.003018768271431327
+        },
+        {
+          "name": "midlayer.mlp.up_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.5608372688293457
+        },
+        {
+          "name": "midlayer.mlp.down_proj.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.00451818760484457
+        },
+        {
+          "name": "midlayer.mlp.down_proj.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.4832049608230591
+        },
+        {
+          "name": "fc.A",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 0.022551868110895157
+        },
+        {
+          "name": "fc.B",
+          "exact": true,
+          "max_absolute": 0.0,
+          "norm": 2.572296380996704
+        }
+      ],
+      "dense_info": {
+        "losses": [
+          0.5334984064102173,
+          0.9303687810897827,
+          1.2753986120224
+        ],
+        "active_counts": [
+          61,
+          61,
+          61
+        ],
+        "response_known_counts": [
+          64,
+          64,
+          64
+        ]
+      },
+      "compact_info": {
+        "losses": [
+          0.5334984064102173,
+          0.9303687810897827,
+          1.2753986120224
+        ],
+        "active_counts": [
+          61,
+          61,
+          61
+        ],
+        "response_known_counts": [
+          64,
+          64,
+          64
+        ],
+        "full_batch_sequence_denominator": 88,
+        "no_feature_regression": true
+      }
+    }
+  ],
+  "no_optimizer_created_or_steps": true,
+  "full_teacher_diagnostics": [
+    {
+      "prompt_id": "modern_math",
+      "aux": {
+        "allclose": false,
+        "rtol": 0.0002,
+        "atol": 0.0002,
+        "max_absolute": 0.013671875,
+        "relative_l2": 1.153032258116582e-06,
+        "mismatch_count": 3,
+        "elements": 473088
+      },
+      "logits": {
+        "allclose": true,
+        "rtol": 0.0002,
+        "atol": 0.0002,
+        "max_absolute": 8.296966552734375e-05,
+        "relative_l2": 1.5579337286908412e-06,
+        "mismatch_count": 0,
+        "elements": 7900672
+      },
+      "diagnostic_seconds": 0.11867160700057866,
+      "reference_used_for_training": false
+    }
+  ],
+  "failure": {
+    "type": "AssertionError",
+    "message": "strict full-teacher diagnostic allclose failed; stop without tolerance relaxation or training-data replacement",
+    "traceback": "Traceback (most recent call last):\n  File \"/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_trace/feasibility.py\", line 179, in main\n    raise AssertionError('strict full-teacher diagnostic allclose failed; stop without tolerance relaxation or training-data replacement')\nAssertionError: strict full-teacher diagnostic allclose failed; stop without tolerance relaxation or training-data replacement\n"
+  }
+}

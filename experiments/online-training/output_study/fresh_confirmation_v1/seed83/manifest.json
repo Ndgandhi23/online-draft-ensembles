@@ -1,0 +1,1233 @@
+{
+  "config": {
+    "output_dir": "experiments/online-training/results/output_study/fresh_confirmation_v1/seed83",
+    "requests": 120,
+    "locked_plan": "experiments/online-training/results/output_study/fresh_confirmation_v1/locked_plan.json",
+    "smoke_requests": null,
+    "seed": 83,
+    "max_length": 512,
+    "starts": 32,
+    "dev_every": 40
+  },
+  "locked_plan_sha256": "3d8170d198fc76f5e2f152cd6b5f9cc9b9e514342bf08720c2b9c2253fe6e5e9",
+  "arm_order": {
+    "mathsql": [
+      "output4",
+      "head2",
+      "head1"
+    ],
+    "mathcode": [
+      "head1",
+      "output4",
+      "head2"
+    ]
+  },
+  "teacher_projection_sha256": "1ef05a6bec3c7d38a50474bb3cf64402f91cab756e36ef27c2d80c1d969e5c61",
+  "command": [
+    "/common/home/djk255/miniforge3/envs/cudaPy/bin/python",
+    "experiments/online-training/run_output_confirmation.py",
+    "--output-dir",
+    "experiments/online-training/results/output_study/fresh_confirmation_v1/seed83",
+    "--locked-plan",
+    "experiments/online-training/results/output_study/fresh_confirmation_v1/locked_plan.json",
+    "--requests",
+    "120",
+    "--seed",
+    "83",
+    "--max-length",
+    "512",
+    "--starts",
+    "32",
+    "--dev-every",
+    "40"
+  ],
+  "checkpoint": "T1k12/e9_T1_12k.pt",
+  "checkpoint_sha256": "4a70173b56fc0cbac91d3f14387f333261051e5d7c3fb8b387d54d8263b4164e",
+  "source_sha256": {
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/run_output_confirmation.py": "2a581880cdfa1d4ccc7e53dda2cc494aae40eb3d8147807fc7c1615e5d0d1ec2",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/prepare_output_confirmation.py": "9493ea8fa54e833b8690923f14d64fb905e82b2f21ab49a6d8d321cdecb240e8",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/analyze_output_confirmation.py": "59356d5f6f5a61d4ec45d1f3c8c25d4356cae233590159c9484a75fed0227732",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/test_output_confirmation.py": "f630e72ed30ee8e5886612f9f3ee305629292e679fa5c200e9758964d94f4e9b",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/results/output_study/PREREG_FRESH_CONFIRMATION.md": "670d95f1ee9bb70d48d9acda47faea03e39ea4fff0e38c46adfb327dfe8d563a",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/output_study.py": "fe76e035100772565ed8b1311eb5bf46032b203202c741cde9d1f9898b3ec2c0",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/loss_study.py": "25e4acf0f61147aee0eef3ad23c1a80b32f52efbfb543993928ce1ecffad84dc",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/optimizer_study.py": "7048ee54a7cbd0b5fcde2d3fefb880d8fa7f8344c145d7e404b9115b48480b1c",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/rollout.py": "41e9ee06b4d9a584accee0b794376ab24b8efe752aa893bdfb33e5cf7334b12c",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/e3_views.py": "f3f6d9cea281425357de01c230fb14a6b0a8202b9e8913c9a4b6f6f560fa43e5",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/e6_sim.py": "89bff74c8da988b6adbe8e63da82f025b56a5265d3448fd8c9bd4484ac421506",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/e11_lora.py": "e8cd696bd504401618e203f0b070a6fae9515f5bbbe17f6171de49239cc49640",
+    "/common/home/djk255/Desktop/online-draft-ensembles/experiments/MoEficationSetUp/code/moe.py": "e67a0f03753b54f077c9986c9fb7ecc85828cf0f6b9be4cd25952e7cbf31d09c"
+  },
+  "streams": {
+    "mathsql": [
+      [
+        "gsm_train11",
+        686
+      ],
+      [
+        "gsm_train11",
+        576
+      ],
+      [
+        "gsm_train11",
+        491
+      ],
+      [
+        "gsm_train11",
+        317
+      ],
+      [
+        "gsm_train11",
+        332
+      ],
+      [
+        "gsm_train11",
+        489
+      ],
+      [
+        "gsm_train11",
+        352
+      ],
+      [
+        "gsm_train11",
+        34
+      ],
+      [
+        "gsm_train11",
+        229
+      ],
+      [
+        "gsm_train11",
+        538
+      ],
+      [
+        "gsm_train11",
+        863
+      ],
+      [
+        "gsm_train11",
+        470
+      ],
+      [
+        "gsm_train11",
+        355
+      ],
+      [
+        "gsm_train11",
+        867
+      ],
+      [
+        "gsm_train11",
+        521
+      ],
+      [
+        "gsm_train11",
+        46
+      ],
+      [
+        "gsm_train11",
+        171
+      ],
+      [
+        "gsm_train11",
+        514
+      ],
+      [
+        "gsm_train11",
+        135
+      ],
+      [
+        "gsm_train11",
+        197
+      ],
+      [
+        "gsm_train11",
+        77
+      ],
+      [
+        "gsm_train11",
+        665
+      ],
+      [
+        "gsm_train11",
+        752
+      ],
+      [
+        "gsm_train11",
+        161
+      ],
+      [
+        "gsm_train11",
+        508
+      ],
+      [
+        "gsm_train11",
+        42
+      ],
+      [
+        "gsm_train11",
+        411
+      ],
+      [
+        "gsm_train11",
+        17
+      ],
+      [
+        "gsm_train11",
+        755
+      ],
+      [
+        "gsm_train11",
+        112
+      ],
+      [
+        "gsm_train11",
+        159
+      ],
+      [
+        "gsm_train11",
+        593
+      ],
+      [
+        "gsm_train11",
+        716
+      ],
+      [
+        "gsm_train11",
+        872
+      ],
+      [
+        "gsm_train11",
+        833
+      ],
+      [
+        "gsm_train11",
+        478
+      ],
+      [
+        "gsm_train11",
+        348
+      ],
+      [
+        "gsm_train11",
+        294
+      ],
+      [
+        "gsm_train11",
+        80
+      ],
+      [
+        "gsm_train11",
+        242
+      ],
+      [
+        "spider_train11",
+        188
+      ],
+      [
+        "spider_train11",
+        11
+      ],
+      [
+        "spider_train11",
+        112
+      ],
+      [
+        "spider_train11",
+        131
+      ],
+      [
+        "spider_train11",
+        499
+      ],
+      [
+        "spider_train11",
+        877
+      ],
+      [
+        "spider_train11",
+        416
+      ],
+      [
+        "spider_train11",
+        586
+      ],
+      [
+        "spider_train11",
+        269
+      ],
+      [
+        "spider_train11",
+        7
+      ],
+      [
+        "spider_train11",
+        560
+      ],
+      [
+        "spider_train11",
+        149
+      ],
+      [
+        "spider_train11",
+        467
+      ],
+      [
+        "spider_train11",
+        631
+      ],
+      [
+        "spider_train11",
+        659
+      ],
+      [
+        "spider_train11",
+        601
+      ],
+      [
+        "spider_train11",
+        331
+      ],
+      [
+        "spider_train11",
+        319
+      ],
+      [
+        "spider_train11",
+        637
+      ],
+      [
+        "spider_train11",
+        354
+      ],
+      [
+        "spider_train11",
+        235
+      ],
+      [
+        "spider_train11",
+        395
+      ],
+      [
+        "spider_train11",
+        786
+      ],
+      [
+        "spider_train11",
+        98
+      ],
+      [
+        "spider_train11",
+        449
+      ],
+      [
+        "spider_train11",
+        857
+      ],
+      [
+        "spider_train11",
+        820
+      ],
+      [
+        "spider_train11",
+        55
+      ],
+      [
+        "spider_train11",
+        47
+      ],
+      [
+        "spider_train11",
+        301
+      ],
+      [
+        "spider_train11",
+        649
+      ],
+      [
+        "spider_train11",
+        154
+      ],
+      [
+        "spider_train11",
+        532
+      ],
+      [
+        "spider_train11",
+        826
+      ],
+      [
+        "spider_train11",
+        119
+      ],
+      [
+        "spider_train11",
+        576
+      ],
+      [
+        "spider_train11",
+        780
+      ],
+      [
+        "spider_train11",
+        143
+      ],
+      [
+        "spider_train11",
+        247
+      ],
+      [
+        "spider_train11",
+        327
+      ],
+      [
+        "gsm_train11",
+        802
+      ],
+      [
+        "gsm_train11",
+        346
+      ],
+      [
+        "gsm_train11",
+        370
+      ],
+      [
+        "gsm_train11",
+        61
+      ],
+      [
+        "gsm_train11",
+        705
+      ],
+      [
+        "gsm_train11",
+        579
+      ],
+      [
+        "gsm_train11",
+        132
+      ],
+      [
+        "gsm_train11",
+        134
+      ],
+      [
+        "gsm_train11",
+        414
+      ],
+      [
+        "gsm_train11",
+        856
+      ],
+      [
+        "gsm_train11",
+        369
+      ],
+      [
+        "gsm_train11",
+        692
+      ],
+      [
+        "gsm_train11",
+        720
+      ],
+      [
+        "gsm_train11",
+        634
+      ],
+      [
+        "gsm_train11",
+        168
+      ],
+      [
+        "gsm_train11",
+        86
+      ],
+      [
+        "gsm_train11",
+        97
+      ],
+      [
+        "gsm_train11",
+        600
+      ],
+      [
+        "gsm_train11",
+        63
+      ],
+      [
+        "gsm_train11",
+        447
+      ],
+      [
+        "gsm_train11",
+        476
+      ],
+      [
+        "gsm_train11",
+        373
+      ],
+      [
+        "gsm_train11",
+        149
+      ],
+      [
+        "gsm_train11",
+        325
+      ],
+      [
+        "gsm_train11",
+        339
+      ],
+      [
+        "gsm_train11",
+        271
+      ],
+      [
+        "gsm_train11",
+        537
+      ],
+      [
+        "gsm_train11",
+        713
+      ],
+      [
+        "gsm_train11",
+        804
+      ],
+      [
+        "gsm_train11",
+        217
+      ],
+      [
+        "gsm_train11",
+        674
+      ],
+      [
+        "gsm_train11",
+        899
+      ],
+      [
+        "gsm_train11",
+        535
+      ],
+      [
+        "gsm_train11",
+        38
+      ],
+      [
+        "gsm_train11",
+        285
+      ],
+      [
+        "gsm_train11",
+        464
+      ],
+      [
+        "gsm_train11",
+        495
+      ],
+      [
+        "gsm_train11",
+        828
+      ],
+      [
+        "gsm_train11",
+        40
+      ],
+      [
+        "gsm_train11",
+        836
+      ]
+    ],
+    "mathcode": [
+      [
+        "gsm_train11",
+        686
+      ],
+      [
+        "gsm_train11",
+        576
+      ],
+      [
+        "gsm_train11",
+        491
+      ],
+      [
+        "gsm_train11",
+        317
+      ],
+      [
+        "gsm_train11",
+        332
+      ],
+      [
+        "gsm_train11",
+        489
+      ],
+      [
+        "gsm_train11",
+        352
+      ],
+      [
+        "gsm_train11",
+        34
+      ],
+      [
+        "gsm_train11",
+        229
+      ],
+      [
+        "gsm_train11",
+        538
+      ],
+      [
+        "gsm_train11",
+        863
+      ],
+      [
+        "gsm_train11",
+        470
+      ],
+      [
+        "gsm_train11",
+        355
+      ],
+      [
+        "gsm_train11",
+        867
+      ],
+      [
+        "gsm_train11",
+        521
+      ],
+      [
+        "gsm_train11",
+        46
+      ],
+      [
+        "gsm_train11",
+        171
+      ],
+      [
+        "gsm_train11",
+        514
+      ],
+      [
+        "gsm_train11",
+        135
+      ],
+      [
+        "gsm_train11",
+        197
+      ],
+      [
+        "gsm_train11",
+        77
+      ],
+      [
+        "gsm_train11",
+        665
+      ],
+      [
+        "gsm_train11",
+        752
+      ],
+      [
+        "gsm_train11",
+        161
+      ],
+      [
+        "gsm_train11",
+        508
+      ],
+      [
+        "gsm_train11",
+        42
+      ],
+      [
+        "gsm_train11",
+        411
+      ],
+      [
+        "gsm_train11",
+        17
+      ],
+      [
+        "gsm_train11",
+        755
+      ],
+      [
+        "gsm_train11",
+        112
+      ],
+      [
+        "gsm_train11",
+        159
+      ],
+      [
+        "gsm_train11",
+        593
+      ],
+      [
+        "gsm_train11",
+        716
+      ],
+      [
+        "gsm_train11",
+        872
+      ],
+      [
+        "gsm_train11",
+        833
+      ],
+      [
+        "gsm_train11",
+        478
+      ],
+      [
+        "gsm_train11",
+        348
+      ],
+      [
+        "gsm_train11",
+        294
+      ],
+      [
+        "gsm_train11",
+        80
+      ],
+      [
+        "gsm_train11",
+        242
+      ],
+      [
+        "code_train11",
+        39
+      ],
+      [
+        "code_train11",
+        519
+      ],
+      [
+        "code_train11",
+        317
+      ],
+      [
+        "code_train11",
+        289
+      ],
+      [
+        "code_train11",
+        615
+      ],
+      [
+        "code_train11",
+        224
+      ],
+      [
+        "code_train11",
+        787
+      ],
+      [
+        "code_train11",
+        666
+      ],
+      [
+        "code_train11",
+        476
+      ],
+      [
+        "code_train11",
+        555
+      ],
+      [
+        "code_train11",
+        728
+      ],
+      [
+        "code_train11",
+        719
+      ],
+      [
+        "code_train11",
+        431
+      ],
+      [
+        "code_train11",
+        554
+      ],
+      [
+        "code_train11",
+        191
+      ],
+      [
+        "code_train11",
+        142
+      ],
+      [
+        "code_train11",
+        483
+      ],
+      [
+        "code_train11",
+        660
+      ],
+      [
+        "code_train11",
+        661
+      ],
+      [
+        "code_train11",
+        407
+      ],
+      [
+        "code_train11",
+        837
+      ],
+      [
+        "code_train11",
+        818
+      ],
+      [
+        "code_train11",
+        72
+      ],
+      [
+        "code_train11",
+        354
+      ],
+      [
+        "code_train11",
+        490
+      ],
+      [
+        "code_train11",
+        886
+      ],
+      [
+        "code_train11",
+        762
+      ],
+      [
+        "code_train11",
+        19
+      ],
+      [
+        "code_train11",
+        800
+      ],
+      [
+        "code_train11",
+        186
+      ],
+      [
+        "code_train11",
+        810
+      ],
+      [
+        "code_train11",
+        168
+      ],
+      [
+        "code_train11",
+        613
+      ],
+      [
+        "code_train11",
+        173
+      ],
+      [
+        "code_train11",
+        143
+      ],
+      [
+        "code_train11",
+        617
+      ],
+      [
+        "code_train11",
+        712
+      ],
+      [
+        "code_train11",
+        378
+      ],
+      [
+        "code_train11",
+        4
+      ],
+      [
+        "code_train11",
+        116
+      ],
+      [
+        "gsm_train11",
+        802
+      ],
+      [
+        "gsm_train11",
+        346
+      ],
+      [
+        "gsm_train11",
+        370
+      ],
+      [
+        "gsm_train11",
+        61
+      ],
+      [
+        "gsm_train11",
+        705
+      ],
+      [
+        "gsm_train11",
+        579
+      ],
+      [
+        "gsm_train11",
+        132
+      ],
+      [
+        "gsm_train11",
+        134
+      ],
+      [
+        "gsm_train11",
+        414
+      ],
+      [
+        "gsm_train11",
+        856
+      ],
+      [
+        "gsm_train11",
+        369
+      ],
+      [
+        "gsm_train11",
+        692
+      ],
+      [
+        "gsm_train11",
+        720
+      ],
+      [
+        "gsm_train11",
+        634
+      ],
+      [
+        "gsm_train11",
+        168
+      ],
+      [
+        "gsm_train11",
+        86
+      ],
+      [
+        "gsm_train11",
+        97
+      ],
+      [
+        "gsm_train11",
+        600
+      ],
+      [
+        "gsm_train11",
+        63
+      ],
+      [
+        "gsm_train11",
+        447
+      ],
+      [
+        "gsm_train11",
+        476
+      ],
+      [
+        "gsm_train11",
+        373
+      ],
+      [
+        "gsm_train11",
+        149
+      ],
+      [
+        "gsm_train11",
+        325
+      ],
+      [
+        "gsm_train11",
+        339
+      ],
+      [
+        "gsm_train11",
+        271
+      ],
+      [
+        "gsm_train11",
+        537
+      ],
+      [
+        "gsm_train11",
+        713
+      ],
+      [
+        "gsm_train11",
+        804
+      ],
+      [
+        "gsm_train11",
+        217
+      ],
+      [
+        "gsm_train11",
+        674
+      ],
+      [
+        "gsm_train11",
+        899
+      ],
+      [
+        "gsm_train11",
+        535
+      ],
+      [
+        "gsm_train11",
+        38
+      ],
+      [
+        "gsm_train11",
+        285
+      ],
+      [
+        "gsm_train11",
+        464
+      ],
+      [
+        "gsm_train11",
+        495
+      ],
+      [
+        "gsm_train11",
+        828
+      ],
+      [
+        "gsm_train11",
+        40
+      ],
+      [
+        "gsm_train11",
+        836
+      ]
+    ]
+  },
+  "dev": {
+    "math": [
+      [
+        "math_dev11",
+        2
+      ],
+      [
+        "math_dev11",
+        3
+      ]
+    ],
+    "sql": [
+      [
+        "sql_dev11",
+        2
+      ],
+      [
+        "sql_dev11",
+        3
+      ]
+    ],
+    "code": [
+      [
+        "code_dev11",
+        2
+      ],
+      [
+        "code_dev11",
+        4
+      ]
+    ]
+  },
+  "train_prompt_hashes": {
+    "code_train11:4": "b73df431580deb0fd33f51eae3091d792992d732584f2f782ad426568dbf9868",
+    "code_train11:19": "12c3ef41192f69369e185437a9f48a195be866ccec37c865f3b8c2e78ab0a6b6",
+    "code_train11:39": "9c5f736b53c2b124d0b87fb87f0245034966459263070dedb7a872b37060ea81",
+    "code_train11:72": "70db829710cbf51b5d1842c29f73c448e5081e15428bba18796115c70a47969f",
+    "code_train11:116": "9873da4cb9a4aa26426cdd9548dfa5fc28c6064776dbfd3b295f74a29b1eabf5",
+    "code_train11:142": "db64bd0f5a1231648f535d11ae6bf30c32719f831ef795acb9bf465a96ed9247",
+    "code_train11:143": "05718300166c2970e9262fa81de27cf7c73332dda20b0d4822ca488f74c1962f",
+    "code_train11:168": "1b63c6efb7b1cf32da8fac62539f55444405bea2dcac0c8e6702421ae8c0946a",
+    "code_train11:173": "42faabcd0642b78a3ab909ca82bcb72c69ef2766bba35a27f4c3315fe0b37b1b",
+    "code_train11:186": "889a5e914264e4a0b067302300a44f7d9769d02a7d9599bd30c0e77c445aace1",
+    "code_train11:191": "d1b68fe120e59ad494168f627feaf983c44039df82f0d2b33994c4999e28fb44",
+    "code_train11:224": "f1b4a1120a60a6e245ba6f6dbbc34ad16e4ff5261a37e51f9b2d20dfad000fa7",
+    "code_train11:289": "25cf284d54950841b1bdf13d46a88731133f4e6292c2f0cd93aab2aba5f20a80",
+    "code_train11:317": "82e2ffedc4bba86de66132e78738ebc230d61ea70c2c10b3b57bf4ffcd82ce35",
+    "code_train11:354": "6eb5f6358f78e6a2ba40598663f082b03ed55147561b02e3178b7b0800029f41",
+    "code_train11:378": "178ac09271482d5d9e07f01b94eb71f0ce1e1258e37a1d5432c4d686b068afd2",
+    "code_train11:407": "6b7aa4220f2cd7abcd637e4c795935bfd388c87f6c9bef6a206ca92a2469c356",
+    "code_train11:431": "4d6cc7983877f7974e05092b6d90c330f0145a279935fa3e8565263c4b065101",
+    "code_train11:476": "8a3970b308dd343b77bb5114b22d769c207535385ed74a08d8b3eeaa7f912fb5",
+    "code_train11:483": "f3441b258f04df65133a3884af78c0cc66d9ac9216ce50f4776b3deca6ca120a",
+    "code_train11:490": "d7111a125a0b72cc614a072a25f5253ec9648635d4ea68597f752f9c4a3f6c7a",
+    "code_train11:519": "a149b2a8ff8586abd6bc33503f9cba44919dc4649f0588d012975c9a612c19a5",
+    "code_train11:554": "bce4749c603fcf0e083718b28633a67094ece0d56cb215ac88d3eb25ba2df773",
+    "code_train11:555": "5d3798f96105d73f8911845d7ee99346e0f2b1fda0fae7189526a19bda0ecfda",
+    "code_train11:613": "e2ff71ca5ae6916c8f1949f93d944164bc93e0fe5743e3bdd6bcfcb34bb1720d",
+    "code_train11:615": "0a346ae177fa989996d306e41b7a8ad5917734a9e5be3806eaae33548eac056b",
+    "code_train11:617": "625a9d493cd36523b2c02ef27fc779765df7559672e40c1191583653115915e8",
+    "code_train11:660": "2fc474aabc142b57dc10ca20e4fb3b3e3db7ed789158b3f1df9fbcf941fedd16",
+    "code_train11:661": "d25eeeec517b606033cac1967d75df17253f3382ccdbdb74e28b878922f220db",
+    "code_train11:666": "859bed2496622241cac98ce871378c494dcd859dc3f73b73f02a401e5eccc09f",
+    "code_train11:712": "41e2dd4b650f143f20bb9258c48a45a0665ccd3ca8fa9898fbb84ef6602ea7fe",
+    "code_train11:719": "9ac3665da2a045c3700591333a0eda42058d4ff73c864b7aed8e3566e74b965c",
+    "code_train11:728": "6f38d3c3eb702fc9a76dc563a0da75bb0d7be4dc52de15c1ce69b8ddc299b3a3",
+    "code_train11:762": "71cd4fe570caf3e3737e3c1859b7abfda5240d985b07709f851abe7496ff5480",
+    "code_train11:787": "1bfb36784ca51148c7173db4ac5949d2ecffe17a472effe76f6ff639663b7a17",
+    "code_train11:800": "6dc4924fac9086f3996f061fa523e1272b3273aed5e6a8b706dad752e005d67c",
+    "code_train11:810": "9058eac2c418de7fe73b28331d9f22ed31ecaba49c7a873a19cc46355ce7163f",
+    "code_train11:818": "d708847a4a974b6dbf347081c08e08d54fb02a43d49d2dd7c1f731f7cf642892",
+    "code_train11:837": "ce391324d4cef1f9174460200d9ae7ab82c35515c67d984b2b45106e14cebfa5",
+    "code_train11:886": "a8358d0e81a0fc492d43055ab80b74dfe171b3481962ee1aa7a53b946ed013b8",
+    "gsm_train11:17": "68064a155af2657ca14942f1343f79c1cea9737af7538cdae946da5b5e57a188",
+    "gsm_train11:34": "8a0d669d0b1402edb73c992cfd203dd744a58d9ac50482cf6ab64d33df78bc9c",
+    "gsm_train11:38": "f096ec3fdef90aaded17e14ebadbed684bf9d7ccc2a37cd1efbec7f9931796d6",
+    "gsm_train11:40": "24ae390a35f5a1d288ecd8ff08efaf50f286fb07fca1e64875c58d03d8978efe",
+    "gsm_train11:42": "86ba614da334846b352ba054d6599b6ae05e228a0ab757b621b0dce9f7e3456f",
+    "gsm_train11:46": "9ed3b0a15a011fdf02c914604134ae6e6b9e4401de5a77d9055ef8097a4d348a",
+    "gsm_train11:61": "003352d18969e889ef8974f8ac0508b6036f5d14774f30ea3d12acefb7b5fdae",
+    "gsm_train11:63": "3d2aa2fc7beaa71b25b228e8d3bfc85d876fed1346fa9ff63ee846b1286b07ad",
+    "gsm_train11:77": "059defd9c22afded7ea8bb0fdc96179263cf51ed024686fce2be8c6b169ec211",
+    "gsm_train11:80": "ed9aff5decad9c49a9ba8e356b32cfb5ac0b75d6ee81385a806c8e5ec2bb4491",
+    "gsm_train11:86": "523546fcdf163f80b639aaa6b0176ee06701851d30a504a3c13b42fe709524ac",
+    "gsm_train11:97": "061a1b2994e247842426a0377c28f7d655f7977d5d07d97132253af78d30fcb6",
+    "gsm_train11:112": "eb05aa01547bc86508a5663c051ae38a39ba7024a93c051248829daff992f2ac",
+    "gsm_train11:132": "431988cb0c23c70bf948229f04a15c0d4ae68aaf93951d65706c8d0811579e14",
+    "gsm_train11:134": "f6da04ee53de57f21fcec2217d9140c5e387653df8aeff1e8813c0ec3d875bd6",
+    "gsm_train11:135": "3dc96e3ab16740fb190bc53ce5623aeff66784e770919153a807c1606bbc578c",
+    "gsm_train11:149": "b409470d13c0a3d62231f0d37666b82f601d2836ad2ae45afdb0f832e4b012fc",
+    "gsm_train11:159": "917407e6652cd60e8f1a1e6595870760f4272cb9fa7f8bdac9e6497a604a246a",
+    "gsm_train11:161": "b306f0465a355d93b099678b0cfbaff540c75225d4979a3773e92bd3283019e7",
+    "gsm_train11:168": "564b145cf42ebdd35256b0317e9b3b1241504867b070bf8469ae23fac46a969d",
+    "gsm_train11:171": "8231b0ca73bf68731f0e1abae0852db8e622ddf7ac010107e0d560918e253f90",
+    "gsm_train11:197": "151fd3d1c248d34bbd1af99a01b07dd36ddf0e12a53934163f802b0c0a485b95",
+    "gsm_train11:217": "d05c1a2766cd0132943a1d565c5d6cc03d89e26047f69dd7a671c40da973e7b0",
+    "gsm_train11:229": "958fa8116ef654ff035df87251aece3ae006baac51b0161836e46bdbb75d3952",
+    "gsm_train11:242": "7fe18803f0178e910a52e5c1b52abbfd292d382594373acea5b1ea47fec939b2",
+    "gsm_train11:271": "7bed7414a132d4466ff929c474a1f4e7f7fc82d614556d65cfd0639db611fcbc",
+    "gsm_train11:285": "cd18382c7a0cce84cdba9f9288dd0247b730c8a2a60ea7eeac9fc98f760f2dbe",
+    "gsm_train11:294": "61aa8ca100feb1855c4cc731de6ff47cf63a49d7b0d9fc7012c0e644620bf1e2",
+    "gsm_train11:317": "0808fa390ec529507788677c032f019182074dc06779eec60d2e874e97912165",
+    "gsm_train11:325": "a02d07d45b37bbec714e75752a45943f6897808377baefdcf9e29b1eb1303268",
+    "gsm_train11:332": "6b4521242473b2a4dcce7ec6e3d728720f24dd40e7727158f7d85a07f9a3c5c2",
+    "gsm_train11:339": "ebcd3c5e6cfbc4a8465468e96f0a11242c1a56f43010f390a51f2c1636f14a7a",
+    "gsm_train11:346": "155dbe4966c4f4fb66613ee86354c7f72af0469ca695c1562ad076d2714a1074",
+    "gsm_train11:348": "045bf4768efa694bb89ca977bcdaf9ae858ed98bf91f4286e6bcce17a11cb33b",
+    "gsm_train11:352": "9129f77a7be841bc425269bf23add04d511b764d8475f3e9ec12d1a31a6bd803",
+    "gsm_train11:355": "94bb0c8ac09442edf2be9a18f42df1a807dc60742c3f9b197fe6cce058b6ddd1",
+    "gsm_train11:369": "10e2c31591dbbde7fcebc6ea58b684b26f7246a58e53c51e438302201bcb4da2",
+    "gsm_train11:370": "00f32f2105f5e6352178e6f498920f734a5923b05ea35ba9e12ccd2d40b1d663",
+    "gsm_train11:373": "20d36f53b278af43f88283f909d245731ff368ac31fd03c1ac958fb3742b7d11",
+    "gsm_train11:411": "f781be850ef68e31bf73cea5224c29423886bf94fa606ee55f3097e7a2f9ec26",
+    "gsm_train11:414": "46045601b64f3b613ea7a18aa4548f645c9c5b49df5382f5b071126a8a9780ba",
+    "gsm_train11:447": "f19b90d680836c76cc212d9248fff291360c4d8976e5237da18056bae9ccb5fa",
+    "gsm_train11:464": "0457bb538d7d39105eec0504d23df81f977710586b071f8ce6889f026233f3d2",
+    "gsm_train11:470": "b8d6ab129632c2eb117cc8ce4e078138d7fd6a0ea9132232498892db22481980",
+    "gsm_train11:476": "aa3b3881f81763bb24a611ae3df2897f3fb067eb2de726ba30a88090e761fdfb",
+    "gsm_train11:478": "1ee5c49ba3b8942c8db52c914986aabec8ca3080d053ce4247d5370b7ed57c9f",
+    "gsm_train11:489": "a1c5e3470737dd1e671f07f362cc6b960f69aadc7ba49d17bd3d3623a2a801f7",
+    "gsm_train11:491": "dc9993f6f310edf7b0617af5c3dcbc3855a6456b133fe8c7ae2482c9d5db5344",
+    "gsm_train11:495": "4c111ad9e987436716b0022c965b2222d4d9ac3f90af3fc1a38da70953aa68e9",
+    "gsm_train11:508": "a48ae7c7023fdd312987a74665a7f37f578c9dde853c3af6ecd577f9d28a3895",
+    "gsm_train11:514": "25b00f64f3d71bfb1db8b150c8b08d87fb42dbf413f1658e1a921a05870c7aea",
+    "gsm_train11:521": "f02cdfd3d8475c19a9653b1431fb3c24965b483bf05bd1fb4a229cd87a93a2ee",
+    "gsm_train11:535": "40b9060a696374cdf1fdd79a4e04cf0c16eb034126fb43f018a353b74e0b0176",
+    "gsm_train11:537": "32a91f8b335a45646df4250e37443ad599fc55a68a61e5c0856262c9f69f5755",
+    "gsm_train11:538": "b695d1870fd6644dd84bb5497fb11f47e7806b062e49badaa6d7b35d57817b62",
+    "gsm_train11:576": "ff17573c90e14fedbb0aa4dd1556b8de85110de87c4306ad5fc2417d0a0a2ece",
+    "gsm_train11:579": "23868cdf8201a3afb681ed73ac494d659e60790f9f8561bc946531a7df0acc4b",
+    "gsm_train11:593": "f7d3708f6e579bd097327631893904d55d97891d85383d9e72aeadfed121b1ce",
+    "gsm_train11:600": "35b236770fbb9beaad081b4e68eec2ea84263cd2e627a64484c171950ac03be0",
+    "gsm_train11:634": "e7eebfdf51a219287d2f3706399564a0a7e748a4f2cae834d53dff5f6d418314",
+    "gsm_train11:665": "1bfcbc29ed8869425bab0f3da02092f9f066865cd61182b3e7febb4de92c6a6e",
+    "gsm_train11:674": "2582e074efb26c8e2aeae7238bca75e1fffd3651e48e24f58e122dc8d7b592c3",
+    "gsm_train11:686": "cd9c86cf4060c2a472d622b71280883392f61924bbcd0eede6d6380543c42c3e",
+    "gsm_train11:692": "d405a71ac26c356e046cf5988c5ec36124e6899c7d5cf0fca89572686c461082",
+    "gsm_train11:705": "bbe252b0683413cc561477150b1ed096d70768b78a00ddbfd1314a1f52ab691f",
+    "gsm_train11:713": "ff6d01b642e03874402e3724cf22d9304e4176c9c91580f04f0e9ffdca79d1a3",
+    "gsm_train11:716": "be0069c689156d28c0dbe8bb67031c0e9445e1eb9fe695b7936a4991c949b4c9",
+    "gsm_train11:720": "8d9b985655ca48e27fc00b60eebbe14d363e18f9fc9686eaaeb8b3a68892b70a",
+    "gsm_train11:752": "5c999cb2fb10715381e0f0df80491ed27863cfd83dd4df88509c35bf3adf3f05",
+    "gsm_train11:755": "2ddbfaee92777bac25d8dc5872dcead170f59828a8566c5bc6a9e285471d0b4a",
+    "gsm_train11:802": "2ac19f279e3ff8223c461d726ee64055bb1b1e38e2eafaed3d0eb61ba3e76fa7",
+    "gsm_train11:804": "c8735a9583b5494fd540f0caae7b13cb7c85a902a3f11b34bb2348074feaf3b3",
+    "gsm_train11:828": "924ef8e8d0c87a34735e8bce68a85fbccd32ead71071a98b218da073ba21049a",
+    "gsm_train11:833": "1d746a8618c9ec0cb3d6a76e2f7f56eddcc4eeadf3a1959dd382994cc0b1520a",
+    "gsm_train11:836": "58ecc1753303b9cf334cf0c0952bf75ffc0da2d4035b6fba7d0f81a0827e84bf",
+    "gsm_train11:856": "54697ceb672ea03d33fab8c4dca494ca2b23ccd8453b1f233a621bc5eb0a06e0",
+    "gsm_train11:863": "1afe05599d6f3544d5c20980727c39a26d367d3a58bcd4e893c6a42ece4ffa9f",
+    "gsm_train11:867": "bc0d1ed19ef93a75f16224fc30e2912de49ad99edca08fc8535a7f9fbd47fef8",
+    "gsm_train11:872": "bdd9f8c8fd7745732be809dab4af34116f9be0e316944212121e548fcb2d1859",
+    "gsm_train11:899": "66824e20244519faf9cdcc6d749097674f9d64b593a12b29a61248bd02baa20a",
+    "spider_train11:7": "812e9e981ed32e58efd369d8ccd08e41bb4c6cb496fa1b9e5f67c337b07e75c7",
+    "spider_train11:11": "940c18691ca426784f6233cddbae02e550c18fa17f35bea2d62b97dd063b4683",
+    "spider_train11:47": "9df1a895e1578dae4a1f3943b6f6813c0a61fd1981da533ec4b8691341dc462c",
+    "spider_train11:55": "b3cfdd7543ad2c55a62e5caf07241efe74285ae4b54ec215903fcacf8becbdc3",
+    "spider_train11:98": "abe2d96b61bd48b582273166f8eb1c7a4db6923411a5d6411d48050347c99be0",
+    "spider_train11:112": "ede196d2ceb9fe001dd80e447f009340d6e2dc78e08e779239ef124529723262",
+    "spider_train11:119": "2b696b565b4b6057a8b6e5737e5ba8baa041f0e30f70d2eb6ccf1e4ee7c145f7",
+    "spider_train11:131": "2695a0f3c514ecb52d7d92f2cb7219a3113cf668c7da582e238cfd0bec455ae1",
+    "spider_train11:143": "ae9fc5cd20b0fccd3cd82bc5f0042ff2e7f58d0e98e8dc020e6a2a8673286361",
+    "spider_train11:149": "70bb1ccc6698dd8b53a1f091a4cea73c88371d25d7c5d727c336afd79a1b341d",
+    "spider_train11:154": "abcc7574e974ebbaefa6b7aea37b6020ea9c00a3f28890fa91800a036b13ad4d",
+    "spider_train11:188": "4423c9925838b1fdbdb1bfc0d639991666ec79e9c1a469d948fd09c2527b40c2",
+    "spider_train11:235": "6bc070c5ab13f80d9ea5aff9c364c259e47f63b3d95c6dd2696a51ccbe0c9055",
+    "spider_train11:247": "779d8d1695978f32fde442894d574a72f01e482b1bb4327c048afd63b4e30fb0",
+    "spider_train11:269": "c8866e15b39a19442745265c7433a8bc01221bb99d0bcffc9c14bdd65cab67a8",
+    "spider_train11:301": "dcd093192552391f289e252786ed9ab3f8df50ab176a9ad29a2ed6f223b4f916",
+    "spider_train11:319": "5fa4c590da8b823d65425e69b583695f58f86a83ef032bf100f4f8e942848e61",
+    "spider_train11:327": "6d3ad60898433b2e2d1b01424513f747566086cd78c428efbbaf23f898c77945",
+    "spider_train11:331": "3b1285dc526378154fe7df25e8a992b46b2325e135768a4a8449fb123cd65485",
+    "spider_train11:354": "cf52918d5c2577403c9d9f0b997dbaeb2de23d11e780e496d3baeef29ff0d0b9",
+    "spider_train11:395": "90ea8fbbefe4f8883d9b858f4b55a20c47d2fe0dea12251d4c6b4dd4bf145fc1",
+    "spider_train11:416": "8fd16985791da4cc9995d2c3656962490639e99a15ff3d616631e17e41f28821",
+    "spider_train11:449": "8915c01a2017b6c0b87b0c790f7ede79a4d4717e9fc700bfcba368ab15db0067",
+    "spider_train11:467": "c4800acddb061bd59fbad8b2a7f62e354ee0b64391941af173a4f17408957db4",
+    "spider_train11:499": "e2e82707faadb1c5d520c9864b095625b86c9fa57a0c2d79cfa2e579cc3f7af0",
+    "spider_train11:532": "33110e6494cc2d6858fa278da75e7beb1ef5c03a99fc282ea5e8ba71457efcfe",
+    "spider_train11:560": "4c5025df3c4644bb3b0ddafd90c66c545c8804d176109bf5555e4cf3263eeaba",
+    "spider_train11:576": "709c0079802e29054e45a87d72890c4c22d4a78e65e64d2a092cad9ed2276b34",
+    "spider_train11:586": "aaef2734863c9d2a141ce9f708e6211c606f8aa395035f6ff18f9c7fcf95a48e",
+    "spider_train11:601": "55a2d2b5417da2cc30fa4968d41c3876dcb03410cc40ba839e931aa251f75ed1",
+    "spider_train11:631": "bed605c618aba2b9c413a744c04adc3b2cfbc3a6f4616aeccf044aa6558a08e5",
+    "spider_train11:637": "ced4d2b9ce7f3244a9071ad4516cf61ba6af65caafea36f815446227e4483e32",
+    "spider_train11:649": "7df673fd8d7171d20f77b6d0317c629ca6563f00bc09b1b1f2b89644e5dba09e",
+    "spider_train11:659": "cf75d67761afe417c8c39b6a1b03cef160f7127d6f5af28245ee58395a5945ba",
+    "spider_train11:780": "eef18c80d0c6693871c9a1f667a45829e35bcce699b1d368ae54d38058890364",
+    "spider_train11:786": "1c0d204e1bd345c993367287ef647de070370024d39af853c4b9ab2b9333fb36",
+    "spider_train11:820": "601984a8e9e735fa7a72e25e437b9a96c843500d9d528744b0ae96457a385781",
+    "spider_train11:826": "94de9a05a21edfa2774d0884a2facb6717fd65cb90625497897a9250eccd68f4",
+    "spider_train11:857": "fc09a5b2bb0e88de04c4864476f12e9c306c9589d9673e37342d5a9df3f44a43",
+    "spider_train11:877": "8ed22d302a933d510a45828720ae8c48a6336dcbeb9785dbd802e16575fe61d6"
+  },
+  "dev_prompt_hashes": [
+    "2772684b8b881250e9f4589ca44f8ec1c7109e338c060efa0d0c3c7331c5ed41",
+    "3ab92a78f731dd9c805ebd30a6a6518199a55291f48e27d9213a623f44b2bb88",
+    "3b956c0812c060de86c2a712a295ba6ad679c6de9a075dcb73099c878e11b0cd",
+    "43bf1108e30b6f88f7387035bc40ee4f69c643277ad216dceff3022aa9ff5dd6",
+    "7c1029e4410a46bdd020299968f724c8fc8a74861cfb165d7a961c692342832c",
+    "cb913e3fc35be2ec6379948f26ec89454832d2b0f2fd64347625149c3bb33554"
+  ],
+  "torch_version": "2.12.0",
+  "gpu": "NVIDIA RTX A5000",
+  "deterministic_algorithms": true,
+  "cublas_workspace": ":4096:8"
+}

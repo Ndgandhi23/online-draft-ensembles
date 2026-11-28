@@ -1,0 +1,80 @@
+{
+ "tag": "lr3e-4",
+ "regimes": [
+  "math",
+  "sql",
+  "code"
+ ],
+ "args": {
+  "tag": "lr3e-4",
+  "init": "T1k12",
+  "regimes": "{\"math\":[\"train\"],\"sql\":[\"spider_train\"],\"code\":[\"humaneval\"]}",
+  "dev_map": "{\"math\":\"gsm_test\",\"sql\":\"spider\",\"code\":\"mbpp\"}",
+  "test_map": "{\"math\":[\"gsm_test\"],\"sql\":[\"spider\"],\"code\":[\"mbpp\"]}",
+  "rank": 64,
+  "lr": 0.0003,
+  "steps": 60,
+  "ev_every": 15,
+  "dev_n": 12,
+  "dev_stride": 2,
+  "test_n": 10,
+  "test_stride": 1,
+  "micro": 4096,
+  "seed": 0,
+  "mt_mode": "mixed",
+  "arms": "MT",
+  "resume": false,
+  "router_n": 300,
+  "fb_thr": 0.8,
+  "fb_bins": 3,
+  "fb_prior_sd": 0.5,
+  "fb_dev_n": null
+ },
+ "timing": {
+  "MT": 58.02953743934631,
+  "test_eval": 18.501147031784058,
+  "total": 76.86354660987854
+ },
+ "arms": {
+  "TRUNK": {
+   "macro_tree": 4.206719463396942,
+   "macro_chain": 3.6724851557441,
+   "per_regime_tree": {
+    "math": 3.874254753147313,
+    "sql": 4.330343253271062,
+    "code": 4.4155603837724495
+   },
+   "per_regime_chain": {
+    "math": 3.221183254371643,
+    "sql": 3.9090298282505387,
+    "code": 3.887242384610116
+   }
+  },
+  "MT": {
+   "macro_tree": 4.39178136846892,
+   "macro_chain": 3.9335042553972013,
+   "per_regime_tree": {
+    "math": 4.071044472293855,
+    "sql": 4.681389841633925,
+    "code": 4.422909791478982
+   },
+   "per_regime_chain": {
+    "math": 3.490454198945675,
+    "sql": 4.384369540414258,
+    "code": 3.925689026831671
+   }
+  }
+ },
+ "paired_bootstrap_macro_diff (est, lo95, hi95)": {
+  "MT-TRUNK/tree": [
+   0.18506190507197914,
+   0.14063273072102545,
+   0.23091396991883012
+  ],
+  "MT-TRUNK/chain": [
+   0.2610190996531018,
+   0.1934386356206173,
+   0.33212637856930705
+  ]
+ }
+}

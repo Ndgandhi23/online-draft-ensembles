@@ -1,0 +1,1605 @@
+{
+  "config": {
+    "output": "experiments/online-training/online_pilot.json",
+    "segment": 3,
+    "budget": 16,
+    "horizon": 2,
+    "max_length": 256,
+    "seed": 19
+  },
+  "device": "NVIDIA RTX A5000",
+  "checkpoint": "T1k12/e9_T1_12k.pt",
+  "train_stream": [
+    [
+      "gsm_train11",
+      0
+    ],
+    [
+      "gsm_train11",
+      3
+    ],
+    [
+      "gsm_train11",
+      4
+    ],
+    [
+      "code_train11",
+      1
+    ],
+    [
+      "code_train11",
+      2
+    ],
+    [
+      "code_train11",
+      5
+    ],
+    [
+      "gsm_train11",
+      6
+    ],
+    [
+      "gsm_train11",
+      7
+    ],
+    [
+      "gsm_train11",
+      8
+    ]
+  ],
+  "dev_items": [
+    [
+      "math_dev11",
+      0
+    ],
+    [
+      "code_dev11",
+      3
+    ]
+  ],
+  "frozen": {
+    "dev": [
+      {
+        "item": [
+          "math_dev11",
+          0
+        ],
+        "response_tokens": 114,
+        "loss": 1.3417600393295288,
+        "teacher_greedy_top1": 0.5789473652839661
+      },
+      {
+        "item": [
+          "code_dev11",
+          3
+        ],
+        "response_tokens": 103,
+        "loss": 1.107981562614441,
+        "teacher_greedy_top1": 0.6601941585540771
+      }
+    ],
+    "stream": [
+      {
+        "item": [
+          "gsm_train11",
+          0
+        ],
+        "response_tokens": 100,
+        "loss": 1.0522270202636719,
+        "teacher_greedy_top1": 0.75
+      },
+      {
+        "item": [
+          "gsm_train11",
+          3
+        ],
+        "response_tokens": 98,
+        "loss": 1.106216549873352,
+        "teacher_greedy_top1": 0.6530612111091614
+      },
+      {
+        "item": [
+          "gsm_train11",
+          4
+        ],
+        "response_tokens": 86,
+        "loss": 1.0868031978607178,
+        "teacher_greedy_top1": 0.7790697813034058
+      },
+      {
+        "item": [
+          "code_train11",
+          1
+        ],
+        "response_tokens": 50,
+        "loss": 1.0827361345291138,
+        "teacher_greedy_top1": 0.7999999523162842
+      },
+      {
+        "item": [
+          "code_train11",
+          2
+        ],
+        "response_tokens": 154,
+        "loss": 0.879920482635498,
+        "teacher_greedy_top1": 0.8246753215789795
+      },
+      {
+        "item": [
+          "code_train11",
+          5
+        ],
+        "response_tokens": 135,
+        "loss": 1.0106831789016724,
+        "teacher_greedy_top1": 0.7629629373550415
+      },
+      {
+        "item": [
+          "gsm_train11",
+          6
+        ],
+        "response_tokens": 134,
+        "loss": 1.2261250019073486,
+        "teacher_greedy_top1": 0.6343283653259277
+      },
+      {
+        "item": [
+          "gsm_train11",
+          7
+        ],
+        "response_tokens": 132,
+        "loss": 1.1179945468902588,
+        "teacher_greedy_top1": 0.7045454978942871
+      },
+      {
+        "item": [
+          "gsm_train11",
+          8
+        ],
+        "response_tokens": 136,
+        "loss": 1.0885385274887085,
+        "teacher_greedy_top1": 0.7352941036224365
+      }
+    ]
+  },
+  "results": [
+    {
+      "policy": "current_only_matched_tokens",
+      "replay_config": {
+        "recent_capacity": 64,
+        "reservoir_capacity": 256,
+        "recent_fraction": 0.5,
+        "age_scale": null,
+        "max_version_lag": null,
+        "seed": 19
+      },
+      "initial_dev": [
+        {
+          "item": [
+            "math_dev11",
+            0
+          ],
+          "response_tokens": 114,
+          "loss": 1.3417600393295288,
+          "teacher_greedy_top1": 0.5789473652839661
+        },
+        {
+          "item": [
+            "code_dev11",
+            3
+          ],
+          "response_tokens": 103,
+          "loss": 1.107981562614441,
+          "teacher_greedy_top1": 0.6601941585540771
+        }
+      ],
+      "final_dev": [
+        {
+          "item": [
+            "math_dev11",
+            0
+          ],
+          "response_tokens": 114,
+          "loss": 1.3408187627792358,
+          "teacher_greedy_top1": 0.5789473652839661
+        },
+        {
+          "item": [
+            "code_dev11",
+            3
+          ],
+          "response_tokens": 103,
+          "loss": 1.1069079637527466,
+          "teacher_greedy_top1": 0.6699029207229614
+        }
+      ],
+      "rows": [
+        {
+          "step": 0,
+          "item": [
+            "gsm_train11",
+            0
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              0
+            ],
+            "response_tokens": 100,
+            "loss": 1.0522270202636719,
+            "teacher_greedy_top1": 0.75
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3417600393295288,
+            "teacher_greedy_top1": 0.5789473652839661
+          },
+          "replay": {
+            "requested_tokens": 0,
+            "sampled_tokens": 0,
+            "shortfall": 0,
+            "unique_tokens": 0,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 0,
+            "recent_draws": 0,
+            "reservoir_draws": 0,
+            "eligible_recent": 0,
+            "eligible_reservoir": 0,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 16,
+          "train_context_tokens": 229,
+          "recursive_context_tokens": 458,
+          "source_sequences": 1,
+          "train_loss": 0.9310917258262634,
+          "grad_norm": 0.33501195907592773,
+          "update_seconds": 0.5189136080007302,
+          "total_seconds": 0.5589132559980499
+        },
+        {
+          "step": 1,
+          "item": [
+            "gsm_train11",
+            3
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              3
+            ],
+            "response_tokens": 98,
+            "loss": 1.1059259176254272,
+            "teacher_greedy_top1": 0.6530612111091614
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3412636518478394,
+            "teacher_greedy_top1": 0.5789473652839661
+          },
+          "replay": {
+            "requested_tokens": 0,
+            "sampled_tokens": 0,
+            "shortfall": 0,
+            "unique_tokens": 0,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 0,
+            "recent_draws": 0,
+            "reservoir_draws": 0,
+            "eligible_recent": 64,
+            "eligible_reservoir": 100,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 32,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 182,
+          "recursive_context_tokens": 364,
+          "source_sequences": 1,
+          "train_loss": 1.240997314453125,
+          "grad_norm": 0.8198502659797668,
+          "update_seconds": 0.024170225999114336,
+          "total_seconds": 0.06447281300279428
+        },
+        {
+          "step": 2,
+          "item": [
+            "gsm_train11",
+            4
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              4
+            ],
+            "response_tokens": 86,
+            "loss": 1.0870182514190674,
+            "teacher_greedy_top1": 0.7790697813034058
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3414638042449951,
+            "teacher_greedy_top1": 0.5701754689216614
+          },
+          "replay": {
+            "requested_tokens": 0,
+            "sampled_tokens": 0,
+            "shortfall": 0,
+            "unique_tokens": 0,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 0,
+            "recent_draws": 0,
+            "reservoir_draws": 0,
+            "eligible_recent": 64,
+            "eligible_reservoir": 198,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 32,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 176,
+          "recursive_context_tokens": 352,
+          "source_sequences": 1,
+          "train_loss": 1.02801513671875,
+          "grad_norm": 0.3728351593017578,
+          "update_seconds": 0.02364286100055324,
+          "total_seconds": 0.062328569998499006
+        },
+        {
+          "step": 3,
+          "item": [
+            "code_train11",
+            1
+          ],
+          "preupdate_stream": {
+            "item": [
+              "code_train11",
+              1
+            ],
+            "response_tokens": 50,
+            "loss": 1.0828619003295898,
+            "teacher_greedy_top1": 0.7999999523162842
+          },
+          "preupdate_dev": {
+            "item": [
+              "code_dev11",
+              3
+            ],
+            "response_tokens": 103,
+            "loss": 1.1079744100570679,
+            "teacher_greedy_top1": 0.6601941585540771
+          },
+          "replay": {
+            "requested_tokens": 0,
+            "sampled_tokens": 0,
+            "shortfall": 0,
+            "unique_tokens": 0,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 0,
+            "recent_draws": 0,
+            "reservoir_draws": 0,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 32,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 117,
+          "recursive_context_tokens": 234,
+          "source_sequences": 1,
+          "train_loss": 1.1222800016403198,
+          "grad_norm": 0.4585181772708893,
+          "update_seconds": 0.02286448700033361,
+          "total_seconds": 0.05985323999993852
+        },
+        {
+          "step": 4,
+          "item": [
+            "code_train11",
+            2
+          ],
+          "preupdate_stream": {
+            "item": [
+              "code_train11",
+              2
+            ],
+            "response_tokens": 154,
+            "loss": 0.8799402713775635,
+            "teacher_greedy_top1": 0.8376623392105103
+          },
+          "preupdate_dev": {
+            "item": [
+              "code_dev11",
+              3
+            ],
+            "response_tokens": 103,
+            "loss": 1.1078705787658691,
+            "teacher_greedy_top1": 0.6699029207229614
+          },
+          "replay": {
+            "requested_tokens": 0,
+            "sampled_tokens": 0,
+            "shortfall": 0,
+            "unique_tokens": 0,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 0,
+            "recent_draws": 0,
+            "reservoir_draws": 0,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 32,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 221,
+          "recursive_context_tokens": 442,
+          "source_sequences": 1,
+          "train_loss": 0.8165782690048218,
+          "grad_norm": 0.2807631492614746,
+          "update_seconds": 0.025325217000499833,
+          "total_seconds": 0.06818814299913356
+        },
+        {
+          "step": 5,
+          "item": [
+            "code_train11",
+            5
+          ],
+          "preupdate_stream": {
+            "item": [
+              "code_train11",
+              5
+            ],
+            "response_tokens": 135,
+            "loss": 1.0105067491531372,
+            "teacher_greedy_top1": 0.7629629373550415
+          },
+          "preupdate_dev": {
+            "item": [
+              "code_dev11",
+              3
+            ],
+            "response_tokens": 103,
+            "loss": 1.1075725555419922,
+            "teacher_greedy_top1": 0.6601941585540771
+          },
+          "replay": {
+            "requested_tokens": 0,
+            "sampled_tokens": 0,
+            "shortfall": 0,
+            "unique_tokens": 0,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 0,
+            "recent_draws": 0,
+            "reservoir_draws": 0,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 32,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 196,
+          "recursive_context_tokens": 392,
+          "source_sequences": 1,
+          "train_loss": 0.9735381603240967,
+          "grad_norm": 0.31898921728134155,
+          "update_seconds": 0.023565729999972973,
+          "total_seconds": 0.06228258999908576
+        },
+        {
+          "step": 6,
+          "item": [
+            "gsm_train11",
+            6
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              6
+            ],
+            "response_tokens": 134,
+            "loss": 1.2257685661315918,
+            "teacher_greedy_top1": 0.6492537260055542
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3412407636642456,
+            "teacher_greedy_top1": 0.5789473652839661
+          },
+          "replay": {
+            "requested_tokens": 0,
+            "sampled_tokens": 0,
+            "shortfall": 0,
+            "unique_tokens": 0,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 0,
+            "recent_draws": 0,
+            "reservoir_draws": 0,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 32,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 220,
+          "recursive_context_tokens": 440,
+          "source_sequences": 1,
+          "train_loss": 1.2088756561279297,
+          "grad_norm": 0.4756016433238983,
+          "update_seconds": 0.02432676500029629,
+          "total_seconds": 0.06456621200049995
+        },
+        {
+          "step": 7,
+          "item": [
+            "gsm_train11",
+            7
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              7
+            ],
+            "response_tokens": 132,
+            "loss": 1.1184005737304688,
+            "teacher_greedy_top1": 0.696969747543335
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3407844305038452,
+            "teacher_greedy_top1": 0.5701754689216614
+          },
+          "replay": {
+            "requested_tokens": 0,
+            "sampled_tokens": 0,
+            "shortfall": 0,
+            "unique_tokens": 0,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 0,
+            "recent_draws": 0,
+            "reservoir_draws": 0,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 32,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 220,
+          "recursive_context_tokens": 440,
+          "source_sequences": 1,
+          "train_loss": 1.2738168239593506,
+          "grad_norm": 0.40090930461883545,
+          "update_seconds": 0.02390304900109186,
+          "total_seconds": 0.064028127999336
+        },
+        {
+          "step": 8,
+          "item": [
+            "gsm_train11",
+            8
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              8
+            ],
+            "response_tokens": 136,
+            "loss": 1.0874890089035034,
+            "teacher_greedy_top1": 0.7279411554336548
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3405506610870361,
+            "teacher_greedy_top1": 0.5789473652839661
+          },
+          "replay": {
+            "requested_tokens": 0,
+            "sampled_tokens": 0,
+            "shortfall": 0,
+            "unique_tokens": 0,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 0,
+            "recent_draws": 0,
+            "reservoir_draws": 0,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 32,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 241,
+          "recursive_context_tokens": 482,
+          "source_sequences": 1,
+          "train_loss": 0.980606734752655,
+          "grad_norm": 0.2839025855064392,
+          "update_seconds": 0.024365654000575887,
+          "total_seconds": 0.06566097299946705
+        }
+      ],
+      "optimizer_steps": 9
+    },
+    {
+      "policy": "uniform_mixture",
+      "replay_config": {
+        "recent_capacity": 64,
+        "reservoir_capacity": 256,
+        "recent_fraction": 0.5,
+        "age_scale": null,
+        "max_version_lag": null,
+        "seed": 19
+      },
+      "initial_dev": [
+        {
+          "item": [
+            "math_dev11",
+            0
+          ],
+          "response_tokens": 114,
+          "loss": 1.3417600393295288,
+          "teacher_greedy_top1": 0.5789473652839661
+        },
+        {
+          "item": [
+            "code_dev11",
+            3
+          ],
+          "response_tokens": 103,
+          "loss": 1.107981562614441,
+          "teacher_greedy_top1": 0.6601941585540771
+        }
+      ],
+      "final_dev": [
+        {
+          "item": [
+            "math_dev11",
+            0
+          ],
+          "response_tokens": 114,
+          "loss": 1.3404215574264526,
+          "teacher_greedy_top1": 0.5877193212509155
+        },
+        {
+          "item": [
+            "code_dev11",
+            3
+          ],
+          "response_tokens": 103,
+          "loss": 1.1066646575927734,
+          "teacher_greedy_top1": 0.6699029207229614
+        }
+      ],
+      "rows": [
+        {
+          "step": 0,
+          "item": [
+            "gsm_train11",
+            0
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              0
+            ],
+            "response_tokens": 100,
+            "loss": 1.0522270202636719,
+            "teacher_greedy_top1": 0.75
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3417600393295288,
+            "teacher_greedy_top1": 0.5789473652839661
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 0,
+            "shortfall": 16,
+            "unique_tokens": 0,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 0.0,
+            "recent_draws": 0,
+            "reservoir_draws": 0,
+            "eligible_recent": 0,
+            "eligible_reservoir": 0,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 16,
+          "train_context_tokens": 229,
+          "recursive_context_tokens": 458,
+          "source_sequences": 1,
+          "train_loss": 0.9310917258262634,
+          "grad_norm": 0.33501195907592773,
+          "update_seconds": 0.02708885299944086,
+          "total_seconds": 0.06648634699740796
+        },
+        {
+          "step": 1,
+          "item": [
+            "gsm_train11",
+            3
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              3
+            ],
+            "response_tokens": 98,
+            "loss": 1.1059259176254272,
+            "teacher_greedy_top1": 0.6530612111091614
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3412636518478394,
+            "teacher_greedy_top1": 0.5789473652839661
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 13,
+            "duplicate_tokens": 3,
+            "effective_sample_count": 10.666666666666666,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 100,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 411,
+          "recursive_context_tokens": 822,
+          "source_sequences": 2,
+          "train_loss": 1.0912122130393982,
+          "grad_norm": 0.4576721787452698,
+          "update_seconds": 0.046618917000159854,
+          "total_seconds": 0.08578209199913545
+        },
+        {
+          "step": 2,
+          "item": [
+            "gsm_train11",
+            4
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              4
+            ],
+            "response_tokens": 86,
+            "loss": 1.0867297649383545,
+            "teacher_greedy_top1": 0.7790697813034058
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3411448001861572,
+            "teacher_greedy_top1": 0.5789473652839661
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 16,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 16.0,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 198,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 587,
+          "recursive_context_tokens": 1174,
+          "source_sequences": 3,
+          "train_loss": 1.0724339336156845,
+          "grad_norm": 0.42208611965179443,
+          "update_seconds": 0.06863339999836171,
+          "total_seconds": 0.10725523899964173
+        },
+        {
+          "step": 3,
+          "item": [
+            "code_train11",
+            1
+          ],
+          "preupdate_stream": {
+            "item": [
+              "code_train11",
+              1
+            ],
+            "response_tokens": 50,
+            "loss": 1.0827209949493408,
+            "teacher_greedy_top1": 0.7999999523162842
+          },
+          "preupdate_dev": {
+            "item": [
+              "code_dev11",
+              3
+            ],
+            "response_tokens": 103,
+            "loss": 1.107809066772461,
+            "teacher_greedy_top1": 0.6601941585540771
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 16,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 16.0,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 475,
+          "recursive_context_tokens": 950,
+          "source_sequences": 3,
+          "train_loss": 1.0865099877119064,
+          "grad_norm": 0.39305591583251953,
+          "update_seconds": 0.0672058409982128,
+          "total_seconds": 0.10387380699830828
+        },
+        {
+          "step": 4,
+          "item": [
+            "code_train11",
+            2
+          ],
+          "preupdate_stream": {
+            "item": [
+              "code_train11",
+              2
+            ],
+            "response_tokens": 154,
+            "loss": 0.8793438076972961,
+            "teacher_greedy_top1": 0.8376623392105103
+          },
+          "preupdate_dev": {
+            "item": [
+              "code_dev11",
+              3
+            ],
+            "response_tokens": 103,
+            "loss": 1.1079071760177612,
+            "teacher_greedy_top1": 0.6601941585540771
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 14,
+            "duplicate_tokens": 2,
+            "effective_sample_count": 12.8,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 925,
+          "recursive_context_tokens": 1850,
+          "source_sequences": 5,
+          "train_loss": 0.9808966219425201,
+          "grad_norm": 0.4537048935890198,
+          "update_seconds": 0.14998264699897845,
+          "total_seconds": 0.19392598400008865
+        },
+        {
+          "step": 5,
+          "item": [
+            "code_train11",
+            5
+          ],
+          "preupdate_stream": {
+            "item": [
+              "code_train11",
+              5
+            ],
+            "response_tokens": 135,
+            "loss": 1.0108203887939453,
+            "teacher_greedy_top1": 0.7629629373550415
+          },
+          "preupdate_dev": {
+            "item": [
+              "code_dev11",
+              3
+            ],
+            "response_tokens": 103,
+            "loss": 1.1079356670379639,
+            "teacher_greedy_top1": 0.6699029207229614
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 16,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 16.0,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 945,
+          "recursive_context_tokens": 1890,
+          "source_sequences": 5,
+          "train_loss": 0.9278581067919731,
+          "grad_norm": 0.3552192747592926,
+          "update_seconds": 0.11587639100253,
+          "total_seconds": 0.15475056899958872
+        },
+        {
+          "step": 6,
+          "item": [
+            "gsm_train11",
+            6
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              6
+            ],
+            "response_tokens": 134,
+            "loss": 1.2276825904846191,
+            "teacher_greedy_top1": 0.6268656849861145
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3405554294586182,
+            "teacher_greedy_top1": 0.5877193212509155
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 15,
+            "duplicate_tokens": 1,
+            "effective_sample_count": 14.222222222222221,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 1159,
+          "recursive_context_tokens": 2318,
+          "source_sequences": 6,
+          "train_loss": 1.1997660584747791,
+          "grad_norm": 0.5589152574539185,
+          "update_seconds": 0.1356569519994082,
+          "total_seconds": 0.18034680299751926
+        },
+        {
+          "step": 7,
+          "item": [
+            "gsm_train11",
+            7
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              7
+            ],
+            "response_tokens": 132,
+            "loss": 1.11849045753479,
+            "teacher_greedy_top1": 0.696969747543335
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3407865762710571,
+            "teacher_greedy_top1": 0.5877193212509155
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 15,
+            "duplicate_tokens": 1,
+            "effective_sample_count": 14.222222222222221,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 1379,
+          "recursive_context_tokens": 2758,
+          "source_sequences": 7,
+          "train_loss": 1.2031940529122949,
+          "grad_norm": 0.7345043420791626,
+          "update_seconds": 0.22126051500163157,
+          "total_seconds": 0.2693832089971693
+        },
+        {
+          "step": 8,
+          "item": [
+            "gsm_train11",
+            8
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              8
+            ],
+            "response_tokens": 136,
+            "loss": 1.087291955947876,
+            "teacher_greedy_top1": 0.7279411554336548
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3412656784057617,
+            "teacher_greedy_top1": 0.5964912176132202
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 15,
+            "duplicate_tokens": 1,
+            "effective_sample_count": 14.222222222222221,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 1201,
+          "recursive_context_tokens": 2402,
+          "source_sequences": 6,
+          "train_loss": 0.9997627669945359,
+          "grad_norm": 0.33424386382102966,
+          "update_seconds": 0.14225593900118838,
+          "total_seconds": 0.19139655499748187
+        }
+      ],
+      "optimizer_steps": 9
+    },
+    {
+      "policy": "age_mixture",
+      "replay_config": {
+        "recent_capacity": 64,
+        "reservoir_capacity": 256,
+        "recent_fraction": 0.5,
+        "age_scale": 1.5,
+        "max_version_lag": null,
+        "seed": 19
+      },
+      "initial_dev": [
+        {
+          "item": [
+            "math_dev11",
+            0
+          ],
+          "response_tokens": 114,
+          "loss": 1.3417600393295288,
+          "teacher_greedy_top1": 0.5789473652839661
+        },
+        {
+          "item": [
+            "code_dev11",
+            3
+          ],
+          "response_tokens": 103,
+          "loss": 1.107981562614441,
+          "teacher_greedy_top1": 0.6601941585540771
+        }
+      ],
+      "final_dev": [
+        {
+          "item": [
+            "math_dev11",
+            0
+          ],
+          "response_tokens": 114,
+          "loss": 1.3399382829666138,
+          "teacher_greedy_top1": 0.5877193212509155
+        },
+        {
+          "item": [
+            "code_dev11",
+            3
+          ],
+          "response_tokens": 103,
+          "loss": 1.1069667339324951,
+          "teacher_greedy_top1": 0.6796116828918457
+        }
+      ],
+      "rows": [
+        {
+          "step": 0,
+          "item": [
+            "gsm_train11",
+            0
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              0
+            ],
+            "response_tokens": 100,
+            "loss": 1.0522270202636719,
+            "teacher_greedy_top1": 0.75
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3417600393295288,
+            "teacher_greedy_top1": 0.5789473652839661
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 0,
+            "shortfall": 16,
+            "unique_tokens": 0,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 0.0,
+            "recent_draws": 0,
+            "reservoir_draws": 0,
+            "eligible_recent": 0,
+            "eligible_reservoir": 0,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 16,
+          "train_context_tokens": 229,
+          "recursive_context_tokens": 458,
+          "source_sequences": 1,
+          "train_loss": 0.9310917258262634,
+          "grad_norm": 0.33501195907592773,
+          "update_seconds": 0.027801116000773618,
+          "total_seconds": 0.1217928629994276
+        },
+        {
+          "step": 1,
+          "item": [
+            "gsm_train11",
+            3
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              3
+            ],
+            "response_tokens": 98,
+            "loss": 1.1059259176254272,
+            "teacher_greedy_top1": 0.6530612111091614
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3412636518478394,
+            "teacher_greedy_top1": 0.5789473652839661
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 13,
+            "duplicate_tokens": 3,
+            "effective_sample_count": 10.666666666666666,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 100,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 411,
+          "recursive_context_tokens": 822,
+          "source_sequences": 2,
+          "train_loss": 1.0912122130393982,
+          "grad_norm": 0.457672119140625,
+          "update_seconds": 0.04817852300038794,
+          "total_seconds": 0.08692718300153501
+        },
+        {
+          "step": 2,
+          "item": [
+            "gsm_train11",
+            4
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              4
+            ],
+            "response_tokens": 86,
+            "loss": 1.0867297649383545,
+            "teacher_greedy_top1": 0.7790697813034058
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.341066598892212,
+            "teacher_greedy_top1": 0.5789473652839661
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 16,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 16.0,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 198,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 587,
+          "recursive_context_tokens": 1174,
+          "source_sequences": 3,
+          "train_loss": 1.0537953823804855,
+          "grad_norm": 0.4155535101890564,
+          "update_seconds": 0.07057233399973484,
+          "total_seconds": 0.10880080800052383
+        },
+        {
+          "step": 3,
+          "item": [
+            "code_train11",
+            1
+          ],
+          "preupdate_stream": {
+            "item": [
+              "code_train11",
+              1
+            ],
+            "response_tokens": 50,
+            "loss": 1.0828176736831665,
+            "teacher_greedy_top1": 0.7999999523162842
+          },
+          "preupdate_dev": {
+            "item": [
+              "code_dev11",
+              3
+            ],
+            "response_tokens": 103,
+            "loss": 1.1079249382019043,
+            "teacher_greedy_top1": 0.6601941585540771
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 14,
+            "duplicate_tokens": 2,
+            "effective_sample_count": 12.8,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 704,
+          "recursive_context_tokens": 1408,
+          "source_sequences": 4,
+          "train_loss": 1.0201635509729385,
+          "grad_norm": 0.39899203181266785,
+          "update_seconds": 0.1073803389990644,
+          "total_seconds": 0.1436250979968463
+        },
+        {
+          "step": 4,
+          "item": [
+            "code_train11",
+            2
+          ],
+          "preupdate_stream": {
+            "item": [
+              "code_train11",
+              2
+            ],
+            "response_tokens": 154,
+            "loss": 0.8798304796218872,
+            "teacher_greedy_top1": 0.8376623392105103
+          },
+          "preupdate_dev": {
+            "item": [
+              "code_dev11",
+              3
+            ],
+            "response_tokens": 103,
+            "loss": 1.1082684993743896,
+            "teacher_greedy_top1": 0.6601941585540771
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 14,
+            "duplicate_tokens": 2,
+            "effective_sample_count": 12.8,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 696,
+          "recursive_context_tokens": 1392,
+          "source_sequences": 4,
+          "train_loss": 0.936630517244339,
+          "grad_norm": 0.37826961278915405,
+          "update_seconds": 0.09272267699998338,
+          "total_seconds": 0.14192962100059958
+        },
+        {
+          "step": 5,
+          "item": [
+            "code_train11",
+            5
+          ],
+          "preupdate_stream": {
+            "item": [
+              "code_train11",
+              5
+            ],
+            "response_tokens": 135,
+            "loss": 1.0111298561096191,
+            "teacher_greedy_top1": 0.7629629373550415
+          },
+          "preupdate_dev": {
+            "item": [
+              "code_dev11",
+              3
+            ],
+            "response_tokens": 103,
+            "loss": 1.1076890230178833,
+            "teacher_greedy_top1": 0.6699029207229614
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 16,
+            "duplicate_tokens": 0,
+            "effective_sample_count": 16.0,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 710,
+          "recursive_context_tokens": 1420,
+          "source_sequences": 4,
+          "train_loss": 0.9139083214104176,
+          "grad_norm": 0.3051036298274994,
+          "update_seconds": 0.09707729000001564,
+          "total_seconds": 0.1519843599999149
+        },
+        {
+          "step": 6,
+          "item": [
+            "gsm_train11",
+            6
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              6
+            ],
+            "response_tokens": 134,
+            "loss": 1.2267084121704102,
+            "teacher_greedy_top1": 0.641791045665741
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3406769037246704,
+            "teacher_greedy_top1": 0.5789473652839661
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 15,
+            "duplicate_tokens": 1,
+            "effective_sample_count": 14.222222222222221,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 637,
+          "recursive_context_tokens": 1274,
+          "source_sequences": 3,
+          "train_loss": 1.1253565549850464,
+          "grad_norm": 0.4934723377227783,
+          "update_seconds": 0.07707603199742152,
+          "total_seconds": 0.11735690900241025
+        },
+        {
+          "step": 7,
+          "item": [
+            "gsm_train11",
+            7
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              7
+            ],
+            "response_tokens": 132,
+            "loss": 1.117559790611267,
+            "teacher_greedy_top1": 0.696969747543335
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3400670289993286,
+            "teacher_greedy_top1": 0.5877193212509155
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 14,
+            "duplicate_tokens": 2,
+            "effective_sample_count": 12.8,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 857,
+          "recursive_context_tokens": 1714,
+          "source_sequences": 4,
+          "train_loss": 1.2573653124272823,
+          "grad_norm": 0.6647511720657349,
+          "update_seconds": 0.09555160399759188,
+          "total_seconds": 0.1358813699989696
+        },
+        {
+          "step": 8,
+          "item": [
+            "gsm_train11",
+            8
+          ],
+          "preupdate_stream": {
+            "item": [
+              "gsm_train11",
+              8
+            ],
+            "response_tokens": 136,
+            "loss": 1.086899757385254,
+            "teacher_greedy_top1": 0.7426470518112183
+          },
+          "preupdate_dev": {
+            "item": [
+              "math_dev11",
+              0
+            ],
+            "response_tokens": 114,
+            "loss": 1.3403255939483643,
+            "teacher_greedy_top1": 0.5877193212509155
+          },
+          "replay": {
+            "requested_tokens": 16,
+            "sampled_tokens": 16,
+            "shortfall": 0,
+            "unique_tokens": 15,
+            "duplicate_tokens": 1,
+            "effective_sample_count": 14.222222222222221,
+            "recent_draws": 8,
+            "reservoir_draws": 8,
+            "eligible_recent": 64,
+            "eligible_reservoir": 256,
+            "staleness_proxy": null
+          },
+          "current_loss_tokens": 16,
+          "total_loss_tokens": 32,
+          "train_context_tokens": 877,
+          "recursive_context_tokens": 1754,
+          "source_sequences": 4,
+          "train_loss": 1.1044616252183914,
+          "grad_norm": 0.47931692004203796,
+          "update_seconds": 0.0964367559972743,
+          "total_seconds": 0.13749130699943635
+        }
+      ],
+      "optimizer_steps": 9
+    }
+  ],
+  "caveats": [
+    "Single seed bounded integration diagnostic.",
+    "Cached frozen teacher anchors; current draft features regenerated every update.",
+    "Teacher-forced tokens and parallel recursive-feature TTT; not live speculative generation.",
+    "Equal selected loss-token budgets and steps; context tokens, FLOPs and wall time differ.",
+    "Dev diagnostics only; no sealed test, tau, throughput, or speedup measurement."
+  ]
+}

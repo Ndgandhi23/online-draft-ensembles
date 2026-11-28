@@ -1,0 +1,154 @@
+{
+  "correctness_and_receipts_passed": true,
+  "requests": 4,
+  "summary": [
+    {
+      "replica": 0,
+      "arm": "frozen",
+      "useful_tokens": 223,
+      "method_seconds": 5.2258057379949605,
+      "tokens_per_second": 42.67284533342809,
+      "updates": 0,
+      "training_context_tokens": 0,
+      "phases": {
+        "input_preparation_seconds": 0.0006247249984880909,
+        "serving_seconds": 5.2150981789964135,
+        "batch_materialization_seconds": 0.0,
+        "buffer_bookkeeping_seconds": 0.0,
+        "update_seconds": 0.0,
+        "deployment_seconds": 0.0,
+        "checkpoint_seconds": 0.0
+      },
+      "adaptive_setup_seconds": 0.0,
+      "initial_deployment_seconds": 0.010082834000058938,
+      "max_buffer_storage_bytes": 0,
+      "capture_host_seconds": 0,
+      "selected_requests": []
+    },
+    {
+      "replica": 0,
+      "arm": "every1",
+      "useful_tokens": 223,
+      "method_seconds": 9.020559700988088,
+      "tokens_per_second": 24.721304153175016,
+      "updates": 4,
+      "training_context_tokens": 563,
+      "phases": {
+        "input_preparation_seconds": 0.0004335649937274866,
+        "serving_seconds": 5.310573515002034,
+        "batch_materialization_seconds": 0.001457818001654232,
+        "buffer_bookkeeping_seconds": 0.0003757559970836155,
+        "update_seconds": 0.27996997899754206,
+        "deployment_seconds": 0.05243802299446543,
+        "checkpoint_seconds": 0.7114418349992775
+      },
+      "adaptive_setup_seconds": 2.6602691810003307,
+      "initial_deployment_seconds": 0.003600029001972871,
+      "max_buffer_storage_bytes": 2754015,
+      "capture_host_seconds": 0.02464365798732615,
+      "selected_requests": [
+        {
+          "after_request": 0,
+          "selected_request": 0,
+          "prompt_id": "gsm_train11:292",
+          "score_fraction": "4"
+        },
+        {
+          "after_request": 1,
+          "selected_request": 1,
+          "prompt_id": "gsm_train11:440",
+          "score_fraction": "64/17"
+        },
+        {
+          "after_request": 2,
+          "selected_request": 2,
+          "prompt_id": "gsm_train11:499",
+          "score_fraction": "64/19"
+        },
+        {
+          "after_request": 3,
+          "selected_request": 3,
+          "prompt_id": "gsm_train11:594",
+          "score_fraction": "31/9"
+        }
+      ]
+    },
+    {
+      "replica": 0,
+      "arm": "latest",
+      "useful_tokens": 223,
+      "method_seconds": 9.049988815007964,
+      "tokens_per_second": 24.640914431870904,
+      "updates": 1,
+      "training_context_tokens": 102,
+      "phases": {
+        "input_preparation_seconds": 0.0004668870024033822,
+        "serving_seconds": 5.240741143999912,
+        "batch_materialization_seconds": 0.0014505890030704904,
+        "buffer_bookkeeping_seconds": 0.0003448860006756149,
+        "update_seconds": 0.0496634909977729,
+        "deployment_seconds": 0.013099765001243213,
+        "checkpoint_seconds": 0.6976660979998996
+      },
+      "adaptive_setup_seconds": 3.043051633001596,
+      "initial_deployment_seconds": 0.003504322001390392,
+      "max_buffer_storage_bytes": 9294795,
+      "capture_host_seconds": 0.02244096501453896,
+      "selected_requests": [
+        {
+          "after_request": 3,
+          "selected_request": 3,
+          "prompt_id": "gsm_train11:594",
+          "score_fraction": "31/9"
+        }
+      ]
+    },
+    {
+      "replica": 0,
+      "arm": "hard",
+      "useful_tokens": 223,
+      "method_seconds": 8.565933019999648,
+      "tokens_per_second": 26.033357893336547,
+      "updates": 1,
+      "training_context_tokens": 102,
+      "phases": {
+        "input_preparation_seconds": 0.0004038459992443677,
+        "serving_seconds": 5.237477281003521,
+        "batch_materialization_seconds": 0.001214509000419639,
+        "buffer_bookkeeping_seconds": 0.00032566699883318506,
+        "update_seconds": 0.049500392997288145,
+        "deployment_seconds": 0.01308324500132585,
+        "checkpoint_seconds": 0.6839148569997633
+      },
+      "adaptive_setup_seconds": 2.5765246999981173,
+      "initial_deployment_seconds": 0.0034885220011346973,
+      "max_buffer_storage_bytes": 9294795,
+      "capture_host_seconds": 0.022459778982010903,
+      "selected_requests": [
+        {
+          "after_request": 3,
+          "selected_request": 3,
+          "prompt_id": "gsm_train11:594",
+          "score_fraction": "31/9"
+        }
+      ]
+    }
+  ],
+  "trajectory_reproduced": true,
+  "final_adapter_hashes_reproduced": true,
+  "promotion_comparisons": [
+    {
+      "replica": 0,
+      "hard_vs_frozen": -0.38993151991805153,
+      "hard_vs_latest": 0.0565094069587222
+    }
+  ],
+  "promotion_passed": false,
+  "caveats": [
+    "Two counterbalanced timing repetitions with same seed/data,not independent data replicates.",
+    "Development pool; no sealed test or novelty claim.",
+    "Capture already included in serving; host subscopes must not be added twice.",
+    "Exact logical storage/transfer payloads are not a hardware bus profiler."
+  ],
+  "results_sha256": "f0dd349d56d1f826b5064317e048eb4722f306fdb5a6f997dcadb87381d018ad"
+}

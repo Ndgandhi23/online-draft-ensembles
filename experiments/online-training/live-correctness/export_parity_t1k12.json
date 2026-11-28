@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "lora_state": "None",
+  "cases": [
+    {
+      "length": 1,
+      "max_abs": 9.5367431640625e-07,
+      "mean_abs": 1.5476416592719033e-07
+    },
+    {
+      "length": 7,
+      "max_abs": 4.76837158203125e-06,
+      "mean_abs": 3.4706079077295726e-07
+    },
+    {
+      "length": 31,
+      "max_abs": 1.33514404296875e-05,
+      "mean_abs": 4.7404617475876876e-07
+    },
+    {
+      "cache_item": [
+        "sharegpt_train",
+        19
+      ],
+      "length": 82,
+      "max_abs": 1.9073486328125e-05
+    }
+  ],
+  "tolerance": {
+    "rtol": 0.0002,
+    "atol": 0.0002
+  },
+  "dtype": "float32",
+  "note": "Head feature parity, not fp16 token identity or target quantization parity."
+}

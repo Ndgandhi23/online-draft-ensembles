@@ -1,0 +1,19 @@
+--- CPU_capture
++++ GPU_capture_existing_metadata
+@@ -121,10 +121,12 @@
+         )
+ 
+         _verified_collector.commit(
+-            candidates[best_candidate, : int(accept_length) + 1],
+-            hidden_state_new[:, retrieve_indices[best_candidate, : int(accept_length) + 1]],
+-            logits[best_candidate, : int(accept_length) + 1],
+-            step=int(step), accepted_extension=int(accept_length),
++            candidates[best_candidate, : accept_length_list[-1] + 1],
++            hidden_state_new[:, retrieve_indices[best_candidate, : accept_length_list[-1] + 1]],
++            logits[best_candidate, : accept_length_list[-1] + 1],
++            step=int(step), accepted_extension=accept_length_list[-1],
++            token_values=new_token_ids[: accept_length_list[-1] + 1],
++            raw_indices=retrieve_indices[best_candidate, : accept_length_list[-1] + 1],
+         )
+ 
+         # Update inference inputs

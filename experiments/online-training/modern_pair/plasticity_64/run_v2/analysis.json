@@ -1,0 +1,152 @@
+{
+  "table": [
+    {
+      "name": "frozen",
+      "trainable_parameters": 0,
+      "useful_tokens": 4096,
+      "calls": 1220,
+      "tokens_per_call": 3.357377049180328,
+      "primary_seconds": 78.30368642399117,
+      "primary_tps": 52.309159211500955,
+      "serving_tps": 52.779356890345625,
+      "domain_proxy": {
+        "math": 3.4770797962648556,
+        "sql": 3.2456418383518226
+      },
+      "segment_proxy": [
+        3.4247491638795986,
+        3.2456418383518226,
+        3.5310344827586206
+      ],
+      "phases": {
+        "serving_seconds": 77.6060990760052,
+        "teacher_collection_seconds": 0.0,
+        "update_seconds": 0.0,
+        "deployment_seconds": 0.0
+      },
+      "clipping_fraction": null
+    },
+    {
+      "name": "full_1e-5",
+      "trainable_parameters": 136847360,
+      "useful_tokens": 4096,
+      "calls": 964,
+      "tokens_per_call": 4.24896265560166,
+      "primary_seconds": 76.75629105294502,
+      "primary_tps": 53.363704053582495,
+      "serving_tps": 66.19419420792234,
+      "domain_proxy": {
+        "math": 4.442516268980477,
+        "sql": 4.071570576540755
+      },
+      "segment_proxy": [
+        4.179591836734694,
+        4.071570576540755,
+        4.7407407407407405
+      ],
+      "phases": {
+        "serving_seconds": 61.87853857898881,
+        "teacher_collection_seconds": 3.3195231559875538,
+        "update_seconds": 3.747795392984699,
+        "deployment_seconds": 0.39987903398287017
+      },
+      "clipping_fraction": 1.0
+    },
+    {
+      "name": "full_3e-5",
+      "trainable_parameters": 136847360,
+      "useful_tokens": 4096,
+      "calls": 1002,
+      "tokens_per_call": 4.087824351297405,
+      "primary_seconds": 74.89020788402195,
+      "primary_tps": 54.69339871967286,
+      "serving_tps": 64.81706498550692,
+      "domain_proxy": {
+        "math": 4.112449799196787,
+        "sql": 4.063492063492063
+      },
+      "segment_proxy": [
+        4.0,
+        4.063492063492063,
+        4.231404958677686
+      ],
+      "phases": {
+        "serving_seconds": 63.19323469700248,
+        "teacher_collection_seconds": 3.2362195000168867,
+        "update_seconds": 3.7110900429943285,
+        "deployment_seconds": 0.3971270380025089
+      },
+      "clipping_fraction": 1.0
+    },
+    {
+      "name": "lora_1e-4",
+      "trainable_parameters": 425984,
+      "useful_tokens": 4096,
+      "calls": 1091,
+      "tokens_per_call": 3.7543538038496793,
+      "primary_seconds": 74.30625006198534,
+      "primary_tps": 55.12322310146412,
+      "serving_tps": 62.86240275039423,
+      "domain_proxy": {
+        "math": 3.9083969465648853,
+        "sql": 3.6119929453262785
+      },
+      "segment_proxy": [
+        3.5432525951557095,
+        3.6119929453262785,
+        4.357446808510638
+      ],
+      "phases": {
+        "serving_seconds": 65.15818391899302,
+        "teacher_collection_seconds": 3.1619015890028095,
+        "update_seconds": 2.1929360710164474,
+        "deployment_seconds": 0.5290197409922257
+      },
+      "clipping_fraction": 1.0
+    },
+    {
+      "name": "lora_3e-4",
+      "trainable_parameters": 425984,
+      "useful_tokens": 4096,
+      "calls": 1024,
+      "tokens_per_call": 4.0,
+      "primary_seconds": 72.34913972701906,
+      "primary_tps": 56.61435665240305,
+      "serving_tps": 65.2418162702509,
+      "domain_proxy": {
+        "math": 4.171079429735234,
+        "sql": 3.8424015009380863
+      },
+      "segment_proxy": [
+        3.9083969465648853,
+        3.8424015009380863,
+        4.471615720524017
+      ],
+      "phases": {
+        "serving_seconds": 62.78182052800548,
+        "teacher_collection_seconds": 3.2040360790088016,
+        "update_seconds": 2.204280039994046,
+        "deployment_seconds": 0.5314607800210069
+      },
+      "clipping_fraction": 1.0
+    }
+  ],
+  "best_common_lora": "lora_3e-4",
+  "best_common_full": "full_1e-5",
+  "full_quality_ratios": {
+    "lora_3e-4": 1.062240663900415,
+    "frozen": 1.2655601659751037
+  },
+  "whole_stream_quality_gate": true,
+  "domain_nonregression": {
+    "math": true,
+    "sql": true
+  },
+  "promotion_pass": true,
+  "caveats": [
+    "Single development stream, two LRs per adaptation family; no SOTA, confirmation or timing-inference claim.",
+    "Quality proxy is useful tokens per actual verification call, not chain tau.",
+    "Whole-arm order fixed after seeded randomization; repeated time comparisons need counterbalancing.",
+    "Method TPS includes adaptive setup/teacher collection/training/deployment; common references/warmups/integrity diagnostics and final research checkpoint excluded."
+  ]
+}

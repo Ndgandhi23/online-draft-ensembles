@@ -1,0 +1,126 @@
+=== E10 report: token-level boosting (miss / focal weighting) inside one TTT draft ===
+Setup: every arm continues from cache/ckpt/e9_T1_12k.pt on the E9 12k training set (11,918 exact seqs, val-duplicate exclusion as in E9), 2 more epochs of TTT (U=3, lr 1e-5, bs ~8k padded tokens, 3% warmup, seed 1 = fresh batch order), val every 0.25 epoch on the fixed 100-prompt sharegpt_val subset (early stopping on val chain tau; val tree tau recorded at every validation). Weights: per position per unroll step from the current model's own logits, detached, normalised to mean 1 per unroll step over the batch's valid positions (total over micro-batches). Eval: E6 exact simulator, mc_sim_7b_63 tree, macro over 8 sets; paired bootstrap over prompts, 2000 resamples, 95% CI. Speedup = tau/(1+5*0.0358) (one head). Q4 = top quartile of teacher entropy (meta ent) at the start position, per set.
+Selections on val (val tree tau at the early-stopping-selected checkpoint): miss -> missA1, focal -> focalG1; family -> missA1
+
+--- unit check (logs/e10_unit_check.log) ---
+[wunit] N=1896 micro-batches=6  E7 loss=1.96304612
+[wunit] none: loss=1.96304612 |diff vs E7|=0.00e+00 raw mean w by step=[1.0, 1.0, 1.0]
+[wunit] miss a=0: loss=1.96304612 |diff vs E7|=0.00e+00 raw mean w by step=[1.0, 1.0, 1.0]
+[wunit] focal g=0: loss=1.96304612 |diff vs E7|=0.00e+00 raw mean w by step=[1.0, 1.0, 1.0]
+[wunit] {'weight': 'miss', 'alpha': 3.0}: max|w - direct|=0.00e+00; raw mean by step=[1.4193, 1.6535, 1.7943]; raw min/max=[1.0, 1.0, 1.0]/[4.0, 4.0, 4.0]; normalised mean = 1 by construction (sum/N / mean = 1)
+[wunit] {'weight': 'focal', 'gamma': 2.0}: max|w - direct|=0.00e+00; raw mean by step=[0.257, 0.3479, 0.3959]; raw min/max=[0.0, 0.0, 0.0]/[1.0, 1.0, 1.0]; normalised mean = 1 by construction (sum/N / mean = 1)
+[wunit] PASS
+
+--- training / validation curves (100-prompt sharegpt_val subset) ---
+step0 (= T1-12k start): chain 3.2687  tree 3.8619
+T1-long [T1long]: best step 1460 (epoch 2.00) val chain 3.2859; val tree at selected 3.8725; max val tree over trained steps 3.8752; all trained below step0: False; wall 1209s
+   epoch : 0.00 0.25 0.50 0.75 1.00 1.25 1.50 1.75 2.00 2.00
+   chain : 3.269 3.267 3.271 3.270 3.268 3.283 3.281 3.262 3.269 3.286
+   tree  : 3.862 3.860 3.870 3.866 3.856 3.875 3.873 3.858 3.865 3.872
+BOOST-miss a=1 [missA1]: best step 910 (epoch 1.25) val chain 3.2755; val tree at selected 3.8721; max val tree over trained steps 3.8725; all trained below step0: False; wall 1493s
+   epoch : 0.00 0.25 0.50 0.75 1.00 1.25 1.50 1.75 2.00 2.00
+   chain : 3.269 3.263 3.270 3.261 3.259 3.276 3.269 3.255 3.262 3.274
+   tree  : 3.862 3.858 3.870 3.860 3.860 3.872 3.872 3.855 3.864 3.869
+BOOST-miss a=3 [missA3]: best step 910 (epoch 1.25) val chain 3.2693; val tree at selected 3.8675; max val tree over trained steps 3.8675; all trained below step0: False; wall 1494s
+   epoch : 0.00 0.25 0.50 0.75 1.00 1.25 1.50 1.75 2.00 2.00
+   chain : 3.269 3.246 3.264 3.241 3.242 3.269 3.244 3.237 3.241 3.259
+   tree  : 3.862 3.848 3.865 3.850 3.849 3.868 3.860 3.845 3.854 3.858
+BOOST-focal g=1 [focalG1]: best step 910 (epoch 1.25) val chain 3.2669; val tree at selected 3.8681; max val tree over trained steps 3.8681; all trained below step0: True; wall 1492s
+   epoch : 0.00 0.25 0.50 0.75 1.00 1.25 1.50 1.75 2.00 2.00
+   chain : 3.269 3.249 3.246 3.254 3.243 3.267 3.249 3.233 3.238 3.245
+   tree  : 3.862 3.850 3.861 3.857 3.854 3.868 3.861 3.845 3.853 3.860
+BOOST-focal g=2 [focalG2]: best step 910 (epoch 1.25) val chain 3.2462; val tree at selected 3.8539; max val tree over trained steps 3.8539; all trained below step0: True; wall 2022s
+   epoch : 0.00 0.25 0.50 0.75 1.00 1.25 1.50 1.75 2.00 2.00
+   chain : 3.269 3.237 3.220 3.230 3.227 3.246 3.224 3.211 3.211 3.227
+   tree  : 3.862 3.842 3.848 3.842 3.844 3.854 3.848 3.832 3.840 3.847
+
+--- macro tau over 8 eval sets, 95% bootstrap CI; speedup = tau/(1+5c) ---
+arm                          tree tau          95% CI chain tau          95% CI  speedup          95% CI
+B0                              3.794  [3.773,3.815]     3.194  [3.169,3.221]    3.218  [3.200,3.236]
+T1-12k                          3.890  [3.868,3.913]     3.314  [3.287,3.342]    3.299  [3.281,3.319]
+T1-long                         3.904  [3.883,3.928]     3.333  [3.307,3.362]    3.311  [3.293,3.331]
+BOOST-miss a=1 (sel)            3.890  [3.869,3.914]     3.315  [3.288,3.343]    3.299  [3.281,3.320]
+BOOST-focal g=1 (sel)           3.879  [3.857,3.903]     3.288  [3.261,3.317]    3.290  [3.271,3.310]
+
+--- per-set tree tau ---
+set                                  B0                      T1-12k                     T1-long        BOOST-miss a=1 (sel)       BOOST-focal g=1 (sel)
+mtbench                           3.711                       3.798                       3.813                       3.800                       3.790
+humaneval                         4.283                       4.401                       4.427                       4.402                       4.388
+alpaca                            3.664                       3.725                       3.736                       3.722                       3.714
+cnndm                             3.396                       3.458                       3.454                       3.460                       3.460
+nq                                3.054                       3.140                       3.139                       3.129                       3.117
+gsm_test                          3.883                       3.981                       4.004                       3.978                       3.964
+spider                            4.149                       4.253                       4.269                       4.260                       4.247
+mbpp                              4.207                       4.364                       4.392                       4.369                       4.351
+sharegpt_val                       3.748                       3.852                       3.860                       3.851                       3.842
+MACRO(8)                          3.794                       3.890                       3.904                       3.890                       3.879
+
+--- per-set chain tau ---
+set                                  B0                      T1-12k                     T1-long        BOOST-miss a=1 (sel)       BOOST-focal g=1 (sel)
+mtbench                           3.088                       3.195                       3.213                       3.195                       3.167
+humaneval                         3.784                       3.924                       3.975                       3.951                       3.910
+alpaca                            3.028                       3.098                       3.116                       3.097                       3.081
+cnndm                             2.800                       2.875                       2.870                       2.870                       2.862
+nq                                2.381                       2.470                       2.464                       2.462                       2.437
+gsm_test                          3.223                       3.344                       3.376                       3.341                       3.311
+spider                            3.609                       3.752                       3.766                       3.750                       3.725
+mbpp                              3.639                       3.850                       3.886                       3.855                       3.814
+sharegpt_val                       3.131                       3.258                       3.276                       3.254                       3.237
+MACRO(8)                          3.194                       3.314                       3.333                       3.315                       3.288
+
+--- per-set tree tau on entropy-Q4 start positions (n starts in Q4 per set in last col) ---
+set                                  B0                      T1-12k                     T1-long        BOOST-miss a=1 (sel)       BOOST-focal g=1 (sel)   nQ4
+mtbench                           2.923                       2.964                       2.977                       2.985                       2.964   2967
+humaneval                         3.531                       3.671                       3.692                       3.652                       3.631   7826
+alpaca                            2.884                       2.927                       2.919                       2.924                       2.916   5937
+cnndm                             2.589                       2.634                       2.624                       2.635                       2.633   7512
+nq                                2.502                       2.547                       2.541                       2.538                       2.530   4414
+gsm_test                          3.222                       3.288                       3.307                       3.291                       3.286   9397
+spider                            3.353                       3.429                       3.443                       3.440                       3.438   11036
+mbpp                              3.514                       3.729                       3.751                       3.714                       3.691   17709
+MACRO(8)                          3.065                       3.149                       3.157                       3.147                       3.136
+MACRO non-Q4                       4.037                       4.137                       4.154                       4.138                       4.127
+
+--- per-depth conditional top-1 acceptance, chain (macro over 8 sets): P(depth d correct | 1..d-1 correct) ---
+B0                          : d1=0.769 d2=0.696 d3=0.667 d4=0.652 d5=0.650
+T1-12k                      : d1=0.774 d2=0.714 d3=0.690 d4=0.680 d5=0.674
+T1-long                     : d1=0.773 d2=0.717 d3=0.695 d4=0.683 d5=0.679
+BOOST-miss a=1 (sel)        : d1=0.773 d2=0.715 d3=0.692 d4=0.679 d5=0.674
+BOOST-focal g=1 (sel)       : d1=0.772 d2=0.711 d3=0.688 d4=0.673 d5=0.664
+
+--- per-depth conditional acceptance gain over T1-long (points, 95% CI) ---
+B0                          : d1=-0.43[-0.55,-0.32] d2=-2.13[-2.30,-1.96] d3=-2.83[-3.09,-2.58] d4=-3.04[-3.38,-2.69] d5=-2.84[-3.30,-2.38]
+T1-12k                      : d1=+0.12[+0.03,+0.20] d2=-0.33[-0.45,-0.20] d3=-0.51[-0.69,-0.34] d4=-0.32[-0.59,-0.07] d5=-0.47[-0.83,-0.13]
+BOOST-miss a=1 (sel)        : d1=-0.05[-0.14,+0.03] d2=-0.24[-0.37,-0.10] d3=-0.35[-0.54,-0.16] d4=-0.35[-0.60,-0.11] d5=-0.48[-0.83,-0.15]
+BOOST-focal g=1 (sel)       : d1=-0.17[-0.26,-0.07] d2=-0.62[-0.75,-0.47] d3=-0.69[-0.90,-0.49] d4=-0.99[-1.28,-0.69] d5=-1.45[-1.84,-1.09]
+
+=== Hypothesis verdicts ===
+H10.1 (informational) extra TTT helps: T1-long 3.904 vs T1-12k 3.890: +0.014 [+0.011,+0.018] (rule point diff >= +0.02) -> FAIL; chain +0.019 [+0.014,+0.025]
+H10.2 [val-selected family] BOOST-miss a=1 (sel): tree tau 3.890 minus T1-long -0.014 [-0.018,-0.011] (need >= +0.03 and CI > 0): fail; worst per-set diff -0.026 on gsm_test (need >= -0.05): ok => FAIL
+      per-set diff vs T1-long: mtbench -0.014, humaneval -0.025, alpaca -0.014, cnndm +0.006, nq -0.010, gsm_test -0.026, spider -0.009, mbpp -0.022
+H10.2 [other family] BOOST-focal g=1 (sel): tree tau 3.879 minus T1-long -0.025 [-0.029,-0.021] (need >= +0.03 and CI > 0): fail; worst per-set diff -0.040 on mbpp (need >= -0.05): ok => FAIL
+      per-set diff vs T1-long: mtbench -0.024, humaneval -0.039, alpaca -0.022, cnndm +0.006, nq -0.022, gsm_test -0.040, spider -0.022, mbpp -0.040
+H10.2 (descriptive) vs T1-12k and B0: BOOST-miss a=1 (sel): -0.000 [-0.004,+0.004] / +0.097 [+0.091,+0.102]; BOOST-focal g=1 (sel): -0.011 [-0.015,-0.007] / +0.085 [+0.079,+0.092]; T1-long: +0.014 [+0.011,+0.018] / +0.111 [+0.105,+0.116]
+      speedup: B0 3.218, T1-12k 3.299, T1-long 3.311, BOOST-miss a=1 (sel) 3.299, BOOST-focal g=1 (sel) 3.290
+H10.3 [val-selected family] BOOST-miss a=1 (sel): tree tau gain over T1-long on Q4 -0.009 [-0.016,-0.003] vs non-Q4 -0.016 [-0.020,-0.012]; Q4 minus non-Q4 +0.006 [-0.001,+0.014] -> not larger (CI includes 0 or negative)
+      per-depth conditional gain, mean d>=3 minus mean d<=2: -0.25 [-0.44,-0.08] pts; mean d>=3 gain -0.40 pts -> not larger (CI includes 0 or negative)
+H10.3 [other family] BOOST-focal g=1 (sel): tree tau gain over T1-long on Q4 -0.021 [-0.028,-0.014] vs non-Q4 -0.027 [-0.031,-0.023]; Q4 minus non-Q4 +0.006 [-0.001,+0.014] -> not larger (CI includes 0 or negative)
+      per-depth conditional gain, mean d>=3 minus mean d<=2: -0.65 [-0.86,-0.45] pts; mean d>=3 gain -1.05 pts -> not larger (CI includes 0 or negative)
+
+--- other macro paired tree-tau differences (95% CI) ---
+T1-12k                       - B0                      : +0.097 [+0.091,+0.102]
+T1-long                      - B0                      : +0.111 [+0.105,+0.116]
+BOOST-miss a=1 (sel)         - T1-12k                  : -0.000 [-0.004,+0.004]
+BOOST-focal g=1 (sel)        - T1-12k                  : -0.011 [-0.015,-0.007]
+BOOST-miss a=1 (sel)         - BOOST-focal g=1 (sel)   : +0.011 [+0.009,+0.014]
+
+--- wall times ---
+train T1-long: 1209s
+train BOOST-miss a=1: 1493s
+train BOOST-miss a=3: 1494s
+train BOOST-focal g=1: 1492s
+train BOOST-focal g=2: 2022s
+e10_sim_T1long.log: 905s over 9 sets
+e10_sim_focalG1.log: 446s over 9 sets
+e10_sim_missA1.log: 447s over 9 sets
+e10_sim_missA3.log: 457s over 9 sets

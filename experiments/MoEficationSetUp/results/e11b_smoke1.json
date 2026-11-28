@@ -1,0 +1,123 @@
+{
+ "args": {
+  "tag": "smoke1",
+  "init": "T1k12",
+  "arms": "FROZEN",
+  "stream": "segments:gsm_test:100,spider:100,mbpp:100",
+  "regimes_map": null,
+  "order": null,
+  "seg": 200,
+  "passes": 2,
+  "total": 2800,
+  "seed": 0,
+  "batch": 50,
+  "max_requests": null,
+  "rank": 64,
+  "lr": 0.0005,
+  "steps_per_batch": 4,
+  "micro": 4096,
+  "replay_tokens": 14000,
+  "wide_mult": 4,
+  "stride": 1,
+  "kmax": 10,
+  "f": 0.5,
+  "fb_thr": 0.8,
+  "post_decay": 0.95,
+  "post_s0": 0.1,
+  "members": 3,
+  "spawn": "fl_or_bs",
+  "nov_q_spawn": 0.95,
+  "nov_q_fb": 0.9,
+  "nov_min_hist": 10,
+  "norm_splits": null,
+  "norm_n": 100,
+  "unit_check": false,
+  "unit_n": 4
+ },
+ "arms": {
+  "FROZEN": {
+   "arm": "FROZEN",
+   "wall": 62.90886902809143,
+   "batches": [
+    {
+     "batch": 0,
+     "t_route_score": 9.503542184829712,
+     "t_update": 1.1920928955078125e-05,
+     "t_total": 9.505660772323608,
+     "n_experts": 0
+    },
+    {
+     "batch": 1,
+     "t_route_score": 9.346299409866333,
+     "t_update": 8.106231689453125e-06,
+     "t_total": 9.348327398300171,
+     "n_experts": 0
+    },
+    {
+     "batch": 2,
+     "t_route_score": 9.985995531082153,
+     "t_update": 8.344650268554688e-06,
+     "t_total": 9.98804521560669,
+     "n_experts": 0
+    },
+    {
+     "batch": 3,
+     "t_route_score": 9.934163570404053,
+     "t_update": 5.245208740234375e-06,
+     "t_total": 9.935610294342041,
+     "n_experts": 0
+    },
+    {
+     "batch": 4,
+     "t_route_score": 11.719114065170288,
+     "t_update": 4.0531158447265625e-06,
+     "t_total": 11.720575332641602,
+     "n_experts": 0
+    },
+    {
+     "batch": 5,
+     "t_route_score": 12.405421733856201,
+     "t_update": 8.58306884765625e-06,
+     "t_total": 12.406874179840088,
+     "n_experts": 0
+    }
+   ],
+   "sec_per_batch": 10.484182198842367,
+   "tau_tree": 4.167191930381307,
+   "tau_chain": 3.6109377511717686,
+   "train_flops": 0.0,
+   "fullinfo_flops": 0.0,
+   "flops_per_served_token": 0.0,
+   "served_resp_tokens": 47610,
+   "spawn_events": [],
+   "n_experts_final": 0,
+   "extra": {},
+   "segments": [
+    {
+     "seg": 0,
+     "regime": "gsm_test",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 3.920441056835949,
+     "tau_chain": 3.2858248544257016
+    },
+    {
+     "seg": 1,
+     "regime": "spider",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 4.249649827916578,
+     "tau_chain": 3.7486474538202246
+    },
+    {
+     "seg": 2,
+     "regime": "mbpp",
+     "pass_": 1,
+     "n": 100,
+     "tau_tree": 4.331484906391395,
+     "tau_chain": 3.79834094526938
+    }
+   ]
+  }
+ }
+}

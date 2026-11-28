@@ -1,0 +1,196 @@
+=== MAIN TABLE: macro-average over 8 eval sets (coverage %, diff vs B0 in points with 95% paired-bootstrap CI) ===
+method           cov@1  diff-vs-B0@1          cov@2  diff-vs-B0@2          cov@4  diff-vs-B0@4          sharegpt_val cov@1/2/4
+B0               77.01  -                         87.04  -                         92.84  -                         76.31/86.75/92.75
+D1b              76.17  -0.84 [-0.96,-0.72]       86.37  -0.66 [-0.77,-0.55]       92.34  -0.50 [-0.57,-0.42]       75.08/85.90/92.24
+D1b-long         75.44  -1.57 [-1.70,-1.43]       85.83  -1.20 [-1.32,-1.10]       91.98  -0.86 [-0.95,-0.78]       74.20/85.24/91.85
+GS-loss          76.09  -0.92 [-1.03,-0.80]       86.36  -0.68 [-0.77,-0.58]       92.42  -0.42 [-0.49,-0.35]       75.00/85.71/92.15
+GS-centroid      75.81  -1.20 [-1.32,-1.08]       86.07  -0.97 [-1.07,-0.86]       92.18  -0.66 [-0.74,-0.59]       74.56/85.40/91.93
+G-only-loss      76.42  -0.59 [-0.69,-0.48]       86.61  -0.43 [-0.52,-0.34]       92.56  -0.28 [-0.34,-0.22]       75.33/86.03/92.35
+ORACLE-req       77.85  +0.84 [+0.77,+0.91]       87.71  +0.67 [+0.62,+0.73]       93.33  +0.49 [+0.46,+0.53]       77.14/87.47/93.23
+GS-loss-K8       76.09  -0.92 [-1.04,-0.80]       86.36  -0.68 [-0.78,-0.59]       92.39  -0.45 [-0.52,-0.38]       74.94/85.72/92.20
+GS-centroid-K8   75.80  -1.21 [-1.34,-1.08]       86.08  -0.96 [-1.07,-0.85]       92.21  -0.63 [-0.71,-0.55]       74.52/85.43/92.01
+ORACLE-req-K8    78.00  +0.99 [+0.92,+1.07]       87.83  +0.79 [+0.74,+0.85]       93.41  +0.57 [+0.54,+0.61]       77.25/87.58/93.34
+
+=== per-set coverage@1 (%) ===
+method             mtbench humaneval    alpaca     cnndm        nq  gsm_test    spider      mbpp     macro | val
+B0                   76.01     83.81     74.43     74.02     64.03     79.31     81.86     82.60     77.01 | 76.31
+D1b                  75.14     83.60     73.11     72.07     63.00     78.51     81.38     82.53     76.17 | 75.08
+D1b-long             74.37     83.04     72.07     71.08     62.14     78.04     80.65     82.15     75.44 | 74.20
+GS-loss              74.62     82.98     72.97     73.05     63.28     78.58     81.13     82.15     76.09 | 75.00
+GS-centroid          74.67     82.98     72.69     71.96     63.14     78.24     80.65     82.15     75.81 | 74.56
+G-only-loss          75.28     83.60     73.42     73.10     63.46     78.61     81.37     82.53     76.42 | 75.33
+ORACLE-req           76.72     84.67     75.25     74.31     65.30     80.17     82.70     83.71     77.85 | 77.14
+GS-loss-K8           74.92     83.04     73.00     72.95     63.22     78.45     81.08     82.05     76.09 | 74.94
+GS-centroid-K8       74.68     83.05     72.81     71.75     63.03     78.35     80.68     82.04     75.80 | 74.52
+ORACLE-req-K8        76.96     84.83     75.38     74.34     65.47     80.34     82.80     83.90     78.00 | 77.25
+
+=== per-set coverage@2 (%) ===
+method             mtbench humaneval    alpaca     cnndm        nq  gsm_test    spider      mbpp     macro | val
+B0                   86.49     92.18     85.36     83.86     76.38     89.34     91.08     91.60     87.04 | 86.75
+D1b                  85.60     92.00     84.41     82.33     75.44     88.58     91.05     91.60     86.37 | 85.90
+D1b-long             85.02     91.63     83.79     81.54     74.71     88.18     90.48     91.31     85.83 | 85.24
+GS-loss              85.48     91.63     84.15     83.11     75.85     88.62     90.80     91.24     86.36 | 85.71
+GS-centroid          85.47     91.63     84.07     82.10     75.45     88.19     90.46     91.21     86.07 | 85.40
+G-only-loss          85.69     92.00     84.61     83.18     75.98     88.73     91.04     91.60     86.61 | 86.03
+ORACLE-req           87.08     92.85     86.00     84.10     77.35     89.99     91.82     92.48     87.71 | 87.47
+GS-loss-K8           85.58     91.63     84.21     83.04     75.79     88.54     90.84     91.21     86.36 | 85.72
+GS-centroid-K8       85.18     91.64     84.13     81.97     75.57     88.34     90.60     91.20     86.08 | 85.43
+ORACLE-req-K8        87.15     92.97     86.16     84.15     77.52     90.11     91.94     92.61     87.83 | 87.58
+
+=== per-set coverage@4 (%) ===
+method             mtbench humaneval    alpaca     cnndm        nq  gsm_test    spider      mbpp     macro | val
+B0                   92.75     96.35     92.03     90.37     84.89     94.78     95.46     96.10     92.84 | 92.75
+D1b                  91.96     96.49     91.26     89.37     83.59     94.40     95.47     96.22     92.34 | 92.24
+D1b-long             91.59     96.27     90.75     88.82     83.02     94.14     95.23     96.02     91.98 | 91.85
+GS-loss              91.94     96.26     91.11     90.04     84.18     94.49     95.35     95.99     92.42 | 92.15
+GS-centroid          91.72     96.24     91.06     89.18     83.88     94.20     95.18     95.99     92.18 | 91.93
+G-only-loss          92.08     96.49     91.35     90.05     84.29     94.53     95.47     96.22     92.56 | 92.35
+ORACLE-req           93.08     96.89     92.44     90.65     85.52     95.32     96.04     96.74     93.33 | 93.23
+GS-loss-K8           91.93     96.23     91.15     89.97     84.14     94.35     95.38     95.97     92.39 | 92.20
+GS-centroid-K8       91.85     96.23     91.10     89.22     83.88     94.17     95.27     95.97     92.21 | 92.01
+ORACLE-req-K8        93.11     96.99     92.53     90.70     85.62     95.38     96.13     96.85     93.41 | 93.34
+
+=== HYPOTHESES ===
+H5.1 D1b-B0 macro cov@2 = -0.66 [-0.77,-0.55] pts (rule: >= +0.5 and CI lo > 0) -> FAIL
+H5.2 per-set D1b-B0 @2: mtbench -0.89 [-1.34,-0.43], humaneval -0.18 [-0.41,+0.04], alpaca -0.95 [-1.27,-0.63], cnndm -1.53 [-1.77,-1.30], nq -0.94 [-1.34,-0.55], gsm_test -0.76 [-0.96,-0.55], spider -0.04 [-0.21,+0.15], mbpp -0.01 [-0.15,+0.13]
+     worst = cnndm -1.53 (rule: no set worse than -0.5) -> FAIL; sets violating: ['mtbench', 'alpaca', 'cnndm', 'nq', 'gsm_test']
+H5.3 GS-loss - D1b-long macro cov@2 = +0.53 [+0.45,+0.61] (rule: >= +0.5 and CI lo > 0): ok
+     GS-loss - B0 per set @2: mtbench -1.00 [-1.42,-0.58], humaneval -0.55 [-0.79,-0.32], alpaca -1.20 [-1.54,-0.87], cnndm -0.75 [-0.96,-0.55], nq -0.53 [-0.84,-0.22], gsm_test -0.72 [-0.92,-0.52], spider -0.28 [-0.47,-0.09], mbpp -0.36 [-0.51,-0.21]
+     all sets >= -0.5: not met; violating: ['mtbench', 'humaneval', 'alpaca', 'cnndm', 'nq', 'gsm_test'] -> FAIL
+H5.4 GS-loss: dataset-candidate MI over eval sets = 0.916 bits (>= 0.3), specialist share of eval requests = 48.9% (>= 30%) -> PASS
+
+=== SECONDARY COMPARISONS (diff in points, 95% CI) ===
+D1b-long vs D1b                        @1: -0.73 [-0.80,-0.65]       @2: -0.54 [-0.61,-0.48]       @4: -0.36 [-0.41,-0.32]     
+GS-loss vs GS-centroid                 @1: +0.29 [+0.20,+0.38]       @2: +0.29 [+0.21,+0.37]       @4: +0.24 [+0.17,+0.30]     
+GS-loss vs G-only-loss                 @1: -0.33 [-0.38,-0.27]       @2: -0.25 [-0.29,-0.20]       @4: -0.14 [-0.17,-0.11]     
+ORACLE-req vs GS-loss (gap)            @1: +1.76 [+1.67,+1.84]       @2: +1.35 [+1.27,+1.42]       @4: +0.91 [+0.86,+0.97]     
+GS-loss vs D1b                         @1: -0.07 [-0.15,+0.01]       @2: -0.01 [-0.08,+0.05]       @4: +0.08 [+0.02,+0.13]     
+GS-centroid vs D1b-long                @1: +0.37 [+0.27,+0.46]       @2: +0.24 [+0.16,+0.31]       @4: +0.20 [+0.14,+0.27]     
+G-only-loss vs D1b                     @1: +0.26 [+0.20,+0.31]       @2: +0.23 [+0.18,+0.28]       @4: +0.22 [+0.17,+0.26]     
+G-only-loss vs B0                      @1: -0.59 [-0.69,-0.48]       @2: -0.43 [-0.52,-0.34]       @4: -0.28 [-0.34,-0.22]     
+GS-loss K8 vs D1b-long                 @1: +0.65 [+0.55,+0.74]       @2: +0.52 [+0.44,+0.60]       @4: +0.41 [+0.35,+0.48]     
+GS-loss K8 vs K4                       @1: -0.01 [-0.06,+0.05]       @2: -0.00 [-0.05,+0.04]       @4: -0.03 [-0.06,+0.01]     
+GS-centroid K8 vs K4                   @1: -0.01 [-0.08,+0.07]       @2: +0.01 [-0.05,+0.06]       @4: +0.03 [-0.01,+0.07]     
+GS-centroid K8 vs D1b-long             @1: +0.36 [+0.25,+0.46]       @2: +0.25 [+0.16,+0.33]       @4: +0.23 [+0.17,+0.30]     
+ORACLE-req K8 vs GS-loss K8 (gap)      @1: +1.91 [+1.82,+2.00]       @2: +1.47 [+1.40,+1.54]       @4: +1.02 [+0.97,+1.08]     
+K8 per-set GS-loss-K8 - B0 @2: mtbench -0.91, humaneval -0.55, alpaca -1.15, cnndm -0.82, nq -0.58, gsm_test -0.80, spider -0.24, mbpp -0.39
+
+=== ROUTING TABLES (fraction of requests; rows = eval set) ===
+-- GS-loss: MI(eval-set; candidate) = 0.916 bits; routed to specialists (eval sets pooled) = 48.9%
+set                D1b       B0   K4/SP1   K4/SP2   K4/SP3   K4/SP4  spec%
+mtbench          0.350    0.200    0.100    0.075    0.163    0.113   45.0
+humaneval        0.018    0.006    0.000    0.000    0.000    0.976   97.6
+alpaca           0.390    0.210    0.050    0.030    0.280    0.040   40.0
+cnndm            0.325    0.615    0.005    0.000    0.050    0.005    6.0
+nq               0.295    0.505    0.045    0.025    0.115    0.015   20.0
+gsm_test         0.553    0.223    0.030    0.117    0.070    0.007   22.3
+spider           0.577    0.003    0.010    0.320    0.003    0.087   42.0
+mbpp             0.048    0.000    0.000    0.007    0.000    0.945   95.2
+sharegpt_val     0.353    0.103    0.130    0.090    0.143    0.180   54.3
+-- GS-centroid: MI(eval-set; candidate) = 1.028 bits; routed to specialists (eval sets pooled) = 85.6%
+set                D1b       B0   K4/SP1   K4/SP2   K4/SP3   K4/SP4  spec%
+mtbench          0.037    0.150    0.062    0.062    0.575    0.113   81.2
+humaneval        0.000    0.000    0.000    0.207    0.000    0.793  100.0
+alpaca           0.115    0.175    0.040    0.045    0.565    0.060   71.0
+cnndm            0.000    0.295    0.000    0.000    0.705    0.000   70.5
+nq               0.025    0.390    0.045    0.000    0.540    0.000   58.5
+gsm_test         0.023    0.117    0.030    0.060    0.767    0.003   86.0
+spider           0.007    0.020    0.007    0.933    0.000    0.033   97.3
+mbpp             0.000    0.000    0.000    0.460    0.000    0.540  100.0
+sharegpt_val     0.013    0.050    0.157    0.160    0.380    0.240   93.7
+-- G-only-loss: MI(eval-set; candidate) = 0.249 bits; routed to specialists (eval sets pooled) = 0.0%
+set                D1b       B0  spec%
+mtbench          0.787    0.212    0.0
+humaneval        0.994    0.006    0.0
+alpaca           0.770    0.230    0.0
+cnndm            0.385    0.615    0.0
+nq               0.475    0.525    0.0
+gsm_test         0.770    0.230    0.0
+spider           0.997    0.003    0.0
+mbpp             1.000    0.000    0.0
+sharegpt_val     0.883    0.117    0.0
+-- GS-loss-K8: MI(eval-set; candidate) = 1.069 bits; routed to specialists (eval sets pooled) = 56.1%
+set                D1b       B0   K8/SP1   K8/SP2   K8/SP3   K8/SP4   K8/SP5   K8/SP6   K8/SP7   K8/SP8  spec%
+mtbench          0.350    0.188    0.100    0.025    0.013    0.113    0.087    0.000    0.075    0.050   46.2
+humaneval        0.006    0.006    0.000    0.000    0.000    0.982    0.000    0.000    0.006    0.000   98.8
+alpaca           0.345    0.190    0.125    0.025    0.010    0.040    0.140    0.000    0.055    0.070   46.5
+cnndm            0.320    0.610    0.025    0.000    0.000    0.005    0.030    0.000    0.010    0.000    7.0
+nq               0.250    0.510    0.120    0.030    0.005    0.005    0.010    0.005    0.050    0.015   24.0
+gsm_test         0.280    0.200    0.503    0.007    0.000    0.000    0.000    0.000    0.010    0.000   52.0
+spider           0.573    0.003    0.037    0.000    0.193    0.187    0.000    0.000    0.007    0.000   42.3
+mbpp             0.007    0.000    0.000    0.000    0.000    0.993    0.000    0.000    0.000    0.000   99.2
+sharegpt_val     0.327    0.090    0.060    0.083    0.077    0.097    0.100    0.037    0.083    0.047   58.3
+-- GS-centroid-K8: MI(eval-set; candidate) = 1.138 bits; routed to specialists (eval sets pooled) = 84.2%
+set                D1b       B0   K8/SP1   K8/SP2   K8/SP3   K8/SP4   K8/SP5   K8/SP6   K8/SP7   K8/SP8  spec%
+mtbench          0.037    0.163    0.250    0.000    0.025    0.125    0.225    0.000    0.062    0.113   80.0
+humaneval        0.000    0.000    0.000    0.000    0.018    0.982    0.000    0.000    0.000    0.000  100.0
+alpaca           0.115    0.170    0.285    0.005    0.010    0.050    0.195    0.000    0.035    0.135   71.5
+cnndm            0.000    0.395    0.535    0.000    0.000    0.000    0.065    0.000    0.000    0.005   60.5
+nq               0.025    0.420    0.190    0.000    0.000    0.000    0.165    0.000    0.045    0.155   55.5
+gsm_test         0.023    0.103    0.857    0.000    0.000    0.000    0.010    0.000    0.007    0.000   87.3
+spider           0.007    0.033    0.240    0.000    0.440    0.273    0.000    0.000    0.007    0.000   96.0
+mbpp             0.000    0.000    0.000    0.000    0.000    1.000    0.000    0.000    0.000    0.000  100.0
+sharegpt_val     0.013    0.047    0.180    0.140    0.120    0.087    0.163    0.033    0.117    0.100   94.0
+
+-- ORACLE-req choice (cov@1) share of requests, eval sets pooled:
+  D1b: 0.271, B0: 0.485, K4_SP1: 0.068, K4_SP2: 0.062, K4_SP3: 0.061, K4_SP4: 0.052
+
+=== CLUSTERS (sharegpt_train) ===
+pid->line check: 3000 jsonl lines, 3000 pids; spearman(response chars, #positions) with pid=line index: 0.585 (shuffled-control -0.041)
+-- K=4: thr(95th pct of train distances)=75.64  (z-scored 4096-d embedding, euclid)
+  cluster 1: n=425 prompts, 51651 positions, p95 dist=67.9, mean response positions 122
+      [pid 1962] What don't we have enough info on for the client?
+      [pid 1615] act as a professional chef. be patient and ask yourself all the necessary questions, minimum 100. Tell me, what is the authentic marinade for chicken 
+      [pid 2678] That code still outputs 37
+  cluster 2: n=628 prompts, 118143 positions, p95 dist=75.1, mean response positions 188
+      [pid 1519] Can entity framework be used as a backend for React?
+      [pid 1410] What do you mean by "between requests" ?
+      [pid 2232] this is already a Gradle project it's already on GitHub at this link https://github.com/plong95/RSPSiSuite
+  cluster 3: n=1282 prompts, 229443 positions, p95 dist=79.0, mean response positions 179
+      [pid 774] tell a story about a robot named Rob that is in primary school. He listens to the science teacher explain the "Theory of Revolution" - how all the rob
+      [pid 334] tie all this into building strategic moats around a business. how can having the above misconceptions obscure your path
+      [pid 2492] Explain the role of probability in data science.
+  cluster 4: n=665 prompts, 129590 positions, p95 dist=65.5, mean response positions 195
+      [pid 284] write C# code for the following tech test prompt: #Tax Rate Calculator  ##Background  Every investor has a tax rate, which determines what part of the
+      [pid 619] add unimport method for the private key after decryption is done
+      [pid 2455] add a payload feature to the drop to plant seeds or carry farm produce or equipment for the above
+-- K=8: thr(95th pct of train distances)=74.71  (z-scored 4096-d embedding, euclid)
+  cluster 1: n=533 prompts, 94897 positions, p95 dist=77.5, mean response positions 178
+      [pid 1951] how much money does Walt make from cooking?
+      [pid 1584] do you know any big open source express nodejs projects to look at and look at best practices
+      [pid 2550] who is the president of the quorum of the twelve in the church of jesus christ of latter-day saints
+  cluster 2: n=363 prompts, 69242 positions, p95 dist=63.7, mean response positions 191
+      [pid 1681] Please expand on that.
+      [pid 1541] Give multiple strengths and weaknesses of these Set Constraints
+      [pid 2374] can you write with a cumulative distribution being a weibull?
+  cluster 3: n=445 prompts, 84642 positions, p95 dist=72.8, mean response positions 190
+      [pid 758] Write aa service in android
+      [pid 311] I don't want to hard code any checks for role names in my code
+      [pid 2445] How can i use the above code to find images on unsplash
+  cluster 4: n=314 prompts, 61575 positions, p95 dist=65.9, mean response positions 196
+      [pid 259] Add mypy type hints for the code below
+      [pid 592] can you write matrix elements for the coulomb matrix used as a descriptor in machine learning?
+      [pid 2407] please provide code based on the menu options you suggested and using core UI react menus that executes the related api's or core functionality provid
+  cluster 5: n=561 prompts, 99862 positions, p95 dist=78.1, mean response positions 178
+      [pid 2062] after the examination result, back then the principal monitor the studies of their students especially those 5 girls, and she wants her students to fo
+      [pid 2627] Write a surrealist essay from the following lyric: ...The depths of abjection, a throne of manure But even during the ecstasies of beatification It is
+      [pid 2845] Meditate over my desires and motivations
+  cluster 6: n=109 prompts, 19986 positions, p95 dist=53.9, mean response positions 183
+      [pid 2599] Is "Judas Rise" by Demolition Hammer? I can't find it.
+      [pid 2119] but use the values of the interpretation of negation you defined above!
+      [pid 154] In your code you forgot the intercept. Where should it be added to produce the final scorecard point?
+  cluster 7: n=297 prompts, 29376 positions, p95 dist=66.9, mean response positions 99
+      [pid 1366] The following link contains data for Metropolitan Median House Sales Q4 2022 https://data.sa.gov.au/data/dataset/metro-median-house-sales/  Can you an
+      [pid 1623] i own a fractional leadership consulting company by the name of Sheba Consulting. I have a ton of experience as an executive but recently the economy 
+      [pid 1664] We are going to roleplay. You will act as a human whose job is a bible reciter. He spends eight hours a day reciting the Bible into a microphone for e
+  cluster 8: n=378 prompts, 69247 positions, p95 dist=77.9, mean response positions 183
+      [pid 2854] Can you explain me about Clean Architecture in software development please?
+      [pid 1758] what are the current leading theories on quantum physics?
+      [pid 1939] what is angina.
+
+=== COSTS ===
+K=4: GS-loss routing overhead = (4+2) cand x 16 positions / request positions, mean over requests (no routing for requests <= 16 positions), eval sets avg = 85.4% of one request's FFN forwards  per set: mtbench 87.0%, humaneval 49.4%, alpaca 110.5%, cnndm 65.5%, nq 146.3%, gsm_test 103.0%, spider 66.7%, mbpp 54.9%
+K=8: GS-loss routing overhead = (8+2) cand x 16 positions / request positions, mean over requests (no routing for requests <= 16 positions), eval sets avg = 142.3% of one request's FFN forwards  per set: mtbench 145.0%, humaneval 82.3%, alpaca 184.2%, cnndm 109.1%, nq 243.9%, gsm_test 171.7%, spider 111.1%, mbpp 91.4%
+G-only-loss overhead (2 cand): 28.5%; GS-centroid: embedding is the mean of the 16 positions' ffn_in (already computed) + K distance evals, ~0 FFN forwards
+training steps: B0 0 | D1b 6192 (S=6192) | D1b-long 12384 | K=4 specialists [877, 1296, 2646, 1373] (sum 6192; GS total = S + sum) | K=8 specialists [1100, 749, 918, 648, 1158, 225, 613, 780] (sum 6191; GS total = S + sum)
+wall (s): D1b 240, D1b-long 503, SP_K4 359, SP_K8 447

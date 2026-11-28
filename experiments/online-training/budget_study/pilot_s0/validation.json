@@ -1,0 +1,170 @@
+{
+  "passed": true,
+  "checks": [
+    "identicalpositivestarts",
+    "taureconstruction",
+    "dosecounts",
+    "crossschedulefirst20exacttrace"
+  ],
+  "segments": [
+    {
+      "stream": "math_code_return",
+      "dose": 0,
+      "lr": 0,
+      "segment_tau": [
+        3.3171875,
+        4.046875,
+        3.2714375019073487
+      ]
+    },
+    {
+      "stream": "math_code_return",
+      "dose": 1,
+      "lr": 0.0001,
+      "segment_tau": [
+        3.3453125,
+        4.009375,
+        3.309598219394684
+      ]
+    },
+    {
+      "stream": "math_code_return",
+      "dose": 2,
+      "lr": 0.0001,
+      "segment_tau": [
+        3.3765625,
+        4.03125,
+        3.3493303656578064
+      ]
+    },
+    {
+      "stream": "math_code_return",
+      "dose": 4,
+      "lr": 0.0001,
+      "segment_tau": [
+        3.4109375,
+        4.0421875,
+        3.3441964387893677
+      ]
+    },
+    {
+      "stream": "math_code_return",
+      "dose": 1,
+      "lr": 0.0003,
+      "segment_tau": [
+        3.390625,
+        4.040625,
+        3.397276794910431
+      ]
+    },
+    {
+      "stream": "math_code_return",
+      "dose": 2,
+      "lr": 0.0003,
+      "segment_tau": [
+        3.4265625,
+        4.0453125,
+        3.3760982155799866
+      ]
+    },
+    {
+      "stream": "math_code_return",
+      "dose": 4,
+      "lr": 0.0003,
+      "segment_tau": [
+        3.3671875,
+        3.95,
+        3.2962857127189635
+      ]
+    },
+    {
+      "stream": "math_sql_return",
+      "dose": 0,
+      "lr": 0,
+      "segment_tau": [
+        3.3171875,
+        3.7359375,
+        3.2714375019073487
+      ]
+    },
+    {
+      "stream": "math_sql_return",
+      "dose": 1,
+      "lr": 0.0001,
+      "segment_tau": [
+        3.3453125,
+        3.7869791746139527,
+        3.3301250100135804
+      ]
+    },
+    {
+      "stream": "math_sql_return",
+      "dose": 2,
+      "lr": 0.0001,
+      "segment_tau": [
+        3.3765625,
+        3.801041674613953,
+        3.353776788711548
+      ]
+    },
+    {
+      "stream": "math_sql_return",
+      "dose": 4,
+      "lr": 0.0001,
+      "segment_tau": [
+        3.4109375,
+        3.8223958373069764,
+        3.3743125081062315
+      ]
+    },
+    {
+      "stream": "math_sql_return",
+      "dose": 1,
+      "lr": 0.0003,
+      "segment_tau": [
+        3.390625,
+        3.795833337306976,
+        3.3825535655021666
+      ]
+    },
+    {
+      "stream": "math_sql_return",
+      "dose": 2,
+      "lr": 0.0003,
+      "segment_tau": [
+        3.4265625,
+        3.8432291746139526,
+        3.3962142944335936
+      ]
+    },
+    {
+      "stream": "math_sql_return",
+      "dose": 4,
+      "lr": 0.0003,
+      "segment_tau": [
+        3.3671875,
+        3.8473958373069763,
+        3.2608482241630554
+      ]
+    }
+  ],
+  "sha256": {
+    "math_sql_return_u0_lr0.json": "2d2374acdeceeee2ab807885e0fa8a3639ceba87d303dc4a52980eee627c7173",
+    "math_sql_return_u1_lr0.0001.json": "0661e8d2bda080629c1eaf64af64095b1a9e31c662334ee9f3c655dca093dce0",
+    "math_code_return_u1_lr0.0003.json": "fd890439477dcd50054a488c536d613771b60cd027d0de0ac5024b866ead21f5",
+    "math_sql_return_u4_lr0.0001.json": "537d6922e86073a58ded20b4e16d01bf3dec601fb80bb08715c0398bdcea9b9f",
+    "math_code_return_u0_lr0.json": "03c34ae32c3ae102104e171e544e3daecd97bcc5a3a2da1cbb4c9d5d0fe71666",
+    "math_code_return_u4_lr0.0003.json": "27d7b7cf48bc8e8e7953725e95b2a50321d27cdd7de6a952a81a28cf1f9dd9f6",
+    "math_sql_return_u2_lr0.0003.json": "af78177f8662f4a6c78f6a6fb0f3f64facba0b611e0ae541320292e9cf3e69f3",
+    "math_code_return_u2_lr0.0001.json": "d167ccda61aee493aab837daf01a36e22ca0e1f2254c86f740491d3b2cd1a209",
+    "summary.json": "b9218cb11564deb16f7042f825dcdc3b4114bf16fd27399c96001ece10aeef69",
+    "math_sql_return_u2_lr0.0001.json": "62e4ccd207dd469f31410ca991232713e8745c713317c912e5f7a809763c52e6",
+    "math_code_return_u2_lr0.0003.json": "bfb718a441e5ad3de210d2c6523b79cb9a3a4bb938d1497eec66c54de7141f53",
+    "manifest.json": "3ccc422d816c7da3da8f6ec1774c8f874e275553f17ef556cd205a34b52aae93",
+    "math_sql_return_u1_lr0.0003.json": "74b2400f7f80148200339d24cc2f52b0d543ce867edc2ecb4d992be8fb9c5fda",
+    "math_code_return_u1_lr0.0001.json": "5221f2fb43a03a84e503d4974cc28b7e90eaf3238e86e4a0c242b460830574b1",
+    "math_sql_return_u4_lr0.0003.json": "2c96f28f3d22ebc4ac7305628a296940571f93e6281ab14b99d87609d143e9ba",
+    "math_code_return_u4_lr0.0001.json": "d280ddef9db91e600235f3dd546e97f6b023d72df14b9e15e9d9c01e1e746da2",
+    "deterministic_probe.json": "e43f745fcc5dfccacf9ea970342bb338258a3528f71a2f3e25e3a7f4f50962a1"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "host_pid": 351907,
+  "verified_alive": true,
+  "exec_session_worker_only": 71748,
+  "monitor_note": "Use require_escalated for host /proc or ps; default sandbox PID namespace cannot see this process. Parent tool namespace cannot poll worker exec session.",
+  "result_path": "experiments/online-training/verified_feedback/full_s0_v2/results.json",
+  "manifest": "experiments/online-training/verified_feedback/full_manifest_s0_v2.json",
+  "prereg": "experiments/online-training/verified_feedback/DESIGN.md",
+  "progress": [
+    {
+      "replica": 0,
+      "arms": [
+        {
+          "arm": "frozen",
+          "completed": 128,
+          "method_seconds": 178.1240324080245,
+          "tokens_per_second": 43.25076125804647
+        },
+        {
+          "arm": "every1",
+          "completed": 128,
+          "method_seconds": 188.09566631502094,
+          "tokens_per_second": 40.95788143836025
+        },
+        {
+          "arm": "latest",
+          "completed": 128,
+          "method_seconds": 183.23866542198084,
+          "tokens_per_second": 42.04352821637528
+        },
+        {
+          "arm": "hard",
+          "completed": 128,
+          "method_seconds": 183.97740528995928,
+          "tokens_per_second": 41.874707319945294
+        }
+      ]
+    },
+    {
+      "replica": 1,
+      "arms": [
+        {
+          "arm": "hard",
+          "completed": 128,
+          "method_seconds": 182.87404887503726,
+          "tokens_per_second": 42.127355124424184
+        },
+        {
+          "arm": "latest",
+          "completed": 113,
+          "method_seconds": null,
+          "tokens_per_second": null
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "trajectory_mismatches": [],
+  "next_audit_command": "python3 experiments/online-training/verified_feedback/analyze.py --results experiments/online-training/verified_feedback/full_s0_v2/results.json --output experiments/online-training/verified_feedback/full_s0_v2/audit.json",
+  "final_tasks": [
+    "Wait host process exits; do not terminate it.",
+    "Require passed/correctness_passed true,failures empty,all8arms128rows,teacherinitial/finalparameterSHAequal.",
+    "Run the analyzer command above; independently verify fullmethod receipts,selectedID Fraction minima/earliesttie,updates0/128/32/32,bufferbytesmatchlatest/hard.",
+    "Verify integer verification-call and selectedID trajectories reproduce; report final adapterhash equality. Hard already matches exactly acrossbothrepetitions.",
+    "Write REPORT.md with both timing repetitions,methodcomponents,verifiercalls,selectedcontexttokens,buffer/memorybytes,featurehosttransfers,scope andcoldwarmup costs.",
+    "Promotion failed in repetition0: no expansion/retuning. Limit conclusion to this fixed development policy/pair.",
+    "After terminal audit notify parent/organize that runtimepaths may be organized; launch no more old-pair GPU jobs."
+  ],
+  "protected_paths": [
+    "experiments/online-training/verified_feedback_v2.py",
+    "experiments/online-training/verified_feedback.py",
+    "experiments/online-training/feedback_selector.py",
+    "experiments/online-training/feedback_manifest.py",
+    "experiments/online-training/trace_eagle.py",
+    "experiments/online-training/adapter_export.py",
+    "experiments/online-training/live_eval.py",
+    "experiments/online-training/rollout.py",
+    "experiments/online-training/verified_feedback/"
+  ],
+  "important_facts": [
+    "Same128unique real prompt stream,64useful cap,private cached references never feedtraining/selector; fresh480/dev6 excluded.",
+    "Two same-seed0 counterbalanced timing repetitions,NOTindependent data seeds.",
+    "Rep0TPS frozen43.250761/every140.957881/latest42.043528/hard41.874707.",
+    "Rep1hardTPS42.127355; its selectedIDs,128integercalls andfinalLoRAhash EXACTmatchrep0hard.",
+    "Rep0verifiercalls frozen2059/every12000/latest2028/hard2026; hard differsfromlatest selection in25/32blocks,only2callsfewer.",
+    "Policy/source/manifestsunchanged duringrun; v1KVinferencecompatfailurepreservedbeforeanyscoredrequest;v2smoke7testspassed."
+  ]
+}

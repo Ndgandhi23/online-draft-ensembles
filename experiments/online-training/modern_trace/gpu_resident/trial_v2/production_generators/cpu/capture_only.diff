@@ -1,0 +1,34 @@
+--- official
++++ isolated_capture
+@@ -28,7 +28,7 @@
+     padding = self.generation_manager.get_padding_token(input_ids.device)
+ 
+     # Prefill phase
+-    draft_tokens, retrieve_indices, tree_mask, tree_position_ids, logits, _, _ = (
++    draft_tokens, retrieve_indices, tree_mask, tree_position_ids, logits, captured_prefill_aux, _ = (
+         initialize_tree(
+             input_ids,
+             inputs_embeds,
+@@ -37,6 +37,8 @@
+             state.logits_processor,
+         )
+     )
++
++    _verified_collector.prefill(input_ids, captured_prefill_aux, logits)
+ 
+     accept_length_list = []
+     max_decode_steps = config.max_length - self.eagle_layer.total_tokens - 10
+@@ -118,6 +120,13 @@
+             accept_length.item() if torch.is_tensor(accept_length) else accept_length
+         )
+ 
++        _verified_collector.commit(
++            candidates[best_candidate, : int(accept_length) + 1],
++            hidden_state_new[:, retrieve_indices[best_candidate, : int(accept_length) + 1]],
++            logits[best_candidate, : int(accept_length) + 1],
++            step=int(step), accepted_extension=int(accept_length),
++        )
++
+         # Update inference inputs
+         (
+             state.input_ids,

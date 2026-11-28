@@ -1,0 +1,358 @@
+{
+ "args": {
+  "tag": "AB200_MoE-FL",
+  "init": "T1k12",
+  "arms": "MoE-FL",
+  "stream": "A",
+  "regimes_map": "{\"math\":\"gsm_train11\",\"sql\":\"spider_train11\",\"code\":\"code_train11\",\"sum\":\"sum_train11\",\"qa\":\"qa_train11\",\"ml\":\"ml_train11\",\"chat\":\"chat_train11\"}",
+  "order": "code,sum,ml,math,qa,sql,chat",
+  "seg": 200,
+  "passes": 2,
+  "total": 2800,
+  "seed": 0,
+  "batch": 200,
+  "max_requests": null,
+  "rank": 64,
+  "lr": 0.0003,
+  "steps_per_batch": 4,
+  "micro": 2048,
+  "replay_tokens": 14000,
+  "wide_mult": 4,
+  "stride": 1,
+  "kmax": 10,
+  "f": 100.0,
+  "fb_thr": 0.6,
+  "post_decay": 0.95,
+  "post_s0": 0.1,
+  "warmup": 0,
+  "restrict_stream": 400,
+  "norm_offline": 400,
+  "mt_tag": "main",
+  "eta": 10.0,
+  "hedge_k": 7,
+  "members": 3,
+  "spawn": "fl_or_bs",
+  "nov_q_spawn": 0.95,
+  "nov_q_fb": 0.9,
+  "nov_min_hist": 10,
+  "norm_splits": "gsm_train11,spider_train11,code_train11,sum_train11,qa_train11,ml_train11,chat_train11",
+  "norm_n": 300,
+  "unit_check": false,
+  "unit_n": 4
+ },
+ "arms": {
+  "MoE-FL": {
+   "arm": "MoE-FL",
+   "wall": 1088.809950351715,
+   "batches": [
+    {
+     "batch": 0,
+     "t_route_score": 46.338430404663086,
+     "t_update": 15.132099628448486,
+     "t_total": 61.81819415092468,
+     "n_experts": 2
+    },
+    {
+     "batch": 1,
+     "t_route_score": 45.36674165725708,
+     "t_update": 31.55732250213623,
+     "t_total": 77.2600429058075,
+     "n_experts": 3
+    },
+    {
+     "batch": 2,
+     "t_route_score": 47.13358163833618,
+     "t_update": 22.73079490661621,
+     "t_total": 70.23669767379761,
+     "n_experts": 4
+    },
+    {
+     "batch": 3,
+     "t_route_score": 38.67074155807495,
+     "t_update": 27.242003679275513,
+     "t_total": 66.28149652481079,
+     "n_experts": 6
+    },
+    {
+     "batch": 4,
+     "t_route_score": 25.870558977127075,
+     "t_update": 24.363281726837158,
+     "t_total": 50.620327949523926,
+     "n_experts": 9
+    },
+    {
+     "batch": 5,
+     "t_route_score": 40.51368021965027,
+     "t_update": 38.176366329193115,
+     "t_total": 79.06666564941406,
+     "n_experts": 10
+    },
+    {
+     "batch": 6,
+     "t_route_score": 48.61787414550781,
+     "t_update": 46.5102436542511,
+     "t_total": 95.52950644493103,
+     "n_experts": 10
+    },
+    {
+     "batch": 7,
+     "t_route_score": 47.33518433570862,
+     "t_update": 44.45509338378906,
+     "t_total": 92.18623995780945,
+     "n_experts": 10
+    },
+    {
+     "batch": 8,
+     "t_route_score": 25.35250210762024,
+     "t_update": 22.718546152114868,
+     "t_total": 48.426329612731934,
+     "n_experts": 10
+    },
+    {
+     "batch": 9,
+     "t_route_score": 35.58933210372925,
+     "t_update": 33.742674827575684,
+     "t_total": 69.66721606254578,
+     "n_experts": 10
+    },
+    {
+     "batch": 10,
+     "t_route_score": 47.22411036491394,
+     "t_update": 43.87146353721619,
+     "t_total": 91.57503819465637,
+     "n_experts": 10
+    },
+    {
+     "batch": 11,
+     "t_route_score": 40.032153367996216,
+     "t_update": 34.59063148498535,
+     "t_total": 75.08920764923096,
+     "n_experts": 10
+    },
+    {
+     "batch": 12,
+     "t_route_score": 47.30419707298279,
+     "t_update": 40.96555304527283,
+     "t_total": 88.81967091560364,
+     "n_experts": 10
+    },
+    {
+     "batch": 13,
+     "t_route_score": 46.2042236328125,
+     "t_update": 75.69465184211731,
+     "t_total": 122.21205973625183,
+     "n_experts": 10
+    }
+   ],
+   "sec_per_batch": 77.77062095914569,
+   "tau_tree": 3.826005152651512,
+   "tau_chain": 3.255349214247788,
+   "train_flops": 4523644948709376.0,
+   "fullinfo_flops": 1.62357065023488e+16,
+   "flops_per_served_token": 49283284351.731674,
+   "served_resp_tokens": 421225,
+   "spawn_events": [
+    {
+     "req": 0,
+     "parent": -1,
+     "new": 0,
+     "d": Infinity,
+     "reason": "init",
+     "nov": NaN
+    },
+    {
+     "req": 12,
+     "parent": 0,
+     "new": 1,
+     "d": 0.5067715048789978,
+     "reason": "fl",
+     "nov": NaN
+    },
+    {
+     "req": 268,
+     "parent": 0,
+     "new": 2,
+     "d": 1.2205228805541992,
+     "reason": "fl",
+     "nov": NaN
+    },
+    {
+     "req": 401,
+     "parent": 0,
+     "new": 3,
+     "d": 1.1010773181915283,
+     "reason": "fl",
+     "nov": NaN
+    },
+    {
+     "req": 603,
+     "parent": 0,
+     "new": 4,
+     "d": 0.9972073435783386,
+     "reason": "fl",
+     "nov": NaN
+    },
+    {
+     "req": 652,
+     "parent": 4,
+     "new": 5,
+     "d": 1.0047060251235962,
+     "reason": "fl",
+     "nov": NaN
+    },
+    {
+     "req": 837,
+     "parent": 1,
+     "new": 6,
+     "d": 0.5627100467681885,
+     "reason": "fl",
+     "nov": NaN
+    },
+    {
+     "req": 842,
+     "parent": 1,
+     "new": 7,
+     "d": 0.5912137031555176,
+     "reason": "fl",
+     "nov": NaN
+    },
+    {
+     "req": 908,
+     "parent": 7,
+     "new": 8,
+     "d": 0.5701772570610046,
+     "reason": "fl",
+     "nov": NaN
+    },
+    {
+     "req": 1157,
+     "parent": 1,
+     "new": 9,
+     "d": 0.49705493450164795,
+     "reason": "fl",
+     "nov": NaN
+    }
+   ],
+   "n_experts_final": 10,
+   "extra": {
+    "n_experts": 10
+   },
+   "segments": [
+    {
+     "seg": 0,
+     "regime": "code",
+     "pass_": 1,
+     "n": 200,
+     "tau_tree": 4.469732244625606,
+     "tau_chain": 4.009798754877243
+    },
+    {
+     "seg": 1,
+     "regime": "sum",
+     "pass_": 1,
+     "n": 200,
+     "tau_tree": 3.4607057472736984,
+     "tau_chain": 2.8705494781196985
+    },
+    {
+     "seg": 2,
+     "regime": "ml",
+     "pass_": 1,
+     "n": 200,
+     "tau_tree": 3.5091956200829766,
+     "tau_chain": 2.9715816889329596
+    },
+    {
+     "seg": 3,
+     "regime": "math",
+     "pass_": 1,
+     "n": 200,
+     "tau_tree": 3.9617483332198424,
+     "tau_chain": 3.3220654815532003
+    },
+    {
+     "seg": 4,
+     "regime": "qa",
+     "pass_": 1,
+     "n": 200,
+     "tau_tree": 3.1590995703947353,
+     "tau_chain": 2.500837509396604
+    },
+    {
+     "seg": 5,
+     "regime": "sql",
+     "pass_": 1,
+     "n": 200,
+     "tau_tree": 4.336630516973965,
+     "tau_chain": 3.854891671891768
+    },
+    {
+     "seg": 6,
+     "regime": "chat",
+     "pass_": 1,
+     "n": 200,
+     "tau_tree": 3.9717401164642867,
+     "tau_chain": 3.413036324508496
+    },
+    {
+     "seg": 7,
+     "regime": "ml",
+     "pass_": 2,
+     "n": 200,
+     "tau_tree": 3.4694925786856396,
+     "tau_chain": 2.909098049830328
+    },
+    {
+     "seg": 8,
+     "regime": "qa",
+     "pass_": 2,
+     "n": 200,
+     "tau_tree": 3.201430836664,
+     "tau_chain": 2.552146506179472
+    },
+    {
+     "seg": 9,
+     "regime": "math",
+     "pass_": 2,
+     "n": 200,
+     "tau_tree": 3.909296916652956,
+     "tau_chain": 3.2389833163245068
+    },
+    {
+     "seg": 10,
+     "regime": "chat",
+     "pass_": 2,
+     "n": 200,
+     "tau_tree": 3.880952069082606,
+     "tau_chain": 3.2610385096701515
+    },
+    {
+     "seg": 11,
+     "regime": "sql",
+     "pass_": 2,
+     "n": 200,
+     "tau_tree": 4.331628671189019,
+     "tau_chain": 3.8359759572723173
+    },
+    {
+     "seg": 12,
+     "regime": "code",
+     "pass_": 2,
+     "n": 200,
+     "tau_tree": 4.464797958232038,
+     "tau_chain": 4.0064546675362
+    },
+    {
+     "seg": 13,
+     "regime": "sum",
+     "pass_": 2,
+     "n": 200,
+     "tau_tree": 3.438170426744108,
+     "tau_chain": 2.8284879763303126
+    }
+   ],
+   "MI_regime_expert": 1.2974334290781326,
+   "H_regime": 1.9459101490553135
+  }
+ }
+}

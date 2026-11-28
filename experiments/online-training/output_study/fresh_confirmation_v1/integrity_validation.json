@@ -1,0 +1,17 @@
+{
+  "all_18_arms_complete": true,
+  "requests_per_arm": 120,
+  "model_versions_per_arm": 121,
+  "snapshots": [
+    0,
+    40,
+    80,
+    120
+  ],
+  "all_teacher_traces_immutable": true,
+  "optimizer_counters_exact": true,
+  "all_cost_sums_match": true,
+  "source_hashes_identical_all_seeds": true,
+  "locked_plan_sha256": "3d8170d198fc76f5e2f152cd6b5f9cc9b9e514342bf08720c2b9c2253fe6e5e9",
+  "all_final_weight_and_optimizer_checksums_valid": true
+}

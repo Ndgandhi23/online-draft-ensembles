@@ -1,0 +1,226 @@
+{
+  "manifest_sha256": "e2ecd488ac864cb0ddb96081d7f8367fe0b9cf927a983dfaef5eb12b3106950d",
+  "passed": false,
+  "arms": [
+    {
+      "arm": "frozen",
+      "rows": [
+        {
+          "prompt_id": "modern_math",
+          "tokens": [
+            151668,
+            271,
+            16,
+            22,
+            5519,
+            220,
+            17,
+            23,
+            16819,
+            220,
+            19,
+            20,
+            13,
+            4710,
+            334,
+            69769,
+            66963,
+            2303,
+            2610,
+            646,
+            912,
+            279,
+            5109,
+            3019,
+            553,
+            3019,
+            25,
+            2303,
+            16,
+            22,
+            488,
+            220,
+            17,
+            15,
+            284,
+            220,
+            18,
+            22,
+            2303,
+            18,
+            22,
+            488,
+            220,
+            23,
+            284,
+            220,
+            19,
+            20,
+            18611,
+            4416,
+            11,
+            220,
+            16,
+            22,
+            488,
+            220,
+            17,
+            23,
+            284,
+            220,
+            19,
+            20,
+            13,
+            151645
+          ],
+          "serving_seconds": 2.0383711680005945
+        },
+        {
+          "prompt_id": "modern_code",
+          "tokens": [
+            151668,
+            271,
+            8420,
+            594,
+            264,
+            4285,
+            13027,
+            729,
+            429,
+            4675,
+            279,
+            9334,
+            315,
+            458,
+            7546,
+            1447,
+            73594,
+            12669,
+            198,
+            750,
+            9334,
+            1445,
+            982,
+            262,
+            470,
+            308,
+            353,
+            308,
+            198,
+            13874,
+            19324,
+            14374,
+            13383,
+            10431,
+            510,
+            73594,
+            12669,
+            198,
+            1350,
+            86344,
+            7,
+            20,
+            593,
+            220,
+            671,
+            9258,
+            25,
+            220,
+            17,
+            20,
+            198,
+            1350,
+            86344,
+            4080,
+            18,
+            593,
+            671,
+            9258,
+            25,
+            220,
+            24,
+            198,
+            1350,
+            86344
+          ],
+          "serving_seconds": 1.0830248890015355
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "vocabulary_column_order_exact": true,
+    "draft_lm_vs_teacher_rows": {
+      "bitwise_equal": false,
+      "max_abs": 0.25266265869140625,
+      "relative_l2": 1.1137596368789673
+    },
+    "layer_selection": {
+      "raw_decoder_outputs": [
+        1,
+        13,
+        24
+      ],
+      "standard_tuple": [
+        2,
+        14,
+        25
+      ],
+      "per_layer": [
+        {
+          "raw_layer": 1,
+          "hf_tuple": 2,
+          "hook_bitwise_equal": true,
+          "max_abs": 8.58306884765625e-06,
+          "relative_l2": 8.635578296889435e-07,
+          "abs_quantiles": [
+            1.1175870895385742e-06,
+            1.7881393432617188e-06,
+            3.039836883544922e-06
+          ],
+          "old_tolerance_mismatch_count": 0
+        },
+        {
+          "raw_layer": 13,
+          "hf_tuple": 14,
+          "hook_bitwise_equal": true,
+          "max_abs": 7.2479248046875e-05,
+          "relative_l2": 1.0372348668852283e-07,
+          "abs_quantiles": [
+            8.58306884765625e-06,
+            1.2636184692382812e-05,
+            1.979619264602661e-05
+          ],
+          "old_tolerance_mismatch_count": 0
+        },
+        {
+          "raw_layer": 24,
+          "hf_tuple": 25,
+          "hook_bitwise_equal": true,
+          "max_abs": 0.0009765625,
+          "relative_l2": 7.709887768214685e-07,
+          "abs_quantiles": [
+            9.012222290039062e-05,
+            0.0001316070556640625,
+            0.0002122819423675537
+          ],
+          "old_tolerance_mismatch_count": 1
+        }
+      ],
+      "diagnostic_gate": "exactrawhook+HFrelativeL2<1e-5/maxabs<1e-3"
+    },
+    "training_inference_checkpoint_strict": true,
+    "rope_compatibility_adjustment": {
+      "shipped_training_base": 10000,
+      "deployed_config_base": 1000000,
+      "parameter_free": true
+    },
+    "first_depth_logits_max_abs": 1.9073486328125e-05
+  },
+  "server_loading_seconds": 8.882296135998331,
+  "failure": {
+    "type": "RuntimeError",
+    "message": "Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!",
+    "traceback": "Traceback (most recent call last):\n  File \"/common/home/djk255/Desktop/online-draft-ensembles/experiments/online-training/modern_pair/training_smoke.py\", line 108, in main\n    ref=official_loss_reference(source)(stub,shift_left(completed),hidden,attn,pos,shift_left(teacher),known_response_mask(L,ids.shape[1]),'train')\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/online-angelslim-upstream/angelslim/compressor/speculative/train/trainer/eagle3_trainer.py\", line 273, in draft_model_training_time_test\n    position_mask = target_mask * loss_mask\n                    ~~~~~~~~~~~~^~~~~~~~~~~\nRuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!\n"
+  }
+}

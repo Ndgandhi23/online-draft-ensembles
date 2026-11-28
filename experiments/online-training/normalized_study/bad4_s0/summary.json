@@ -1,0 +1,65 @@
+{
+  "manifest_sha256": "79f2949f8f89a55ae4f3d09e43332d0554b52464d8421c104c63ccf3a011bc4a",
+  "command": [
+    "experiments/online-training/bad4_control.py",
+    "--manifest",
+    "experiments/online-training/normalized_study/bad4_manifest_s0.json",
+    "--output",
+    "experiments/online-training/normalized_study/bad4_s0"
+  ],
+  "device": "NVIDIA RTX A5000",
+  "determinism": {
+    "deterministic_algorithms": true,
+    "cublas_workspace_config": ":4096:8",
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "matmul_tf32": false,
+    "torch_version": "2.12.0"
+  },
+  "results": [
+    {
+      "stream": "math_code_return",
+      "group": "all8",
+      "lr": 0.0003,
+      "updates_per_request": 4,
+      "nominal_eta": 0.0012,
+      "trainable_parameters": 722944,
+      "mean_tau": 3.5378244042396547,
+      "mean_top1": 0.8157886902491251,
+      "update_seconds": 12.340473897031188,
+      "cached_teacher_prep_seconds": 0.14726240699746995,
+      "training_with_prep_seconds": 12.487736304028658,
+      "diagnostic_kl_seconds": 3.712587446007092,
+      "delta_logging_seconds": 0.07390944394865073,
+      "final_parameter_displacement_norm": 6.11925745010376,
+      "cumulative_parameter_path_norm": 24.893776699900627,
+      "mean_output_drift_final_depth": 0.1684341917745769,
+      "mean_current_kl_change_final_depth": -0.3717487638195356,
+      "median_warm_update_seconds": 0.05085141300151008,
+      "context_tokens": 58072,
+      "optimizer_steps": 240
+    },
+    {
+      "stream": "math_sql_return",
+      "group": "all8",
+      "lr": 0.0003,
+      "updates_per_request": 4,
+      "nominal_eta": 0.0012,
+      "trainable_parameters": 722944,
+      "mean_tau": 3.4918105204900107,
+      "mean_top1": 0.8056726197401682,
+      "update_seconds": 12.346183652989566,
+      "cached_teacher_prep_seconds": 0.13792455200382392,
+      "training_with_prep_seconds": 12.48410820499339,
+      "diagnostic_kl_seconds": 3.646160187985515,
+      "delta_logging_seconds": 0.07422512199991615,
+      "final_parameter_displacement_norm": 6.1283698081970215,
+      "cumulative_parameter_path_norm": 24.907554514706135,
+      "mean_output_drift_final_depth": 0.17860340755432844,
+      "mean_current_kl_change_final_depth": -0.3825359473625819,
+      "median_warm_update_seconds": 0.05061507500067819,
+      "context_tokens": 56360,
+      "optimizer_steps": 240
+    }
+  ]
+}

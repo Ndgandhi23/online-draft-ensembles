@@ -1,0 +1,81 @@
+{
+  "manifest_sha256": "70e2fef106cde4a35aefbb5eb664d5aa92addd7e42a44ce2e8acf9fe7d6bc625",
+  "source_sha256": {
+    "replay_study.py": "586beda4ec4ea9741fe60d35721ec623362c9e1c4a1fa349f4771b8e599c6f80",
+    "rollout.py": "41e9ee06b4d9a584accee0b794376ab24b8efe752aa893bdfb33e5cf7334b12c"
+  },
+  "device": "NVIDIA RTX A5000",
+  "command": [
+    "experiments/online-training/replay_study.py",
+    "--manifest",
+    "experiments/online-training/replay_study/manifest_s31.json",
+    "--output",
+    "experiments/online-training/replay_study/pilot_s31"
+  ],
+  "results": [
+    {
+      "stream": "math_code_return",
+      "arm": "frozen",
+      "mean_tau": 3.220833333333333,
+      "mean_top1": 0.7791666666666667,
+      "padded_tokens": 0,
+      "update_seconds": 0
+    },
+    {
+      "stream": "math_code_return",
+      "arm": "current_only",
+      "mean_tau": 3.216666666666667,
+      "mean_top1": 0.7791666666666667,
+      "padded_tokens": 15300,
+      "update_seconds": 2.7911025019857334
+    },
+    {
+      "stream": "math_code_return",
+      "arm": "uniform_replay",
+      "mean_tau": 3.2333333333333334,
+      "mean_top1": 0.7708333333333334,
+      "padded_tokens": 15300,
+      "update_seconds": 2.3249896800007264
+    },
+    {
+      "stream": "math_code_return",
+      "arm": "age_replay",
+      "mean_tau": 3.2416666666666667,
+      "mean_top1": 0.7666666666666667,
+      "padded_tokens": 15300,
+      "update_seconds": 2.525280865997047
+    },
+    {
+      "stream": "alternating",
+      "arm": "frozen",
+      "mean_tau": 3.408333333333333,
+      "mean_top1": 0.8041666666666667,
+      "padded_tokens": 0,
+      "update_seconds": 0
+    },
+    {
+      "stream": "alternating",
+      "arm": "current_only",
+      "mean_tau": 3.379166666666667,
+      "mean_top1": 0.8041666666666667,
+      "padded_tokens": 15300,
+      "update_seconds": 2.3655772660094954
+    },
+    {
+      "stream": "alternating",
+      "arm": "uniform_replay",
+      "mean_tau": 3.3666666666666667,
+      "mean_top1": 0.7875,
+      "padded_tokens": 15300,
+      "update_seconds": 2.608721747998061
+    },
+    {
+      "stream": "alternating",
+      "arm": "age_replay",
+      "mean_tau": 3.3541666666666665,
+      "mean_top1": 0.7958333333333333,
+      "padded_tokens": 15300,
+      "update_seconds": 2.5780588559864555
+    }
+  ]
+}

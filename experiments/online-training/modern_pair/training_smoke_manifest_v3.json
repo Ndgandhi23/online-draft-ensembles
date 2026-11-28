@@ -1,0 +1,273 @@
+{
+  "models": [
+    {
+      "role": "target",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "local_dir": "/tmp/online-modern-pair/target",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "name": ".gitattributes",
+          "size": 1570,
+          "sha256": null
+        },
+        {
+          "name": "LICENSE",
+          "size": 11343,
+          "sha256": null
+        },
+        {
+          "name": "README.md",
+          "size": 13963,
+          "sha256": null
+        },
+        {
+          "name": "config.json",
+          "size": 726,
+          "sha256": null
+        },
+        {
+          "name": "generation_config.json",
+          "size": 239,
+          "sha256": null
+        },
+        {
+          "name": "merges.txt",
+          "size": 1671853,
+          "sha256": null
+        },
+        {
+          "name": "model-00001-of-00002.safetensors",
+          "size": 3441185608,
+          "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5"
+        },
+        {
+          "name": "model-00002-of-00002.safetensors",
+          "size": 622329984,
+          "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+        },
+        {
+          "name": "model.safetensors.index.json",
+          "size": 25605,
+          "sha256": null
+        },
+        {
+          "name": "tokenizer.json",
+          "size": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "size": 9732,
+          "sha256": null
+        },
+        {
+          "name": "vocab.json",
+          "size": 2776833,
+          "sha256": null
+        }
+      ],
+      "local_files": {
+        "model-00001-of-00002.safetensors": {
+          "size": 3441185608,
+          "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+          "remote_lfs_verified": true
+        },
+        "vocab.json": {
+          "size": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "remote_lfs_verified": false
+        },
+        "tokenizer.json": {
+          "size": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "remote_lfs_verified": true
+        },
+        "model.safetensors.index.json": {
+          "size": 25605,
+          "sha256": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+          "remote_lfs_verified": false
+        },
+        "model-00002-of-00002.safetensors": {
+          "size": 622329984,
+          "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+          "remote_lfs_verified": true
+        },
+        "merges.txt": {
+          "size": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "remote_lfs_verified": false
+        },
+        "tokenizer_config.json": {
+          "size": 9732,
+          "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+          "remote_lfs_verified": false
+        },
+        "generation_config.json": {
+          "size": 239,
+          "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+          "remote_lfs_verified": false
+        },
+        "LICENSE": {
+          "size": 11343,
+          "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+          "remote_lfs_verified": false
+        },
+        "README.md": {
+          "size": 13963,
+          "sha256": "257e52c419dac2258852643f18af6c974f21f8c6c1b6f371b6cca6201cf29091",
+          "remote_lfs_verified": false
+        },
+        "config.json": {
+          "size": 726,
+          "sha256": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+          "remote_lfs_verified": false
+        }
+      }
+    },
+    {
+      "role": "draft",
+      "model_id": "AngelSlim/Qwen3-1.7B_eagle3",
+      "revision": "94441b48acc5804677ae12259617c83323b543a9",
+      "local_dir": "/tmp/online-modern-pair/draft",
+      "license": null,
+      "files": [
+        {
+          "name": ".gitattributes",
+          "size": 1519,
+          "sha256": null
+        },
+        {
+          "name": "License_AngelSlim_model_and_dataset.txt",
+          "size": 42641,
+          "sha256": null
+        },
+        {
+          "name": "README.md",
+          "size": 42865,
+          "sha256": null
+        },
+        {
+          "name": "config.json",
+          "size": 761,
+          "sha256": null
+        },
+        {
+          "name": "pytorch_model.bin",
+          "size": 274132734,
+          "sha256": "3646118e83bd0e2e277b367006ba8f80c0d28f1e5237e3f85450539851c6075c"
+        }
+      ],
+      "local_files": {
+        "pytorch_model.bin": {
+          "size": 274132734,
+          "sha256": "3646118e83bd0e2e277b367006ba8f80c0d28f1e5237e3f85450539851c6075c",
+          "remote_lfs_verified": true
+        },
+        "License_AngelSlim_model_and_dataset.txt": {
+          "size": 42641,
+          "sha256": "56581f961cc0a0dbed65db6e5cc84246131e658c3b8a94c7eeabc263c06fdfe8",
+          "remote_lfs_verified": false
+        },
+        "README.md": {
+          "size": 42865,
+          "sha256": "2877efa40d2dec7f2ad04461126ae1e2543eb85705b492426f2a5eba37fd077c",
+          "remote_lfs_verified": false
+        },
+        "config.json": {
+          "size": 761,
+          "sha256": "74d26acecc2cf849453a880da516d6221f2dbbef33e21074954fc7bfe07bd8bd",
+          "remote_lfs_verified": false
+        }
+      }
+    }
+  ],
+  "source_url": "https://github.com/Tencent/AngelSlim",
+  "source_commit": "dd0a81aba80298c5b042c2e3fe5398d6cd724459",
+  "source_path": "/tmp/online-angelslim-upstream",
+  "source_license": "Apache-2.0 in inference file headers",
+  "source_patches": [],
+  "namespace_bootstrap": "Bypass speculative package __init__ eager optional benchmark/train imports; inference code unmodified",
+  "source_sha256": {
+    "angelslim/compressor/speculative/inference/__init__.py": "848c533e35674c1c4696b2d97d6658bb4fd250f868a234570165780a97ce5475",
+    "angelslim/compressor/speculative/inference/models/__init__.py": "e6900edac4aa1774febfd7897cc2b1f542a78e18df0c7b467bf9932096952c74",
+    "angelslim/compressor/speculative/inference/models/eagle3/eagle3_model.py": "0e7832de0c94efdcc91c3153a0161d7b32380479ab8be3c33ca0e0b930857e95",
+    "angelslim/compressor/speculative/inference/models/eagle3/configuration_eagle3_model.py": "248bc33aed309f2779d64a2bcbc436d82d6a66ebd7671ce2bf7a4c1fbd70ddb2",
+    "angelslim/compressor/speculative/inference/models/eagle3/__init__.py": "e645f6af8597917cb694893a9af1bab7d5b3bac27b78b871bcbc09522707e605",
+    "angelslim/compressor/speculative/inference/models/eagle3/target/modeling_qwen3_kv.py": "d1818e6bd1179c481071d261dd220ac773fd4e5c632d384959353466521213d5",
+    "angelslim/compressor/speculative/inference/models/eagle3/target/modeling_qwen2_kv.py": "5c6bf5dae573b9a165ca920a7a776d08c2b73cd1fff7a21f34100a8b13db4361",
+    "angelslim/compressor/speculative/inference/models/eagle3/target/modeling_llama_kv.py": "2681f6c0fc1695fa4ce11fdd4f12dc72d55d91d33aa7bb947835a7e1d7dda484",
+    "angelslim/compressor/speculative/inference/models/eagle3/target/modeling_cosyvoice3_kv.py": "635f04b10c4c2ff59015420eafc855fdcb4e5f204f86e1ea49af6df467502f34",
+    "angelslim/compressor/speculative/inference/models/eagle3/target/__init__.py": "a952a100852b1972ac54d4b44ab381043ff04f5e78af94710a8037564b86de47",
+    "angelslim/compressor/speculative/inference/models/eagle3/draft/llama3_eagle3.py": "82a132b04cb914b20aa84d96676ce34e4f9aa7bfbf4edf8225bb42a7c99979a8",
+    "angelslim/compressor/speculative/inference/models/eagle3/draft/base_model.py": "fed4eaf004e51a8f1ddcdf1c867feb2d89c7f0a123ad6d336e54d973515f9d8d",
+    "angelslim/compressor/speculative/inference/models/eagle3/draft/__init__.py": "37b8794d8521146c49a4c12674d1ed429ee2ecbffd5ab0aa3f26199ee8a5f2f7"
+  },
+  "prompts": [
+    {
+      "id": "modern_math",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is 17 plus 28? Explain briefly."
+        }
+      ]
+    },
+    {
+      "id": "modern_code",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a Python function that returns the square of an integer."
+        }
+      ]
+    }
+  ],
+  "chat_template": {
+    "add_generation_prompt": false,
+    "enable_thinking": false,
+    "tokenize": false,
+    "add_special_tokens": false,
+    "rationale": "Matches pinned official AngelSlim PyTorch benchmark process_conversation_turn"
+  },
+  "tokens": 64,
+  "dtype": "float32",
+  "max_length": 512,
+  "tree": {
+    "total_token": 60,
+    "depth": 7,
+    "top_k": 10,
+    "threshold": 1.0
+  },
+  "purpose": "Frozen EAGLE3 correctness/load feasibility; no adaptation or performance claim",
+  "runner_sha256": {
+    "training_smoke.py": "ffea8d0febf6cb04844af40c26ddf8f3cf4e0fb0e3e6f1d056aa779feb086612",
+    "training_interface.py": "b85c31a33feace0bd95448ba209665bab64a9776f1553cf67c2de8a3896c4a81",
+    "import_official.py": "52911c25fa26962d0b9e7dcc68da9721429b596f558354107fb972cc618351b8",
+    "baseline.py": "50c02ff96a1f7b70928bfb26f8a9c5d173df43e9e5e9d6e663a4db8462ea5d17"
+  },
+  "kind": "two-request modern live token-only LoRA feasibility",
+  "rank": 8,
+  "lr": 0.0003,
+  "updates_per_request": 1,
+  "horizon": 3,
+  "objective": "Official conditional teacher32k tokenCE, fullBT mean, 0.8^depth; explicitknown-response validity mask",
+  "known_response_mask": "P <= j+depth+2 < L; terminalzero-paddedtargets excluded",
+  "trainable": "fc,q,k,v,o,gate,up,down rank8 LoRA only; draftnorm/LM/embedding and target frozen",
+  "setup_scope": "Includes HFfulltuple and officialobjective/gradient validation; feasibility only, not intrinsic overhead",
+  "layer_diagnostic_gate": {
+    "exact_raw_hook": true,
+    "hf_relative_l2_max": 1e-05,
+    "hf_max_abs": 0.001,
+    "reason": "Prior2e-4absolute gate failed one near-zero element; explicit parent-approved cross-implementation fp32 diagnostic revision before learning; target labels/output gates remain exact"
+  },
+  "parameter_free_compatibility_correction": {
+    "module": "training midlayer.self_attn.rotary_emb",
+    "shipped_base": 10000,
+    "deployed_config_base": 1000000,
+    "evidence": "rope_validation_results.json: firstlogitmaxabs5.91008->1.907e-5;0learningsteps",
+    "official_source_unchanged": true,
+    "rationale": "Honor checkpoint/deployed RoPE config; correctness compatibility, not performance idea"
+  }
+}

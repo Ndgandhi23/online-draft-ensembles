@@ -17,3 +17,11 @@ experiments/typical-acceptance/results/raw/*.jsonl
 !experiments/typical-acceptance/results/raw/*.scores.jsonl
 experiments/typical-acceptance/results/smoke/*.jsonl
 !experiments/typical-acceptance/results/smoke/*.scores.jsonl
+
+# Daniel's MoE / online-training studies: model checkpoints (1.4 GB) stay on the origin/Dan branch
+*.pt
+__pycache__/
+experiments/MoEficationSetUp/cache/
+experiments/MoEficationSetUp/results/*.npz
+experiments/MoEficationSetUp/results/*.npy
+experiments/MoEficationSetUp/results/**/*.npz

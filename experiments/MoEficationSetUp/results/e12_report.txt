@@ -1,0 +1,78 @@
+=== Step 1: signal. Starts: every start position (stride 1), all exact sequences. val rows on-chain=626724 general=1201752 ===
+coef[a] (standardized): p=+1.06, logp=+2.33, cp=+0.29, logcp=-0.30, ent=+0.01, rank=+0.04, d1=+0.02, d2=-0.01, d3=-0.01, d4=-0.00, d5=+0.00, d6=+0.00
+coef[ab] (standardized): p=+1.05, logp=+0.52, cp=+0.28, logcp=-0.24, ent=+0.02, rank=+0.05, d1=+0.01, d2=-0.01, d3=-0.01, d4=+0.00, d5=+0.01, d6=+0.01, top1diff=-0.00, jsab=-0.08, logpA=+0.96, logpB=+0.88, jsta=+0.08, jstb=+0.09
+
+AUROC / logloss, on-chain parent rows (spec), macro over the 8 eval sets (per-set metric, then mean)
+                               a                      ab
+d1        AUC 0.9576 LL 0.2109  AUC 0.9577 LL 0.2102
+d2        AUC 0.9387 LL 0.2477  AUC 0.9390 LL 0.2467
+d3        AUC 0.9301 LL 0.2617  AUC 0.9308 LL 0.2604
+d4        AUC 0.9262 LL 0.2671  AUC 0.9270 LL 0.2656
+d5        AUC 0.9250 LL 0.2676  AUC 0.9258 LL 0.2661
+d6        AUC 0.9239 LL 0.2693  AUC 0.9246 LL 0.2677
+d>=2      AUC 0.9315 LL 0.2592  AUC 0.9322 LL 0.2579
+
+H12.1: (a)+(b) vs (a), paired bootstrap over prompts within sets (NB=500), macro over sets
+  (a)+(b)-(a) d2   : dAUROC +0.0004 [+0.0003,+0.0005]  rel. logloss cut +0.37% [+0.31,+0.43]
+  (a)+(b)-(a) d3   : dAUROC +0.0007 [+0.0005,+0.0009]  rel. logloss cut +0.51% [+0.42,+0.59]
+  (a)+(b)-(a) d4   : dAUROC +0.0009 [+0.0006,+0.0011]  rel. logloss cut +0.56% [+0.45,+0.69]
+  (a)+(b)-(a) d5   : dAUROC +0.0007 [+0.0004,+0.0011]  rel. logloss cut +0.54% [+0.38,+0.70]
+  (a)+(b)-(a) d6   : dAUROC +0.0007 [+0.0002,+0.0011]  rel. logloss cut +0.61% [+0.42,+0.80]
+  (a)+(b)-(a) d>=2 : dAUROC +0.0006 [+0.0005,+0.0008]  rel. logloss cut +0.50% [+0.43,+0.57]
+H12.1 FAIL
+
+per-set d>=2 AUROC (a -> a+b):
+   mtbench    0.9295 -> 0.9301   rows=98612
+   humaneval  0.9521 -> 0.9528   rows=339000
+   alpaca     0.9315 -> 0.9321   rows=189240
+   cnndm      0.9167 -> 0.9165   rows=218060
+   nq         0.8938 -> 0.8938   rows=100960
+   gsm_test   0.9276 -> 0.9290   rows=335124
+   spider     0.9497 -> 0.9512   rows=451160
+   mbpp       0.9512 -> 0.9518   rows=747924
+
+Supplementary: general rows (all teacher-path contexts, any parent rank; the distribution the dynamic tree sees), predictors fit on general val rows
+
+AUROC / logloss, general rows
+                               a                      ab
+d1        AUC 0.9575 LL 0.2112  AUC 0.9576 LL 0.2105
+d2        AUC 0.9312 LL 0.2569  AUC 0.9317 LL 0.2559
+d3        AUC 0.9165 LL 0.2758  AUC 0.9174 LL 0.2745
+d4        AUC 0.9066 LL 0.2862  AUC 0.9078 LL 0.2846
+d5        AUC 0.9002 LL 0.2916  AUC 0.9016 LL 0.2898
+d6        AUC 0.8944 LL 0.2967  AUC 0.8959 LL 0.2948
+d>=2      AUC 0.9106 LL 0.2814  AUC 0.9116 LL 0.2799
+  general (a)+(b)-(a) d2   : dAUROC +0.0005 [+0.0004,+0.0006]  rel. logloss cut +0.37% [+0.33,+0.41]
+  general (a)+(b)-(a) d3   : dAUROC +0.0009 [+0.0007,+0.0010]  rel. logloss cut +0.49% [+0.43,+0.54]
+  general (a)+(b)-(a) d4   : dAUROC +0.0012 [+0.0010,+0.0013]  rel. logloss cut +0.55% [+0.49,+0.60]
+  general (a)+(b)-(a) d5   : dAUROC +0.0014 [+0.0012,+0.0016]  rel. logloss cut +0.61% [+0.54,+0.66]
+  general (a)+(b)-(a) d6   : dAUROC +0.0014 [+0.0012,+0.0016]  rel. logloss cut +0.63% [+0.55,+0.69]
+  general (a)+(b)-(a) d>=2 : dAUROC +0.0010 [+0.0009,+0.0012]  rel. logloss cut +0.54% [+0.47,+0.58]
+
+Calibration of (a) (logistic on T1 features) and of the raw T1 node probability, pooled eval rows, on-chain parents; ECE (10 quantile bins)
+  depth 1: n=1068312  base rate 0.236  ECE(a)=0.0155  ECE(raw node prob)=0.0095  ECE(raw cum. path prob)=0.0095
+  depth 2: n=849104  base rate 0.229  ECE(a)=0.0181  ECE(raw node prob)=0.0184  ECE(raw cum. path prob)=0.0268
+  depth 3: n=628280  base rate 0.226  ECE(a)=0.0191  ECE(raw node prob)=0.0229  ECE(raw cum. path prob)=0.0446
+  depth 4: n=452096  base rate 0.225  ECE(a)=0.0192  ECE(raw node prob)=0.0249  ECE(raw cum. path prob)=0.0624
+  depth 5: n=321712  base rate 0.225  ECE(a)=0.0181  ECE(raw node prob)=0.0251  ECE(raw cum. path prob)=0.0782
+  depth 6: n=228888  base rate 0.225  ECE(a)=0.0189  ECE(raw node prob)=0.0264  ECE(raw cum. path prob)=0.0922
+  raw node-prob over-confidence (mean p - acc) at d>=2 by depth: d2: +0.003, d3: +0.005, d4: +0.006, d5: +0.007, d6: +0.007
+
+Supplementary diagnostics (not part of the gate)
+(i) rank-0 children only (is T1's top-1 token accepted), on-chain parents, macro over 8 sets:
+   d2    AUROC a 0.8515 -> a+b 0.8526: d +0.0011 [+0.0009,+0.0013]; rel. logloss cut +0.50% [+0.44,+0.57]
+   d3    AUROC a 0.8430 -> a+b 0.8447: d +0.0017 [+0.0013,+0.0020]; rel. logloss cut +0.55% [+0.46,+0.63]
+   d4    AUROC a 0.8366 -> a+b 0.8388: d +0.0022 [+0.0017,+0.0026]; rel. logloss cut +0.63% [+0.50,+0.75]
+   d5    AUROC a 0.8365 -> a+b 0.8387: d +0.0022 [+0.0016,+0.0028]; rel. logloss cut +0.59% [+0.43,+0.76]
+   d6    AUROC a 0.8338 -> a+b 0.8363: d +0.0026 [+0.0016,+0.0035]; rel. logloss cut +0.67% [+0.43,+0.90]
+   d>=2  AUROC a 0.8431 -> a+b 0.8449: d +0.0018 [+0.0015,+0.0020]; rel. logloss cut +0.58% [+0.51,+0.65]
+(ii) rank-0 acceptance rate by MCL top-1 disagreement and T1 confidence tercile (pooled eval, on-chain parents):
+   depth 2: overall agree 0.836 (n=160917) vs disagree 0.438 (n=51359);  by confidence tercile (low/mid/high) agree 0.487/0.831/0.983 disagree 0.380/0.693/0.865
+   depth 3: overall agree 0.826 (n=114628) vs disagree 0.433 (n=42442);  by confidence tercile (low/mid/high) agree 0.462/0.804/0.978 disagree 0.364/0.669/0.878
+   depth 4: overall agree 0.821 (n=80874) vs disagree 0.436 (n=32150);  by confidence tercile (low/mid/high) agree 0.460/0.792/0.975 disagree 0.361/0.652/0.878
+(iii) standalone AUROC at d>=2 (all rank rows): T1 node prob 0.9419, T1 cum path prob 0.9308, p_A(node tok) 0.9250, p_B(node tok) 0.9244, -JS(A,B) 0.5269, -top1diff 0.5173
+(iv) reference (E9, macro over 8 sets): T1-12k static mc_sim_7b_63 tau=3.890; T1-12k chain tau=3.314; naive MIX(MCL-A,B)-12k tau=3.850. Dynamic arms were NOT run (gate H12.1 failed).
+
+=== Gate decisions ===
+H12.1: FAIL; d>=2 (a)+(b) vs (a): dAUROC +0.0006 [+0.0005,+0.0008] (needs >=0.01), rel. logloss cut 0.50% [0.43,0.57] (needs >=3%).
+Step 2 (probe, H12.2) and step 3 (dynamic trees, H12.3): NOT RUN, per the binding gate 'Steps 2 and 3 run only if H12.1 passes'. (The step-3 text in the brief says to run step 3 if H12.1 passes, even when H12.2 fails; it has no clause for H12.1 failing.)

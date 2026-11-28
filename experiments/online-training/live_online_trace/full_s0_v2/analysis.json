@@ -1,0 +1,80 @@
+{
+  "correctness_passed": true,
+  "requests": 32,
+  "arm_order": [
+    "head_extra_teacher",
+    "frozen",
+    "head_verified_trace"
+  ],
+  "arms": {
+    "head_extra_teacher": {
+      "useful_tokens": 2011,
+      "primary_method_seconds": 57.16249234198767,
+      "tokens_per_second": 35.18041144827509,
+      "adaptive_setup_seconds": 2.383106555997074,
+      "initial_deployment_seconds": 0.003595307996874908,
+      "phases": {
+        "input_preparation_seconds": 0.0029406829926301725,
+        "serving_seconds": 44.349217380982736,
+        "label_collection_seconds": 6.5948166260022845,
+        "batch_transfer_seconds": 0.0052962310110160615,
+        "update_seconds": 2.590422203003982,
+        "deployment_seconds": 0.4201144780017785,
+        "boundary_checkpoint_seconds": 0.8129828759992961
+      },
+      "capture_host_seconds": 0,
+      "research_reference_seconds": 97.90451362801105,
+      "zero_extension_cycles": 0
+    },
+    "frozen": {
+      "useful_tokens": 2011,
+      "primary_method_seconds": 45.67168554699674,
+      "tokens_per_second": 44.031657161648994,
+      "adaptive_setup_seconds": 0.0,
+      "initial_deployment_seconds": 0.5511577519973798,
+      "phases": {
+        "input_preparation_seconds": 0.0033718610065989196,
+        "serving_seconds": 45.11715593399276,
+        "label_collection_seconds": 0.0,
+        "batch_transfer_seconds": 0.0,
+        "update_seconds": 0.0,
+        "deployment_seconds": 0.0,
+        "boundary_checkpoint_seconds": 0.0
+      },
+      "capture_host_seconds": 0,
+      "research_reference_seconds": 98.30316758698609,
+      "zero_extension_cycles": 0
+    },
+    "head_verified_trace": {
+      "useful_tokens": 2011,
+      "primary_method_seconds": 50.113754649006296,
+      "tokens_per_second": 40.1287034684374,
+      "adaptive_setup_seconds": 2.527608776999841,
+      "initial_deployment_seconds": 0.0035416780010564253,
+      "phases": {
+        "input_preparation_seconds": 0.0031602479866705835,
+        "serving_seconds": 44.74158684701251,
+        "label_collection_seconds": 0.0,
+        "batch_transfer_seconds": 0.031219611995766172,
+        "update_seconds": 2.3005025100028433,
+        "deployment_seconds": 0.41946234200440813,
+        "boundary_checkpoint_seconds": 0.08667263500319677
+      },
+      "capture_host_seconds": 0.18965442899934715,
+      "research_reference_seconds": 98.89863155800776,
+      "zero_extension_cycles": 33
+    }
+  },
+  "trace_vs_extra_throughput_change": 0.14065475122249982,
+  "trace_vs_frozen_throughput_change": -0.0886397184390102,
+  "extra_vs_frozen_throughput_change": -0.2010200452115446,
+  "initial_learner_sha256": "09aa0ee1dc00b63d4311ef399b0d14287f3262a669b82f4f2dfd79a76b46e935",
+  "results_sha256": "6c1cbcab57418d660ea2e431c56662a4a7efe04b9470bc415a4d9f30cf09ae0b",
+  "caveats": [
+    "One predeclared whole-arm order; no replicated timing inference.",
+    "Synthetic/reserved development prompts,not sealed confirmation.",
+    "Capture is already included in serving; do not add its subscope twice.",
+    "Research reference/parity excluded from method but recorded separately.",
+    "No cross-GPU-run latency comparison or general method claim."
+  ]
+}
