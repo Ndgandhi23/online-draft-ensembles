@@ -10,7 +10,8 @@ The question: why is draft multiplicity real but unusable? Equally good draft he
 | 12 | "Both cover" | 8 | Near-ties: 75–90% are the two heads ranking the same two tokens in opposite order |
 | 13 | Real tree decoding across orders | 7 | Order doesn't change mean speed (gaps < 0.03 tokens/step) but shifts single prompts by ~0.1; first-position coverage explains little of which head wins a prompt |
 | 14 | Typical acceptance (lossy) across data orders | 10 | Outputs now differ across orders on 83–95% of prompts, but mean speed and quality stay the same (gaps ≤ 0.06 tokens/step, ≤ 0.008 log-prob/token) |
-| 15 | Typical acceptance across thresholds, with GSM8K / HumanEval / MBPP+ accuracy | 12 | Which seed head decodes decides right vs wrong on 6–20% of problems (greedy: under 1%), less often than resampling the target (13–24%) and mostly on the same problems; no head more accurate on average |
+| 15 | Typical acceptance across thresholds, with GSM8K / HumanEval / MBPP+ accuracy | 12 | Which seed head decodes decides right vs wrong on 6–20% of problems (greedy: under 1%), less often than or about as often as resampling the target (13–24%) and mostly on the same problems; no head more accurate on average |
+| 16 | Lossless sampling control; accuracy-adjusted agreement (CAPA); selector realizable fraction | — | Under lossless sampling, swapping heads is about as random as resampling (0.86–1.18) with accuracy unchanged; under typical acceptance 0.43–0.72 (ε 0.25) to 0.80–1.08 (ε 0.01); greedy ~0. A selector captures 6% of per-prompt speed headroom |
 
 ## Setup shared by all of them
 
