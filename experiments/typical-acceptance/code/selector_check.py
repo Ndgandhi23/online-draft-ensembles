@@ -33,6 +33,16 @@ def boot(x, rng, n=2000):
     return x.mean(), np.percentile(bs, 2.5), np.percentile(bs, 97.5)
 
 
+def boot_ratio(num, den, rng, n=2000):
+    """mean(num) / mean(den) with a paired bootstrap over prompts."""
+    num, den = np.asarray(num, float), np.asarray(den, float)
+    bs = []
+    for _ in range(n):
+        j = rng.integers(0, len(num), len(num))
+        bs.append(num[j].mean() / den[j].mean())
+    return num.mean() / den.mean(), np.percentile(bs, 2.5), np.percentile(bs, 97.5)
+
+
 def halves(steps):
     """Speed (tokens/step) on the first and second half of the generated tokens."""
     t = np.array([s["acc"] + 1 for s in steps], float)
@@ -49,15 +59,19 @@ def main():
     ap.add_argument("--min-tok", type=int, default=64)
     args = ap.parse_args()
     rng = np.random.default_rng(0)
+    rng_r = np.random.default_rng(1)   # separate stream so the other columns' CIs are unchanged
+    fr = lambda t: f"{100 * t[0]:.0f}% [{100 * t[1]:.0f}, {100 * t[2]:.0f}]"
 
     L = ["# Lossless selector check", "",
          "Greedy (lossless) rows of the sweep. Speed = tokens per target forward pass. Heads h1–h3. "
          "Oracle = fastest head per prompt minus the 3 heads' mean. Split-half = pick the fastest head on the first "
          "half of the tokens, score it on the second half (minus the 3 heads' second-half mean). r = correlation of "
-         "per-prompt centred speeds between halves. Values in tokens/step, 95% bootstrap CI.", "",
+         "per-prompt centred speeds between halves. Realizable fraction = split-half selector gain / second-half "
+         "oracle gain (paired bootstrap): the share of the per-prompt headroom a real selector captures. "
+         "Values in tokens/step, 95% bootstrap CI.", "",
          "| Run | Prompts | n | Mean speed | Oracle gain (whole) | Oracle gain (2nd half) | "
-         "Split-half selector gain | r between halves |",
-         "|---|---|---|---|---|---|---|---|"]
+         "Split-half selector gain | r between halves | Realizable fraction |",
+         "|---|---|---|---|---|---|---|---|---|"]
     pooled = defaultdict(list)
     for fn in sorted(glob.glob(os.path.join(args.dir, "set*_greedy.jsonl"))):
         m = re.match(r"(set(?:_g_mixed4|_g_hard)?)_(probe|gsm8k_test500|humaneval|mbppplus)_greedy\.jsonl$",
@@ -88,11 +102,12 @@ def main():
         pooled["ca"] += list(ca.ravel()); pooled["cb"] += list(cb.ravel())
         f = lambda t: f"{t[0]:+.3f} [{t[1]:+.3f}, {t[2]:+.3f}]"
         L.append(f"| {m.group(1)} | {m.group(2)} | {len(W)} | {W.mean():.2f} | {f(boot(orc, rng))} | "
-                 f"{f(boot(orc2, rng))} | {f(boot(sel, rng))} | {r:.2f} |")
+                 f"{f(boot(orc2, rng))} | {f(boot(sel, rng))} | {r:.2f} | {fr(boot_ratio(sel, orc2, rng_r))} |")
     f = lambda t: f"{t[0]:+.3f} [{t[1]:+.3f}, {t[2]:+.3f}]"
     rp = np.corrcoef(pooled["ca"], pooled["cb"])[0, 1]
     L.append(f"| all | all | {len(pooled['orc'])} | {np.mean(pooled['mean']):.2f} | {f(boot(pooled['orc'], rng))} | "
-             f"{f(boot(pooled['orc2'], rng))} | {f(boot(pooled['sel'], rng))} | {rp:.2f} |")
+             f"{f(boot(pooled['orc2'], rng))} | {f(boot(pooled['sel'], rng))} | {rp:.2f} | "
+             f"{fr(boot_ratio(pooled['sel'], pooled['orc2'], rng_r))} |")
     text = "\n".join(L) + "\n"
     print(text)
     if args.out:
