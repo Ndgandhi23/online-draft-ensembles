@@ -12,7 +12,7 @@
 # Usage (from ~/onlinespec-rashomon-experiment):
 #   sbatch --exclude=gpuk007,gpu017 --export=ALL,RUN=set_g_hard,SET=humaneval,VERIFY=typical,EPS=0.25 infra/run_tasks.slurm
 # RUN: set | set_g_mixed4 | set_g_hard.  SET: probe (that run's probe) | gsm8k_test500 | humaneval | mbppplus.
-# VERIFY=greedy, or typical with EPS (alpha = sqrt(EPS), T = TEMP, default 0.7).
+# VERIFY=greedy; sample with SEED (lossless speculative sampling, T = TEMP); or typical with EPS (alpha = sqrt(EPS), T = TEMP, default 0.7).
 # HEADS default start,h1,h2,h3 (probe sets add h1 again). N limits prompts (smoke tests). Resumable.
 
 set -euo pipefail
@@ -41,6 +41,8 @@ esac
 
 if [ "${VERIFY:?set VERIFY}" = greedy ]; then
   EXTRA=(--verify greedy); SETTING=greedy
+elif [ "$VERIFY" = sample ]; then
+  EXTRA=(--verify sample --temp "${TEMP:-0.7}" --seed "${SEED:?set SEED}"); SETTING=sample_seed${SEED}
 else
   ALPHA=$(python -c "print(round(${EPS:?set EPS} ** 0.5, 6))")
   EXTRA=(--verify typical --temp "${TEMP:-0.7}" --eps "$EPS" --alpha "$ALPHA"); SETTING=eps${EPS}

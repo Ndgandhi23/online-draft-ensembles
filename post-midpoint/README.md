@@ -2,7 +2,7 @@
 
 Experiments run after the midpoint check-in (`../milestone-2-midpoint/`), continuing its numbering (01–10 are in `../milestone-2-midpoint/init-results/`). Each has the question, setup, results, lessons and caveats.
 
-The question: why is data-order multiplicity real but unusable? Heads trained in different orders pick different top tokens, but a draft tree with lossless verification only gains where exactly one head covers the target's token.
+The question: why is draft multiplicity real but unusable? Equally good draft heads that differ only in training seed pick different top tokens (in online training the seed's only effect is data order, so "order heads" below are seed heads), but a draft tree with lossless verification only gains where exactly one head covers the target's token.
 
 | # | Experiment | Queue item | Outcome |
 |---|---|---|---|
@@ -10,7 +10,7 @@ The question: why is data-order multiplicity real but unusable? Heads trained in
 | 12 | "Both cover" | 8 | Near-ties: 75–90% are the two heads ranking the same two tokens in opposite order |
 | 13 | Real tree decoding across orders | 7 | Order doesn't change mean speed (gaps < 0.03 tokens/step) but shifts single prompts by ~0.1; first-position coverage explains little of which head wins a prompt |
 | 14 | Typical acceptance (lossy) across data orders | 10 | Outputs now differ across orders on 83–95% of prompts, but mean speed and quality stay the same (gaps ≤ 0.06 tokens/step, ≤ 0.008 log-prob/token) |
-| 15 | Typical acceptance across thresholds, with GSM8K / HumanEval / MBPP+ accuracy | 12 | Order decides right vs wrong on 6–20% of problems (greedy: under 1%), but less often than resampling the target (13–24%); no head more accurate on average |
+| 15 | Typical acceptance across thresholds, with GSM8K / HumanEval / MBPP+ accuracy | 12 | Which seed head decodes decides right vs wrong on 6–20% of problems (greedy: under 1%), less often than resampling the target (13–24%) and mostly on the same problems; no head more accurate on average |
 
 ## Setup shared by all of them
 

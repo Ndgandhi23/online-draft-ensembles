@@ -2,7 +2,10 @@
 
 Same decoding as ../../online-set/code/decode_order.py (Vicuna-7B, EAGLE-1, 26-node tree mc_sim_7b_63,
 one model, heads swapped in per prompt), with:
-  --verify greedy | typical (Medusa rule: keep a drafted token if p_T(x) > min(eps, alpha * exp(-H(p_T))),
+  --verify greedy | sample (EAGLE-1's lossless tree rejection sampling at T = --temp, with the bonus-token
+                             temperature fix in make_sample: output distribution is the target's; random and
+                             torch seeded from --seed and the prompt before each prompt x head, so every
+                             head starts from the same random stream) | typical (Medusa rule: keep a drafted token if p_T(x) > min(eps, alpha * exp(-H(p_T))),
                              T = --temp; longest accepted prefix wins, ties by target likelihood; the extra
                              token after each run is greedy, so decoding is deterministic)
   --heads    which heads to decode, in order (start, h1, h2, h3; a repeated name = determinism check)
@@ -30,6 +33,7 @@ import hashlib
 import json
 import os
 import platform
+import random
 import time
 
 import torch
@@ -95,6 +99,71 @@ def make_typical(temp, eps, alpha):
     return typical_posterior
 
 
+def make_sample():
+    """EAGLE-1's lossless tree rejection sampling (eagle/model/utils.py evaluate_posterior, sampling branch),
+    copied with one fix: upstream samples the bonus token from softmax(logits) at T = 1 when no rejection
+    happened at the last depth (all drafted tokens accepted, or a leaf); here it goes through
+    logits_processor (T = --temp) like every other token, so the output distribution is the target's at T.
+    Also guards two 0/0 cases upstream crashes on (NaN into multinomial): after removing already-tried
+    siblings the draft's q has no mass left, or the residual max(p - q, 0) is empty. Both skip the
+    residual update for that sibling (leaving p as is); probabilities are float32.
+    Draws use Python's random (acceptance) and torch (bonus token); both are seeded per prompt x head."""
+    def sample_posterior(logits, candidates, logits_processor, cart_candidates_prob, op, p_indices,
+                         tree_candidates, b_indices):
+        cart_candidates_prob = cart_candidates_prob.to(logits.device)
+        accept_length = 1
+        accept_cand = candidates[0][:1]
+        best_candidate = 0
+        adjustflag = False
+        for i in range(1, candidates.shape[1]):
+            if i != accept_length:
+                break
+            adjustflag = False
+            is_eq = (candidates[:, :accept_length] == accept_cand).all(dim=1)
+            fi = torch.nonzero(is_eq, as_tuple=True)[0][0]
+            gt_logits = logits_processor(None, logits[fi, i - 1][None])[0]
+            gtp = torch.softmax(gt_logits.float(), dim=0)
+            seen = []
+            for j in range(candidates.shape[0]):
+                if not is_eq[j]:
+                    continue
+                x = candidates[j, i]
+                xi = x.item()
+                if xi in seen or xi == -1:
+                    continue
+                seen.append(xi)
+                r = random.random()
+                px = gtp[xi]
+                qx = cart_candidates_prob[j, i]
+                if qx <= 0:
+                    continue
+                if r <= px / qx:
+                    accept_cand = torch.cat((accept_cand, x[None]), dim=0)
+                    accept_length += 1
+                    best_candidate = j
+                    break
+                q = op[i - 1][p_indices[j][i]].clone().float()
+                b = b_indices[j][i]
+                if len(b) > 0:
+                    q[tree_candidates[0][b]] = 0
+                    if q.sum() <= 0:                  # guard 1: draft mass was all on tried siblings (0/0 upstream)
+                        continue
+                    q = q / q.sum()
+                res = (gtp - q).clamp(min=0)
+                if not res.sum() > 0:                 # guard 2: residual empty (p == q up to rounding)
+                    continue
+                gtp = res / res.sum()
+                adjustflag = True
+        if adjustflag and accept_length != candidates.shape[1]:
+            sample_p = gtp
+        else:
+            gt_logits = logits_processor(None, logits[best_candidate, accept_length - 1][None])[0]   # the fix
+            sample_p = torch.softmax(gt_logits.float(), dim=0)
+        REC.append(dict(acc=accept_length - 1, best=int(best_candidate)))
+        return torch.tensor(best_candidate), accept_length - 1, sample_p
+    return sample_posterior
+
+
 def load_state(path):
     if os.path.isdir(path):
         path = os.path.join(path, "pytorch_model.bin")
@@ -120,16 +189,24 @@ def main():
     ap.add_argument("--heads", default="start,h1,h2,h3")
     ap.add_argument("--n", type=int, default=100000)
     ap.add_argument("--max-new", type=int, default=512)
-    ap.add_argument("--verify", choices=["greedy", "typical"], default="typical")
+    ap.add_argument("--verify", choices=["greedy", "typical", "sample"], default="typical")
+    ap.add_argument("--seed", type=int, default=0, help="sample: torch seed base")
     ap.add_argument("--temp", type=float, default=0.7)
     ap.add_argument("--eps", type=float, default=0.09)
     ap.add_argument("--alpha", type=float, default=0.3)
     args = ap.parse_args()
 
-    evaluation.evaluate_posterior = (make_typical(args.temp, args.eps, args.alpha) if args.verify == "typical"
-                                     else make_greedy())          # ea_forward looks it up at call time
-    setting = dict(verify=args.verify) if args.verify == "greedy" else dict(
-        verify="typical", temp=args.temp, eps=args.eps, alpha=args.alpha)
+    lp_proc = None                                                # ea_forward looks the posterior up at call time
+    if args.verify == "typical":
+        evaluation.evaluate_posterior = make_typical(args.temp, args.eps, args.alpha)
+        setting = dict(verify="typical", temp=args.temp, eps=args.eps, alpha=args.alpha)
+    elif args.verify == "greedy":
+        evaluation.evaluate_posterior = make_greedy()
+        setting = dict(verify="greedy")
+    else:
+        evaluation.evaluate_posterior = make_sample()
+        lp_proc = evaluation.prepare_logits_processor(temperature=args.temp)
+        setting = dict(verify="sample", temp=args.temp, seed=args.seed)
 
     model = EaModel.from_pretrained(base_model_path=args.base_model_path, ea_model_path=args.config,
                                     torch_dtype=torch.float16, low_cpu_mem_usage=True, device_map="auto")
@@ -166,7 +243,7 @@ def main():
         return tok([text], return_tensors="pt", max_length=2000, truncation=True).to("cuda")
 
     model.ea_layer.load_state_dict(heads[order[0]], strict=True)      # warm-up, not recorded
-    ea_forward(prompt_ids(rows[0]), model, tok, 64, tree_choices=mc_sim_7b_63, logits_processor=None, max_steps=64)
+    ea_forward(prompt_ids(rows[0]), model, tok, 64, tree_choices=mc_sim_7b_63, logits_processor=lp_proc, max_steps=64)
 
     for i, r in enumerate(rows):
         inp = prompt_ids(r)
@@ -178,10 +255,13 @@ def main():
                 continue
             model.ea_layer.load_state_dict(heads[name], strict=True)
             REC.clear()
+            if lp_proc is not None:
+                random.seed(args.seed * 1000003 + i)
+                torch.manual_seed(args.seed * 1000003 + i)
             torch.cuda.synchronize()
             t0 = time.time()
             out, new_tok, _, acc = ea_forward(inp, model, tok, args.max_new, tree_choices=mc_sim_7b_63,
-                                              logits_processor=None, max_steps=512)
+                                              logits_processor=lp_proc, max_steps=512)
             torch.cuda.synchronize()
             dt = time.time() - t0
             gen = out[0, inp.input_ids.shape[1]:].tolist()
@@ -191,14 +271,15 @@ def main():
             per = {k: [] for k in ("lp", "ent", "greedy", "draft", "step")}
             steps = []
             for s, st in enumerate(REC):
-                k = len(st["toks"])
-                per["lp"] += [round(x, 4) for x in st["lp"]]
-                per["ent"] += [round(x, 3) for x in st["ent"]]
-                per["greedy"] += st["greedy"]
+                k = st["acc"] + 1
+                if "toks" in st:                                      # sample mode records acc and best only
+                    per["lp"] += [round(x, 4) for x in st["lp"]]
+                    per["ent"] += [round(x, 3) for x in st["ent"]]
+                    per["greedy"] += st["greedy"]
                 per["draft"] += [1] * st["acc"] + [0]
                 per["step"] += [s] * k
                 steps.append({k2: st[k2] for k2 in ("acc", "best", "p", "thr") if k2 in st})
-            per = {k: v[:n_rec] for k, v in per.items()}
+            per = {k: v[:n_rec] for k, v in per.items() if v}
             rec = dict(i=i, id=r.get("id"), domain=r.get("domain"), head=name, rep=rep, **setting,
                        new_tokens=int(new_tok), n_steps=len(acc), accept_len=sum(acc) / max(len(acc), 1),
                        wall_s=dt, tok_s=int(new_tok) / dt,
