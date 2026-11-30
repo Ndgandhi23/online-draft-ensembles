@@ -1,0 +1,301 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\newtheorem{definition}{Definition}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Rashomon Drafts: Why Equally Good Draft Heads Disagree, and Why It Doesn't Help}
+
+\author{%
+  Neil Gandhi \\ Rutgers University \And
+  Daniel Kushnir \\ Rutgers University
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Speculative decoding speeds up a large model by letting a small draft propose tokens that the model then verifies. Multi-draft methods add more drafts on the assumption that drafts which disagree will cover each other's misses. We study the simplest test of this assumption, \emph{draft multiplicity}: draft heads that are equally accurate and differ only in training seed, yet predict different tokens. Finding drafts that disagree like this would improve a draft tree's ability to cover the model's tokens in speculative decoding, hence leading to more accepted tokens per verification step. This disagreement is common, but combining or choosing between the heads gains almost nothing. To explain why, we introduce metrics that separate disagreement that can change what the verifier accepts from disagreement that cannot. We find that nearly all of the disagreement cannot add accepted tokens, so it cannot make decoding faster. Further, we find that even when we loosen verification, the disagreement behaves like sampling noise. This points to drafts that use different information, rather than more seeds of the same draft, as the source of useful diversity.
+\end{abstract}
+
+% ---------------------------------------------------------------
+\section{Introduction}
+
+In speculative decoding, a small draft model proposes several tokens and a large target model checks them all in one forward pass \citep{leviathan2023}. The target keeps the longest run it agrees with, so a better draft means more tokens per pass. With a tree of candidates, the target accepts any candidate that matches its own choice. EAGLE \citep{eagle} makes the draft a one-layer head on the target's features, and OnlineSPEC \citep{onlinespec} keeps training such heads on the live request stream.
+
+A short example will motivate the discussion. Table~\ref{tab:example} shows three EAGLE heads for Vicuna-7B, trained online on the same stream with the same hyperparameters. They differ only in the random seed, which in online training changes only the order of the data.
+
+\begin{table}[h]
+\caption{Three draft heads that differ only in seed. Top-1 accuracy and top-3 coverage on the GSM8K part of a held-out probe; accepted length (tokens per target pass) from real tree decoding on all 400 probe prompts.}
+\label{tab:example}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Head & Top-1 accuracy & Top-3 coverage & Accepted length \\
+\midrule
+$h_1$ & 56.9\% & 74.1\% & 2.55 \\
+$h_2$ & 56.0\% & 73.8\% & 2.56 \\
+$h_3$ & 57.2\% & 74.6\% & 2.57 \\
+\midrule
+\multicolumn{4}{l}{Two heads predict a different top-1 token at 15.7\% of positions.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+By every summary statistic the three heads are interchangeable. Yet at one position in six, any two of them predict a different next token. This is predictive multiplicity \citep{marx2020}: a Rashomon set \citep{breiman2001} of equally good models that make different predictions.
+
+It also looks like exactly what a draft tree needs. No head is worse than the others, and their different guesses can all go into one tree, where the target accepts whichever is right. In practice it does not help. At three candidates, the union of the three heads' top-1 tokens contains the target's token less often than one head's own top-3 (62.0\% against 74.1\%), and choosing the faster head for each prompt gains nothing measurable. This paper asks why.
+
+The question matters because multi-draft methods rest on the assumption that drafts which disagree will cover each other's misses. Ens-EAGLE \citep{onlinespec} trains three heads online and weights them with Hedge. In our reproduction one head led 99 of 100 rounds, and the others added training and drafting cost without adding speed. Equally good heads that differ only in seed are the most favourable case for the assumption. If it fails there, the source of useful draft diversity has to be something else.
+
+Our contributions are:
+\begin{enumerate}
+\item Metrics for draft multiplicity that split disagreement by what verification can do with it (Section~\ref{sec:defs}).
+\item Two mechanisms that hide nearly all of the disagreement: near-ties between two acceptable tokens, and misses that every head shares (Section~\ref{sec:mech}).
+\item Real tree decoding showing that the seed moves single prompts but not mean speed, and that choosing a head per prompt does not help (Section~\ref{sec:decode}).
+\item A test under lossy verification, with task accuracy and a sampling-seed baseline, showing that the disagreement changes single answers but behaves like sampling noise (Section~\ref{sec:lossy}).
+\end{enumerate}
+
+Section~\ref{sec:ensembles} reports our earlier attempts to build draft diversity on purpose, which also failed. All results are for EAGLE-1 heads on Vicuna-7B, and Section~\ref{sec:limits} discusses what they do not show.
+
+% ---------------------------------------------------------------
+\section{Related work}
+
+\paragraph{Multi-draft speculative decoding.} Several methods use more than one draft. SpecInfer \citep{specinfer} builds a set of drafts on purpose, training each new draft on the prompts that earlier drafts got wrong. TAPS \citep{taps} keeps separately trained specialists apart and composes them at inference, and finds this works better than averaging their weights. Most other methods combine separately trained drafts, pick one draft per request, or train a single draft. OnlineSPEC \citep{onlinespec} trains an online draft ensemble, Ens-EAGLE, that weights three heads with Hedge. These methods measure whether a set is faster. None of them asks how much of the drafts' disagreement verification can use.
+
+\paragraph{Multiplicity and ensemble diversity.} \citet{marx2020} call it predictive multiplicity when models with near-equal loss make conflicting predictions, and measure it by ambiguity and discrepancy. Our top-1 discrepancy is their pairwise discrepancy, applied to next-token prediction. The ensemble literature measures diversity in a related way. Its double fault \citep{giacinto2001,kuncheva2003} counts inputs that two classifiers both get wrong, and we use it for positions that no head covers. \citet{ganesh2026} measure how agents in multi-agent systems homogenize. Hedge's weights in Ens-EAGLE polarize in their sense: the weight on one head goes to 1.
+
+\paragraph{Lossy verification.} Lossy rules accept a drafted token that is not the target's own choice. Medusa's typical acceptance \citep{medusa} accepts a token if the target gives it enough probability, and checks quality with MT-Bench scores. Revisiting Lossy Verification \citep{revisitlossy} measures task accuracy under lossy rules. AutoJudge \citep{autojudge}, Judge Decoding \citep{judgedecoding}, DIVERSED \citep{diversed} and SpecCascade \citep{speccascade} each learn or set a looser acceptance rule. All of them use one draft per target and report accuracy averaged over problems. Mentored Decoding \citep{mentored} argues in theory that under lossy rules the drafter's identity can change output quality, and proposes choosing a drafter from a pool. It has no experiment on drafts that differ only in seed. None of these works compares equally good drafts under a lossy rule, counts the problems whose answer changes, or compares that count with resampling the target.
+
+% ---------------------------------------------------------------
+\section{Measuring draft multiplicity}\label{sec:defs}
+
+We now describe how we measure draft multiplicity. We define \emph{draft multiplicity} as disagreement among draft heads that are equally accurate and differ only in their training seed. Disagreement here means that two heads rank a different token first at the same position. Under lossless verification, the target accepts a drafted token only if it matches its own choice. Whether a disagreement matters therefore depends on whether the target's token is among each head's candidates, not on which token each head ranks first.
+
+\subsection{Training seed heads}\label{sec:heads}
+
+To obtain heads that differ only in seed, we train EAGLE-1 heads \citep{eagle} for Vicuna-7B-v1.3 online, as in OnlineSPEC \citep{onlinespec}. Each head trains for 100 rounds on a stream of requests, and we score each round before the head trains on it. A run trains three heads with the same data and hyperparameters, each with its own seed. The heads use no dropout or hidden-state noise, so the seed's only effect is the order in which a head sees the data. We saved only the final heads.
+
+\paragraph{Runs.} We use three runs that differ in their starting head and their stream. The \emph{weak-head} run starts from a weakly trained head and trains on a GSM8K~\citep{gsm8k} stream that switches to Spider. The \emph{mixed} run starts from the official EAGLE head and trains on four mixed domains: GSM8K, Spider, CNN/DM and WMT. The \emph{hard} run starts from the official head and trains on code, MATH, En$\to$De and En$\to$Zh, which are far from EAGLE's training data. Within each run the three heads are equally accurate; Table~\ref{tab:example} shows the weak-head run.
+
+\subsection{Classifying disagreements}\label{sec:taxonomy}
+
+A disagreement can land in three places relative to the target's token. We use these three cases to group our results. Unlike many taxonomies, they are exhaustive and mutually exclusive: every disagreement between two heads falls in exactly one of them.
+
+Let $y^*_t$ be the target's greedy token at position $t$ of a text the target generated. Head $h$ gives a distribution $q_h(\cdot \mid t)$, a top-1 token $a_h(t)$, a runner-up $b_h(t)$, and a top-3 set $S_h(t)$, matching the branching of EAGLE's tree at the first position. Head $h$ \emph{covers} position $t$ if $y^*_t \in S_h(t)$.
+
+\paragraph{Both cover.} Disagreements where both heads' top-3 sets contain the target's token. The tree accepts the token whichever head ranked it first.
+
+\paragraph{Neither covers.} Disagreements where neither head's top-3 set contains the target's token. Both heads fail, so the disagreement is only about which wrong token to guess (cf.\ both cover).
+
+\paragraph{Only one covers.} Disagreements where exactly one head's top-3 set contains the target's token. These are the only disagreements that can change what lossless verification accepts at that position.
+
+We call the share of disagreements that fall in the third case the \emph{consequential share}, $\omega$, and write $\beta$ and $\nu$ for the both-cover and neither-covers shares. Two further terms describe the first two cases more closely.
+
+\paragraph{Near-tie.} A both-cover disagreement where the two heads rank the same two tokens in opposite order: the other head's top-1 is this head's runner-up. A head's \emph{margin} is the gap between the probabilities of its top-1 and runner-up, $q_h(a_h(t)) - q_h(b_h(t))$.
+
+\paragraph{Shared miss.} A neither-covers position, which is a double fault \citep{giacinto2001} between the two heads. Its \emph{persistence} is how often the start checkpoint, before any online training, also missed it.
+
+\paragraph{Evaluation metrics.} We measure disagreement with two rates. \emph{Top-1 discrepancy} $\delta_1$ is the share of positions where two heads rank a different token first, the pairwise discrepancy of \citet{marx2020}. \emph{Cover discrepancy} $\delta_c$ is the share where one head covers the target's token and the other does not. For speed we use accepted length $\tau$, the tokens accepted per target forward pass. For answers under a lossy rule we use accuracy and the \emph{flip rate} $F$, the share of problems on which the three heads are not all right or all wrong. To show how often answers flip by chance alone, we compare $F$ with the same rate for the target alone, sampled with three seeds at the same temperature, $F_{\mathrm{samp}}$. We average pairwise rates over the three pairs of heads and report 95\% paired bootstrap intervals over prompts.
+
+\subsection{What a pair of heads can gain}\label{sec:bound}
+
+The classification also limits what combining two heads can gain under lossless verification. A tree holding both heads' top-3 sets covers the target's token wherever either head does. Simple counting then shows that, at the first position, it covers at most $\delta_c/2$ more positions than the better head alone, and exactly $\delta_c/2$ more when the two heads are equally accurate. A selector that picks the right head at every position does no better. For the heads in Table~\ref{tab:example}, $\delta_c = 0.047$ on GSM8K, so combining two of them gains at most 2.4 points of first-position coverage, while doubling the tree's first-position candidates.
+
+\subsection{Decoding and tasks}\label{sec:setup}
+
+\paragraph{Coverage.} We classify disagreements on a held-out probe of 400 prompts per run, over rounds 90--99, on replayed target text. Near-ties need each head's top-3 probabilities, which the training logs did not keep, so we rescored the final heads on the probe. Validating the rescoring, it reproduces the saved runs' top-1 tokens at 99.8\% of positions.
+
+\paragraph{Lossless decoding.} We decode the same prompts with EAGLE's 26-node tree and greedy verification. We decode each prompt once with each head, and a second time with the first head to measure timing noise.
+
+\paragraph{Lossy decoding.} We use Medusa's typical acceptance \citep{medusa}, which accepts a drafted token if the target gives it enough probability. We use $T=0.7$ and thresholds $\epsilon \in \{0.25, 0.09, 0.03, 0.01\}$, with $\alpha = \sqrt{\epsilon}$, inside the range Medusa sweeps. The extra token after each accepted run stays greedy, so decoding is deterministic given the head, and the head is the only thing that varies.
+
+\paragraph{Tasks.} We score GSM8K test (500 problems) and the probe's GSM8K problems by the last number in the output. We score HumanEval \citep{humaneval} (164 problems) and MBPP+ \citep{mbpp,evalplus} (378) with EvalPlus tests, using the hard run's code-trained heads. The heads never saw GSM8K test. HumanEval does not overlap the code training data, and MBPP+ shares 3 problems with it; dropping them changes nothing. Validating the scoring, the benchmarks' reference solutions pass 163 of 164 and 378 of 378 problems. The lossy sweep took 34 A100-hours.
+
+% ---------------------------------------------------------------
+\section{Experiments}
+
+We begin by classifying the heads' disagreements in Section~\ref{sec:decomp}. We find that only a small share of them can change what the tree accepts. In Section~\ref{sec:mech} we examine the other two cases and find that they are mostly near-ties and shared misses. In Section~\ref{sec:decode} we check these coverage results with real decoding. Finally, in Section~\ref{sec:lossy} we loosen verification so that a head's own pick can reach the output, and ask whether the seed then changes answers.
+
+\subsection{Most disagreement falls where verification cannot use it}\label{sec:decomp}
+
+\begin{table}[t]
+\caption{Disagreement among three seed heads, held-out probe, rounds 90--99. Ranges are over domains.}
+\label{tab:decomp}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Run & $\delta_1$ & $\delta_c$ & $\beta$ / $\nu$ / $\omega$ \\
+\midrule
+Weak head, GSM8K / Spider & 0.16--0.18 & 0.04--0.05 & 0.52 / 0.39 / 0.10 (GSM8K) \\
+Mixed, 4 domains & 0.05--0.06 & 0.01--0.02 & 0.64--0.79 / 0.15--0.30 / 0.06--0.08 \\
+Hard, En$\to$De / En$\to$Zh & 0.18--0.19 & 0.05--0.06 & 0.30--0.38 / 0.52--0.61 / 0.09--0.10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If seed heads covered each other's misses, a set of them would beat one head. To test this, we classify every disagreement between two heads at the first draft position.
+
+\paragraph{Heads disagree on tokens three to five times more often than on coverage.} Table~\ref{tab:decomp} shows the classification for all three runs. Top-1 discrepancy ranges from 5\% to 19\% of positions, while cover discrepancy stays between 1\% and 6\%. The consequential share is 6--10\%, so more than 90\% of disagreements are both-cover or neither-cover. Within the consequential share the two heads cover about equally often, as expected for equally accurate heads.
+
+\paragraph{Three heads' top-1 tokens cover less than one head's top-3.} The classification predicts that sets of seed heads lose at equal tree size. With three candidates, the union of the three heads' top-1 tokens covers 62.0\% of GSM8K positions in the weak-head run, while one head's own top-3 covers 74.1\%. One head's top-3 covers more in every domain of every run. With up to nine candidates, the union of all three top-3 sets adds 1--4 points over one head's top-3.
+
+\subsection{Disagreements are mostly near-ties and shared misses}\label{sec:mech}
+
+\begin{table}[t]
+\caption{Margins and near-ties on both-cover disagreements, final heads. Margins are medians.}
+\label{tab:ties}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Run & Margin, both cover & Margin, all & Margin $<0.1$, both cover / all & Near-tie share \\
+\midrule
+Weak head, GSM8K / Spider & 0.10 / 0.28 & 0.46 / 0.76 & 0.50, 0.25 / 0.21, 0.13 & 0.76 / 0.79 \\
+Mixed, 4 domains & 0.07--0.15 & 0.81--0.97 & 0.38--0.58 / 0.05--0.11 & 0.84--0.88 \\
+Hard, code / MATH & 0.12 / 0.11 & 0.96 / 0.95 & 0.45, 0.46 / 0.06, 0.06 & 0.90 / 0.88 \\
+Hard, En$\to$De / En$\to$Zh & 0.04 / 0.03 & 0.12 / 0.13 & 0.79, 0.87 / 0.46, 0.45 & 0.75 / 0.77 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The previous section shows where disagreements fall, but not why. To understand this, we examine the two large cases in turn.
+
+\paragraph{Most both-cover disagreements are near-ties.} Table~\ref{tab:ties} shows that in 75--90\% of both-cover disagreements, the two heads rank the same two tokens in opposite order. At these positions each head is much less sure than usual: median margins are 0.03--0.28, against 0.12--0.97 over all positions. We interpret this as data order deciding which of two nearly equal tokens a head ranks first. On En$\to$De and En$\to$Zh the head is unsure at most positions, so the contrast is weaker there.
+
+\paragraph{Most neither-covers positions were already missed before online training.} The third head also misses 93--97\% of neither-covers positions. Their persistence is 82--99\%: the start checkpoint had already missed them, against 4--85\% of all positions. The target's token at these positions is also rarer than average. Each head's probability on that token is low here partly by construction, so we rely on the persistence and third-head rates. This suggests that these positions are hard for every head trained this way, and that another seed is unlikely to cover them.
+
+\subsection{Data order changes mean decoding speed by under 0.03 tokens per step}\label{sec:decode}
+
+\begin{table}[t]
+\caption{Real EAGLE tree decoding, greedy, 400 prompts per run.}
+\label{tab:decode}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Run & $\tau$: start / $h_1$ / $h_2$ / $h_3$ & Per-prompt sd across heads & Same head twice \\
+\midrule
+Weak head, GSM8K / Spider & 1.56 / 2.55 / 2.56 / 2.57 & 0.06 / 0.15 & 0.000 \\
+Mixed, 4 domains & 3.22 / 3.43 / 3.43 / 3.44 & 0.08--0.17 & 0.000 \\
+Hard, 4 domains & 2.90 / 2.99 / 3.00 / 3.01 & 0.06--0.10 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Coverage on replayed text measures only the first draft position, and only on text the target already wrote. To check the coverage results, we decode every probe prompt with each head and the real tree.
+
+\paragraph{Seed heads have nearly the same mean speed.} Table~\ref{tab:decode} shows that the largest mean gap between two seed heads is 0.024 tokens per step. For comparison, online training itself raises mean accepted length by 0.1 to 1.0. One of the nine pairwise intervals excludes zero, about what nine comparisons would produce by chance.
+
+\paragraph{Per-prompt differences are real but do not persist.} On a single prompt, the seed moves accepted length by about 0.1 tokens per step. This is not timing noise, since decoding the same head twice gives identical results. To test whether a prompt has a consistently faster head, we pick each prompt's fastest head on the first half of its tokens and score it on the second half. Over 2002 prompts this gains 0.006 tokens per step [0.000, 0.012], and the two halves' speeds correlate at $r = 0.08$.
+
+\subsection{Under lossy verification, the seed changes answers, but no more often than resampling the target}\label{sec:lossy}
+
+\begin{table}[t]
+\caption{Flip rate $F$ across three seed heads, and $F_{\mathrm{samp}}$ for the target alone with three sampling seeds. The typical-acceptance range is over $\epsilon$ from 0.25 to 0.01.}
+\label{tab:flips}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Task & $F$, greedy & $F$, typical & $F_{\mathrm{samp}}$ \\
+\midrule
+GSM8K test (2 runs) & 0.6--0.8\% & 12--17\% & 21\% \\
+GSM8K probe (2 runs) & 0.5--1\% & 11--19\% & 24\% \\
+HumanEval & 0\% & 6--10\% & 13\% \\
+MBPP+ (base tests) & 0.5\% & 11--20\% & 22\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Lossless verification guarantees that a head cannot change the output, only the speed. Lossy rules accept tokens the target would not have chosen, so a head's own pick can reach the output. To test whether the seed then matters, we decode with typical acceptance and score the answers.
+
+\paragraph{Seed heads write different text at the same mean speed.} At Medusa's default threshold, the three seed heads write different text on 83--95\% of prompts, against 27--32\% under greedy verification, where the differences come from fp16 ties. Mean accepted length differs by at most 0.06 tokens per step across heads, and mean target log-probability per token by at most 0.008.
+
+\paragraph{The seed decides right versus wrong on 6--20\% of problems.} Table~\ref{tab:flips} shows flip rates under 1\% with greedy verification and 6--20\% under typical acceptance, growing as verification loosens. In every row of Table~\ref{tab:flips} the flip rate is below the rate from resampling the target. At the loosest MBPP+ setting the two intervals overlap.
+
+\paragraph{No seed head is detectably more accurate.} Of 24 comparisons between the best and worst head, 2 have an interval excluding zero, against 1.2 expected by chance, and they point in different directions. The leading head changes from one threshold to the next. Accuracy falls as verification loosens, by about the same amount for every head.
+
+\paragraph{Head flips are more likely on problems that also flip under resampling.} A problem that flips across sampling seeds flips across seed heads 32\% of the time, against 10\% when the sampling seeds agree. About half of head flips still occur on problems where the sampling seeds agree.
+
+\paragraph{Heads flip less than resampling, even after adjusting for accuracy.} Low accuracy limits how often answers can flip, so we restrict to problems solved at least once. On these, seed heads flip 22--43\% of the time and sampling seeds 41--61\%. Heads flip less in every row, with intervals excluding zero in 15 of 24. This pool gives the heads 20 attempts and the sampling seeds 3, which biases the comparison toward finding more head flips, not fewer. Together, these results suggest the seed acts on answers like a weaker sampling seed, not like a better or worse head.
+
+% ---------------------------------------------------------------
+\section{Building diversity on purpose}\label{sec:ensembles}
+
+Before asking why multiplicity is unusable, we tried to make draft heads diverse on purpose. None gave a clear win over one head, and the decomposition helps explain why.
+
+\paragraph{Joint coverage losses.} We trained three heads together with a term that rewards the set whenever any head puts probability on the target's token, $\lambda\,[-\log(1-\prod_k(1-q_k(y^*)))]$, and with variants of it. Scored the way a tree uses them, the three heads beat their own best head's top-3 by 0.7--1.7 points in 13 of 15 runs. The gain is small and comes from one seed. It also costs three times the training and drafting of one head, and we did not test a single head given that compute.
+
+\paragraph{Mixture-of-experts and specialist drafts.} Twelve experiments (E01--E12) tried to make drafts specialize: mixture-of-experts draft layers, drafts reading different target layers, self-discovered specialists, winner-take-all heads, token-level boosting, and banks of adapters under domain shift. Specialization did not appear at this scale. An adapter bank gained only 0.03 accepted tokens over a single head with replay, and offline multitask training beat every online variant. In E12, disagreement between heads predicted acceptance no better than one head's confidence. This fits the decomposition: most disagreement sits where it cannot change acceptance.
+
+\paragraph{Does online training pay for itself?} With one live head update per request, charged throughput was 21\% below the frozen head over 32 requests, and 9\% below it when it reused verified target states. On Qwen3 with EAGLE-3, full-draft online training raised accepted tokens per verification from 3.36 to 4.25, but its update costs left it slower per second than LoRA. These runs use one seed and 64-token outputs. \todo{Daniel to check wording and numbers.}
+
+% ---------------------------------------------------------------
+\section{Discussion and recommendations}\label{sec:discuss}
+
+Lossless verification hides draft multiplicity by construction. Seed heads mostly disagree between two tokens the tree drafts anyway, or at positions no head covers. As a result, a pair of heads gains at most $\delta_c/2$ of first-position coverage, at the cost of a larger tree. Under lossy verification the multiplicity reaches single answers, but it acts like sampling noise on problems the target is already unsure about. In neither regime is there anything systematic for an ensemble or a selector to use. A useful second draft has to read different information, not be another seed of the same draft.
+
+We make three recommendations for work on multi-draft speculative decoding:
+\begin{enumerate}
+\item Compare any set of drafts with a single draft given the same training compute and tree size.
+\item Report cover discrepancy alongside prediction disagreement. Only the first can turn into speed under lossless verification.
+\item Under a lossy rule, compare variation across drafts with variation from resampling the target.
+\end{enumerate}
+
+\section{Worth exploring next}\label{sec:future}
+
+\paragraph{Lossless sampling with chance-adjusted agreement.} Raw flip rates do not adjust for accuracy. Two models that are each right 10\% of the time agree on at least 80\% of problems by chance. CAPA \citep{goel2025} corrects for this with $\kappa = (c_{\mathrm{obs}} - c_{\mathrm{exp}})/(1 - c_{\mathrm{exp}})$, which for 0/1 correctness reduces to error consistency \citep{geirhos2020}. Lossless speculative sampling \citep{leviathan2023} gives a clean reference point. Every head's output distribution is then exactly the target's, so heads can differ only in speed and in which sample a shared random seed produces. Measuring $\kappa$ under greedy decoding, lossless sampling and typical acceptance would put all three regimes on one scale, and would test ``like a sampling seed'' directly. The read-out code is written, but the head-side sampling runs are not done.
+
+\paragraph{Different architectures, not different seeds.} The decomposition says a useful second draft must cover positions the first one misses. Another seed of the same head rarely does. A draft that reads different information should. In a first check, swapping a head's third guess for the first guess of a prompt-lookup drafter adds 7--10 points of coverage at equal tree size, against 0.2--0.4 for a second EAGLE head. Combining lookup and neural drafts at inference is already explored \citep{treegraft,samdecoding}. What we would add is measuring $\delta_1$, $\delta_c$ and the decomposition across architectures (EAGLE-1 and EAGLE-3, Medusa heads, multi-token prediction and lookup).
+
+\paragraph{Open-ended benchmarks.} Our flip rates need a right answer. Under lossless verification we need no answer key, because the output distribution is always the target's. As more open-ended benchmarks appear, lossless verification lets us compare drafts of any architecture on them by speed and agreement alone. Lossy rules on open-ended tasks would need CAPA's probabilistic form and a quality judge.
+
+\paragraph{Smaller follow-ups.} A stronger target than Vicuna-7B would keep flips from being capped by low accuracy; Qwen3 with EAGLE-3 already runs in our code. Heads trained from different initializations may differ more than heads that differ only in data order. Saved snapshots across rounds would show whether a prompt's faster head stays faster. A coverage metric over several draft positions may explain per-prompt speed better than first-position coverage does.
+
+\section{Limitations}\label{sec:limits}
+
+Vicuna-7B answers only 10--18\% of problems correctly, so low accuracy caps how often answers can flip. Each run has three seed heads, and the seed changes only data order. We saved only the final heads. We use EAGLE-1 and a single temperature. We measure coverage on replayed text, and it explains little of which head wins a prompt under real decoding, likely because deeper acceptance depends on a head drafting from its own guesses. Typical acceptance is deterministic given the head, so ``like a sampling seed'' compares two kinds of variation, not one mechanism. We checked GSM8K answer extraction by hand only on examples.
+
+\section*{Contributions and acknowledgments}
+Neil Gandhi: the Ens-EAGLE reproduction analysis, the online-set runs, the multiplicity decomposition, decoding and lossy-verification experiments, and writing. Daniel Kushnir: the mixture-of-experts and specialist experiments (E01--E12), the tree simulator and evaluation suite, the online-training studies, and writing. \todo{confirm split.} Experiments ran on Rutgers Amarel. We used Claude Code for coding, debugging, cluster scripts and drafting; all results come from our own runs, and we reviewed all LLM-written code and text. Code: \todo{GitHub link}.
+
+\begin{thebibliography}{99}
+\bibitem[Austin et~al.(2021)]{mbpp} J.~Austin et~al. Program synthesis with large language models. arXiv:2108.07732, 2021.
+\bibitem[AutoJudge(2025)]{autojudge} AutoJudge. arXiv:2504.20039, 2025. \todo{authors, title}
+\bibitem[Breiman(2001)]{breiman2001} L.~Breiman. Statistical modeling: the two cultures. \emph{Statistical Science}, 16(3), 2001.
+\bibitem[Cai et~al.(2024)]{medusa} T.~Cai et~al. Medusa: simple LLM inference acceleration framework with multiple decoding heads. arXiv:2401.10774, 2024.
+\bibitem[Chen et~al.(2021)]{humaneval} M.~Chen et~al. Evaluating large language models trained on code. arXiv:2107.03374, 2021.
+\bibitem[Cobbe et~al.(2021)]{gsm8k} K.~Cobbe et~al. Training verifiers to solve math word problems. arXiv:2110.14168, 2021.
+\bibitem[DIVERSED(2026)]{diversed} DIVERSED. arXiv:2604.07622, 2026. \todo{authors, title}
+\bibitem[Ganesh et~al.(2026)]{ganesh2026} Ganesh et~al. Homogenization in multi-agent systems. arXiv:2610.09824, 2026.
+\bibitem[Geirhos et~al.(2020)]{geirhos2020} R.~Geirhos, K.~Meding and F.~Wichmann. Beyond accuracy: quantifying trial-by-trial behaviour of CNNs and humans by measuring error consistency. NeurIPS, 2020.
+\bibitem[Goel et~al.(2025)]{goel2025} S.~Goel et~al. Great models think alike and this undermines AI oversight. arXiv:2502.04313, 2025.
+\bibitem[Giacinto and Roli(2001)]{giacinto2001} G.~Giacinto and F.~Roli. Design of effective neural network ensembles for image classification purposes. \emph{Image and Vision Computing}, 19(9--10), 2001.
+\bibitem[Judge Decoding(2025)]{judgedecoding} Judge Decoding. arXiv:2501.19309, 2025. \todo{authors, title}
+\bibitem[Kuncheva and Whitaker(2003)]{kuncheva2003} L.~Kuncheva and C.~Whitaker. Measures of diversity in classifier ensembles. \emph{Machine Learning}, 51, 2003.
+\bibitem[Leviathan et~al.(2023)]{leviathan2023} Y.~Leviathan, M.~Kalman and Y.~Matias. Fast inference from transformers via speculative decoding. ICML, 2023.
+\bibitem[Li et~al.(2024)]{eagle} Y.~Li et~al. EAGLE: speculative sampling requires rethinking feature uncertainty. ICML, 2024.
+\bibitem[Liu et~al.(2023)]{evalplus} J.~Liu et~al. Is your code generated by ChatGPT really correct? NeurIPS, 2023.
+\bibitem[Marx et~al.(2020)]{marx2020} C.~Marx, F.~Calmon and B.~Ustun. Predictive multiplicity in classification. ICML, 2020.
+\bibitem[Mentored Decoding(2026)]{mentored} Mentored Decoding. arXiv:2609.30474, 2026. \todo{authors, title}
+\bibitem[Miao et~al.(2024)]{specinfer} X.~Miao et~al. SpecInfer: accelerating large language model serving with tree-based speculative inference and verification. ASPLOS, 2024.
+\bibitem[OnlineSPEC(2026)]{onlinespec} When drafts evolve: speculative decoding meets online learning (OnlineSPEC). ICML, 2026. arXiv:2603.12617. \todo{authors}
+\bibitem[Revisiting Lossy Verification(2026)]{revisitlossy} Revisiting lossy verification. arXiv:2607.26627, 2026. \todo{authors, title}
+\bibitem[SAM-Decoding(2024)]{samdecoding} SAM-Decoding: speculative decoding via suffix automaton. arXiv:2411.10666, 2024. \todo{authors}
+\bibitem[SpecCascade(2025)]{speccascade} Faster cascades via speculative decoding. ICLR, 2025. arXiv:2405.19261. \todo{authors}
+\bibitem[TAPS(2026)]{taps} TAPS. arXiv:2603.27027, 2026. \todo{authors, title}
+\bibitem[TreeGraft(2026)]{treegraft} TreeGraft. arXiv:2608.26112, 2026. \todo{authors, title}
+\end{thebibliography}
+
+\end{document}
