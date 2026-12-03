@@ -32,7 +32,7 @@
 \maketitle
 
 \begin{abstract}
-Speculative decoding speeds up a large language model by letting a small draft propose tokens that the model verifies in one pass. Multi-draft methods add more drafts, on the assumption that drafts which disagree will cover each other's misses. We test this assumption in its most favorable case: draft heads that are equally accurate and differ only in their training seed, yet often predict different tokens. Combining or choosing between such heads gains almost nothing. We explain why by splitting their disagreement by what verification can do with it. Under lossless verification, nearly all of it falls on tokens that every head already drafts or that no head drafts, so it cannot add accepted tokens. Under lossy verification, the disagreement does change answers, more as verification loosens, but never detectably more than resampling the target does, and no head is consistently more accurate. Drafts built to differ on purpose differ deeper in the tree, but by too little to pay for a second draft. Useful draft diversity therefore has to come from drafts that read different information, not from more seeds of the same draft.
+Speculative decoding speeds up a large language model by letting a small draft propose tokens that the model verifies in one pass. Multi-draft methods add more drafts, on the assumption that drafts which disagree will cover each other's misses. We test this assumption in its most favorable case: draft heads that are equally accurate and differ only in their training seed, yet often predict different tokens. Combining or choosing between such heads gains almost nothing. We explain why by splitting their disagreement by what verification can do with it. Under lossless verification, nearly all of it falls on tokens that every head already drafts or that no head drafts, so it cannot add accepted tokens. Under lossy verification, which accepts more tokens, the same split holds: the share a second head could use does not grow, and while the seed now changes answers, no head is consistently more accurate. Drafts built to differ on purpose differ deeper in the tree, but by too little to pay for a second draft. Useful draft diversity therefore has to come from drafts that read different information, not from more seeds of the same draft.
 \end{abstract}
 
 % ---------------------------------------------------------------
@@ -68,14 +68,14 @@ It also looks like exactly what a draft tree needs. In practice it does not help
 
 We came to this question from the other direction. Our proposal was to train several heads jointly, so that they cover each other's misses. Its starting point was Ens-EAGLE \citep{onlinespec}, which trains three heads online at different learning rates and serves their distributions averaged with Hedge weights. In our reproduction one head led 99 of 100 rounds, so it served one head while paying to train and run three. A joint coverage loss did cover about one point more of the target's tokens than one head, but three heads trained separately, differing only in seed, gained about the same (Section~\ref{sec:ensembles}). At the midpoint we therefore dropped the proposal's tokens-per-second and SpecInfer comparisons and asked instead why the heads' disagreement adds so little. Equally good seed heads are the most favorable case for the tree-based assumption. If it fails there, useful draft diversity has to come from something else.
 
-So far the target's check has been \emph{lossless}: it keeps a drafted token only if it is the target's own choice, so the draft changes only the speed. \emph{Lossy} verification also keeps tokens the target finds likely enough, so the draft can change the output. We study both: whether the heads' disagreement can add speed, and whether it changes answers.
+So far the target's check has been \emph{lossless}: it keeps a drafted token only if it is the target's own choice, so the draft changes only the speed. \emph{Lossy} verification also keeps tokens the target finds likely enough, so the draft can change the output. We study both: whether the heads' disagreement can add speed, and whether a lossy check lets it.
 
 Our contributions are:
 \begin{enumerate}
 \item We show that when heads differ only in training seed, nearly all of their top-1 disagreements at the first draft position cannot add accepted tokens under lossless verification: both heads' top three hold the target's token, or neither does (Section~\ref{sec:decomp}).
 \item We show that disagreements between seed heads that lossless verification cannot use are mostly near-ties, where both heads rank the same two tokens in opposite order, or tokens that every head misses, including the checkpoint before training (Section~\ref{sec:mech}).
 \item We show that in real tree decoding, heads that differ only in training seed have the same mean speed, and that choosing a head per prompt recovers little of the gain an oracle would get (Section~\ref{sec:decode}).
-\item We show that under lossy verification, swapping heads that differ only in training seed changes single answers more as verification loosens, up to about as often as resampling the target once accuracy is accounted for, and that no head is consistently more accurate (Section~\ref{sec:lossy}).
+\item We show that lossy verification does not make this disagreement usable: the share a second head could cover does not grow as verification loosens, and although the seed then changes single answers, no head is consistently more accurate (Section~\ref{sec:lossy}).
 \end{enumerate}
 
 Section~\ref{sec:ensembles} tests drafts built to differ on purpose, which also fail to pay for a second draft.
@@ -122,33 +122,23 @@ This equation has a few implications. The first component is what a tree with bo
 
 \paragraph{Types of disagreement.} Every top-1 disagreement falls in exactly one of three cases. If both heads cover the target's token, the tree accepts it whichever head ranked it first. If neither covers it, no head can help. Only if exactly one covers it does the second head add an accepted token. We write $\beta$, $\nu$ and $\omega$ for the shares of disagreements in each case, so $\beta + \nu + \omega = 1$, and call $\omega$ the \emph{consequential share}.
 
-\subsection{Does disagreement change answers?}\label{sec:answersmethod}
+\subsection{Does lossy verification change this?}\label{sec:answersmethod}
 
-Under lossless greedy decoding a head can barely change the output. There are two ways it could, and we test both.
+Under lossless verification a head can only change speed. A lossy rule changes two things: a head's guess can now be accepted when it is not the target's own choice, so a second head might cover more, and a head can now change the answer. We test both.
 
-\paragraph{Lossless sampling.} The first way is sampling. With EAGLE's tree rejection sampling at $T = 0.7$ \citep{leviathan2023}, every head's output distribution is exactly the target's. Which sample is drawn still depends on what the head proposed, so a head can change the answer without making the model better or worse. We use three sampling seeds shared by all heads, so that at a given seed only the head differs. This gives a baseline: any answer changes here come from sampling alone.
-
-\paragraph{Lossy decoding.} The second way is a lossy rule, which accepts a drafted token whenever the target finds it likely enough, even when it is not the target's own choice. We use Medusa's typical acceptance \citep{medusa}. It accepts a drafted token $x$ if
+\paragraph{Lossy verification.} A lossy rule accepts a drafted token whenever the target finds it likely enough, even when it is not the target's own choice. We use Medusa's typical acceptance \citep{medusa}. It accepts a drafted token $x$ if
 \begin{equation}
 p_T(x) > \min\!\left(\epsilon,\ \alpha \exp(-H(p_T))\right),
 \end{equation}
-where $p_T$ is the target's distribution at temperature $T = 0.7$ and $H$ is its entropy. The threshold $\epsilon$ sets how loose verification is: the smaller $\epsilon$, the more tokens pass. The second term lowers the bar further when the target itself is unsure. We use $\epsilon \in \{0.25, 0.09, 0.03, 0.01\}$ with $\alpha = \sqrt{\epsilon}$, inside the range Medusa sweeps, so that we can see how the effect grows as verification loosens. To make the head the only thing that varies, we keep the extra token after each accepted run greedy. Decoding is then deterministic given the head, so any change in the answer comes from the head. If heads change answers about as much here as under lossless sampling, the changes come from sampling-like sensitivity, not from the lossy rule.
+where $p_T$ is the target's distribution at temperature $T = 0.7$ and $H$ is its entropy. The threshold $\epsilon$ sets how loose verification is: the smaller $\epsilon$, the more tokens pass. The second term lowers the bar further when the target itself is unsure. We use $\epsilon \in \{0.25, 0.09, 0.03, 0.01\}$ with $\alpha = \sqrt{\epsilon}$, inside the range Medusa sweeps, so that we can see how the effect grows as verification loosens.
 
-\paragraph{Answers.} Under either rule a head can now change the output. More formally, let $z_{h,i} \in \{0, 1\}$ be whether head $h$'s output on problem $i$ is correct. Over $K$ heads and $N$ problems, the \emph{flip rate} is the share of problems on which the heads are not all right or all wrong,
+\paragraph{Coverage.} We repeat the measures of Section~\ref{sec:decoding} with the lossy rule in place of exact match: a head covers a position if one of its top three tokens passes the rule. We score each run's final heads on the probe, at the first draft position of the target's own text. The positions carry no prompt label, so intervals resample contiguous blocks of 120 positions, about one prompt each.
+
+\paragraph{Answers.} To test answers, each head decodes alone. We keep the extra token after each accepted run greedy, so decoding is deterministic given the head and any change in the answer comes from the head. More formally, let $z_{h,i} \in \{0, 1\}$ be whether head $h$'s output on problem $i$ is correct. Over $K$ heads and $N$ problems, the \emph{flip rate} is the share of problems on which the heads are not all right or all wrong,
 \begin{equation}
 F = \frac{1}{N} \sum_{i=1}^{N} \mathbf{1}\!\left[\, \exists\, h, h' : z_{h,i} \ne z_{h',i} \,\right].
 \end{equation}
-This is the ambiguity of \citet{marx2020} applied to correctness. Answers also flip when the target is simply resampled, so a nonzero $F$ alone does not show that the head matters. We therefore compare $F$ with $F_{\mathrm{samp}}$, the same rate for the target alone sampled with $K$ seeds at the same temperature.
-
-\paragraph{Agreement adjusted for accuracy.} Flip rates have a second problem: they depend on accuracy. Suppose two independent heads are each right on 10\% of problems. They are both wrong on 81\% and both right on 1\%, so they agree on 82\% of problems by chance alone. Chance-adjusted agreement removes this effect. More formally, for two heads with accuracies $\bar z_h$ and $\bar z_{h'}$, let $A_{\mathrm{obs}}$ be the share of problems on which both are right or both are wrong, and
-\begin{equation}
-A_{\mathrm{exp}} = \bar z_h \bar z_{h'} + (1 - \bar z_h)(1 - \bar z_{h'}), \qquad \kappa = \frac{A_{\mathrm{obs}} - A_{\mathrm{exp}}}{1 - A_{\mathrm{exp}}}.
-\end{equation}
-We refer to $A_{\mathrm{exp}}$ as the agreement expected by chance. $\kappa = 0$ means the heads agree no more than independent models of the same accuracy, and $\kappa = 1$ means they agree on every problem. This is the discrete form of CAPA \citep{goel2025}, which for right-or-wrong answers is error consistency \citep{geirhos2020}. To compare with resampling, we report
-\begin{equation}
-R = \frac{1 - \kappa}{1 - \kappa_{\mathrm{samp}}},
-\end{equation}
-where $\kappa_{\mathrm{samp}}$ is the agreement of the target alone across sampling seeds. We refer to $R$ as \emph{disagreement relative to resampling}. $R = 0$ means swapping heads never changes answers beyond chance, and $R = 1$ means it changes them as much as resampling the target.
+This is the ambiguity of \citet{marx2020} applied to correctness. Answers also flip when the target is simply resampled, so a nonzero $F$ alone does not show that the head matters. We therefore compare $F$ with $F_{\mathrm{samp}}$, the same rate for the target alone sampled with $K$ seeds at the same temperature. Appendix~\ref{app:extra} also adjusts this comparison for accuracy.
 
 \paragraph{Tasks.} To tell whether a changed answer is better or worse, we need tasks with checkable answers. We score GSM8K test (500 problems) and the probe's GSM8K problems by the last number in the output. We score HumanEval \citep{humaneval} (164 problems) and MBPP+ \citep{mbpp,evalplus} (378) with EvalPlus tests, using the hard run's code-trained heads. HumanEval does not overlap the code training data, and MBPP+ shares 3 problems with it; dropping them changes nothing. Validating the scoring, the benchmarks' reference solutions pass 163 of 164 and 378 of 378 problems.
 
@@ -161,7 +151,7 @@ where $\kappa_{\mathrm{samp}}$ is the agreement of the target alone across sampl
 % ---------------------------------------------------------------
 \section{Results}\label{sec:results}
 
-Sections~\ref{sec:decomp}--\ref{sec:decode} ask whether the heads' disagreement can add speed (Section~\ref{sec:decoding}): where the disagreements fall, why, and whether real decoding agrees. Section~\ref{sec:lossy} asks whether it changes answers.
+Sections~\ref{sec:decomp}--\ref{sec:decode} ask whether the heads' disagreement can add speed (Section~\ref{sec:decoding}): where the disagreements fall, why, and whether real decoding agrees. Section~\ref{sec:lossy} asks whether lossy verification changes this.
 
 \begin{table}[t]
 \caption{Disagreement among three seed heads, held-out probe, rounds 90--99. Ranges are over domains.}
@@ -206,34 +196,38 @@ Real decoding tests every draft depth, not only the first. We ask two questions:
 
 \paragraph{Per-prompt differences are real but cannot be predicted.} On a single prompt, which head drafts moves accepted length by about 0.1 tokens per step. This is not timing noise: decoding the same head twice gives identical results. A selector can use these differences only if they persist, because it must choose a head from what it has seen so far. We test this by picking each prompt's fastest head on the first half of its tokens and scoring it on the second half. Over all 2002 probe and test prompts, this captures only 6\% [0, 11] of what an oracle knowing the fastest head would gain (Appendix~\ref{app:extra}).
 
-\subsection{Under lossy verification, the seed changes answers like resampling does}\label{sec:lossy}
+\subsection{Under lossy verification, the disagreement is still unusable}\label{sec:lossy}
 
-Once a head can change the output, a changed answer can mean two things: one head is better, or the output is simply sensitive to small changes, like a new sampling seed. We first measure answer changes under lossless sampling, where no head can be better, then compare the lossy rule with it.
+A lossy rule accepts more than the target's own choice, so a second head might now cover positions the first misses. We repeat the decomposition of Section~\ref{sec:decomp} with the lossy rule in place of exact match (Section~\ref{sec:answersmethod}).
 
-\begin{table}[!htb]
-\caption{Answers across three seed heads. Left: flip rate $F$, and $F_{\mathrm{samp}}$ for the target alone with three sampling seeds; the typical range is over $\epsilon$ from 0.25 to 0.01. Right: disagreement relative to resampling, $R$; 0 means the heads give the same answers and 1 means swapping heads changes answers as much as resampling the target. Lossless sampling: test sets only. Intervals: Table~\ref{tab:rci}.}
-\label{tab:flips}
+\begin{table}[t]
+\caption{Share of top-1 disagreements that a second head could use, $\omega$, as verification loosens (\%). Final heads, held-out probe, first draft position. Last column: change from lossless to $\epsilon = 0.01$, with a 95\% block-bootstrap interval.}
+\label{tab:lossycov}
 \centering
 \small
-\resizebox{\linewidth}{!}{\begin{tabular}{lccccccc}
+\begin{tabular}{llcccccc}
 \toprule
- & \multicolumn{3}{c}{Flip rate} & \multicolumn{4}{c}{$R$} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-8}
-Task & $F$, greedy & $F$, lossy & $F_{\mathrm{samp}}$ & Greedy & $\epsilon = 0.25$ & $\epsilon = 0.01$ & Lossless sampling \\
+Run & Domain & Lossless & $\epsilon = 0.25$ & $0.09$ & $0.03$ & $0.01$ & Change [95\% CI] \\
 \midrule
-GSM8K test (2 runs) & 0.6--0.8\% & 12--17\% & 21\% & 0.03 & 0.53--0.56 & 0.80--0.82 & 0.86--0.89 \\
-GSM8K probe (2 runs) & 0.5--1\% & 11--19\% & 24\% & 0.02--0.03 & 0.45--0.72 & 0.83--0.91 & -- \\
-HumanEval & 0\% & 6--10\% & 13\% & 0.00 & 0.55 & 1.08 & 1.18 \\
-MBPP+ (base tests) & 0.5\% & 11--20\% & 22\% & 0.02 & 0.43 & 0.95 & 0.87 \\
+Weak head & GSM8K & 10.0 & 9.9 & 10.0 & 9.6 & 9.7 & $-0.2$ [$-0.6$, 0.1] \\
+ & Spider & 9.3 & 9.3 & 9.6 & 9.9 & 9.5 & 0.2 [$-0.6$, 0.9] \\
+Mixed & GSM8K & 6.2 & 5.1 & 4.2 & 3.4 & 2.8 & $-3.4$ [$-4.3$, $-2.5$] \\
+ & Spider & 5.4 & 5.7 & 5.5 & 4.5 & 4.5 & $-0.9$ [$-2.9$, 0.8] \\
+ & CNN/DM & 5.0 & 4.4 & 4.1 & 3.5 & 3.3 & $-1.7$ [$-2.7$, $-0.8$] \\
+ & WMT & 3.2 & 2.7 & 2.7 & 2.7 & 3.0 & $-0.2$ [$-1.6$, 1.2] \\
+Hard & Code & 5.3 & 3.9 & 3.2 & 3.0 & 2.4 & $-2.9$ [$-3.7$, $-2.1$] \\
+ & MATH & 5.4 & 4.0 & 3.6 & 3.3 & 2.6 & $-2.8$ [$-3.4$, $-2.1$] \\
+ & En$\to$De & 9.7 & 9.9 & 9.6 & 9.7 & 9.8 & 0.1 [$-0.9$, 1.1] \\
+ & En$\to$Zh & 11.2 & 11.5 & 11.7 & 11.5 & 10.9 & $-0.3$ [$-1.0$, 0.5] \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
-\paragraph{Under lossless sampling, swapping heads is like resampling.} Every head's output distribution is then the target's, and each head's accuracy matches the target alone (GSM8K 9.9\% against 10.1\%). Yet heads at the same sampling seed write identical text on at most 2\% of problems. Adjusted for accuracy, their disagreement is $R = 0.86$--$1.18$ (Table~\ref{tab:flips}, right). Even when no head can be better, swapping heads changes answers about as much as a new sampling seed.
+\paragraph{The share a second head can use does not grow.} Under every threshold and in every run, $\omega$ stays at 2--12\% of top-1 disagreements (Table~\ref{tab:lossycov}). It never rises detectably above its lossless value: the largest increase is 0.6 points [$-0.1$, 1.3], on Spider in the weak-head run at $\epsilon = 0.03$. Where $\omega$ changes, it falls: on code, MATH, CNN/DM and GSM8K in the mixed run, by 1.7--3.4 points at $\epsilon = 0.01$. The cover discrepancy $\delta_c$ never rises either, so a second head still gains at most $\delta_c/2$, or 0.2--3 points.
 
-\paragraph{Under the lossy rule, swapping heads approaches this baseline.} The flip rate rises from under 1\% with greedy verification to 6--20\% as verification loosens, against 13--24\% for resampling the target alone (Table~\ref{tab:flips}, left; Figure~\ref{fig:flips}, Appendix~\ref{app:extra}). Raw flip rates are capped by the target's low accuracy, so we compare $R$, which adjusts for it. $R$ is 0.00--0.03 under greedy verification and rises from 0.43--0.72 at $\epsilon = 0.25$ to 0.80--1.08 at $\epsilon = 0.01$, where every interval except GSM8K test's includes 1. On GSM8K test in the mixed run, for example, $R$ rises from 0.53 [0.42, 0.66] at $\epsilon = 0.25$ to 0.80 [0.66, 0.96] at $\epsilon = 0.01$, against 0.86 [0.77, 0.98] under lossless sampling (Table~\ref{tab:rci}). In no regime does swapping heads change answers detectably more than resampling.
+\paragraph{Loosening makes the heads more alike.} On GSM8K in the weak-head run, from lossless to $\epsilon = 0.01$, $\beta$ rises from 0.53 to 0.61 and $\nu$ falls from 0.37 to 0.29, while $\omega$ stays at 0.10. A looser rule accepts more tokens for every head at once, so a token one head misses is usually accepted for both heads or for neither. At equal tree size, one head's own top three still covers more than the three heads' top-1 tokens under every rule (80.1\% against 69.9\% at $\epsilon = 0.01$ in the same run). The heads also stay equally accurate: under every rule their coverage differs by at most 1.6 points, so they remain a Rashomon set.
 
-\paragraph{No head is better.} If one head were better, the same head would win across thresholds and tasks. Instead, 2 of 24 comparisons between the best and worst head have an interval excluding zero, against 1.2 expected by chance. They point in different directions, and the leading head changes from one threshold to the next. The seed acts on answers like a sampling seed, not like a better or worse head.
+\paragraph{The seed reaches the answers, but no head is better.} When each head decodes alone, the heads now give different answers. The flip rate rises from under 1\% under lossless verification to 6--20\% as verification loosens, against 13--24\% for resampling the target alone (Figure~\ref{fig:flips}, Appendix~\ref{app:extra}). Adjusted for accuracy, swapping heads never changes answers detectably more than resampling does. If one head were better, the same head would win across thresholds and tasks. Instead, 2 of 24 comparisons between the best and worst head have an interval excluding zero, against 1.2 expected by chance, and the leading head changes from one threshold to the next.
 
 % ---------------------------------------------------------------
 \section{Building diversity on purpose}\label{sec:ensembles}
@@ -392,6 +386,41 @@ Hard, 4 domains & 2.90 / 2.99 / 3.00 / 3.01 & 0.012 [$-0.003$, 0.028] & 0.06--0.
 \end{table}
 
 \paragraph{Tree simulator.} The simulator of Section~\ref{sec:ensembles} reproduces EAGLE's accepted lengths on MT-Bench (3.71 against 3.94), HumanEval (4.28 against 4.29) and GSM8K (3.88 against 4.00).
+
+\paragraph{Lossy answers, adjusted for accuracy.} Section~\ref{sec:lossy} compares answer flips with resampling the target. We make that comparison in two ways. First, under lossless sampling: with EAGLE's tree rejection sampling at $T = 0.7$ \citep{leviathan2023}, every head's output distribution is exactly the target's. Which sample is drawn still depends on what the head proposed, so a head can change the answer without making the model better or worse. We use three sampling seeds shared by all heads, so that at a given seed only the head differs. This gives a baseline: any answer changes here come from sampling alone.
+
+Second, we adjust for accuracy, because flip rates depend on it. Suppose two independent heads are each right on 10\% of problems. They are both wrong on 81\% and both right on 1\%, so they agree on 82\% of problems by chance alone. Chance-adjusted agreement removes this effect. More formally, for two heads with accuracies $\bar z_h$ and $\bar z_{h'}$, let $A_{\mathrm{obs}}$ be the share of problems on which both are right or both are wrong, and
+\begin{equation}
+A_{\mathrm{exp}} = \bar z_h \bar z_{h'} + (1 - \bar z_h)(1 - \bar z_{h'}), \qquad \kappa = \frac{A_{\mathrm{obs}} - A_{\mathrm{exp}}}{1 - A_{\mathrm{exp}}}.
+\end{equation}
+We refer to $A_{\mathrm{exp}}$ as the agreement expected by chance. $\kappa = 0$ means the heads agree no more than independent models of the same accuracy, and $\kappa = 1$ means they agree on every problem. This is the discrete form of CAPA \citep{goel2025}, which for right-or-wrong answers is error consistency \citep{geirhos2020}. To compare with resampling, we report
+\begin{equation}
+R = \frac{1 - \kappa}{1 - \kappa_{\mathrm{samp}}},
+\end{equation}
+where $\kappa_{\mathrm{samp}}$ is the agreement of the target alone across sampling seeds. We refer to $R$ as \emph{disagreement relative to resampling}. $R = 0$ means swapping heads never changes answers beyond chance, and $R = 1$ means it changes them as much as resampling the target.
+
+\begin{table}[H]
+\caption{Answers across three seed heads. Left: flip rate $F$, and $F_{\mathrm{samp}}$ for the target alone with three sampling seeds; the typical range is over $\epsilon$ from 0.25 to 0.01. Right: disagreement relative to resampling, $R$; 0 means the heads give the same answers and 1 means swapping heads changes answers as much as resampling the target. Lossless sampling: test sets only. Intervals: Table~\ref{tab:rci}.}
+\label{tab:flips}
+\centering
+\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{3}{c}{Flip rate} & \multicolumn{4}{c}{$R$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}
+Task & $F$, greedy & $F$, lossy & $F_{\mathrm{samp}}$ & Greedy & $\epsilon = 0.25$ & $\epsilon = 0.01$ & Lossless sampling \\
+\midrule
+GSM8K test (2 runs) & 0.6--0.8\% & 12--17\% & 21\% & 0.03 & 0.53--0.56 & 0.80--0.82 & 0.86--0.89 \\
+GSM8K probe (2 runs) & 0.5--1\% & 11--19\% & 24\% & 0.02--0.03 & 0.45--0.72 & 0.83--0.91 & -- \\
+HumanEval & 0\% & 6--10\% & 13\% & 0.00 & 0.55 & 1.08 & 1.18 \\
+MBPP+ (base tests) & 0.5\% & 11--20\% & 22\% & 0.02 & 0.43 & 0.95 & 0.87 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Under lossless sampling, swapping heads is like resampling.} Every head's output distribution is then the target's, and each head's accuracy matches the target alone (GSM8K 9.9\% against 10.1\%). Yet heads at the same sampling seed write identical text on at most 2\% of problems. Adjusted for accuracy, their disagreement is $R = 0.86$--$1.18$ (Table~\ref{tab:flips}, right). Even when no head can be better, swapping heads changes answers about as much as a new sampling seed.
+
+\paragraph{Under the lossy rule, swapping heads approaches this baseline.} The flip rate rises from under 1\% with greedy verification to 6--20\% as verification loosens, against 13--24\% for resampling the target alone (Table~\ref{tab:flips}, left; Figure~\ref{fig:flips}). Raw flip rates are capped by the target's low accuracy, so we compare $R$, which adjusts for it. $R$ is 0.00--0.03 under greedy verification and rises from 0.43--0.72 at $\epsilon = 0.25$ to 0.80--1.08 at $\epsilon = 0.01$, where every interval except GSM8K test's includes 1. On GSM8K test in the mixed run, for example, $R$ rises from 0.53 [0.42, 0.66] at $\epsilon = 0.25$ to 0.80 [0.66, 0.96] at $\epsilon = 0.01$, against 0.86 [0.77, 0.98] under lossless sampling (Table~\ref{tab:rci}). In no regime does swapping heads change answers detectably more than resampling.
 
 \begin{table}[H]
 \caption{Disagreement relative to resampling, $R$, with 95\% paired bootstrap intervals over problems, for Table~\ref{tab:flips}.}
