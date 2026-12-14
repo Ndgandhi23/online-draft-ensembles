@@ -1,0 +1,201 @@
+{
+  "TRUNK": {
+    "macro_top1": 0.7546109125913445,
+    "splits": {
+      "gsm_test": {
+        "top1": 0.7818917113165454,
+        "prompts": 299,
+        "scored": 299,
+        "starts": 37580
+      },
+      "spider": {
+        "top1": 0.8260518394835565,
+        "prompts": 300,
+        "scored": 300,
+        "starts": 44137
+      },
+      "code_test11": {
+        "top1": 0.8458490739488219,
+        "prompts": 149,
+        "scored": 149,
+        "starts": 26114
+      },
+      "humaneval": {
+        "top1": 0.8475737170282341,
+        "prompts": 164,
+        "scored": 164,
+        "starts": 31301
+      },
+      "mbpp": {
+        "top1": 0.8356312726432892,
+        "prompts": 398,
+        "scored": 398,
+        "starts": 70777
+      },
+      "cnndm": {
+        "top1": 0.7336799150045789,
+        "prompts": 200,
+        "scored": 200,
+        "starts": 30043
+      },
+      "nq": {
+        "top1": 0.6411313726038891,
+        "prompts": 200,
+        "scored": 200,
+        "starts": 17655
+      },
+      "ml_test11": {
+        "top1": 0.7072182279528838,
+        "prompts": 144,
+        "scored": 144,
+        "starts": 22801
+      },
+      "mtbench": {
+        "top1": 0.7578681448177473,
+        "prompts": 80,
+        "scored": 80,
+        "starts": 11840
+      },
+      "alpaca": {
+        "top1": 0.7407024563246037,
+        "prompts": 200,
+        "scored": 198,
+        "starts": 23745
+      }
+    }
+  },
+  "MT-wide": {
+    "macro_top1": 0.7672209239296597,
+    "splits": {
+      "gsm_test": {
+        "top1": 0.8002746324864931,
+        "prompts": 299,
+        "scored": 299,
+        "starts": 37580
+      },
+      "spider": {
+        "top1": 0.858690841461245,
+        "prompts": 300,
+        "scored": 300,
+        "starts": 44137
+      },
+      "code_test11": {
+        "top1": 0.8515570705387491,
+        "prompts": 149,
+        "scored": 149,
+        "starts": 26114
+      },
+      "humaneval": {
+        "top1": 0.8516397658002232,
+        "prompts": 164,
+        "scored": 164,
+        "starts": 31301
+      },
+      "mbpp": {
+        "top1": 0.8389079796902927,
+        "prompts": 398,
+        "scored": 398,
+        "starts": 70777
+      },
+      "cnndm": {
+        "top1": 0.7433870089435883,
+        "prompts": 200,
+        "scored": 200,
+        "starts": 30043
+      },
+      "nq": {
+        "top1": 0.6570690822641848,
+        "prompts": 200,
+        "scored": 200,
+        "starts": 17655
+      },
+      "ml_test11": {
+        "top1": 0.7170324904071675,
+        "prompts": 144,
+        "scored": 144,
+        "starts": 22801
+      },
+      "mtbench": {
+        "top1": 0.7615191474317167,
+        "prompts": 80,
+        "scored": 80,
+        "starts": 11840
+      },
+      "alpaca": {
+        "top1": 0.7319291324386502,
+        "prompts": 200,
+        "scored": 198,
+        "starts": 23745
+      }
+    }
+  },
+  "EXP-oracle": {
+    "macro_top1": 0.7674475441329223,
+    "splits": {
+      "gsm_test": {
+        "top1": 0.8016517095673735,
+        "prompts": 299,
+        "scored": 299,
+        "starts": 37580
+      },
+      "spider": {
+        "top1": 0.8638468241749792,
+        "prompts": 300,
+        "scored": 300,
+        "starts": 44137
+      },
+      "code_test11": {
+        "top1": 0.8540915681378312,
+        "prompts": 149,
+        "scored": 149,
+        "starts": 26114
+      },
+      "humaneval": {
+        "top1": 0.8518718181506013,
+        "prompts": 164,
+        "scored": 164,
+        "starts": 31301
+      },
+      "mbpp": {
+        "top1": 0.8412187386527958,
+        "prompts": 398,
+        "scored": 398,
+        "starts": 70777
+      },
+      "cnndm": {
+        "top1": 0.7437137545057891,
+        "prompts": 200,
+        "scored": 200,
+        "starts": 30043
+      },
+      "nq": {
+        "top1": 0.653758956168711,
+        "prompts": 200,
+        "scored": 200,
+        "starts": 17655
+      },
+      "ml_test11": {
+        "top1": 0.7157359569599748,
+        "prompts": 144,
+        "scored": 144,
+        "starts": 22801
+      },
+      "mtbench": {
+        "top1": 0.7551633883228624,
+        "prompts": 80,
+        "scored": 80,
+        "starts": 11840
+      },
+      "alpaca": {
+        "top1": 0.7335664101569087,
+        "prompts": 200,
+        "scored": 198,
+        "starts": 23745
+      }
+    }
+  },
+  "expert_minus_generalist_95ci": [
+    -0.0013932052021570003,
+    0.0016019357415887276
+  ]
+}
